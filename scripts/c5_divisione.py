@@ -58,7 +58,7 @@ def leggi_giornata(s, anni):
         elif ri < len(righe):
             r = righe[ri]; ri += 1
             ora = re.search(r'class="time"[^>]*>\s*(\d{1,2}:\d{2})', r)
-            sq = [testo(x) for x in re.findall(r'class="name[^"]*"[^>]*>(.*?)</a>', r, re.S)]
+            sq = [testo(x) for x in re.findall(r'class="name[^"]*"[^>]*>(.*?)</(?:a|span)>', r, re.S)]
             sc = re.search(r'class="score[^"]*?(bg-[a-z]+)[^"]*"[^>]*>(.*?)</span>', r, re.S)
             if len(sq) < 2:
                 continue
