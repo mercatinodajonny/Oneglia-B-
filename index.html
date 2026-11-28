@@ -577,7 +577,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-11-28-17";
+const BUILD="2026-11-28-18";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -840,14 +840,14 @@ function homePreferiti(tutte){
   if(D>=isoAdd(-1)&&D<=isoAdd(0)&&PUB._lc!==D){PUB._lc=D;liveCarica(D).then(x=>{if(x&&PUB.vista==="partite"&&!PUB.id)pubRenderSoft()})}
   homeLiveTimer();
   const ord=(a,b)=>{const la=liveDi(a),lb=liveDi(b);const ia=la&&la.st==="in"?0:1,ib=lb&&lb.st==="in"?0:1;return ia-ib||(a.ora||"99").localeCompare(b.ora||"99")};
-  const mieD=tutte.filter(m=>m.data===D).sort(ord);
-  const prossimo=[...new Set(tutte.map(m=>m.data))].filter(d=>d>D).sort()[0];
+  const mieD=tutte.filter(m=>m.data===D&&m.cat&&mieIn(m.cat)(m)).sort(ord);
+  const prossimo=[...new Set(tutte.filter(m=>m.cat&&mieIn(m.cat)(m)).map(m=>m.data))].filter(d=>d>D).sort()[0];
   const strip=`<div class="hdays" role="tablist">${giorni.map(d=>`<button role="tab" aria-selected="${d===D}" class="${d===D?"on":""}" onclick="PUB.hDay='${d}';PUB.hDayMan=true;PUB.hOpen={};pubRender()"><small class="dw">${d===isoAdd(0)?"OGGI":["DOM","LUN","MAR","MER","GIO","VEN","SAB"][new Date(d+"T12:00:00").getDay()]}</small><b class="dn${d===isoAdd(0)?" oggi":""}">${+d.slice(8,10)}</b>${giorniCon.has(d)?'<i aria-hidden="true"></i>':"<i class=\"no\"></i>"}<span class="vh">${esc(giornoLab(d))} ${esc(fmtGM(d))}</span></button>`).join("")}</div>`;
   const fonti=[...new Set(mieD.map(m=>fonteDi(m.cat)))];
   const agg=Math.max(0,...mieD.filter(m=>fonteDi(m.cat)==="lnd").map(m=>Date.parse(m.cat.aggiornato||"")||0));
   const nota=fonti.length?`<p class="hsrc">${fonti.map(k=>k==="espn"?"ESPN"+(Object.keys(PUB.liveTs||{}).some(x=>x.endsWith(D))?" · diretta aggiornata alle "+new Date(Math.max(...Object.entries(PUB.liveTs||{}).filter(([x])=>x.endsWith(D)).map(([,v])=>v))).toTimeString().slice(0,5):""):k==="lnd"?"Comunicati LND"+(agg?" · aggiornati al "+fmtD(new Date(agg).toISOString().slice(0,10)).replace(/ \d{4}$/,""):""):FONTI[k].nome).join(" · ")}</p>`:"";
   const errLive=PUB.liveErr&&fonti.includes("espn")?`<p class="hsrc err">Diretta momentaneamente non raggiungibile · riprovo tra ${Math.min(8,Math.pow(2,PUB.liveErr))} min</p>`:"";
-  const nLiveMie=mieD.filter(m=>{const x=liveDi(m);return x&&x.st==="in"}).length;const tue=`<h2 class="hh">Le tue partite${nLiveMie?` <span class="crlive">${nLiveMie} LIVE</span>`:""}</h2>${mieD.length?`<div class="card hlist">${mieD.map(m=>hRow(m,m.cat,mie)).join("")}</div>${nota}${errLive}`:`<div class="card hnone"><p>Nessuna partita delle tue squadre e dei tuoi campionati ${D===oggi?"oggi":D===isoAdd(1)?"domani":D===isoAdd(-1)?"ieri":"il "+esc(fmtD(D,1))}.</p>${prossimo?`<button onclick="PUB.hDay='${prossimo}';PUB.hDayMan=true;pubRender()">Prossima: ${esc(giornoLab(prossimo))} ›</button>`:""}</div>`}`;
+  const nLiveMie=mieD.filter(m=>{const x=liveDi(m);return x&&x.st==="in"}).length;const tue=`<h2 class="hh">Le tue partite${nLiveMie?` <span class="crlive">${nLiveMie} LIVE</span>`:""}</h2>${mieD.length?`<div class="card hlist">${mieD.map(m=>hRow(m,m.cat,mie)).join("")}</div>${nota}${errLive}`:`<div class="card hnone"><p>Nessuna partita delle tue squadre ${D===oggi?"oggi":D===isoAdd(1)?"domani":D===isoAdd(-1)?"ieri":"il "+esc(fmtD(D,1))}.</p>${prossimo?`<button onclick="PUB.hDay='${prossimo}';PUB.hDayMan=true;pubRender()">Prossima: ${esc(giornoLab(prossimo))} ›</button>`:""}</div>`}`;
   // stemmi delle squadre seguite (accesso rapido)
   const sq=(f.sq||[]).filter(x=>C.some(k=>k.id===x.c));const cs=(f.camp||[]).map(id=>C.find(k=>k.id===id)).filter(Boolean);
   const rapido=`<h2 class="hh">Le tue squadre</h2><div class="hfav">${sq.map(x=>`<button onclick="PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.n))};pubRender()">${sqBadge(x.n,44)}<span>${esc(x.n)}</span></button>`).join("")}${cs.map(c=>`<button onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()">${campBadge(c,44)}<span>${esc(c.categoria)}${c.girone&&!/unico/i.test(c.girone)?" "+esc(c.girone):""}</span></button>`).join("")}<button class="add" onclick="pubAggiungi()"><span class="hplus">+</span><span>Aggiungi</span></button></div>`;
@@ -855,16 +855,16 @@ function homePreferiti(tutte){
   const G={};C.forEach(c=>{const l=[...(c.dati.risultati||[]),...(c.dati.programma||[])].filter(m=>m.data===D);if(l.length)G[c.id]={c,l:l.sort(ord)}});
   const fc=new Set(f.camp||[]);const zona=zonaGet();const regMia=(ZONE.find(z=>z.n===zona)&&"Liguria")||null;
   const inLive=c=>G[c.id].l.some(m=>{const x=liveDi(m);return x&&x.st==="in"});
-  const sez=c=>{const i=campLiv(c);if(fc.has(c.id)||G[c.id].l.some(mieIn(c)))return "0";if(inLive(c))return "1";if(i<=3||c.id==="coppa-italia")return "2";if(i>=4&&i<=8)return "3"+(regioneDi(c)===regMia?"0":"1")+(regioneDi(c)||"zz");return "4"+(regioneDi(c)||"zz")};
+  const sez=c=>{const i=campLiv(c);if(fc.has(c.id))return "0";if(inLive(c))return "1";if(i<=3||c.id==="coppa-italia")return "2";if(i>=4&&i<=8)return "3"+(regioneDi(c)===regMia?"0":"1")+(regioneDi(c)||"zz");return "4"+(regioneDi(c)||"zz")};
   const titolo=s=>s==="0"?"Campionati che segui":s==="1"?"In diretta ora":s==="2"?"Professionisti":s[0]==="3"?"Dilettanti"+(s.slice(2)!=="zz"?" · "+s.slice(2):""):"Giovanili e altri campionati"+(s.slice(1)!=="zz"?" · "+s.slice(1):"");
   const grp=Object.values(G).sort((a,b)=>sez(a.c).localeCompare(sez(b.c))||campSort(a.c,b.c));
   PUB.hOpen=PUB.hOpen||{};let last=-1;
-  const gHTML=grp.map(({c,l})=>{const s=sez(c);const head=s!==last?`<p class="hsez">${esc(titolo(s))}</p>`:"";last=s;const open=PUB.hOpen[c.id]??(s==="0");const nl=l.filter(m=>{const x=liveDi(m);return x&&x.st==="in"}).length;
+  const gHTML=grp.map(({c,l})=>{const s=sez(c);const head=s!==last?`<p class="hsez">${esc(titolo(s))}</p>`:"";last=s;const open=PUB.hOpen[c.id]??false;const nl=l.filter(m=>{const x=liveDi(m);return x&&x.st==="in"}).length;
     return head+`<div class="hgrp${open?" o":""}"><button class="hgh" onclick="PUB.hOpen['${esc(c.id)}']=${!open};pubRender()" aria-expanded="${open}">${campBadge(c,30)}<span class="hgt"><b>${esc(c.categoria)}</b><small>${c.girone&&!/unico/i.test(c.girone)?"Girone "+esc(c.girone)+" · ":""}${l.length} ${l.length===1?"partita":"partite"}${nl?` · <em>${nl} in diretta</em>`:""}</small></span><span class="hchev" aria-hidden="true">›</span></button>${open?`<div class="hlist">${l.map(m=>hRow(m,c,mie)).join("")}</div><button class="hcl" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()">Classifica e calendario ›</button>`:""}</div>`});
   // notizie dopo le prime partite, come sul telefono
   const NEWS=homeNotizie(f);const dopo=sq.length||cs.length?1:2;
   const tutteHTML=grp.length?`<h2 class="hh">Tutte le partite · ${esc(giornoLab(D))}</h2>`+gHTML.slice(0,dopo).join("")+NEWS+gHTML.slice(dopo).join(""):NEWS;
-  const gAltri=grp.map((g,i)=>sez(g.c)==="0"?"":gHTML[i]).filter(Boolean);const tutteHTML2=gAltri.length?`<h2 class="hh">${mieD.length?"Altre partite":"Tutte le partite"} · ${esc(giornoLab(D))}</h2>`+gAltri.join(""):"";
+  const gMiei=grp.map((g,i)=>sez(g.c)==="0"?gHTML[i].replace(/^<p class="hsez">[^<]*<\/p>/,""):"").filter(Boolean);const gAltri=grp.map((g,i)=>sez(g.c)==="0"?"":gHTML[i]).filter(Boolean);const tutteHTML2=gAltri.length?`<h2 class="hh">${mieD.length||gMiei.length?"Altre partite":"Tutte le partite"} · ${esc(giornoLab(D))}</h2>`+gAltri.join(""):"";
   // banner delle squadre preferite, a scorrimento orizzontale
   const oggiI=isoAdd(0);
   const ban=sq.map(x=>{const c=C.find(k=>k.id===x.c);const d=c.dati||{};const mia=m=>m.casa===x.n||m.ospite===x.n;
@@ -884,7 +884,7 @@ function homePreferiti(tutte){
   const campR=cs.length?`<h2 class="hh">I tuoi campionati</h2><div class="card hcamps">${cs.map(c=>{const d=c.dati||{};const R=((d.classifica||{}).righe)||[];let G=[];try{G=giornateDi(c)}catch(e){}const gi=G.length?giornataOra(G):-1,g=gi>=0?G[gi]:null;
       const top=R.slice(0,3);
       return `<button class="hcr" onclick="PUB.id='${esc(c.id)}';PUB.tab='${R.length?"cl":"gio"}';pubRender()">${campBadge(c,34)}<span class="hct"><b>${esc(c.categoria)}${c.girone&&!/unico/i.test(c.girone)?" · "+esc(c.girone):""}</b><small>${g&&g.n?"Giornata "+g.n+(G.length?" di "+G.length:""):"Classifica e calendario"}</small></span>${top.length?`<span class="hctop" aria-label="Prime in classifica">${top.map(r=>`<span title="${esc(r.squadra)} · ${esc(r.pt)} pt">${sqBadge(r.squadra,22)}<i>${esc(r.pt)}</i></span>`).join("")}</span>`:""}<span class="hchev" aria-hidden="true">›</span></button>`}).join("")}</div>`:"";
-  return pubBrand()+rap+strip+(ha?tue:"")+tutteHTML2+campR}
+  return pubBrand()+rap+strip+(ha?tue+(gMiei.length?`<p class="hsez">I tuoi campionati · ${esc(giornoLab(D))}</p>`+gMiei.join(""):""):"")+tutteHTML2+campR}
 function fmtGM(d){const x=new Date(d+"T12:00:00");return x.getDate()+" "+["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"][x.getMonth()]}
 // partita in evidenza: diretta > oggi > prossima > ultima, tra le squadre seguite
 // colore del banner preso dallo stemma della squadra di casa (colore più acceso dello stemma)
