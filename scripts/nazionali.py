@@ -91,6 +91,54 @@ def espn(lega, categoria, sid):
                      "loghi": loghi, "colori": colori, "espn": ids, "lega": lega, "fonte": "ESPN (dati pubblici)"}}
 
 
+TURNI = [("preliminary", "Turno preliminare"), ("first-round", "Trentaduesimi"), ("second-round", "Sedicesimi"),
+         ("round-of-16", "Ottavi di finale"), ("quarter", "Quarti di finale"), ("semi", "Semifinali"), ("final", "Finale")]
+
+
+def coppa_italia():
+    """Coppa Italia (ESPN ita.coppa_italia): turni a eliminazione diretta, niente classifica."""
+    a = stagione_oggi()
+    ev, visti = [], set()
+    for anno in (a, a + 1):
+        d = json.loads(get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard?dates={anno}&limit=1000"))
+        ev += d.get("events", []); time.sleep(1)
+    loghi, colori, ids, partite = {}, {}, {}, []
+    for e in ev:
+        if e["id"] in visti: continue
+        visti.add(e["id"])
+        if not (f"{a}-07-01" <= e["date"][:10] < f"{a + 1}-07-01"): continue
+        slug = str((e.get("season") or {}).get("slug", ""))
+        n = next((i + 1 for i, (k, _) in enumerate(TURNI) if slug.startswith(k) or k in slug), 0)
+        if slug.startswith("final") and not slug.startswith("final-"): n = len(TURNI)
+        c = e["competitions"][0]
+        h = next(x for x in c["competitors"] if x["homeAway"] == "home")
+        o = next(x for x in c["competitors"] if x["homeAway"] == "away")
+        for x in (h, o):
+            tm = x["team"]
+            if tm.get("logo"): loghi.setdefault(tm["displayName"], tm["logo"])
+            if tm.get("color"): colori[tm["displayName"]] = "#" + tm["color"]
+            ids.setdefault(tm["displayName"], tm["id"])
+        t = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(ROMA)
+        m = {"data": t.strftime("%Y-%m-%d"), "ora": t.strftime("%H:%M"), "casa": h["team"]["displayName"], "ospite": o["team"]["displayName"], "eid": e["id"], "giornata": n}
+        stt = c["status"]["type"]
+        if stt.get("completed"):
+            m["gc"], m["go"] = int(h.get("score") or 0), int(o.get("score") or 0)
+            nota = " ".join(x.get("text", "") for x in (c.get("notes") or []))
+            r = re.search(r"(.+?) win (\d+-\d+) on penalties", nota)
+            if r: m["nota"] = f"{r.group(1)} ai rigori {r.group(2)}"
+        elif stt.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED"):
+            m["rinviata"] = True
+        partite.append(m)
+    if not partite:
+        raise RuntimeError("nessuna partita")
+    partite.sort(key=lambda m: (m["data"], m["ora"]))
+    return {"id": "coppa-italia", "categoria": "Coppa Italia", "girone": "Unico", "delegazione": "Nazionale",
+            "stagione": f"{a}/{a + 1}", "aggiornato": dt.date.today().isoformat(),
+            "dati": {"classifica": {"righe": []}, "risultati": [m for m in partite if "gc" in m],
+                     "programma": [m for m in partite if "gc" not in m], "turni": {str(i + 1): t for i, (_, t) in enumerate(TURNI)},
+                     "loghi": loghi, "colori": colori, "espn": ids, "lega": "ita.coppa_italia", "fonte": "ESPN (dati pubblici)"}}
+
+
 # ------------------------------------------------------- Wikipedia (Serie C)
 def pulisci(s):
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
@@ -174,6 +222,10 @@ def main():
             camp.append(espn(lega, cat, sid)); print(cat, "ok")
         except Exception as e:
             print(cat, "ERRORE", e, file=sys.stderr)
+    try:
+        camp.append(coppa_italia()); print("Coppa Italia ok")
+    except Exception as e:
+        print("Coppa Italia ERRORE", e, file=sys.stderr)
     try:
         c = serie_c(); camp += c; print("Serie C gironi", len(c))
     except Exception as e:
