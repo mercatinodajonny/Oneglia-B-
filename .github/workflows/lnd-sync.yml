@@ -26,6 +26,10 @@ jobs:
       - name: Campionati pubblici FootCore (tutte le categorie)
         if: always()
         run: python3 scripts/lnd_campionati.py --out data/campionati.json
+      - name: Calcio a 5 nazionale (Divisione Calcio a 5)
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/c5_divisione.py --out data/campionati.json
       - name: Pubblica i dati aggiornati
         if: always()
         run: |
