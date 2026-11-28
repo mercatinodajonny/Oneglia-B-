@@ -576,7 +576,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-11-28-09";
+const BUILD="2026-11-28-10";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -759,7 +759,7 @@ function fonteDi(c){const d=(c&&c.dati)||{};if(d.lega)return "espn";if(/wikipedi
 const LIVE_PROV={
   espn:{async giorno(lega,day){const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lega}/scoreboard?dates=${day.replace(/-/g,"")}&_=${Date.now()}`);if(!r.ok)throw 0;const j=await r.json();const out={};
     (j.events||[]).forEach(e=>{const st=(e.status||{}).type||{};const cp=((e.competitions||[])[0]||{}).competitors||[];const h=cp.find(x=>x.homeAway==="home")||{},a=cp.find(x=>x.homeAway==="away")||{};
-      out[e.id]={st:st.state,fin:!!st.completed,min:(e.status||{}).displayClock||"",det:st.shortDetail||"",gc:h.score,go:a.score}});return out}}};
+      const pre=st.state==="pre";out[e.id]={st:st.state,fin:!!st.completed,min:st.state==="post"?"Finale":/halftime/i.test((st.name||"")+(st.description||""))?"Intervallo":(e.status||{}).displayClock||"",det:st.shortDetail||"",gc:pre?null:h.score,go:pre?null:a.score}});return out}}};
 // Partite di leghe con diretta (oggi) nella finestra utile: da 10' prima del via a 2h30 dopo, o già segnate "in corso".
 function liveFinestra(day){PUB.live=PUB.live||{};PUB.liveTs=PUB.liveTs||{};const C=PUB.camp||[];const now=new Date(),hm=now.getHours()*60+now.getMinutes();const out={};
   C.forEach(c=>{const l=c.dati&&c.dati.lega;if(!l||!FONTI[fonteDi(c)].live)return;[...(c.dati.programma||[])].forEach(m=>{if(m.data!==day||!m.eid)return;const x=PUB.live[m.eid];if(x&&x.st==="post")return;
@@ -3532,12 +3532,21 @@ function _pubRender(){
     const c=C.find(x=>x.id===PUB.id);if(!c){PUB.id=null;return pubRender()}
     const d=c.dati||{},cl=(d.classifica||{}).righe||[],R=d.risultati||[],P=d.programma||[];
     const perG=(arr,desc)=>{const g={};arr.forEach(m=>(g[m.giornata||0]=g[m.giornata||0]||[]).push(m));return Object.keys(g).map(Number).sort((a,b)=>desc?b-a:a-b).map(k=>`<h2 style="font-size:16px">${k?(k>100?(k-100)+"ª giornata · ritorno":k+"ª giornata"):"Altre gare"}</h2><div class="card" style="padding:4px 12px">${g[k].map(m=>mrow(m)).join("")}</div>`).join("")};
-    if(PUB.tab==="ris"||PUB.tab==="prog")PUB.tab="gio";
+    if(PUB.tab==="prog")PUB.tab="gio";
     if(PUB.sq){body=teamView(c)}
     else{const tb=(k,l)=>`<button class="${PUB.tab===k?"on":""}" onclick="PUB.tab='${k}';pubRender()">${l}</button>`;
       body=pubTop(`<span style="display:inline-flex;vertical-align:middle;margin-right:10px">${campBadge(c,44)}</span>`+esc(c.categoria)+(/nazionale/i.test(c.delegazione||"")&&c.girone!=="Unico"?" · Girone "+esc(c.girone):"")+"</h1>"+starBtn(favIsCamp(c.id),`favCamp('${esc(c.id)}')`,"Campionato preferito")+"<h1 hidden>",`${c.girone==="Unico"?"":"Girone "+esc(c.girone)+" · "}${esc(c.stagione||"")} · ${/nazionale/i.test(c.delegazione||"")?"Campionato nazionale":/regionale|serie d/i.test(c.delegazione||"")?esc(c.delegazione):"Delegazione di "+esc(c.delegazione||"Imperia")}`,true)+
-       `<div class="tabs">${tb("cl","Classifica")}${tb("gio","Giornate")}</div>`+
-       (PUB.tab==="cl"?(cl.length?`<div class="card" style="padding:6px 8px"><table class="cl"><tr><th style="text-align:left">#  Squadra</th><th>PT</th><th>G</th><th>V</th><th>N</th><th>P</th><th>DR</th></tr>${cl.map(r=>`<tr style="cursor:pointer" onclick="PUB.sq=${esc(JSON.stringify(r.squadra))};pubRender()"><td class="tm"><span style="display:flex;align-items:center;gap:8px">${r.pos}. ${sqBadge(r.squadra,24)}<span>${esc(r.squadra)}</span></span></td><td class="pt">${r.pt}</td><td>${r.g}</td><td>${r.v}</td><td>${r.n}</td><td>${r.p}</td><td>${r.dr}</td></tr>`).join("")}</table></div><p class="muted" style="font-size:13px;margin:8px 6px 0">Tocca una squadra per vedere le sue partite.</p>`:`<div class="card muted" style="padding:16px">Classifica non ancora pubblicata.</div>`)
+       `<div class="tabs">${tb("cl","Classifica")}${tb("ris","Risultati")}${tb("gio","Calendario")}</div>`+
+       (PUB.tab==="ris"?(()=>{const oggi=new Date().toISOString().slice(0,10);
+          const inCorso=P.filter(m=>{const lv=liveDi(m);return m.data===oggi||(lv&&lv.st==="in")}).sort((a,b)=>(a.ora||"").localeCompare(b.ora||""));
+          if(d.lega&&inCorso.some(m=>m.eid)){if(!PUB._clLive||Date.now()-PUB._clLive>45000){PUB._clLive=Date.now();liveCarica(oggi,[d.lega]).then(x=>{if(x&&PUB.id===c.id)pubRenderSoft()});clearTimeout(PUB._clT);PUB._clT=setTimeout(()=>{if(PUB.id===c.id&&PUB.tab==="ris")pubRenderSoft()},60000)}}
+          const g={};R.forEach(m=>(g[m.giornata||0]=g[m.giornata||0]||[]).push(m));const ks=Object.keys(g).map(Number).sort((a,b)=>{const da=g[a].map(m=>m.data||"").sort().pop(),db=g[b].map(m=>m.data||"").sort().pop();return db.localeCompare(da)||b-a});
+          const vis=PUB.risAll?ks:ks.slice(0,5);const gl=k=>k?(k>100?(k-100)+"ª giornata · ritorno":k+"ª giornata"):"Altre gare";
+          if(!inCorso.length&&!ks.length)return `<div class="card muted" style="padding:16px">Nessun risultato ancora.</div>`;
+          return (inCorso.length?`<h2 style="font-size:16px">Oggi</h2><div class="card" style="padding:4px 12px">${inCorso.map(m=>mrow(m)).join("")}</div>`:"")+
+            vis.map(k=>`<h2 style="font-size:16px">${gl(k)}</h2><div class="card" style="padding:4px 12px">${g[k].sort((a,b)=>((a.data||"")+(a.ora||"")).localeCompare((b.data||"")+(b.ora||""))).map(m=>mrow(m)).join("")}</div>`).join("")+
+            (ks.length>5&&!PUB.risAll?`<button class="btn" style="margin:14px auto 0;display:block" onclick="PUB.risAll=1;pubRender()">Mostra tutte le giornate (${ks.length})</button>`:"")})()
+       :PUB.tab==="cl"?(cl.length?`<div class="card" style="padding:6px 8px"><table class="cl"><tr><th style="text-align:left">#  Squadra</th><th>PT</th><th>G</th><th>V</th><th>N</th><th>P</th><th>DR</th></tr>${cl.map(r=>`<tr style="cursor:pointer" onclick="PUB.sq=${esc(JSON.stringify(r.squadra))};pubRender()"><td class="tm"><span style="display:flex;align-items:center;gap:8px">${r.pos}. ${sqBadge(r.squadra,24)}<span>${esc(r.squadra)}</span></span></td><td class="pt">${r.pt}</td><td>${r.g}</td><td>${r.v}</td><td>${r.n}</td><td>${r.p}</td><td>${r.dr}</td></tr>`).join("")}</table></div><p class="muted" style="font-size:13px;margin:8px 6px 0">Tocca una squadra per vedere le sue partite.</p>`:`<div class="card muted" style="padding:16px">Classifica non ancora pubblicata.</div>`)
         :(()=>{const G=giornateDi(c);if(!G.length)return `<div class="card muted" style="padding:16px">Nessuna partita pubblicata.</div>`;
           return gCar("c:"+c.id,G,(g,j)=>gHead(g,j,G)+`<div class="card" style="padding:4px 12px">${g.L.map(m=>mrow(m)).join("")}</div>`)+(d.cal?`<p class="muted" style="font-size:12.5px;margin:8px 6px 0">Calendario ufficiale LND. Date e orari delle gare future possono cambiare: fanno fede i comunicati.</p>`:"")})())}
     body+=`<p class="muted" style="font-size:13px;margin:16px 6px 0">Fonte: ${esc(d.fonte||"LND")}.</p>`;
