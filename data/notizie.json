@@ -1,18 +1,89 @@
 {
-"aggiornato": "2026-11-29T01:13+00:00",
+"aggiornato": "2026-11-29T10:17+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
-"t": "Serie A: Udinese-Fiorentina in campo domenica alle 12.30 DIRETTA",
+"t": "Serie A: Udinese-Fiorentina in campo alle 12.30 DIRETTA",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/28/serie-a-udinese-fiorentina-in-campo-domenica-alle-12.30-diretta_c39e2b40-50e8-4912-a8d8-db5f2571c571.html",
-"d": "2026-11-28T23:31:28+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/29/serie-a-udinese-fiorentina-in-campo-alle-12.30-diretta_c39e2b40-50e8-4912-a8d8-db5f2571c571.html",
+"d": "2026-11-29T09:50:49+00:00",
 "sq": [
 "Fiorentina",
 "Udinese"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/11/27/ba569c8ee06d08fc6e4132ea7f85ecb4.jpg"
+},
+{
+"t": "Serie A: La Lazio non si ferma, ma l'Inter non molla. Bene il Frosinone",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/28/serie-a-la-lazio-non-si-ferma-ma-linter-non-molla.-bene-il-frosinone_9366552e-ff93-459a-87c5-a2b5199cff8c.html",
+"d": "2026-11-29T09:50:07+00:00",
+"sq": [
+"Frosinone",
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/28/b2b7ced28e216f1004255d11341dd3dd.jpg"
+},
+{
+"t": "Eccellenza. Savona, Cairese e Albissole puntano al bottino pieno",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/11/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-eccellenza-savona-cairese-e-albissole-puntano-al-bottino-pieno.html",
+"d": "2026-11-29T09:22:19+00:00",
+"sq": [
+"Albissole 1909",
+"Cairese",
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/09/calcio_savona_-_albissole_2026-27_150.jpg"
+},
+{
+"t": "Vado a bocca asciutta a Gubbio. Riolfo: \"Commettiamo errori elementari, la salvezza ottenuta col Savona mi emoziona ancora\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/11/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-vado-a-bocca-asciutta-a-gubbio-riolfo-commettiamo-errori-elementari-la-salvezza-ottenut.html",
+"d": "2026-11-29T09:02:36+00:00",
+"sq": [
+"Savona Fbc 1907 ASD",
+"Gubbio",
+"Vado"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/calcio_vado_riolfo_intervista_a_perugia_ottobre_2026.jpg"
+},
+{
+"t": "Serie D. Obiettivo punti per Celle Varazze e Millesimo",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/11/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-serie-d-obiettivo-punti-per-celle-varazze-e-millesimo.html",
+"d": "2026-11-29T08:37:36+00:00",
+"sq": [
+"Celle Varazze F.b.c.",
+"Millesimo Calcio"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_celle_varazze_-_millesimo_2026-27_97.jpg"
+},
+{
+"t": "Una lettrice: “Io aspirante passeggera con le stampelle: partita un’ora in anticipo per arrivare in ritardo”",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/11/29/una-lettrice-io-aspirante-passeggera-con-le-stampelle-partita-unora-in-anticipo-per-arrivare-in-ritardo-683639/",
+"d": "2026-11-29T08:14:13+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/fermata-dell-autobus-a-fossitermi-3-chiappa-497312.jpg"
+},
+{
+"t": "Lo stesso Spezia di Sassari con Limonelli e Bastoni in panchina, il Pineto gioca la terza in una settimana",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/11/29/lo-stesso-spezia-di-sassari-con-limonelli-e-bastoni-in-panchina-il-pineto-gioca-la-terza-in-una-settimana-683633/",
+"d": "2026-11-29T08:04:09+00:00",
+"sq": [
+"Spezia",
+"Pineto"
+],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/serie-c-26-27-spezia-vado-3-0-15-11-2026-496508.jpg"
 },
 {
 "t": "Questa volta niente rimonta, il Real Madrid battuto dall'Alavés",
@@ -42,18 +113,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/11/22/cf3df2f4edb6dd1659006345ec0496b9.jpg"
 },
 {
-"t": "Serie A: La Lazio non si ferma, ma l'Inter non molla. Bene il Frosinone",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/28/serie-a-la-lazio-non-si-ferma-ma-linter-non-molla.-bene-il-frosinone_9366552e-ff93-459a-87c5-a2b5199cff8c.html",
-"d": "2026-11-28T22:29:18+00:00",
-"sq": [
-"Frosinone",
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/28/b2b7ced28e216f1004255d11341dd3dd.jpg"
-},
-{
 "t": "Il Palmeiras vince la Copa Libertadores battendo 1-0 l'Estudiantes",
 "f": "ANSA",
 "z": "Italia",
@@ -81,21 +140,10 @@
 "u": "https://calcioflashponente.it/juniores-eccellenza-grisi-lanteri-e-pafumi-firmano-il-successo-per-3-1-dellospedaletti-contro-la-sampierdarenese/",
 "d": "2026-11-28T21:52:46+00:00",
 "sq": [
-"Sampierdarenese Sq.b",
+"Sampierdarenese",
 "Ospedaletti Calcio"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-28-at-19.10.09.jpeg"
-},
-{
-"t": "Inter travolgente, poker al Genoa con doppietta di Thuram",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/11/28/leggi-notizia/articolo/inter-travolgente-poker-al-genoa-con-doppietta-di-thuram.html",
-"d": "2026-11-28T21:51:50+00:00",
-"sq": [
-"Genoa"
-],
-"img": "https://www.sanremonews.it/"
 },
 {
 "t": "Juniores Interprovinciali, il Golfo Dianese cede al Pietra Ligure: non basta la rete di Cacciò",
@@ -104,8 +152,8 @@
 "u": "https://calcioflashponente.it/juniores-interprovinciali-il-golfo-dianese-cede-al-pietra-ligure-non-basta-la-rete-di-caccio/",
 "d": "2026-11-28T21:44:32+00:00",
 "sq": [
-"Golfo Dianese 1923",
-"Pietra Ligure 1956"
+"Pietra Ligure 1956",
+"Golfo Dianese 1923"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-28-at-20.08.48.jpeg"
 },
@@ -218,29 +266,6 @@
 "Lazio"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/11/28/ba90255b1ad1e6aa70f087e6e82756e7.jpg"
-},
-{
-"t": "Serie A, Inter-Genoa 4-0. I nerazzurri calano il poker e tornano a -3 dalla Lazio",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/11/28/leggi-notizia/articolo/serie-a-inter-genoa-4-0-i-nerazzurri-calano-il-poker-e-tornano-a-3-dalla-lazio.html",
-"d": "2026-11-28T19:16:00+00:00",
-"sq": [
-"Genoa",
-"Lazio"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ab-222e848f9b38-389773f7e4bd-1000_format_medium_thuram_ipa.jpeg.jpeg"
-},
-{
-"t": "Serie A, oggi Inter-Genoa 0-0 - Diretta",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/11/28/leggi-notizia/articolo/serie-a-oggi-inter-genoa-0-0-diretta.html",
-"d": "2026-11-28T19:16:00+00:00",
-"sq": [
-"Genoa"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ab-2227218ee83d-4587a80f4073-1000_format_medium_chivu_ipa.jpeg.jpeg"
 },
 {
 "t": "La Lazio e' inarrestabile, col Torino 11/a vittoria su 13 e resta in vetta",
@@ -414,15 +439,6 @@
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/IMG-20261128-WA0022.jpg"
 },
 {
-"t": "Alassio, inaugurate una panchina arancione e un’aiuola contro la violenza sulle donne",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/11/alassio-inaugurate-una-panchina-arancione-e-unaiuola-contro-la-violenza-sulle-donne/",
-"d": "2026-11-28T14:46:20+00:00",
-"sq": [],
-"img": ""
-},
-{
 "t": "Il Pineto alla prova del Picco, Bruno: “Affrontiamo la più in forma e più forte del campionato ma ci meritiamo risultato positivo”",
 "f": "Città della Spezia",
 "z": "La Spezia",
@@ -432,18 +448,6 @@
 "Pineto"
 ],
 "img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/serie-c-26-27-spezia-vado-3-0-15-11-2026-496511.jpg"
-},
-{
-"t": "Eccellenza, brividi nel finale ma il Pietra Ligure vince ancora: Carcarese battuta 2-1",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/11/eccellenza-pietra-ligure-carcarese-live-si-gioca-lanticipo-del-sabato/",
-"d": "2026-11-28T14:38:44+00:00",
-"sq": [
-"Pietra Ligure 1956",
-"Carcarese"
-],
-"img": ""
 },
 {
 "t": "Vigilia di Sampdoria – Cremonese, D’Angelo: “Serve una partita molto buona, loro squadra molto forte”",
@@ -622,26 +626,6 @@
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_martino_odero.jpg"
 },
 {
-"t": "Primo contratto da pro per il varazzino Lorenzo Damonte, arrivano le congratulazioni del sindaco Pierfederici",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/11/27/leggi-notizia/argomenti/calcio-1/articolo/calcio-primo-contratto-da-pro-per-il-varazzino-lorenzo-damonte-arrivano-le-congratulazioni-del-si.html",
-"d": "2026-11-27T17:44:26+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_lorenzo_damonte_genoa_firma_2026.jpg"
-},
-{
-"t": "Riva Ligure, impianto sportivo nel mirino della Procura federale: il Tribunale territoriale rinvia il giudizio a gennaio",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/11/27/leggi-notizia/argomenti/calcio-1/articolo/calcio-riva-ligure-impianto-sportivo-nel-mirino-della-procura-federale-il-tribunale-territoriale.html",
-"d": "2026-11-27T17:17:05+00:00",
-"sq": [
-"Riva Ligure"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/sanremonews/2026/11/campo_sportivo_riva_ligure_-_27nov2026.jpeg"
-},
-{
 "t": "Rappresentativa Regionale Under 15: i convocati per mercoledì 2 dicembre",
 "f": "Calcio Flash Ponente",
 "z": "Imperia",
@@ -649,6 +633,24 @@
 "d": "2026-11-27T15:01:34+00:00",
 "sq": [],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-27-at-16.00.47.jpeg"
+},
+{
+"t": "Europa League: Spalletti, 'abbiamo divertito pubblico con 4 bei gol'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/26/europa-league-spalletti-abbiamo-divertito-pubblico-con-4-bei-gol_3f53731c-3942-4359-8d84-7d64b0a724a8.html",
+"d": "2026-11-26T22:37:56+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/26/22115ae09f310f565ae74d03c072b84a.jpg"
+},
+{
+"t": "Europa League: la Juve si spaventa e poi dilaga, poker all'Omonia",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/11/26/europa-league-juventus-omonia-4-1_cb9c81b7-a2f3-4183-98e9-a3d1491cbfaa.html",
+"d": "2026-11-26T22:29:15+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/26/0f8ffb33ab86ab2463786a4d1a160c5f.jpg"
 }
 ]
 }
