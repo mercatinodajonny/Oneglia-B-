@@ -30,6 +30,13 @@ jobs:
         if: always()
         continue-on-error: true
         run: python3 scripts/c5_divisione.py --out data/campionati.json
+      - name: Affidabilità Bordocampo (confronto con i risultati ufficiali)
+        if: always()
+        continue-on-error: true
+        env:
+          SUPABASE_URL: https://xgsmvirezubvgpqcfxjp.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/bordo_valuta.py data/campionati.json
       - name: Pubblica i dati aggiornati
         if: always()
         run: |

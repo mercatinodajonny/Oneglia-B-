@@ -578,7 +578,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-11-29-02";
+const BUILD="2026-11-29-03";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -778,18 +778,21 @@ async function liveCarica(day,leghe){PUB.live=PUB.live||{};PUB.liveTs=PUB.liveTs
 function liveDi(m){const x=m.eid&&(PUB.live||{})[m.eid];if(x)return x;if(m.eid)return null;const b=(PUB.bordo||{})[bordoId(m)];return b?bordoLive(b):null}
 // ================= LIVE DAI BORDOCAMPO (dilettanti) =================
 function bordoId(m){return (m.data||"")+"|"+tkey(m.casa||"")+"|"+tkey(m.ospite||"")}
-function bordoMin(b){const now=Date.now();if(b.stato==="1t"&&b.inizio){const n=Math.floor((now-Date.parse(b.inizio))/60000)+1;return n>45?"45+'":n+"'"}
-  if(b.stato==="2t"&&b.ripresa){const n=45+Math.floor((now-Date.parse(b.ripresa))/60000)+1;return n>90?"90+'":n+"'"}
+function bordoSt(b){return b.stato==="pre"&&b.inizio&&Date.now()>=Date.parse(b.inizio)?"1t":b.stato}
+function bordoMin(b){const now=Date.now(),st=bordoSt(b);if(st==="1t"&&b.inizio){const n=Math.max(1,Math.floor((now-Date.parse(b.inizio))/60000)+1);return n>45?"45+"+Math.min(n-45,(b.rec||{})["1t"]||n-45)+"'":n+"'"}
+  if(st==="2t"&&b.ripresa){const n=45+Math.floor((now-Date.parse(b.ripresa))/60000)+1;return n>90?"90+"+Math.min(n-90,(b.rec||{})["2t"]||n-90)+"'":n+"'"}
   return {int:"Intervallo",sup:"Supplementari",fin:"Finale",pre:"Pre-partita","1t":"1° tempo","2t":"2° tempo"}[b.stato]||""}
-function bordoLive(b){const st=b.stato==="fin"?"post":b.stato==="pre"?"pre":"in";return {st,gc:b.stato==="pre"?null:b.gc,go:b.stato==="pre"?null:b.go,min:bordoMin(b),bordo:b}}
+function bordoLive(b){const s0=bordoSt(b);const st=s0==="fin"?"post":s0==="pre"?"pre":"in";return {st,gc:s0==="pre"?null:b.gc,go:s0==="pre"?null:b.go,min:bordoMin(b),bordo:b}}
 async function bordoCarica(){try{if(!SB)return;const r=await SB.from("live_bordo").select("*").gte("data",isoAdd(-1)).lte("data",isoAdd(1));if(r.error)return;const N={};(r.data||[]).forEach(x=>N[x.id]=x);
     const prima=JSON.stringify(PUB.bordo||{}),dopo=JSON.stringify(N);PUB.bordo=N;if(prima!==dopo&&PUB.camp&&!document.querySelector("#pub .blpan input:focus"))pubRenderSoft()}catch(e){}}
 function bordoTimer(){clearTimeout(PUB._bt);PUB._bt=setTimeout(async()=>{if(!document.hidden)await bordoCarica();bordoTimer()},30000)}
 function sonoBordo(){return !!PUB.admin||mieiRuoli().some(r=>r.ruolo==="bordocampo"&&r.stato==="verificato")}
 async function bordoAzione(mi,az){const x=PUB.blCur;if(!x)return;const m=x.m,c=x.c||{};
-  try{const r=await SB.rpc("live_aggiorna",{p_id:bordoId(m),p_camp:c.id||"",p_casa:m.casa,p_ospite:m.ospite,p_data:m.data,p_azione:az});
-    if(r.error){toast(r.error.message||"Non salvato");return}PUB.bordo=PUB.bordo||{};PUB.bordo[r.data.id]=r.data;PUB.blForm=null;pubRender();toast("Aggiornato per tutti")}catch(e){toast("Connessione assente: riprova")}}
+  az={...az,ora:m.ora||""};try{const r=await SB.rpc("live_aggiorna",{p_id:bordoId(m),p_camp:c.id||"",p_casa:m.casa,p_ospite:m.ospite,p_data:m.data,p_azione:az});
+    if(r.error){toast(r.error.message||"Non salvato");return}PUB.bordo=PUB.bordo||{};PUB.bordo[r.data.id]=r.data;PUB.blForm=null;await blMieCarica(r.data.id);pubRender();toast(az.tipo==="conferma"?"Confermato":az.tipo==="smentisci"?"Segnalato come non visto":"Registrato")}catch(e){toast("Connessione assente: riprova")}}
 function bordoEvento(mi){const v=id=>(($("#"+id)||{}).value||"").trim();const f=PUB.blForm||{};bordoAzione(mi,{tipo:f.tipo,lato:f.lato,min:v("blMin"),chi:v("blChi")})}
+async function blMieCarica(pid){try{const r=await SB.from("live_segnalazioni").select("id,tipo,rif,min,annullata").eq("partita",pid);PUB.blMie=PUB.blMie||{};const L=(r.data||[]).filter(x=>!x.annullata);PUB.blMie[pid]={ids:new Set(L.filter(x=>x.tipo!=="no").map(x=>String(x.id))),no:L.filter(x=>x.tipo==="no")}}catch(e){}}
+function blRecSheet(mi){openSheet(`<div class="blsh"><h2>Minuti di recupero</h2><p class="blsht">Quanti minuti ha dato l'arbitro</p><div class="blrecg">${[1,2,3,4,5,6,7,8].map(n=>`<button onclick="closeSheet();bordoAzione(${mi},{tipo:'recupero',v:${n}})">+${n}</button>`).join("")}</div></div>`)}
 function blEvApri(mi,tipo,lato){const x=PUB.blCur;if(!x)return;PUB._ev={mi,tipo,lato,tipo2:"gol",sel:null,q:"",rose:{}};blEvRose();blEvRender();openSheet(blEvHtml(),blEvRender)}
 function blEvSq(){const E=PUB._ev,m=PUB.blCur.m;const l=E.tipo==="gol"&&E.tipo2==="autogol"?(E.lato==="casa"?"ospite":"casa"):E.lato;return {lato:l,nome:l==="casa"?m.casa:m.ospite}}
 async function blEvRose(){const E=PUB._ev;if(!E)return;const sq=blEvSq();const k=keyOf(sq.nome);if(E.rose[k])return;E.rose[k]="…";try{E.rose[k]=await roseLoad(k)}catch(e){E.rose[k]=[]}if(PUB._ev===E)blEvLista()}
@@ -820,17 +823,24 @@ async function blEvSalva(){const E=PUB._ev;if(!E||!E.sel)return;const sq=blEvSq(
   await bordoAzione(E.mi,{tipo,lato:sq.lato,min,chi:chi.slice(0,60)});PUB._ev=null;closeSheet()}
 function bordoSezione(m,c,mi){if(m.eid)return"";const b=(PUB.bordo||{})[bordoId(m)];const oggi=isoAdd(0);const puo=PUB.loggato&&sonoBordo()&&m.data>=isoAdd(-1)&&m.data<=isoAdd(1);
   const ic={gol:"⚽",rigore:"⚽",autogol:"⚽",gialla:'<i class="cy"></i>',rossa:'<i class="cr"></i>',cambio:"🔁"};
-  const evs=b?[...b.eventi].sort((a,z)=>(parseInt(a.min)||0)-(parseInt(z.min)||0)):[];
-  const lista=evs.length?`<div class="card" style="padding:4px 14px">${evs.map(e=>`<div class="blev ${e.lato}"><span class="blmin">${esc(e.min?e.min.replace(/'?$/,"'"):"")}</span><span class="blic">${ic[e.tipo]||""}</span><span class="blchi"><b>${e.tipo==="rigore"?'<span class="bltag">Rig.</span> ':e.tipo==="autogol"&&e.chi?'<span class="bltag">Aut.</span> ':""}${esc(e.chi||(e.tipo==="gialla"?"Ammonizione":e.tipo==="rossa"?"Espulsione":e.tipo==="cambio"?"Sostituzione":e.tipo==="autogol"?"Autogol":"Gol"))}</b><small>${esc(e.lato==="casa"?m.casa:m.ospite)}</small></span>${puo?`<button class="blx" onclick="bordoAzione(${mi},{tipo:'annulla',id:'${esc(e.id)}'})" aria-label="Annulla evento">Annulla</button>`:""}</div>`).join("")}</div>`:"";
+  const pid=bordoId(m);if(puo&&b&&!(PUB.blMie||{})[pid]){PUB.blMie=PUB.blMie||{};PUB.blMie[pid]={ids:new Set(),no:[]};blMieCarica(pid).then(()=>pubRenderSoft())}
+  const mie=(PUB.blMie||{})[pid]||{ids:new Set(),no:[]};
+  const evs=b?[...b.eventi].filter(e=>puo||e.v!=="in_verifica").sort((a,z)=>(parseInt(a.min)||0)-(parseInt(z.min)||0)):[];
+  const az=e=>{if(!puo)return"";const mio=(e.sid||[]).some(i=>mie.ids.has(String(i)));const neg=!mio&&mie.no.some(x=>x.rif===e.k&&Math.abs((x.min||0)-(parseInt(e.min)||0))<=4);
+    return mio||neg?`<button class="blx" onclick="bordoAzione(${mi},{tipo:'annulla',id:'${esc(e.id)}'})" aria-label="Ritira la tua segnalazione">${neg?"Non visto · ritira":"Ritira"}</button>`
+      :`<span class="blvote"><button onclick="bordoAzione(${mi},{tipo:'conferma',id:'${esc(e.id)}'})" aria-label="L'ho visto anch'io">✓</button><button onclick="bordoAzione(${mi},{tipo:'smentisci',id:'${esc(e.id)}'})" aria-label="Non l'ho visto">✕</button></span>`};
+  const conf=e=>e.v==="in_verifica"?`<span class="blcf w">in verifica</span>`:e.n>1?`<span class="blcf ok">✓ ${e.n}</span>`:`<span class="blcf">da confermare</span>`;
+  const lista=evs.length?`<div class="card" style="padding:4px 14px">${evs.map(e=>`<div class="blev ${e.lato}${e.v==="in_verifica"?" blver":""}"><span class="blmin">${esc(e.min?String(e.min).replace(/'?$/,"'"):"")}</span><span class="blic">${ic[e.tipo]||""}</span><span class="blchi"><b>${e.tipo==="rigore"?'<span class="bltag">Rig.</span> ':e.tipo==="autogol"&&e.chi?'<span class="bltag">Aut.</span> ':""}${esc(e.chi||(e.tipo==="gialla"?"Ammonizione":e.tipo==="rossa"?"Espulsione":e.tipo==="autogol"?"Autogol":"Gol"))}</b><small>${esc(e.lato==="casa"?m.casa:m.ospite)} · ${conf(e)}</small></span>${az(e)}</div>`).join("")}</div>`:"";
   let out="";
   if(b){const L=bordoLive(b);out+=`<h2>${L.st==="in"?'<span class="bldot"></span> In diretta':"Cronaca"}</h2>${lista||`<div class="card muted" style="padding:14px 16px">${b.stato==="pre"?"La partita non è ancora iniziata.":"Nessun evento registrato."}</div>`}
-    <p class="muted" style="font-size:12.5px;margin:8px 6px 0">Live a cura di Bordocampo · ${esc(b.autore_nome||"")} · aggiornato alle ${new Date(b.aggiornato).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}. Il risultato ufficiale resta quello dei comunicati LND.</p>`}
+    <p class="muted" style="font-size:12.5px;margin:8px 6px 0">${b.ufficiale?`<b>Ufficiale ${b.ufficiale.gc}–${b.ufficiale.go}</b> (comunicato LND) · `:""}Live dai Bordocampo · ${b.fonti>1?b.fonti+" collaboratori":"1 collaboratore"} · aggiornato alle ${new Date(b.aggiornato).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}${(b.rec||{})["2t"]?` · recupero 2° tempo ${b.rec["2t"]}'`:(b.rec||{})["1t"]&&bordoSt(b)==="1t"?` · recupero ${b.rec["1t"]}'`:""}. Un gol conta quando lo conferma la maggior parte di chi segue la partita.</p>`}
   if(puo){const st=b?b.stato:"pre";const f=PUB.blForm;const L2=b?bordoMin(b):"";const minOra=/^\d/.test(L2)?L2.replace(/\D.*$/,""):"";
-    const SB2=(k,l)=>`<button class="blst${st===k?" on":""}" onclick="bordoAzione(${mi},{tipo:'stato',v:'${k}'})">${l}</button>`;
+    const SB2=(k,l)=>`<button class="blst${(b?bordoSt(b):st)===k?" on":""}" onclick="bordoAzione(${mi},{tipo:'stato',v:'${k}'})">${l}</button>`;
     out+=`<h2>Aggiorna il live</h2><div class="card blpan">
-      <div class="blrow">${SB2("1t","Inizio")}${SB2("int","Intervallo")}${SB2("2t","2° tempo")}${SB2("fin","Fine")}</div>
+      <p class="blinfo">${m.ora?`Calcio d'inizio ufficiale alle ${esc(m.ora)}`:"Orario ufficiale non disponibile"}${b&&/^\d/.test(bordoMin(b))?` · ora ${esc(bordoMin(b))}`:""}</p>
+      <div class="blrow">${SB2("int","Intervallo")}${SB2("2t","2° tempo")}${SB2("fin","Fine")}<button class="blst" onclick="blRecSheet(${mi})">Recupero</button></div>
       <div class="bltm">${["casa","ospite"].map(l=>{const n=l==="casa"?m.casa:m.ospite;return `<div class="bltr"><button class="blgol" onclick="blEvApri(${mi},'gol','${l}')"><span aria-hidden="true">⚽</span> Gol <b>${esc(n)}</b></button><button class="blcard" onclick="blEvApri(${mi},'gialla','${l}')" aria-label="Ammonizione ${esc(n)}"><i class="cy"></i></button><button class="blcard" onclick="blEvApri(${mi},'rossa','${l}')" aria-label="Espulsione ${esc(n)}"><i class="cr"></i></button></div>`}).join("")}</div>
-      <p class="muted" style="font-size:12.5px;margin:10px 2px 0">Il risultato si aggiorna da solo con i gol. Ogni modifica è registrata con il tuo nome.</p></div>`}
+      <p class="muted" style="font-size:12.5px;margin:10px 2px 0">Ognuno registra i suoi eventi: tocca ✓ se hai visto anche tu un gol di un altro, ✕ se non c'è stato. Il risultato segue quello che conferma la maggioranza.</p></div>`}
   else if(!b&&m.data===oggi&&!m.gc&&m.gc!==0){out+=`<div class="card" style="padding:14px 16px;margin-top:12px"><b>Sei al campo?</b><p class="muted" style="margin:4px 0 10px;font-size:14px">I Bordocampo verificati possono aggiornare il risultato in diretta per tutti.</p>${PUB.loggato?"":`<button class="cta" onclick="pubGo('entra')">Diventa Bordocampo</button>`}</div>`}
   return out}
 
@@ -3110,6 +3120,10 @@ html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}#pub{overf
 .blnum{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;place-items:center;font:700 13px/1 inherit;font-variant-numeric:tabular-nums}.blpn{flex:1;min-width:0;display:flex;flex-direction:column}.blpn b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.blpn small{color:var(--muted);font-size:12.5px}.blck{flex:none;width:20px;color:#1c1c1e;font-weight:700}
 .blnote{font-size:13px;margin:8px 12px}
 .blok{width:100%;min-height:50px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font:600 16px/1 inherit}.blok:disabled{opacity:.35}
+#pub .blcf{font-weight:600}#pub .blcf.ok{color:#1f7a3a}#pub .blcf.w{color:#b26a00}#pub .blver{opacity:.55}
+#pub .blvote{display:flex;gap:6px;flex:none}#pub .blvote button{width:36px;height:36px;border:0;border-radius:50%;background:#f2f2f6;font:600 15px/1 inherit;color:#1c1c1e}
+#pub .blinfo{margin:0 2px 8px;font-size:13px;color:var(--muted)}
+.blrecg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.blrecg button{min-height:52px;border:0;border-radius:999px;background:#f2f2f6;font:600 17px/1 inherit;color:#1c1c1e}
 #pub .blpan{padding:14px}#pub .blrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #pub .blst{flex:1 1 auto;min-height:42px;border:0;border-radius:999px;background:#f2f2f6;color:#1c1c1e;font:600 14.5px/1 inherit;padding:0 14px}#pub .blst.on{background:#1c1c1e;color:#fff}
 #pub .blgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}#pub .blgrid>div{min-width:0;display:flex;flex-wrap:wrap;gap:8px;background:#f7f7f9;border-radius:18px;padding:10px;text-align:center}#pub .blgrid p{flex:0 0 100%;margin:0!important}#pub .blgrid p{margin:0 0 8px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
