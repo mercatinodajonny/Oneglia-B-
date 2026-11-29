@@ -578,7 +578,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-11-29-01";
+const BUILD="2026-11-29-02";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -790,10 +790,38 @@ async function bordoAzione(mi,az){const x=PUB.blCur;if(!x)return;const m=x.m,c=x
   try{const r=await SB.rpc("live_aggiorna",{p_id:bordoId(m),p_camp:c.id||"",p_casa:m.casa,p_ospite:m.ospite,p_data:m.data,p_azione:az});
     if(r.error){toast(r.error.message||"Non salvato");return}PUB.bordo=PUB.bordo||{};PUB.bordo[r.data.id]=r.data;PUB.blForm=null;pubRender();toast("Aggiornato per tutti")}catch(e){toast("Connessione assente: riprova")}}
 function bordoEvento(mi){const v=id=>(($("#"+id)||{}).value||"").trim();const f=PUB.blForm||{};bordoAzione(mi,{tipo:f.tipo,lato:f.lato,min:v("blMin"),chi:v("blChi")})}
+function blEvApri(mi,tipo,lato){const x=PUB.blCur;if(!x)return;PUB._ev={mi,tipo,lato,tipo2:"gol",sel:null,q:"",rose:{}};blEvRose();blEvRender();openSheet(blEvHtml(),blEvRender)}
+function blEvSq(){const E=PUB._ev,m=PUB.blCur.m;const l=E.tipo==="gol"&&E.tipo2==="autogol"?(E.lato==="casa"?"ospite":"casa"):E.lato;return {lato:l,nome:l==="casa"?m.casa:m.ospite}}
+async function blEvRose(){const E=PUB._ev;if(!E)return;const sq=blEvSq();const k=keyOf(sq.nome);if(E.rose[k])return;E.rose[k]="…";try{E.rose[k]=await roseLoad(k)}catch(e){E.rose[k]=[]}if(PUB._ev===E)blEvLista()}
+function blEvMinOra(){const b=(PUB.bordo||{})[bordoId(PUB.blCur.m)];const L=b?bordoMin(b):"";return /^\d/.test(L)?L.replace(/\D.*$/,""):""}
+function blEvHtml(){const E=PUB._ev,m=PUB.blCur.m;const team=E.lato==="casa"?m.casa:m.ospite;
+  const tit=E.tipo==="gol"?`<span aria-hidden="true">⚽</span> Gol`:E.tipo==="gialla"?`<i class="cy"></i> Ammonizione`:`<i class="cr"></i> Espulsione`;
+  return `<div class="blsh"><h2>${tit}</h2><p class="blsht">${esc(team)}</p>
+  ${E.tipo==="gol"?`<div class="blseg" role="group" aria-label="Tipo di gol">${[["gol","Su azione"],["rigore","Rigore"],["autogol","Autogol"]].map(([k,l])=>`<button class="${E.tipo2===k?"on":""}" onclick="PUB._ev.tipo2='${k}';PUB._ev.sel=null;blEvRose();blEvRender()">${l}</button>`).join("")}</div>`:""}
+  <div class="blmq"><label class="blmin2"><span>Minuto</span><input id="evMin" inputmode="numeric" maxlength="6" value="${esc(E.min??blEvMinOra())}" oninput="PUB._ev.min=this.value" placeholder="34"></label>
+  <label class="blq"><span class="sr">Cerca giocatore</span><input id="evQ" type="search" autocomplete="off" placeholder="Cerca nome, cognome o numero" value="${esc(E.q)}" oninput="PUB._ev.q=this.value;blEvLista()"></label></div>
+  <div id="evL" class="bllist"></div>
+  <button class="blok" id="evOk" onclick="blEvSalva()">${E.tipo==="gol"?"Conferma gol":"Conferma"}</button></div>`}
+function blEvRender(){if(!PUB._ev||!$("#sheet").classList.contains("on"))return;const q=$("#evQ"),foc=document.activeElement===q;$("#sheet").innerHTML=`<div class="grab"></div>`+blEvHtml();blEvLista();if(foc){const n=$("#evQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+function blEvLista(){const E=PUB._ev,box=$("#evL");if(!E||!box)return;const sq=blEvSq();const R=E.rose[keyOf(sq.nome)];const q=(E.q||"").toLowerCase().trim();
+  const ign=E.tipo==="gol"?"Marcatore sconosciuto":"Giocatore sconosciuto";
+  const riga=(id,num,nome,sub)=>`<button class="blpl${E.sel===id?" on":""}" onclick="PUB._ev.sel=${JSON.stringify(id).replace(/"/g,"&quot;")};blEvLista()"><span class="blnum">${num}</span><span class="blpn"><b>${esc(nome)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span><span class="blck" aria-hidden="true">${E.sel===id?"✓":""}</span></button>`;
+  let h=riga("?","?",ign,E.tipo==="gol"&&E.tipo2==="autogol"?"Autogol di "+sq.nome:"");
+  if(R==="…"||R===undefined)h+=`<p class="muted blnote">Carico la rosa di ${esc(sq.nome)}…</p>`;
+  else{const L=R.filter(p=>!q||((p.nome||"")+" "+(p.cognome||"")+" "+(p.cognome||"")+" "+(p.nome||"")).toLowerCase().includes(q)||String(p.numero??"")===q.replace(/\D/g,""));
+    h+=L.map(p=>riga("p"+p.id,p.numero??"",[p.nome,p.cognome].filter(Boolean).join(" "),p.ruolo||"")).join("");
+    if(!R.length)h+=`<p class="muted blnote">La rosa di ${esc(sq.nome)} non è ancora su Golazo: scrivi il nome qui sopra.</p>`;
+    else if(!L.length&&!q)h+="";
+    if(q&&!L.some(p=>((p.nome||"")+" "+(p.cognome||"")).toLowerCase()===q))h+=riga("t:"+E.q.trim(),"✎",`Usa “${E.q.trim()}”`,"Nome scritto da te");}
+  box.innerHTML=h;const ok=$("#evOk");if(ok)ok.disabled=!E.sel}
+async function blEvSalva(){const E=PUB._ev;if(!E||!E.sel)return;const sq=blEvSq();const R=E.rose[keyOf(sq.nome)]||[];let chi="";
+  if(E.sel.startsWith("p")){const p=(Array.isArray(R)?R:[]).find(x=>"p"+x.id===E.sel);if(p)chi=[p.nome,p.cognome].filter(Boolean).join(" ")+(p.numero!=null&&p.numero!==""?" ("+p.numero+")":"")}else if(E.sel.startsWith("t:"))chi=E.sel.slice(2);
+  const min=(($("#evMin")||{}).value||"").trim();const tipo=E.tipo==="gol"?E.tipo2:E.tipo;const ok=$("#evOk");if(ok){ok.disabled=true;ok.textContent="Salvataggio…"}
+  await bordoAzione(E.mi,{tipo,lato:sq.lato,min,chi:chi.slice(0,60)});PUB._ev=null;closeSheet()}
 function bordoSezione(m,c,mi){if(m.eid)return"";const b=(PUB.bordo||{})[bordoId(m)];const oggi=isoAdd(0);const puo=PUB.loggato&&sonoBordo()&&m.data>=isoAdd(-1)&&m.data<=isoAdd(1);
-  const ic={gol:"⚽",rigore:"⚽ (rig.)",autogol:"⚽ (aut.)",gialla:"🟨",rossa:"🟥",cambio:"🔁"};
+  const ic={gol:"⚽",rigore:"⚽",autogol:"⚽",gialla:'<i class="cy"></i>',rossa:'<i class="cr"></i>',cambio:"🔁"};
   const evs=b?[...b.eventi].sort((a,z)=>(parseInt(a.min)||0)-(parseInt(z.min)||0)):[];
-  const lista=evs.length?`<div class="card" style="padding:4px 14px">${evs.map(e=>`<div class="blev ${e.lato}"><span class="blmin">${esc(e.min?e.min.replace(/'?$/,"'"):"")}</span><span class="blic">${ic[e.tipo]||""}</span><span class="blchi"><b>${esc(e.chi||(e.tipo==="gialla"?"Ammonizione":e.tipo==="rossa"?"Espulsione":e.tipo==="cambio"?"Sostituzione":"Gol"))}</b><small>${esc(e.lato==="casa"?m.casa:m.ospite)}</small></span>${puo?`<button class="blx" onclick="bordoAzione(${mi},{tipo:'annulla',id:'${esc(e.id)}'})" aria-label="Annulla evento">Annulla</button>`:""}</div>`).join("")}</div>`:"";
+  const lista=evs.length?`<div class="card" style="padding:4px 14px">${evs.map(e=>`<div class="blev ${e.lato}"><span class="blmin">${esc(e.min?e.min.replace(/'?$/,"'"):"")}</span><span class="blic">${ic[e.tipo]||""}</span><span class="blchi"><b>${e.tipo==="rigore"?'<span class="bltag">Rig.</span> ':e.tipo==="autogol"&&e.chi?'<span class="bltag">Aut.</span> ':""}${esc(e.chi||(e.tipo==="gialla"?"Ammonizione":e.tipo==="rossa"?"Espulsione":e.tipo==="cambio"?"Sostituzione":e.tipo==="autogol"?"Autogol":"Gol"))}</b><small>${esc(e.lato==="casa"?m.casa:m.ospite)}</small></span>${puo?`<button class="blx" onclick="bordoAzione(${mi},{tipo:'annulla',id:'${esc(e.id)}'})" aria-label="Annulla evento">Annulla</button>`:""}</div>`).join("")}</div>`:"";
   let out="";
   if(b){const L=bordoLive(b);out+=`<h2>${L.st==="in"?'<span class="bldot"></span> In diretta':"Cronaca"}</h2>${lista||`<div class="card muted" style="padding:14px 16px">${b.stato==="pre"?"La partita non è ancora iniziata.":"Nessun evento registrato."}</div>`}
     <p class="muted" style="font-size:12.5px;margin:8px 6px 0">Live a cura di Bordocampo · ${esc(b.autore_nome||"")} · aggiornato alle ${new Date(b.aggiornato).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}. Il risultato ufficiale resta quello dei comunicati LND.</p>`}
@@ -801,13 +829,7 @@ function bordoSezione(m,c,mi){if(m.eid)return"";const b=(PUB.bordo||{})[bordoId(
     const SB2=(k,l)=>`<button class="blst${st===k?" on":""}" onclick="bordoAzione(${mi},{tipo:'stato',v:'${k}'})">${l}</button>`;
     out+=`<h2>Aggiorna il live</h2><div class="card blpan">
       <div class="blrow">${SB2("1t","Inizio")}${SB2("int","Intervallo")}${SB2("2t","2° tempo")}${SB2("fin","Fine")}</div>
-      <div class="blgrid"><div><p>${esc(m.casa)}</p><button class="blgo" onclick="PUB.blForm={tipo:'gol',lato:'casa'};pubRender()">+ Gol</button><button class="blc" onclick="PUB.blForm={tipo:'gialla',lato:'casa'};pubRender()">🟨</button><button class="blc" onclick="PUB.blForm={tipo:'rossa',lato:'casa'};pubRender()">🟥</button></div>
-        <div><p>${esc(m.ospite)}</p><button class="blgo" onclick="PUB.blForm={tipo:'gol',lato:'ospite'};pubRender()">+ Gol</button><button class="blc" onclick="PUB.blForm={tipo:'gialla',lato:'ospite'};pubRender()">🟨</button><button class="blc" onclick="PUB.blForm={tipo:'rossa',lato:'ospite'};pubRender()">🟥</button></div></div>
-      ${f?`<div class="blform"><b>${f.tipo==="gol"?"Gol":f.tipo==="gialla"?"Cartellino giallo":"Cartellino rosso"} · ${esc(f.lato==="casa"?m.casa:m.ospite)}</b>
-        ${f.tipo==="gol"?`<div class="blrow">${["gol","rigore","autogol"].map(k=>`<button class="blst${(f.tipo2||"gol")===k?" on":""}" onclick="PUB.blForm.tipo2='${k}';pubRender()">${k==="gol"?"Su azione":k==="rigore"?"Rigore":"Autogol"}</button>`).join("")}</div>`:""}
-        <label>Minuto<input id="blMin" inputmode="numeric" maxlength="6" value="${esc(minOra)}" placeholder="es. 34"></label>
-        <label>Giocatore (facoltativo)<input id="blChi" maxlength="60" placeholder="Nome e cognome"></label>
-        <div class="blrow"><button class="blst" onclick="PUB.blForm=null;pubRender()">Annulla</button><button class="blsave" onclick="PUB.blForm.tipo=PUB.blForm.tipo==='gol'?(PUB.blForm.tipo2||'gol'):PUB.blForm.tipo;bordoEvento(${mi})">Salva</button></div></div>`:""}
+      <div class="bltm">${["casa","ospite"].map(l=>{const n=l==="casa"?m.casa:m.ospite;return `<div class="bltr"><button class="blgol" onclick="blEvApri(${mi},'gol','${l}')"><span aria-hidden="true">⚽</span> Gol <b>${esc(n)}</b></button><button class="blcard" onclick="blEvApri(${mi},'gialla','${l}')" aria-label="Ammonizione ${esc(n)}"><i class="cy"></i></button><button class="blcard" onclick="blEvApri(${mi},'rossa','${l}')" aria-label="Espulsione ${esc(n)}"><i class="cr"></i></button></div>`}).join("")}</div>
       <p class="muted" style="font-size:12.5px;margin:10px 2px 0">Il risultato si aggiorna da solo con i gol. Ogni modifica è registrata con il tuo nome.</p></div>`}
   else if(!b&&m.data===oggi&&!m.gc&&m.gc!==0){out+=`<div class="card" style="padding:14px 16px;margin-top:12px"><b>Sei al campo?</b><p class="muted" style="margin:4px 0 10px;font-size:14px">I Bordocampo verificati possono aggiornare il risultato in diretta per tutti.</p>${PUB.loggato?"":`<button class="cta" onclick="pubGo('entra')">Diventa Bordocampo</button>`}</div>`}
   return out}
@@ -3074,7 +3096,20 @@ html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}#pub{overf
 #pub .bldot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:middle;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.3}}
 #pub .blev{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(60,60,67,.1)}#pub .blev:last-child{border-bottom:0}#pub .blev.ospite{flex-direction:row-reverse;text-align:right}
 #pub .blmin{flex:0 0 34px;font-weight:700;font-variant-numeric:tabular-nums;color:#6e6e73}#pub .blic{flex:0 0 auto;font-size:18px}#pub .blchi{flex:1;min-width:0}#pub .blchi b{display:block;font-size:15px}#pub .blchi small{color:var(--muted);font-size:12.5px}
-#pub .blx{border:0;background:#f2f2f6;border-radius:999px;padding:7px 12px;font:600 13px/1 inherit;color:#ff3b30}
+#pub .bltag{font-size:11px;font-weight:700;color:#6e6e73;background:#f2f2f6;border-radius:6px;padding:2px 5px;vertical-align:1px}#pub .blx{border:0;background:#f2f2f6;border-radius:999px;padding:7px 12px;font:600 13px/1 inherit;color:#ff3b30}
+#pub .bltm{display:flex;flex-direction:column;gap:8px;margin-top:12px}#pub .bltr{display:flex;gap:8px;align-items:center}
+#pub .blgol{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:46px;border:0;border-radius:999px;background:#f2f2f6;color:#1c1c1e;padding:0 16px;font:500 15px/1.2 inherit;text-align:left}#pub .blgol b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pub .blgol span{font-size:17px}
+#pub .blcard{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#f2f2f6;display:grid;place-items:center}
+.cy,.cr{display:inline-block;width:12px;height:16px;border-radius:2.5px;vertical-align:-2px}.cy{background:#f5c400}.cr{background:#e0262b}
+.blsh h2{display:flex;align-items:center;gap:8px;margin:0}.blsht{margin:2px 0 14px;color:var(--muted);font-weight:600}
+.blseg{display:flex;background:#f2f2f6;border-radius:999px;padding:3px;margin-bottom:12px}.blseg button{flex:1;border:0;background:none;border-radius:999px;min-height:36px;font:600 14px/1 inherit;color:#3a3a3c}.blseg button.on{background:#fff;color:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.blmq{display:flex;gap:8px}.blmin2{flex:0 0 92px;display:flex;flex-direction:column;gap:4px}.blmin2 span{font-size:12px;color:var(--muted);padding-left:12px}.blmq input{width:100%;box-sizing:border-box;height:46px;border:0;border-radius:999px;background:#f2f2f6;padding:0 16px;font:16px inherit;color:inherit}.blq{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bllist{margin:12px 0 14px;max-height:44vh;overflow:auto;border-radius:18px;background:#f7f7f9;padding:4px}
+.blpl{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:14px;text-align:left;font:inherit;color:inherit}.blpl.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.blnum{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;place-items:center;font:700 13px/1 inherit;font-variant-numeric:tabular-nums}.blpn{flex:1;min-width:0;display:flex;flex-direction:column}.blpn b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.blpn small{color:var(--muted);font-size:12.5px}.blck{flex:none;width:20px;color:#1c1c1e;font-weight:700}
+.blnote{font-size:13px;margin:8px 12px}
+.blok{width:100%;min-height:50px;border:0;border-radius:999px;background:#1c1c1e;color:#fff;font:600 16px/1 inherit}.blok:disabled{opacity:.35}
 #pub .blpan{padding:14px}#pub .blrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 #pub .blst{flex:1 1 auto;min-height:42px;border:0;border-radius:999px;background:#f2f2f6;color:#1c1c1e;font:600 14.5px/1 inherit;padding:0 14px}#pub .blst.on{background:#1c1c1e;color:#fff}
 #pub .blgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}#pub .blgrid>div{min-width:0;display:flex;flex-wrap:wrap;gap:8px;background:#f7f7f9;border-radius:18px;padding:10px;text-align:center}#pub .blgrid p{flex:0 0 100%;margin:0!important}#pub .blgrid p{margin:0 0 8px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
