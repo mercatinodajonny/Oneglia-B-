@@ -42,6 +42,7 @@ def trova(name, c5):
         t = h["title"]; T = set(sig(t)); sn = (h.get("snippet") or "").lower()
         if not all(any(x == y or (len(x) > 4 and len(y) > 3 and (x.startswith(y) or y.startswith(x))) for y in T) for x in S): continue
         if re.search(r"stagione|\d{4}-\d{2,4}|calciatore|allenatore|stadio|campionato|coppa|girone|elenco|derby", t.lower()): continue
+        if not re.search(r"calcio|football|futsal|\b(fc|ac|as|us|ssd|asd|ss|sc|usd|acd)\b|sport|club|unione|associazione|polisportiva|\b(18|19|20)\d\d\b", t.lower()) and "società calcistica" not in sn: continue   # pagina del comune, non della squadra
         if c5 and not re.search(r"cinque|futsal|c5|calcio a 5", t.lower() + sn): continue
         if not c5 and re.search(r"calcio a 5|futsal|calcio a cinque", t.lower()): continue
         im = api({"action": "query", "titles": t, "prop": "images", "imlimit": "60", "redirects": "1"})
@@ -64,7 +65,7 @@ def squadre():
             dati = c.get("dati") or {}
             for m in (dati.get("risultati") or []) + (dati.get("programma") or []):
                 for n in (m.get("casa"), m.get("ospite")):
-                    if n and not m.get("eid"): out.setdefault(tkey(n), (n, str(c.get("id", "")).startswith("c5")))
+                    if n and not m.get("eid") and "nazionali" not in f: out.setdefault(tkey(n), (n, str(c.get("id", "")).startswith("c5")))
     return out
 
 def esistenti():
