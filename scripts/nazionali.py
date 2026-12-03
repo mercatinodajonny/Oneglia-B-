@@ -262,6 +262,12 @@ def main():
         print("Serie C ERRORE", e, file=sys.stderr)
     if not camp:
         sys.exit("nessun dato")
+    # numero di giornata ufficiale (ESPN non lo dà): calendari openfootball
+    try:
+        import giornate_of
+        giornate_of.applica(camp, f"{stagione_oggi()}/{stagione_oggi() + 1}")
+    except Exception as e:
+        print("giornate openfootball ERRORE", e, file=sys.stderr)
     # non perdere un campionato se oggi la fonte non risponde
     try:
         vecchio = {c["id"]: c for c in json.load(open(a.out))["campionati"]}

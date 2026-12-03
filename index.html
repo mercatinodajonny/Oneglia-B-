@@ -578,7 +578,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-03-01";
+const BUILD="2026-12-03-02";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -3337,7 +3337,7 @@ function giornateDi(c){const d=c.dati||{},kk=s=>tkey(s||""),vis={},all=[];
   else all.forEach(m=>{const n=m.giornata||0;(G[n]=G[n]||{n,L:[]}).L.push(m)});
   const T=cal&&cal.length?2*cal.length:0;const TU=d.turni||null;
   return Object.values(G).map(g=>{if(TU&&TU[g.n])g.lab=TU[g.n];g.L.sort((a,b)=>((a.data||"")+(a.ora||"")).localeCompare((b.data||"")+(b.ora||"")));const ds=g.L.map(m=>m.data).filter(Boolean).sort();g.data=ds[0]||"";g.ult=ds[ds.length-1]||"";g.tot=T;return g}).sort((a,b)=>(a.n||999)-(b.n||999))}
-function giornataOra(G){const oggi=new Date().toISOString().slice(0,10);let i=G.findIndex(g=>g.n&&g.ult&&g.ult>=oggi);if(i<0)i=G.findIndex(g=>g.L.some(m=>m.gc==null&&!m.data));if(i<0){i=G.length-1;while(i>0&&!G[i].n)i--}return Math.max(0,i)}
+function giornataOra(G){const oggi=new Date().toISOString().slice(0,10);const lim=new Date(Date.now()-3*864e5).toISOString().slice(0,10);const mid=g=>{const d=g.L.map(m=>m.data).filter(Boolean).sort();return d.length?d[d.length>>1]:""};let i=G.findIndex(g=>g.n&&g.ult&&g.ult>=oggi&&mid(g)>=lim);if(i<0)i=G.findIndex(g=>g.n&&g.ult&&g.ult>=oggi);if(i<0)i=G.findIndex(g=>g.L.some(m=>m.gc==null&&!m.data));if(i<0){i=G.length-1;while(i>0&&!G[i].n)i--}return Math.max(0,i)}
 function gLab(g){return g.lab||(g.n?g.n+"ª giornata":"Altre gare")}
 // carosello di giornate: si scorre a destra e a sinistra, le pillole sopra seguono
 function gCar(key,G,page,lab){if(G.length===1&&!G[0].n)return `<div class="card" style="padding:4px 12px">${G[0].L.map(m=>mrow(m)).join("")}</div>`;PUB.gsel=PUB.gsel||{};let i=PUB.gsel[key];if(i==null||i>=G.length)i=giornataOra(G);
