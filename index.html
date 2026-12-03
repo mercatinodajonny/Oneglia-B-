@@ -581,7 +581,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-03-03";
+const BUILD="2026-12-03-04";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -3384,7 +3384,7 @@ const campLivIdx=c=>{const t=c.categoria||"";if(c.delegazione==="Estero")return 
 const campLiv=campLivIdx;
 const delBreve=c=>{const d=c.delegazione||"Imperia";if(/nazionale/i.test(d))return "Nazionale";return /serie d/i.test(d)?"Interregionale":/regionale/i.test(d)?"Regionale":d};
 const c5Rank=c=>{const t=(c.categoria||"").toLowerCase();if(!/calcio (a )?5|futsal/.test(t))return 0;return /femminil/.test(t)?6:/serie a2 [ée]lite/.test(t)?2:/serie a2/.test(t)?3:/serie a\b/.test(t)?1:/serie b/.test(t)?4:/serie c/.test(t)?5:7};
-const campSort=(a,b)=>(campLiv(a)===16?1.5:campLiv(a))-(campLiv(b)===16?1.5:campLiv(b))||c5Rank(a)-c5Rank(b)||(/regionale|serie d/i.test(a.delegazione||"")?0:1)-(/regionale|serie d/i.test(b.delegazione||"")?0:1)||String(a.delegazione||"").localeCompare(String(b.delegazione||""))||String(a.girone).localeCompare(String(b.girone));
+const campRank=c=>c.id==="coppa-italia"?1.2:campLiv(c)===16?1.5:campLiv(c),campSort=(a,b)=>campRank(a)-campRank(b)||c5Rank(a)-c5Rank(b)||(/regionale|serie d/i.test(a.delegazione||"")?0:1)-(/regionale|serie d/i.test(b.delegazione||"")?0:1)||String(a.delegazione||"").localeCompare(String(b.delegazione||""))||String(a.girone).localeCompare(String(b.girone));
 function pubCampSez(){const s=PUB_SEZ.find(x=>x.k===PUB.sez)||PUB_SEZ[1];if(s.k==="tutti")return (PUB.camp||[]).slice().sort(campSort);if(s.lv)return (PUB.camp||[]).filter(c=>s.lv.includes(campLiv(c))).sort(campSort);return (PUB.camp||[]).filter(c=>s.k==="fem"?/femminil|femm\b/i.test(c.categoria):s.k==="c5"?/calcio (a )?5|futsal/i.test(c.categoria):s.re.test(c.categoria)&&!/femminil|femm\b|calcio (a )?5|futsal/i.test(c.categoria)).sort(campSort)}
 function espnHeadLive(m,c){const S1=m.eid&&c.dati&&c.dati.lega?PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`]:null;if(!S1||S1.errore||!S1.header)return null;const cp=(S1.header.competitions||[])[0]||{};const st=cp.status||{},t=st.type||{};const h=(cp.competitors||[]).find(x=>x.homeAway==="home")||{},a=(cp.competitors||[]).find(x=>x.homeAway==="away")||{};if(t.state==="pre"||!t.state)return null;return {st:t.state,gc:h.score!=null?+h.score:null,go:a.score!=null?+a.score:null,min:t.state==="in"?(/halftime/i.test((t.description||"")+(t.name||""))?"Intervallo":st.displayClock||""):"Finale"}}
 function pubMatchView(x){const m=x.m,c=x.c||{};const lvB=m.gc==null?(espnHeadLive(m,c)||liveDi(m)):null;const fatto=m.gc!=null||!!(lvB&&lvB.gc!=null);const mi=0;PUB.blCur=x;
