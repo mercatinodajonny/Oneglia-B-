@@ -32,7 +32,11 @@ def stagione_oggi():
 
 
 # ---------------------------------------------------------------- ESPN (A e B)
-def espn(lega, categoria, sid):
+FASI_UEFA = [("knockout-round-playoffs", "Spareggi"), ("round-of-16", "Ottavi di finale"), ("quarter", "Quarti di finale"), ("semi", "Semifinali"), ("final", "Finale")]
+
+
+def espn(lega, categoria, sid, paese=None):
+    uefa = lega.startswith("uefa.")
     a = stagione_oggi()
     st = json.loads(get(f"https://site.api.espn.com/apis/v2/sports/soccer/{lega}/standings"))
     ent = st["children"][0]["standings"]["entries"]
@@ -59,7 +63,10 @@ def espn(lega, categoria, sid):
         if e["id"] in visti: continue
         visti.add(e["id"])
         se = e.get("season") or {}; slug = str(se.get("slug", ""))
-        if not (slug.startswith(f"{a}-{str(a + 1)[2:]}") or (slug == "regular-season" and e["date"][:10] >= f"{a}-07-01" and e["date"][:10] < f"{a + 1}-07-01")): continue
+        in_stag = f"{a}-07-01" <= e["date"][:10] < f"{a + 1}-07-01"
+        if uefa:
+            if not in_stag or (slug and slug != "league-phase" and not any(slug.startswith(k) for k, _ in FASI_UEFA)): continue
+        elif not (slug.startswith(f"{a}-{str(a + 1)[2:]}") or (slug == "regular-season" and in_stag)): continue
         c = e["competitions"][0]
         h = next(x for x in c["competitors"] if x["homeAway"] == "home")
         o = next(x for x in c["competitors"] if x["homeAway"] == "away")
@@ -70,6 +77,8 @@ def espn(lega, categoria, sid):
             ids.setdefault(tm["displayName"], tm["id"])
         t = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(ROMA)
         m = {"data": t.strftime("%Y-%m-%d"), "ora": t.strftime("%H:%M"), "casa": h["team"]["displayName"], "ospite": o["team"]["displayName"], "eid": e["id"]}
+        if uefa and slug != "league-phase":
+            m["fase"] = next((50 + i for i, (k, _) in enumerate(FASI_UEFA) if slug.startswith(k)), 50)
         stt = c["status"]["type"]
         if stt.get("completed"):
             m["gc"], m["go"] = int(h.get("score") or 0), int(o.get("score") or 0)
@@ -78,17 +87,32 @@ def espn(lega, categoria, sid):
         partite.append(m)
     partite.sort(key=lambda m: (m["data"], m["ora"]))
     # giornata: la n-esima partita della squadra di casa (la Lega non la espone qui)
-    cnt = {}
+    cnt, incerte = {}, []
     for m in partite:
-        k = max(cnt.get(m["casa"], 0), cnt.get(m["ospite"], 0)) + 1
+        if "fase" in m:
+            m["giornata"] = m.pop("fase"); continue
+        ka, kb = cnt.get(m["casa"], 0), cnt.get(m["ospite"], 0)
+        k = max(ka, kb) + 1
         cnt[m["casa"]] = cnt[m["ospite"]] = k
         m["giornata"] = k
+        if ka != kb: incerte.append(m)
     ris = [m for m in partite if "gc" in m]
     prog = [m for m in partite if "gc" not in m]
-    return {"id": sid, "categoria": categoria, "girone": "Unico", "delegazione": "Nazionale",
-            "stagione": f"{a}/{a + 1}", "aggiornato": dt.date.today().isoformat(),
-            "dati": {"classifica": {"righe": righe}, "risultati": ris, "programma": prog,
-                     "loghi": loghi, "colori": colori, "espn": ids, "lega": lega, "fonte": "ESPN (dati pubblici)"}}
+    out = {"id": sid, "categoria": categoria, "girone": "Unico", "delegazione": "Estero" if paese else "Nazionale",
+           "stagione": f"{a}/{a + 1}", "aggiornato": dt.date.today().isoformat(),
+           "dati": {"classifica": {"righe": righe}, "risultati": ris, "programma": prog,
+                    "loghi": loghi, "colori": colori, "espn": ids, "lega": lega, "fonte": "ESPN (dati pubblici)"}}
+    if paese:
+        out["paese"] = paese
+    if uefa:
+        out["dati"]["turni"] = {str(50 + i): t for i, (_, t) in enumerate(FASI_UEFA)}
+        out["dati"]["turni"].update({str(i): f"{i}ª giornata · fase campionato" for i in range(1, 9)})
+    return out
+
+
+ESTERO = [("esp.1", "LaLiga", "laliga", "Spagna"), ("eng.1", "Premier League", "premier-league", "Inghilterra"),
+          ("ger.1", "Bundesliga", "bundesliga", "Germania"), ("fra.1", "Ligue 1", "ligue-1", "Francia"),
+          ("uefa.champions", "Champions League", "champions-league", "Europa"), ("uefa.europa", "Europa League", "europa-league", "Europa")]
 
 
 TURNI = [("preliminary", "Turno preliminare"), ("first-round", "Trentaduesimi"), ("second-round", "Sedicesimi"),
@@ -222,6 +246,12 @@ def main():
             camp.append(espn(lega, cat, sid)); print(cat, "ok")
         except Exception as e:
             print(cat, "ERRORE", e, file=sys.stderr)
+    for lega, cat, sid, paese in ESTERO:
+        try:
+            camp.append(espn(lega, cat, sid, paese)); print(cat, "ok")
+        except Exception as e:
+            print(cat, "ERRORE", e, file=sys.stderr)
+        time.sleep(1)
     try:
         camp.append(coppa_italia()); print("Coppa Italia ok")
     except Exception as e:
