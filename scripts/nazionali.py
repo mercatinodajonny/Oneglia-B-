@@ -254,6 +254,11 @@ def main():
         time.sleep(1)
     try:
         camp.append(coppa_italia()); print("Coppa Italia ok")
+        try:
+            import coppa_tabellone
+            coppa_tabellone.applica(camp)
+        except Exception as e:
+            print("tabellone coppa ERRORE", e, file=sys.stderr)
     except Exception as e:
         print("Coppa Italia ERRORE", e, file=sys.stderr)
     try:
