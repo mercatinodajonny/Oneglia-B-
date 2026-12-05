@@ -581,7 +581,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-05-02";
+const BUILD="2026-12-05-03";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -1069,7 +1069,7 @@ async function mioLoad(){try{const {data}=await SB.auth.getSession();if(!data||!
 function mioView(a){
   const k=accKey(a),team=a.team||a.club;
   const top=pubBrand()+`<h1 class="ptit">La mia area</h1>
-    <div class="mtop"><span class="mteam">${sqBadge(team,24)}<b>${esc(team)}</b></span><span class="mtr2">${(PUB.acc||[]).length>1?`<button class="mchg" onclick="PUB.scegli=true;window.scrollTo(0,0);pubRender()">Cambia ruolo</button>`:""}<button class="maccb" onclick="pubGo('impostazioni')" aria-label="Il tuo account">${accAv(38)}</button></span></div>`;
+    <div class="mtop"><span class="mteam">${sqBadge(team,24)}<b>${esc(team)}</b></span><span class="mtr2">${ambBar()}</span></div>`;
   if(S.accKey!==k||!S.loaded.players||!S.loaded.matches||!S.loaded.trainings){if(!PUB.mioL){PUB.mioL=1;mioLoad().finally(()=>{PUB.mioL=0;pubRender()})}return top+`<div class="mcard"><p class="sub" style="margin:0">Carico la tua squadra…</p></div>`}
   const p=meP();
   if(!p)return top+`<div class="mcard"><b>${esc(a.nome||PUB.email||"")}</b><p class="sub" style="margin:6px 0 0">Il tuo account non è ancora collegato a una scheda giocatore: chiedi alla tua società di collegarlo.</p></div>`;
@@ -1123,7 +1123,7 @@ const NAV_IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1
 let NAV_GEST_HTML=null;
 function navFor(){const nav=$("#nav");if(!nav)return;if(NAV_GEST_HTML===null)NAV_GEST_HTML=nav.innerHTML;const m=S.mode==="gioc"?"gioc":"gest";if(nav.dataset.m===m)return;nav.dataset.m=m;
   nav.innerHTML=m==="gioc"?[["home","Oggi"],["partite","Partite"],["allenamenti","Allenamenti"],["squadra","Squadra"],["profilo","Profilo"]].map(([k,l])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[k]}</svg>${l}</a>`).join(""):NAV_GEST_HTML}
-function toGolazo(){try{sessionStorage.removeItem("fc_app")}catch(e){}PUB.vista="account";PUB.acc=null;showPublic()}
+function toGolazo(sc){try{sessionStorage.removeItem("fc_app")}catch(e){}PUB.vista=sc?"account":"partite";PUB.scegli=!!sc;PUB.acc=null;showPublic()}
 function vGAllen(){
   if(loading(["trainings","disp"]))return `<div class="view">${header("")}<div class="skel"></div><div class="skel"></div></div>`;
   const mp=meP();const pid=mp&&mp.id;const st=pid?playerStats(pid):null;
@@ -1149,8 +1149,8 @@ function vGSquadra(){
   ${S.staff.length?`<h3>Staff tecnico</h3><div class="list">${[...S.staff].sort((a,b)=>so(a.ruolo)-so(b.ruolo)).map(s=>`<div class="li" style="cursor:default">${avatar({...s,ruolo:"STF",numero:""})}<div class="nm"><b>${esc(fullName(s))}</b><span>${esc(s.ruolo||"")}</span></div></div>`).join("")}</div>`:""}
   </div>`}
 function vGProfilo(){
-  const m=S.member||{};const p=meP();const multi=(S.access||[]).length>1;
-  const azioni=`<div class="gacts">${multi?`<button class="btn" onclick="toGolazo()">Cambia ruolo</button>`:""}<button class="btn" onclick="toGolazo()">Torna a Golazo</button><button class="btn d" onclick="logout()">Esci</button></div>`;
+  const m=S.member||{};const p=meP();const multi=(S.access||[]).length>1||(()=>{try{return +localStorage.getItem("og_namb")>1}catch(e){return false}})();
+  const azioni=`<div class="gacts"><button class="btn" onclick="toGolazo(true)">${multi?"Cambia ruolo":"Account e ruoli"}</button><button class="btn" onclick="toGolazo()">Torna a Golazo</button><button class="btn d" onclick="logout()">Esci</button></div>`;
   if(!p)return `<div class="view">${header(m.email||"")}<div class="card"><b>${esc(m.nome||m.email||"")}</b><p class="muted small" style="margin:6px 0 0">Il tuo account non è ancora collegato a una scheda giocatore. Chiedi alla tua società di collegarlo.</p></div>${azioni}</div>`;
   const st=playerStats(p.id);const pid=p.id;const d=discipline()[pid]||{};
   const played=S.matches.filter(x=>isPlayed(x)&&((x.formazione&&(x.formazione.slots||[]).includes(pid))||Number((x.minuti||{})[pid])>0||(x.convocati||[]).includes(pid))).sort((a,b)=>b.data.localeCompare(a.data));
@@ -3303,6 +3303,10 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 .ma3info p{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
 .ma3foot{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 4px}
 .aclnote{text-align:center;font-size:13px;color:var(--muted);margin:14px 18px 2px;line-height:1.45}
+.ambbar{display:flex;align-items:center;gap:8px}
+.amtop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.amtop .ptit{margin-right:auto}
+.amtop .mchg,.ambbar .mchg{white-space:nowrap}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -3564,6 +3568,17 @@ var ENT_IC={gio:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradie
         <rect x="11" y="9" width="9" height="5" rx="2" fill="#26282c"/><circle cx="21.5" cy="24" r="7.3" fill="#0b0c0e"/><circle cx="21.5" cy="24" r="5.6" fill="url(#icv2)"/><circle cx="19.6" cy="22" r="1.6" fill="#fff" opacity=".85"/>
         <rect x="9.6" y="30.2" width="7" height="1.6" rx=".8" fill="#009246"/><rect x="9.6" y="32.2" width="7" height="1.6" rx=".8" fill="#fff"/><rect x="9.6" y="34.2" width="7" height="1.6" rx=".8" fill="#CE2B37" transform="translate(0 -1.6) translate(0 1.6)"/>
         <circle cx="31" cy="16.6" r="1.8" fill="#ff3b30"/><path d="M10 15.5a4 4 0 0 1 4-1.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`};
+// ambienti dell'account: uno solo -> si entra diretto; più di uno -> si entra nell'ultimo usato, con "Cambia ruolo" in alto
+function ambientiDi(){const A=[];(PUB.acc||[]).forEach((a,i)=>A.push({k:GIOC_RUOLI.includes(a.ruolo)?"gio":"soc",key:accKey(a),i}));
+  const L=PUB.mr||[];const arb=L.find(r=>r.ruolo==="arbitro"),bor=L.find(r=>r.ruolo==="bordocampo");
+  if(arb)A.push({k:"arb",key:"arb"});if(bor&&bor.stato==="verificato")A.push({k:"bor",key:"bor"});
+  try{localStorage.setItem("og_namb",String(A.length))}catch(e){}return A}
+function ambEntra(x){try{localStorage.setItem("og_acc",x.key)}catch(e){}PUB.scegli=false;
+  if(x.k==="arb"){PUB.vista="arbitro";return pubRender()}if(x.k==="bor"){PUB.vista="bordo";return pubRender()}return entraCome(x.i)}
+function ambBar(soloTesto){const n=(()=>{try{return +localStorage.getItem("og_namb")||0}catch(e){return 0}})();
+  const vai="PUB.scegli=true;PUB.vista='account';window.scrollTo(0,0);pubRender()";
+  if(soloTesto)return `<button class="mchg" onclick="${vai}">${n>1?"Cambia ruolo":"Account e ruoli"}</button>`;
+  return `<div class="ambbar">${n>1?`<button class="mchg" onclick="${vai}">Cambia ruolo</button>`:""}<button class="maccb" onclick="PUB.scegli=true;PUB.vista='account';window.scrollTo(0,0);pubRender()" aria-label="Il tuo account e i tuoi ruoli">${accAv(38)}</button></div>`}
 function miaAreaAmbienti(R,attivo){
   // un'unica interfaccia: mostra solo gli ambienti che l'account ha davvero
   const giocR=GIOC_RUOLI;const acc=(PUB.acc||[]).map((a,i)=>({a,i}));
@@ -3577,8 +3592,8 @@ function miaAreaAmbienti(R,attivo){
   G.forEach(({a,i})=>rows.push(row(`entraCome(${i})`,crest(a.team||a.club,"gio"),"Giocatore",a.team||a.club,(a.ruolo!=="giocatore"?chip(R[a.ruolo]||a.ruolo):"")+(a.team&&a.club&&a.team!==a.club?`<span class="ma3sub">${esc(a.club)}</span>`:""),attivo===accKey(a)?`<span class="mon">Ultimo usato</span>`:"")));
   Sc.forEach(({a,i})=>rows.push(row(`entraCome(${i})`,crest(a.club||a.team,"soc"),"Società",a.club||a.team,chip(R[a.ruolo]||a.ruolo,"n")+(a.team?`<span class="ma3sub">${esc(a.team)}</span>`:""),attivo===accKey(a)?`<span class="mon">Ultimo usato</span>`:"")));
   const stato=r=>{const s=STATO_R[r.stato]||["",""];return chip(s[0],s[1])};
-  if(arb)rows.push(row(`pubGo('arbitro')`,amb("arb"),"Arbitro","Area arbitro",stato(arb)+(arb.dati&&arb.dati.sezione?`<span class="ma3sub">Sezione AIA ${esc(arb.dati.sezione)}</span>`:"")+(arb.stato==="rifiutato"&&arb.nota_admin?`<span class="ma3sub">${esc(arb.nota_admin)}</span>`:"")));
-  if(bor)rows.push(row(bor.stato==="verificato"?`pubGo('bordo')`:`PUB.chi='bor';pubGo('ruolo')`,amb("bor"),"Bordocampo","Live dal campo",stato(bor)+(bor.stato==="rifiutato"&&bor.nota_admin?`<span class="ma3sub">${esc(bor.nota_admin)}</span>`:"")));
+  if(arb)rows.push(row(`ambEntra({k:'arb',key:'arb'})`,amb("arb"),"Arbitro","Area arbitro",stato(arb)+(arb.dati&&arb.dati.sezione?`<span class="ma3sub">Sezione AIA ${esc(arb.dati.sezione)}</span>`:"")+(arb.stato==="rifiutato"&&arb.nota_admin?`<span class="ma3sub">${esc(arb.nota_admin)}</span>`:"")));
+  if(bor)rows.push(row(bor.stato==="verificato"?`ambEntra({k:'bor',key:'bor'})`:`PUB.chi='bor';pubGo('ruolo')`,amb("bor"),"Bordocampo","Live dal campo",stato(bor)+(bor.stato==="rifiutato"&&bor.nota_admin?`<span class="ma3sub">${esc(bor.nota_admin)}</span>`:"")));
   const mancanti=[!G.length&&["gio","Giocatore",`PUB.maGio=!PUB.maGio;pubRender()`],!Sc.length&&["soc","Società",`PUB.chi='soc';PUB.lm='up';pubGo('login')`],!arb&&["arb","Arbitro",`PUB.chi='arb';pubGo('ruolo')`],!bor&&["bor","Bordocampo",`PUB.chi='bor';pubGo('ruolo')`]].filter(Boolean);
   const caricando=PUB.mr===null;
   return `<h2 class="ma3h">I tuoi ambienti</h2>
@@ -3598,7 +3613,7 @@ function bordoArea(){const C=PUB.camp||[];const g=[-1,0,1].map(isoAdd);if(!g.inc
   U.sort((a,b)=>((mie.has(b.m.casa)||mie.has(b.m.ospite))-(mie.has(a.m.casa)||mie.has(a.m.ospite)))||(a.m.ora||"99").localeCompare(b.m.ora||"99"));
   const lab=x=>x===g[0]?"Ieri":x===g[1]?"Oggi":"Domani";
   const grp={};U.forEach(x=>{const k=x.c.id;(grp[k]=grp[k]||{c:x.c,l:[]}).l.push(x)});
-  return pubTop("Bordocampo","",1)+`<p class="sub">Scegli la partita che stai seguendo dal campo: dentro trovi i tasti per aggiornare risultato, gol e cartellini.</p>
+  return pubBrand()+`<div class="amtop"><h1 class="ptit">Bordocampo</h1>${ambBar(1)}</div>`+`<p class="sub">Scegli la partita che stai seguendo dal campo: dentro trovi i tasti per aggiornare risultato, gol e cartellini.</p>
   <div class="bdday">${g.map(x=>`<button class="${x===D?"on":""}" onclick="PUB.bdDay='${x}';pubRender()">${lab(x)}</button>`).join("")}</div>
   <input class="bdq" type="search" placeholder="Cerca squadra o campionato" value="${esc(PUB.bdQ||"")}" oninput="PUB.bdQ=this.value;clearTimeout(PUB._bq);PUB._bq=setTimeout(()=>{pubRender();const i=document.querySelector('#pub .bdq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)">
   ${U.length?Object.values(grp).map(({c,l})=>`<h2 class="bdh">${campBadge(c,18)} ${esc(c.categoria)}${c.girone&&!/unico/i.test(c.girone)?" · Girone "+esc(c.girone):""}</h2><div class="card">${l.map(({m,c})=>mrow(m,null,c)).join("")}</div>`).join(""):`<div class="card muted" style="padding:16px">Nessuna partita dei dilettanti ${lab(D).toLowerCase()}${q?" per questa ricerca":""}.</div>`}`}
@@ -3628,7 +3643,7 @@ function arbitroArea(){const r=(PUB.mr||[]).find(x=>x.ruolo==="arbitro")||{};con
     ${catL.length?`<h2>Per campionato</h2><div class="card agcat">${catL.map(([k,n])=>`<div class="agcr"><span>${esc(k)}</span><span class="agbar"><i style="width:${Math.round(n/mx*100)}%"></i></span><b>${n}</b></div>`).join("")}</div>`:""}
     <h2>Gare dirette</h2>${P.length?`<div class="card agl">${P.map(agRow).join("")}</div>`:`<div class="card muted" style="padding:16px">Nessuna gara in questa stagione.</div>`}
     <p class="muted agnote">Le gare le inserisci tu e le vedi solo tu. Non sono designazioni ufficiali AIA.</p>`}
-  return pubTop("Area arbitro","",1)+`<div class="card arbh"><span class="arbav" aria-hidden="true">${esc(ini)}</span><div><b>${esc(nome||PUB.email||"")}</b><small>${esc([d.organico?d.organico.split(" – ")[0]:"Arbitro",d.sezione?"Sezione AIA "+d.sezione:""].filter(Boolean).join(" · "))}</small><span class="mpill rs ${st[1]}">${ok?"Arbitro verificato":st[0]}</span></div></div>
+  return pubBrand()+`<div class="amtop"><h1 class="ptit">Area arbitro</h1>${ambBar(1)}</div>`+`<div class="card arbh"><span class="arbav" aria-hidden="true">${esc(ini)}</span><div><b>${esc(nome||PUB.email||"")}</b><small>${esc([d.organico?d.organico.split(" – ")[0]:"Arbitro",d.sezione?"Sezione AIA "+d.sezione:""].filter(Boolean).join(" · "))}</small><span class="mpill rs ${st[1]}">${ok?"Arbitro verificato":st[0]}</span></div></div>
   ${avv?`<div class="card arbav2"><p>${esc(avv)}</p><button class="cfav on" onclick="PUB.chi='arb';pubGo('ruolo')">${r.stato?"Rivedi i tuoi dati":"Chiedi la verifica"}</button></div>`:""}
   ${diario}
   <h2>Il tuo profilo</h2><div class="card arbl">${riga("Nome",nome)}${riga("Sezione AIA",d.sezione)}${riga("Ruolo e organico",d.organico)}${riga("Provincia",d.provincia)}${riga("In attività dal",d.dal)}${riga("Email",PUB.email)}</div>
@@ -4025,11 +4040,13 @@ function _pubRender(){
   } else if(PUB.vista==="account"){
     if(!S.session&&!PUB.loggato){PUB.vista="entra";return pubRender()}
     if(!PUB.acc){body=pubTop("La mia area","")+`<p class="sub">Caricamento…</p>`;setTimeout(async()=>{try{const r=await SB.rpc("my_access");PUB.acc=r.data||[]}catch(e){PUB.acc=[]}pubRender()},0)}
+    else if(!PUB.scegli&&mieiRuoli()&&PUB.mr===null){body=pubTop("La mia area","")+`<p class="sub">Caricamento…</p>`}
+    else if(!PUB.scegli&&(()=>{const A=ambientiDi();const last=(()=>{try{return localStorage.getItem("og_acc")}catch(e){return null}})();const x=A.length===1?A[0]:A.find(y=>y.key===last);if(x&&x.k!=="gio"){setTimeout(()=>ambEntra(x),0);return true}return false})()){body=pubTop("La mia area","")+`<p class="sub">Entro…</p>`}
     else{const R={proprietario:"Proprietario",presidente:"Presidente",amministratore:"Amministratore",segretario:"Segretario",direttore_sportivo:"Direttore sportivo",resp_giovanile:"Responsabile giovanile",allenatore:"Allenatore",vice_allenatore:"Vice allenatore",preparatore_atletico:"Preparatore atletico",preparatore_portieri:"Preparatore portieri",dirigente:"Dirigente",medico:"Medico",giocatore:"Giocatore",genitore:"Genitore"};
       const D={giocatore:"Allenamenti, convocazioni e le tue statistiche",genitore:"Le attività di tuo figlio",proprietario:"Gestione completa della società",presidente:"Gestione completa della società",amministratore:"Gestione completa della società",segretario:"Iscritti, documenti e quote",direttore_sportivo:"Squadre, partite e risultati",resp_giovanile:"Squadre giovanili, allenamenti e partite",allenatore:"Rosa, allenamenti e partite della tua squadra",vice_allenatore:"Rosa, allenamenti e formazioni",preparatore_atletico:"Allenamenti e presenze",preparatore_portieri:"Allenamenti e presenze",dirigente:"Convocazioni, presenze e partite",medico:"Disponibilità e infortuni"};
       const nome=(PUB.acc.find(a=>a.nome)||{}).nome||"";const ini=(nome||PUB.email||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
       const attivo=(()=>{try{return localStorage.getItem("og_acc")}catch(e){return null}})();
-      const gAcc=!PUB.scegli&&PUB.acc.find(a=>accKey(a)===attivo&&GIOC_RUOLI.includes(a.ruolo));
+      const _A=ambientiDi();const gAcc=!PUB.scegli&&(_A.length===1&&_A[0].k==="gio"?PUB.acc[_A[0].i]:PUB.acc.find(a=>accKey(a)===attivo&&GIOC_RUOLI.includes(a.ruolo)));
       const L=PUB.acc.map((a,i)=>({a,i})).sort((x,y)=>(GIOC_RUOLI.includes(y.a.ruolo)?1:0)-(GIOC_RUOLI.includes(x.a.ruolo)?1:0));
       const card=({a,i})=>{const g=GIOC_RUOLI.includes(a.ruolo);return `<button class="marole" onclick="entraCome(${i})">${sqBadge(a.team||a.club,52)}<div class="mtx"><span class="mpill ${g?"g":"s"}">${esc(R[a.ruolo]||a.ruolo)}</span><b>${esc(a.team||a.club)}</b><small>${esc(D[a.ruolo]||a.club)}</small></div>${attivo===accKey(a)?`<span class="mon">Ultimo usato</span>`:""}<span class="chev" aria-hidden="true">›</span></button>`};
       const nRich=(PUB.rich||[]).filter(r=>r.stato==="nuova").length;
