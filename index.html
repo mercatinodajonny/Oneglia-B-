@@ -581,7 +581,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 const TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-05-03";
+const BUILD="2026-12-05-04";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -1271,8 +1271,9 @@ function vStaff(){
   const ord=r=>{const i=STAFF_ROLES.indexOf(r);return i<0?99:i};
   const list=[...S.staff].sort((a,b)=>ord(a.ruolo)-ord(b.ruolo)||fullName(a).localeCompare(fullName(b)));
   const tab=S.canWrite?S.staffTab:"staff";
-  const segs=S.canWrite?`<div class="seg" style="margin-bottom:12px">${[["staff","Staff"],["cassa","Cassa"],["inf","Infort."],...(S.isManager?[["acc","Account"]]:[])].map(([k,l])=>`<button class="${tab===k?"on":""}" onclick="S.staffTab='${k}';render()">${l}</button>`).join("")}</div>`:"";
-  if(tab==="cassa")return `<div class="view">${header("Cassa squadra")}${segs}${vCassa()}</div>`;
+  const segs=S.canWrite?`<div class="seg" style="margin-bottom:12px">${[["staff","Staff"],...(can("cassa.leggere")?[["cassa","Cassa"]]:[]),["inf","Infort."],...(S.isManager?[["acc","Account"]]:[]),...(can("societa.gestire")?[["sq","Squadre"]]:[])].map(([k,l])=>`<button class="${tab===k?"on":""}" onclick="S.staffTab='${k}';render()">${l}</button>`).join("")}</div>`:"";
+  if(tab==="sq"&&can("societa.gestire"))return `<div class="view">${header("Squadre e staff")}${segs}${vSquadre()}</div>`;
+  if(tab==="cassa"&&can("cassa.leggere"))return `<div class="view">${header("Cassa squadra")}${segs}${vCassa()}</div>`;
   if(tab==="inf")return `<div class="view">${header("Infortuni")}${segs}${vInfortuni()}</div>`;
   if(tab==="acc"&&S.isManager)return `<div class="view">${header("Account della squadra")}${segs}${vAccount()}</div>`;
   return `<div class="view">${header("Staff tecnico e società")}${segs}
@@ -3307,6 +3308,18 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 .amtop{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .amtop .ptit{margin-right:auto}
 .amtop .mchg,.ambbar .mchg{white-space:nowrap}
+.sqchip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-left:6px}
+.sqchip.w{background:#fff4dc;color:#9a6200}.sqchip.ok{background:#e8f5ec;color:#1a7f3c}.sqchip.ko{background:#fde8ea;color:#c4142b}
+.sqbox{background:var(--card,#fff);border-radius:16px;padding:12px 12px 6px;margin:0 0 10px;border:1px solid rgba(60,60,67,.08)}
+.sqhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sqhd b{display:block;font-size:16px}.sqhd small{color:var(--muted);font-size:12.5px}
+.invc{background:#fff;border-radius:18px;padding:16px;margin:14px 0 4px;border:1px solid rgba(26,127,60,.25);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.invc .invt{display:flex;gap:12px;align-items:center}
+.invc h3{margin:0!important;font-size:17px!important;line-height:1.3;text-transform:none!important;color:var(--text)!important;letter-spacing:-.01em!important;font-weight:700!important}
+.invc p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.invc .inva{display:flex;gap:8px;margin-top:14px}
+.invc .inva button{flex:1;border:0;border-radius:999px;padding:11px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.invc .si{background:#1a7f3c;color:#fff}.invc .no{background:#f2f2f7;color:var(--text)}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -3569,6 +3582,20 @@ var ENT_IC={gio:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradie
         <rect x="9.6" y="30.2" width="7" height="1.6" rx=".8" fill="#009246"/><rect x="9.6" y="32.2" width="7" height="1.6" rx=".8" fill="#fff"/><rect x="9.6" y="34.2" width="7" height="1.6" rx=".8" fill="#CE2B37" transform="translate(0 -1.6) translate(0 1.6)"/>
         <circle cx="31" cy="16.6" r="1.8" fill="#ff3b30"/><path d="M10 15.5a4 4 0 0 1 4-1.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`};
 // ambienti dell'account: uno solo -> si entra diretto; più di uno -> si entra nell'ultimo usato, con "Cambia ruolo" in alto
+function invitiCarica(){if(PUB.inv===undefined){PUB.inv=null;setTimeout(async()=>{try{const r=await SB.rpc("miei_inviti");PUB.inv=Array.isArray(r.data)?r.data:[]}catch(e){PUB.inv=[]}pubRender()},0)}return PUB.inv||[]}
+function invitiHTML(){const L=PUB.inv||[];if(!L.length)return "";
+  const art=n=>/^[aeiouAEIOU]/.test(n)?"dell'":/^(Under|Juniores|Allievi|Giovanissimi|Esordienti|Pulcini|Primi|Piccoli)/i.test(n)?"dell'":"della ";
+  return L.map(v=>{const r=(({proprietario:"proprietario",presidente:"presidente",amministratore:"amministratore",segretario:"segretario",direttore_sportivo:"direttore sportivo",resp_giovanile:"responsabile del settore giovanile",allenatore:"allenatore",vice_allenatore:"vice allenatore",preparatore_atletico:"preparatore atletico",preparatore_portieri:"preparatore dei portieri",dirigente:"dirigente",medico:"medico",giocatore:"giocatore",genitore:"genitore"})[v.ruolo]||v.ruolo);
+    const dc=(/^[aeiou]/i.test(v.club||"")?"dell'":"della ")+esc(v.club||"");const dove=v.team&&v.team!==v.club?`${art(v.team)}${esc(v.team)} ${dc}`:dc;
+    return `<div class="invc" role="group" aria-label="Invito da confermare"><div class="invt">${sqBadge(v.team||v.club,44)}<div><h3>${v.nome?`Sei ${esc(v.nome)}, ${esc(r)} ${dove}?`:`Sei ${esc(r)} ${dove}?`}</h3><p>Invito della società${v.invitato_da?" · da "+esc(v.invitato_da):""}</p></div></div>
+      <div class="inva"><button class="si" onclick="invRispondi('${esc(v.id)}',true)">Sì, sono io</button><button class="no" onclick="invRispondi('${esc(v.id)}',false)">Non sono io</button></div></div>`}).join("")}
+async function invRispondi(id,ok){const v=(PUB.inv||[]).find(x=>x.id===id);
+  try{const r=await SB.rpc("conferma_accesso",{p_id:id,p_ok:ok});if(r.error)throw r.error}catch(e){toast("Non riuscito, riprova");return}
+  PUB.inv=undefined;PUB.acc=null;
+  if(!ok){toast("Ok, abbiamo avvisato che non sei tu");pubRender();return}
+  toast("Fatto! Benvenuto");try{const r=await SB.rpc("my_access");PUB.acc=r.data||[]}catch(e){PUB.acc=[]}
+  const i=(PUB.acc||[]).findIndex(a=>v&&a.club_id===v.club_id&&a.ruolo===v.ruolo&&(a.team||null)===(v.team||null));
+  if(i>=0){PUB.scegli=false;return ambEntra({k:GIOC_RUOLI.includes(PUB.acc[i].ruolo)?"gio":"soc",key:accKey(PUB.acc[i]),i})}pubRender()}
 function ambientiDi(){const A=[];(PUB.acc||[]).forEach((a,i)=>A.push({k:GIOC_RUOLI.includes(a.ruolo)?"gio":"soc",key:accKey(a),i}));
   const L=PUB.mr||[];const arb=L.find(r=>r.ruolo==="arbitro"),bor=L.find(r=>r.ruolo==="bordocampo");
   if(arb)A.push({k:"arb",key:"arb"});if(bor&&bor.stato==="verificato")A.push({k:"bor",key:"bor"});
@@ -3597,7 +3624,7 @@ function miaAreaAmbienti(R,attivo){
   const mancanti=[!G.length&&["gio","Giocatore",`PUB.maGio=!PUB.maGio;pubRender()`],!Sc.length&&["soc","Società",`PUB.chi='soc';PUB.lm='up';pubGo('login')`],!arb&&["arb","Arbitro",`PUB.chi='arb';pubGo('ruolo')`],!bor&&["bor","Bordocampo",`PUB.chi='bor';pubGo('ruolo')`]].filter(Boolean);
   const caricando=PUB.mr===null;
   return `<h2 class="ma3h">I tuoi ambienti</h2>
-    ${rows.length?`<div class="ma3list">${rows.join("")}</div>`:`<div class="card muted ma3vuoto">${caricando?"Caricamento…":"Non hai ancora un ambiente attivo. Aggiungine uno qui sotto."}</div>`}
+    ${rows.length?`<div class="ma3list">${rows.join("")}</div>`:`<div class="card muted ma3vuoto">${caricando?"Caricamento…":(PUB.inv||[]).length?"Conferma l'invito qui sopra per entrare nella tua squadra.":"Non hai ancora un ambiente attivo. Aggiungine uno qui sotto."}</div>`}
     ${mancanti.length?`<h2 class="ma3h">Aggiungi un ruolo</h2><p class="ma3hint">Usi sempre questo account: nessuna nuova registrazione.</p><div class="ma3add">${mancanti.map(([k,t,on])=>`<button onclick="${on}" aria-expanded="${k==="gio"?!!PUB.maGio:"false"}"><span>${ENT_IC[k]}</span>${t}</button>`).join("")}</div>
       ${PUB.maGio&&!G.length?`<div class="card ma3info"><b>Il profilo giocatore lo attiva la società</b><p>Chiedi alla tua società di aggiungerti con l'email <b>${esc(PUB.email||"")}</b>. Appena lo fa, la squadra compare qui.</p></div>`:""}`:""}`}
 function ruoliCard(){const L=mieiRuoli();
@@ -4040,19 +4067,19 @@ function _pubRender(){
   } else if(PUB.vista==="account"){
     if(!S.session&&!PUB.loggato){PUB.vista="entra";return pubRender()}
     if(!PUB.acc){body=pubTop("La mia area","")+`<p class="sub">Caricamento…</p>`;setTimeout(async()=>{try{const r=await SB.rpc("my_access");PUB.acc=r.data||[]}catch(e){PUB.acc=[]}pubRender()},0)}
-    else if(!PUB.scegli&&mieiRuoli()&&PUB.mr===null){body=pubTop("La mia area","")+`<p class="sub">Caricamento…</p>`}
-    else if(!PUB.scegli&&(()=>{const A=ambientiDi();const last=(()=>{try{return localStorage.getItem("og_acc")}catch(e){return null}})();const x=A.length===1?A[0]:A.find(y=>y.key===last);if(x&&x.k!=="gio"){setTimeout(()=>ambEntra(x),0);return true}return false})()){body=pubTop("La mia area","")+`<p class="sub">Entro…</p>`}
+    else if(!PUB.scegli&&mieiRuoli()&&(PUB.mr===null||invitiCarica()&&PUB.inv===null)){body=pubTop("La mia area","")+`<p class="sub">Caricamento…</p>`}
+    else if(!PUB.scegli&&!(PUB.inv||[]).length&&(()=>{const A=ambientiDi();const last=(()=>{try{return localStorage.getItem("og_acc")}catch(e){return null}})();const x=A.length===1?A[0]:A.find(y=>y.key===last);if(x&&x.k!=="gio"){setTimeout(()=>ambEntra(x),0);return true}return false})()){body=pubTop("La mia area","")+`<p class="sub">Entro…</p>`}
     else{const R={proprietario:"Proprietario",presidente:"Presidente",amministratore:"Amministratore",segretario:"Segretario",direttore_sportivo:"Direttore sportivo",resp_giovanile:"Responsabile giovanile",allenatore:"Allenatore",vice_allenatore:"Vice allenatore",preparatore_atletico:"Preparatore atletico",preparatore_portieri:"Preparatore portieri",dirigente:"Dirigente",medico:"Medico",giocatore:"Giocatore",genitore:"Genitore"};
       const D={giocatore:"Allenamenti, convocazioni e le tue statistiche",genitore:"Le attività di tuo figlio",proprietario:"Gestione completa della società",presidente:"Gestione completa della società",amministratore:"Gestione completa della società",segretario:"Iscritti, documenti e quote",direttore_sportivo:"Squadre, partite e risultati",resp_giovanile:"Squadre giovanili, allenamenti e partite",allenatore:"Rosa, allenamenti e partite della tua squadra",vice_allenatore:"Rosa, allenamenti e formazioni",preparatore_atletico:"Allenamenti e presenze",preparatore_portieri:"Allenamenti e presenze",dirigente:"Convocazioni, presenze e partite",medico:"Disponibilità e infortuni"};
       const nome=(PUB.acc.find(a=>a.nome)||{}).nome||"";const ini=(nome||PUB.email||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
       const attivo=(()=>{try{return localStorage.getItem("og_acc")}catch(e){return null}})();
-      const _A=ambientiDi();const gAcc=!PUB.scegli&&(_A.length===1&&_A[0].k==="gio"?PUB.acc[_A[0].i]:PUB.acc.find(a=>accKey(a)===attivo&&GIOC_RUOLI.includes(a.ruolo)));
+      const _A=ambientiDi();invitiCarica();const gAcc=!PUB.scegli&&!(PUB.inv||[]).length&&(_A.length===1&&_A[0].k==="gio"?PUB.acc[_A[0].i]:PUB.acc.find(a=>accKey(a)===attivo&&GIOC_RUOLI.includes(a.ruolo)));
       const L=PUB.acc.map((a,i)=>({a,i})).sort((x,y)=>(GIOC_RUOLI.includes(y.a.ruolo)?1:0)-(GIOC_RUOLI.includes(x.a.ruolo)?1:0));
       const card=({a,i})=>{const g=GIOC_RUOLI.includes(a.ruolo);return `<button class="marole" onclick="entraCome(${i})">${sqBadge(a.team||a.club,52)}<div class="mtx"><span class="mpill ${g?"g":"s"}">${esc(R[a.ruolo]||a.ruolo)}</span><b>${esc(a.team||a.club)}</b><small>${esc(D[a.ruolo]||a.club)}</small></div>${attivo===accKey(a)?`<span class="mon">Ultimo usato</span>`:""}<span class="chev" aria-hidden="true">›</span></button>`};
       const nRich=(PUB.rich||[]).filter(r=>r.stato==="nuova").length;
       if(PUB.admin&&!PUB.rich)setTimeout(async()=>{const r=await SB.from("richieste_societa").select("*").order("creato",{ascending:false});PUB.rich=r.data||[];pubRender()},0);
       body=gAcc?mioView(gAcc):pubTop("La mia area","")+accBanner(nome)+`
-        ${miaAreaAmbienti(R,attivo)}
+        ${invitiHTML()}${miaAreaAmbienti(R,attivo)}
         ${PUB.vet===undefined?(setTimeout(async()=>{try{const r=await SB.rpc("mie_vetrine");PUB.vet=r.data||[]}catch(e){PUB.vet=[]}pubRender()},0),""):(PUB.vet||[]).filter(v=>v.piano!=="gratis").length?`<h2>La tua pagina pubblica</h2>${PUB.vet.filter(v=>v.piano!=="gratis").map(v=>`<button class="marole" onclick="PUB.ak='${esc(v.chiave)}';PUB.an=${esc(JSON.stringify(v.nome))};PUB.vista='adminSoc';pubRender()">${sqBadge(v.nome,52)}<div class="mtx"><span class="mpill s">Vetrina</span><b>${esc(v.nome)}</b><small>${esc(PIANI[v.piano])}${v.scadenza?" · fino al "+esc(fmtD(v.scadenza)):""}</small></div><span class="chev" aria-hidden="true">›</span></button>`).join("")}`:""}
         ${PUB.admin?`<h2>Golazo</h2><button class="marole adm" onclick="pubGo('admin')"><img src="assets/golazo-icona.svg" alt="" width="52" height="52" style="border-radius:14px"><div class="mtx"><span class="mpill a">Proprietario della piattaforma</span><b>Admin Pro</b><small>Società, abbonamenti e richieste</small></div>${nRich?`<span class="mbadge">${nRich}</span>`:""}<span class="chev" aria-hidden="true">›</span></button>`:""}
         <button class="maout" onclick="logout()">Esci dall'account</button><p class="ma3foot">Un solo account Golazo per tutti i tuoi ruoli.</p>`}
@@ -4203,13 +4230,61 @@ function entraCome(i){const a=(PUB.acc||[])[i];if(!a)return;const k=accKey(a);
   history.replaceState(null,"",location.pathname+location.search);location.reload()}
 async function logout(){try{PUB.prof=undefined;PUB.ad=null;PUB.vet=undefined;PUB.admin=false;PUB.loggato=false}catch(e){}try{sessionStorage.removeItem("fc_app");localStorage.removeItem("og_acc")}catch(e){}if(SB)await SB.auth.signOut();else location.reload()}
 
+// ---------- Società: squadre, categorie e inviti allo staff (il mister vede solo la sua squadra)
+const STATO_M={in_attesa:["In attesa","w"],attivo:["Attivo","ok"],rifiutato:["Rifiutato","ko"]};
+const RUOLI_INV=["allenatore","vice_allenatore","preparatore_atletico","preparatore_portieri","dirigente","medico","giocatore","genitore","segretario","direttore_sportivo","resp_giovanile"];
+async function loadClubAll(){if(!SB||!S.fcore)return;const [m,t]=await Promise.all([SB.from("memberships").select("*").eq("club_id",S.club),SB.from("teams").select("id,nome,categoria,archiviata,season_id").eq("club_id",S.club).order("nome")]);
+  S.clubMembers=m.data||[];S.clubTeams=(t.data||[]).filter(x=>!x.archiviata);render()}
+function vSquadre(){
+  if(!can("societa.gestire"))return `<div class="card muted small">Solo la società gestisce squadre e inviti.</div>`;
+  if(!S.clubTeams){loadClubAll();return `<div class="skel"></div>`}
+  const M=S.clubMembers||[];const chip=s=>{const x=STATO_M[s||"attivo"]||["",""];return `<span class="sqchip ${x[1]}">${x[0]}</span>`};
+  const riga=m=>`<div class="li" onclick="invSheet('${esc(m.team_id||"")}','${esc(m.id)}')"><div class="av STF">${esc((m.nome||m.email)[0].toUpperCase())}</div><div class="nm"><b>${esc(m.nome||m.email)}</b><span>${esc(RUOLI[m.ruolo]||m.ruolo)} · ${esc(m.email)}</span></div>${chip(m.stato)}</div>`;
+  const soc=M.filter(m=>!m.team_id&&!m.revocato);
+  return `<div class="card small">Crea le squadre della società e invita mister e staff con la loro email. Ognuno conferma l'invito con <b>“Sì, sono io”</b> ed entra solo nella sua squadra: non vede cassa, segreteria né le altre squadre.</div>
+  <div class="row" style="gap:8px;margin:12px 0"><button class="btn sm p" onclick="nuovaSquadraSheet()">+ Nuova squadra</button></div>
+  ${S.clubTeams.map(t=>{const L=M.filter(m=>m.team_id===t.id&&!m.revocato).sort((a,b)=>RUOLI2.indexOf(a.ruolo)-RUOLI2.indexOf(b.ruolo));
+    return `<div class="sqbox"><div class="sqhd"><div><b>${esc(t.nome)}</b>${t.categoria?`<small>${esc(t.categoria)}</small>`:""}</div><button class="btn sm" onclick="invSheet('${esc(t.id)}')">+ Invita</button></div>
+    ${L.length?`<div class="list">${L.map(riga).join("")}</div>`:`<p class="muted small" style="margin:4px 2px 2px">Nessuno ancora: invita il mister.</p>`}</div>`}).join("")||`<div class="card muted small">Nessuna squadra. Crea la prima.</div>`}
+  ${soc.length?`<h3>Tutta la società · ${soc.length}</h3><div class="list">${soc.map(riga).join("")}</div>`:""}`}
+function nuovaSquadraSheet(){
+  openSheet(`<h2>Nuova squadra</h2>${field("nsN","Nome","","text")}${field("nsC","Categoria","","select",[["","Scegli"],...["Prima squadra","Juniores Under 19","Allievi Under 17","Allievi Under 16","Giovanissimi Under 15","Giovanissimi Under 14","Esordienti","Pulcini","Primi calci","Piccoli amici","Femminile","Calcio a 5","Amatori"].map(x=>[x,x])])}
+  <p class="muted small" style="margin:8px 16px 0">Esempio: “Under 19”, “Juniores”, “Prima squadra”.</p>
+  <div class="actions"><button class="btn" onclick="closeSheet()">Annulla</button><button class="btn p" id="nsGo">Crea</button></div>`);
+  $("#nsGo").onclick=async()=>{const nome=val("nsN").trim();if(!nome){toast("Scrivi il nome");return}
+    const se=(S.clubTeams.find(t=>t.season_id)||{}).season_id||null;
+    const id=S.club+"-"+nome.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,6);
+    const {error}=await SB.from("teams").insert({id,club_id:S.club,season_id:se,nome,categoria:val("nsC")||null});
+    if(error){toast(error.code==="42501"?"Non hai il permesso":"Errore: "+error.message);return}
+    toast("Squadra creata");closeSheet();loadClubAll()}}
+function invTesto(nome,email,ruolo,team){const club=S.clubName||"la società";return `Ciao${nome?" "+nome.split(" ")[0]:""}! ${club} ti ha invitato su Golazo come ${(RUOLI[ruolo]||ruolo).toLowerCase()}${team?" della "+team:""} ⚽\n\n1. Apri ${location.origin+location.pathname}\n2. Accedi o crea l'account con questa email: ${email}\n3. In “La mia area” conferma: “Sì, sono io”\n\nDa lì entri direttamente nella tua squadra.`}
+function invSheet(teamId,mid){
+  const m=mid?(S.clubMembers||[]).find(x=>x.id===mid):{email:"",ruolo:"allenatore",nome:"",team_id:teamId||null};if(!m)return;
+  const T=(S.clubTeams||[]).find(t=>t.id===(m.team_id||teamId));
+  openSheet(`<h2>${mid?"Accesso":"Invita"}${T?" · "+esc(T.nome):""}</h2>
+  ${field("ivN","Nome e cognome",m.nome||"")}${field("ivE","Email",m.email,"email")}
+  ${field("ivR","Ruolo",m.ruolo,"select",RUOLI_INV.filter(r=>T||!["giocatore","genitore"].includes(r)).map(r=>[r,RUOLI[r]||r]))}
+  ${mid?`<p class="muted small" style="margin:8px 16px 0">Stato: <b>${(STATO_M[m.stato||"attivo"]||[""])[0]}</b>. Se cambi email, ruolo o squadra deve confermare di nuovo.</p>`:`<p class="muted small" style="margin:8px 16px 0">Riceverà la domanda “Sei tu ${esc(m.nome||"…")}?” appena entra con questa email. Finché non conferma non vede nulla.</p>`}
+  <div class="actions"><button class="btn" onclick="closeSheet()">Annulla</button><button class="btn p" id="ivGo">${mid?"Salva":"Invia invito"}</button></div>
+  ${mid?`<div style="text-align:center;margin-top:14px"><button class="btn sm d" id="ivDel">Togli l'accesso</button></div>`:""}`);
+  $("#ivGo").onclick=async()=>{const em=val("ivE").toLowerCase().trim(),nome=val("ivN").trim(),ruolo=val("ivR");
+    if(!/^\S+@\S+\.\S+$/.test(em)){toast("Email non valida");return}if(!nome){toast("Scrivi nome e cognome");return}
+    const r={email:em,nome,ruolo,club_id:S.club,team_id:m.team_id||teamId||null};
+    const q=mid?SB.from("memberships").update(r).eq("id",mid):SB.from("memberships").insert(r);const {error}=await q;
+    if(error){toast(error.code==="42501"||/policy/.test(error.message)?"Non hai il permesso":"Errore: "+error.message);return}
+    closeSheet();await loadClubAll();if(!mid){const txt=invTesto(nome,em,ruolo,T&&T.nome);
+      openSheet(`<h2>Invito creato</h2><p class="muted small" style="margin:0 16px 10px">Mandagli questo messaggio:</p><div class="card small" style="white-space:pre-wrap">${esc(txt)}</div>
+      <div class="actions"><button class="btn" id="ivCp">Copia</button><a class="btn p" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a></div>`);
+      $("#ivCp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast("Copiato")}catch(e){toast("Copia non riuscita")}}}else toast("Salvato")};
+  const d=$("#ivDel");if(d)d.onclick=()=>askDelete("l'accesso di "+(m.nome||m.email),async()=>{const {error}=await SB.from("memberships").delete().eq("id",mid);if(error){toast("Non riuscito");return false}await loadClubAll();return true})}
+
 // ---------- gestione account (staff)
 function vAccount(){
   const P=id=>S.players.find(p=>p.id===id);const list=[...(S.members||[])].sort((a,b)=>(a.ruolo==="giocatore")-(b.ruolo==="giocatore")||String(a.nome||a.email).localeCompare(String(b.nome||b.email)));
   const linked=new Set(list.map(m=>m.pid).filter(Boolean));const miss=sortedPlayers().filter(p=>!linked.has(p.id));
   return `<div class="card small">Crea qui l'account di ogni persona con la sua <b>email</b>. Poi gli mandi il link: la prima volta tocca <b>“Primo accesso”</b>, scrive la stessa email e sceglie la sua password.</div>
   <button class="btn sm p" style="margin-top:12px" onclick="accSheet()">+ Nuovo account</button>
-  <h3>Account · ${list.length}</h3>${list.length?`<div class="list">${list.map(m=>{const p=m.pid&&P(m.pid);return `<div class="li" onclick="accSheet('${esc(m.id||m.email)}')">${p?avatar({...p,numero:""}):`<div class="av STF">${esc((m.nome||m.email)[0].toUpperCase())}</div>`}<div class="nm"><b>${esc(m.nome||(p?fullName(p):m.email))}</b><span>${esc(m.email)}${S.fcore&&!m.team_id?" · tutta la società":""}</span></div><span class="tag ${m.ruolo==="giocatore"?"":"b"}">${RUOLI[m.ruolo]||m.ruolo}</span></div>`}).join("")}</div>`:`<div class="card muted small">Nessun account.</div>`}
+  <h3>Account · ${list.length}</h3>${list.length?`<div class="list">${list.map(m=>{const p=m.pid&&P(m.pid);return `<div class="li" onclick="accSheet('${esc(m.id||m.email)}')">${p?avatar({...p,numero:""}):`<div class="av STF">${esc((m.nome||m.email)[0].toUpperCase())}</div>`}<div class="nm"><b>${esc(m.nome||(p?fullName(p):m.email))}</b><span>${esc(m.email)}${S.fcore&&!m.team_id?" · tutta la società":""}</span></div><span class="tag ${m.ruolo==="giocatore"?"":"b"}">${RUOLI[m.ruolo]||m.ruolo}</span>${m.stato&&m.stato!=="attivo"?`<span class="sqchip ${(STATO_M[m.stato]||[])[1]||""}">${(STATO_M[m.stato]||[m.stato])[0]}</span>`:""}</div>`}).join("")}</div>`:`<div class="card muted small">Nessun account.</div>`}
   ${miss.length?`<h3>Giocatori senza account · ${miss.length}</h3><div class="row wrap2">${miss.map(p=>`<button class="tag" style="border:0;cursor:pointer" onclick="accSheet(null,'${p.id}')">+ ${esc(fullName(p))}</button>`).join("")}</div>`:""}`;
 }
 function accSheet(email,pid){
@@ -4227,7 +4302,7 @@ function accSheet(email,pid){
   ${email?`<div style="text-align:center;margin-top:14px"><button class="btn sm d" id="del">Elimina account</button></div>`:""}
   ${email?"":`<div class="card small" style="margin-top:14px">Messaggio da mandargli su WhatsApp:<p id="aMsg" style="margin:8px 0 0;white-space:pre-wrap"></p><button class="btn sm" id="aCp" style="margin-top:8px">Copia messaggio</button></div>`}`);
   if(email&&!S.fcore)$("#aE").disabled=true;
-  const txt=()=>`Ciao! Ti ho creato l'account dell'app della squadra Oneglia Sq. B ⚽\n\n1. Apri ${location.origin+location.pathname}\n2. Tocca "Primo accesso"\n3. Email: ${val("aE").toLowerCase()||"(la tua email)"}\n4. Scegli una password\n\nPoi aggiungila alla schermata Home: Condividi → Aggiungi alla schermata Home.`;
+  const txt=()=>S.fcore?invTesto(val("aN"),val("aE").toLowerCase()||"(la tua email)",val("aR"),((S.teams||[]).find(t=>t.id===S.team)||{}).nome):`Ciao! Ti ho creato l'account dell'app della squadra ⚽\n\n1. Apri ${location.origin+location.pathname}\n2. Tocca "Primo accesso"\n3. Email: ${val("aE").toLowerCase()||"(la tua email)"}\n4. Scegli una password`;
   const upd=()=>{const e=$("#aMsg");if(e)e.textContent=txt()};upd();const ie=$("#aE");if(ie)ie.oninput=upd;
   const cp=$("#aCp");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast("Copiato")}catch(e){toast("Copia non riuscita")}};
   const pp=$("#aP");pp.onchange=()=>{const p=S.players.find(x=>x.id===pp.value);if(p&&!val("aN"))$("#aN").value=fullName(p)};
