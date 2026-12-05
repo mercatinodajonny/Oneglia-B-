@@ -1,7 +1,62 @@
 {
-"aggiornato": "2026-12-05T01:46+00:00",
+"aggiornato": "2026-12-05T10:37+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Imperia, tempo scaduto: squadra in bilico, contro il Gozzano Di Latte rischia di schierare la Juniores",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/05/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-tempo-scaduto-squadra-in-bilico-contro-il-gozzano-di-latte-rischia-di-schierare.html",
+"d": "2026-12-05T10:00:00+00:00",
+"sq": [
+"Imperia Calcio Srl"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_imperia_riscaldamento_e_murales.jpg"
+},
+{
+"t": "Calcio, Federico Gabriele alla Lavagnese",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/05/calcio-federico-gabriele-alla-lavagnese/",
+"d": "2026-12-05T09:48:11+00:00",
+"sq": [
+"Lavagnese 1919 A.S.D."
+],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/10/calcio-96576.jpg"
+},
+{
+"t": "Lutto nel mondo del calcio spezzino, è scomparso a 82 anni Alberto Favilla",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/05/lutto-nel-mondo-del-calcio-spezzino-e-scomparso-a-82-anni-alberto-favilla-684689/",
+"d": "2026-12-05T09:41:49+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-497666.jpg"
+},
+{
+"t": "Ancora Cancellieri a sinistra, in uno Spezia che ritrova Mateju e cerca i tre punti a Forlì",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/05/ancora-cancellieri-a-sinistra-in-uno-spezia-che-ritrova-mateju-e-cerca-i-tre-punti-a-forli-684685/",
+"d": "2026-12-05T07:21:45+00:00",
+"sq": [
+"Spezia",
+"Forlì"
+],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/10/serie-c-26-27-ravenna-spezia-0-1-29-08-2026-495052.jpg"
+},
+{
+"t": "Sampdoria sconfitta a Pisa, D’Angelo: “Match equilibrato deciso da una giocata”",
+"f": "Genova24",
+"z": "Genova",
+"u": "https://www.genova24.it/2026/12/sampdoria-sconfitta-a-pisa-dangelo-match-equilibrato-deciso-da-una-giocata-483017/",
+"d": "2026-12-05T06:42:09+00:00",
+"sq": [
+"Sampdoria",
+"Pisa"
+],
+"img": ""
+},
 {
 "t": "Il rammarico di Gasperini, \"abbiamo sprecato tante occasioni\"",
 "f": "ANSA",
@@ -33,40 +88,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/6/22/705b65e582045b3fdfb0c95f4906c98a.jpg"
 },
 {
-"t": "Roma, Gasperini: \"Abbiamo buttato la partita. Dybala? Qualcosa manca, ma la prestazione c'è\"",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/04/leggi-notizia/articolo/roma-gasperini-abbiamo-buttato-la-partita-dybala-qualcosa-manca-ma-la-prestazione-ce.html",
-"d": "2026-12-04T22:09:53+00:00",
-"sq": [
-"Roma 1927 Sq. B"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-223a9f7fed88-a85135eecda4-1000_format_medium_gasperini_roma_ipa_fg.jpeg.jpeg"
-},
-{
-"t": "La Roma perde l’imbattibilità al Dall’Ara, Pobega dà la vittoria al Bologna",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/04/leggi-notizia/articolo/la-roma-perde-limbattibilita-al-dallara-pobega-da-la-vittoria-al-bologna.html",
-"d": "2026-12-04T21:51:44+00:00",
-"sq": [
-"Bologna",
-"Roma 1927 Sq. B"
-],
-"img": "https://www.sanremonews.it/"
-},
-{
-"t": "Samp, sconfitta amara a Pisa: Tramoni e Marras colpiscono nel finale",
-"f": "Levante News",
-"z": "Genova",
-"u": "https://www.levantenews.it/2026/12/04/samp-sconfitta-amara-a-pisa-tramoni-e-marras-colpiscono-nel-finale/",
-"d": "2026-12-04T21:45:41+00:00",
-"sq": [
-"Pisa"
-],
-"img": "https://cdn.levantenews.it/photogallery_new/images/2022/05/pallone-da-calcio-25035.jpg"
-},
-{
 "t": "Prima sconfitta per la Roma in campionato, ko a Bologna",
 "f": "ANSA",
 "z": "Italia",
@@ -77,18 +98,6 @@
 "Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/4/dd7392b0aece265725f5424eb2a2db53.jpg"
-},
-{
-"t": "Roma, infortunio per Wesley: si ferma con il Bologna e derby a rischio. Come sta e quando torna",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/04/leggi-notizia/articolo/roma-infortunio-per-wesley-si-ferma-con-il-bologna-e-derby-a-rischio-come-sta-e-quando-torna.html",
-"d": "2026-12-04T20:02:18+00:00",
-"sq": [
-"Bologna",
-"Roma 1927 Sq. B"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02a9-21a2c50dfcba-95318319777e-1000_format_medium_wesley_ipa.jpeg.jpeg"
 },
 {
 "t": "Attaccanti non pervenuti, Sampdoria sconfitta 2-0 a Pisa: decidono Tramoni e Marras",
@@ -160,7 +169,7 @@
 "u": "https://www.svsport.it/2026/12/04/leggi-notizia/argomenti/calcio-1/articolo/calcio-carcarese-bicchiere-mezzo-pieno-per-szerdi-nonostante-la-sconfitta-di-pietra-li-abbiamo.html",
 "d": "2026-12-04T18:12:33+00:00",
 "sq": [
-"Carcarese"
+"Carcarese Sq.b"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_pietra_ligure_-_carcarese_2026-27_67.jpg"
 },
@@ -217,18 +226,6 @@
 "Lecce"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/7/3/09cf673b2759f08ce66f248d381a322d.jpg"
-},
-{
-"t": "Calcio dilettanti: Cairese-Pietra Ligure, il derby del Riva e altre tre sfide delicate",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/12/calcio-dilettanti-cairese-pietra-ligure-il-derby-del-riva-e-altre-tre-sfide-delicate/",
-"d": "2026-12-04T17:07:00+00:00",
-"sq": [
-"Pietra Ligure 1956",
-"Cairese"
-],
-"img": ""
 },
 {
 "t": "Rafting, il Centrosportavventura di Brugnato torna dalla finale del Campionato italiano con ventitré podi",
@@ -547,8 +544,8 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/03/coppa-italia-sassuolo-battuto-2-1-la-juventus-ai-quarti_a5fec188-d424-4185-ac9f-3374e6c6ef5d.html",
 "d": "2026-12-03T21:54:45+00:00",
 "sq": [
-"Juventus",
-"Sassuolo"
+"Sassuolo",
+"Juventus"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/3/71a21686e78c521732337fa87fd6ee60.jpg"
 },
