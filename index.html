@@ -943,9 +943,16 @@ function liveView(){const C=PUB.camp||[];const oggi=isoAdd(0);const f=favGet();c
   const G=[];C.forEach(c=>{const l=[...((c.dati||{}).risultati||[]),...((c.dati||{}).programma||[])].filter(m=>m.data===oggi&&isIn(m));if(l.length)G.push({c,l})});
   G.sort((a,b)=>campSort(a.c,b.c));const n=G.reduce((t,g)=>t+g.l.length,0);
   const ora=new Date().toTimeString().slice(0,5);let prox=null;C.forEach(c=>((c.dati||{}).programma||[]).forEach(m=>{if(m.data===oggi&&m.ora&&m.ora>ora&&!liveDi(m)&&(!prox||m.ora<prox.m.ora))prox={m,c}}));
-  const top=pubBrand()+`<h1 class="ptit">Live${n?` <span class="crlive">${n} in diretta</span>`:""}</h1>`;
-  if(!G.length)return top+`<div class="card hnone"><p>Nessuna partita in diretta in questo momento.</p>${prox?`<button onclick="PUB.vista='partite';PUB.hDay='${oggi}';PUB.hDayMan=true;PUB.hOpen={};PUB.hOpen['${esc(prox.c.id)}']=true;pubRender()">Prossima alle ${esc(prox.m.ora)}: ${esc(prox.m.casa)} – ${esc(prox.m.ospite)} ›</button>`:`<button onclick="pubGo('partite')">Vedi tutte le partite ›</button>`}</div>`;
-  return top+`<div class="lv3">`+G.map(({c,l})=>`<div class="dlist"><button class="drh dlh" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()">${campBadge(c,28)}<span class="drt"><b>${esc(c.categoria)}</b><small>${esc([c.girone&&!/unico/i.test(c.girone)?"Girone "+c.girone:"",c.paese||regioneDi(c)||"Italia"].filter(Boolean).join(" · "))}</small></span><em class="dlv">${l.length}</em></button><div class="hlist">${l.map(m=>hRow(m,c,mie)).join("")}</div></div>`).join("")+`</div>`}
+  const top=pubBrand()+`<div class="lvtop"><h1 class="ptit">Live</h1>${n?`<span class="v3live big"><i></i>${n} in diretta</span>`:""}</div><p class="sub">${n?"Risultati aggiornati in tempo reale.":"Le partite in corso compaiono qui appena iniziano."}</p>`;
+  if(!G.length){
+    // stato vuoto utile: le prossime partite di oggi, in ordine di orario (prima i preferiti)
+    const P=[];C.forEach(c=>((c.dati||{}).programma||[]).forEach(m=>{if(m.data===oggi&&m.ora&&m.ora>ora&&m.gc==null&&!liveDi(m))P.push({m,c})}));
+    const mia=x=>mie.has(x.c.id+"|"+x.m.casa)||mie.has(x.c.id+"|"+x.m.ospite)||(f.camp||[]).includes(x.c.id);
+    P.sort((a,b)=>(mia(b)-mia(a))||a.m.ora.localeCompare(b.m.ora)||campSort(a.c,b.c));const V=P.slice(0,8);
+    const vuoto=`<div class="card lvempty"><span class="lvico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><b>Nessuna partita in diretta</b><p>${V.length?"Ecco le prossime di oggi: tocca una partita per i dettagli.":"Oggi non ci sono altre partite in programma."}</p></div>`;
+    const prossime=V.length?`<h2>Prossime oggi</h2><div class="card hlist">${V.map(x=>hRow(x.m,x.c,mie).replace('<div class="hcat">','<div class="hcat lvcat">')).join("")}</div>`:"";
+    return top+vuoto+prossime+`<button class="lvall" onclick="pubGo('partite')">Tutte le partite di oggi</button>`}
+  return top+`<div class="lv3">`+G.map(({c,l})=>`<div class="dlist"><button class="drh dlh" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()">${campBadge(c,28)}<span class="drt"><b>${esc(campNome(c).n)}</b><small>${esc(campNome(c).s||c.paese||regioneDi(c)||"Italia")}</small></span><em class="dlv">${l.length}</em></button><div class="hlist">${l.map(m=>hRow(m,c,mie)).join("")}</div></div>`).join("")+`</div>`}
 function fmtGM(d){const x=new Date(d+"T12:00:00");return x.getDate()+" "+["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"][x.getMonth()]}
 // partita in evidenza: diretta > oggi > prossima > ultima, tra le squadre seguite
 // colore del banner preso dallo stemma della squadra di casa (colore più acceso dello stemma)
@@ -3411,6 +3418,15 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .hbinv .hplus{width:48px;height:48px;background:var(--gz-green);color:#fff;font-size:26px;font-weight:400}
 #pub .hbinv .hbn b{white-space:normal;font-size:var(--gz-t-l);font-weight:700}#pub .hbinv .hbn small{color:var(--gz-muted);opacity:1;font-size:var(--gz-t-s)}
 #pub .hbinv .hbr{display:block;background:var(--gz-green-bg);color:var(--gz-green);border-radius:var(--gz-rp);padding:11px 16px;font-size:14px;font-weight:600;text-align:center}
+
+/* ---- DS · Live ---- */
+#pub .lvtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#pub .lvtop .ptit{margin-right:auto}#pub .lvtop .v3live{margin-top:14px}
+#pub .lvempty{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:center;padding:16px}
+#pub .lvempty .lvico{grid-row:span 2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gz-live-bg);color:var(--gz-live)}
+#pub .lvempty b{font-size:var(--gz-t-l);align-self:end}#pub .lvempty p{margin:2px 0 0;color:var(--gz-muted);font-size:14px;line-height:1.35;align-self:start}
+#pub .hcat.lvcat{display:flex;align-items:center;justify-content:center;gap:5px}
+#pub .lvall{display:block;margin:16px auto 0;min-height:var(--gz-tap);padding:0 22px;border:0;border-radius:var(--gz-rp);background:var(--gz-green-bg);color:var(--gz-green);font:inherit;font-size:var(--gz-t-m);font-weight:600;cursor:pointer}
+#pub .lv3 .dlist{border:var(--gz-border);box-shadow:none;border-radius:var(--gz-r3)}#pub .lv3 .dlist .hlist{padding:0 14px}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
