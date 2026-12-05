@@ -3513,6 +3513,20 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .hrow{padding:11px 0}
 #pub .hrow .hcat{display:flex!important;align-items:center;gap:6px;justify-content:flex-start;margin:7px 0 0 66px;font-size:12px;color:var(--gz-muted)}#pub .hrow .hcat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pub .v3c .hrow .hcat,#pub .lv3 .hrow .hcat{display:none!important}
+
+/* ---- DS · squadra ---- */
+#pub .tstat{display:block;background:var(--gz-card);border:var(--gz-border);border-radius:var(--gz-r3);padding:0;margin:4px 0 6px;box-shadow:none;text-align:center}
+#pub .tst3{display:flex;padding:12px 6px}#pub .tst3>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}#pub .tst3>div+div{border-left:1px solid var(--gz-line)}
+#pub .tfo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--gz-line)}#pub .tst3+.tfo{}#pub .tfo small{font-size:13px;color:var(--gz-muted)}
+#pub .tstat b{font-size:var(--gz-t-xl);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gz-ink)}#pub .tstat small{font-size:12px;color:var(--gz-muted)}
+#pub .tstat .tforma{flex:1.7}
+#pub .forma{display:flex;gap:4px;justify-content:center;align-items:center;min-height:28px}
+#pub .fpill{width:24px;height:24px;border-radius:7px;font-size:12.5px;font-weight:800;color:#fff;display:inline-grid;place-items:center;line-height:1}
+#pub .fpill.V{background:var(--gz-green)}#pub .fpill.N{background:#6c6c70}#pub .fpill.P{background:var(--gz-red)}
+#pub .ttabs{position:sticky;top:0;z-index:6;background:var(--gz-bg);margin:0 -16px 4px;padding:calc(var(--safe-t,0px)) 16px 0;box-shadow:0 1px 0 var(--gz-line)}
+#pub .ttabs button{padding:10px 10px;font-size:14.5px}
+#pub .phd-t .tlink{display:inline-flex;align-items:center;gap:6px;color:var(--gz-muted);text-align:left}#pub .phd-t .tlink span{min-width:0}#pub .phd-t .tlink svg{flex:none}
+#pub .rsp{min-height:56px}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -4014,7 +4028,7 @@ const RUOLO_ESPN=a=>a==="G"?"Portieri":a==="D"?"Difensori":a==="M"?"Centrocampis
 function espnStat(a,k){for(const c of ((a.statistics||{}).splits||{}).categories||[])for(const s of c.stats||[])if(s.name===k)return +s.value||0;return 0}
 const NAZ={Italy:"🇮🇹"};
 function formaPills(R,n){const L=R.filter(m=>m.casa===n||m.ospite===n).sort((a,b)=>(b.data||"").localeCompare(a.data||"")).slice(0,5).reverse();
-  return L.map(m=>{const g=m.casa===n?m.gc-m.go:m.go-m.gc;const t=g>0?"V":g<0?"P":"N";return `<span class="fpill ${t}" title="${esc(m.casa+" "+m.gc+"-"+m.go+" "+m.ospite)}">${t}</span>`}).join("")}
+  return L.map(m=>{const g=m.casa===n?m.gc-m.go:m.go-m.gc;const t=g>0?"V":g<0?"P":"N";return `<span class="fpill ${t}" title="${esc(m.casa+" "+m.gc+"-"+m.go+" "+m.ospite)}" aria-label="${t==="V"?"Vittoria":t==="P"?"Sconfitta":"Pareggio"}: ${esc(m.casa+" "+m.gc+"-"+m.go+" "+m.ospite)}">${t}</span>`}).join("")}
 function schedaClub(n){const k=(PUB.club||{})[n];if(!k)return"";const f=k.foto;
   const righe=[["Fondazione",k.fond],["Città",k.citta],["Stadio",k.stadio],["Capienza",k.cap?(+k.cap).toLocaleString("it-IT")+" posti":""]].filter(r=>r[1]);
   let sito="";try{if(k.web){const u=new URL(k.web);if(/^https?:$/.test(u.protocol))sito=`<a class="plink" href="${esc(u.href)}" target="_blank" rel="noopener">Sito ufficiale · ${esc(u.hostname.replace(/^www\./,""))} ↗</a>`}}catch(e){}
@@ -4030,7 +4044,7 @@ function teamView(c){
   const tabs=[["pan","Panoramica"],["par","Partite"],["cla","Classifica"],["ros","Rosa"]].concat(tid?[["mar","Marcatori"]]:[]);
   const prox=P.filter(mie).sort((a,b)=>(a.data+(a.ora||"")).localeCompare(b.data+(b.ora||""))),ris=R.filter(mie).sort((a,b)=>(b.data||"").localeCompare(a.data||""));
   const card=l=>`<div class="card" style="padding:4px 12px">${l.map(m=>mrow(m,n,c)).join("")}</div>`;
-  const tabella=(rows)=>`<div class="card" style="padding:6px 8px"><table class="cl"><tr><th style="text-align:left">#  Squadra</th><th>PT</th><th>G</th><th>V</th><th>N</th><th>P</th><th>DR</th></tr>${rows.map(r=>`<tr class="${r.squadra===n?"me":""}" style="cursor:pointer" onclick="PUB.sq=${esc(JSON.stringify(r.squadra))};PUB.tt='pan';pubRender()"><td class="tm"><span style="display:flex;align-items:center;gap:8px">${r.pos}. ${sqBadge(r.squadra,24)}<span>${esc(r.squadra)}</span></span></td><td class="pt">${r.pt}</td><td>${r.g}</td><td>${r.v}</td><td>${r.n}</td><td>${r.p}</td><td>${r.dr}</td></tr>`).join("")}</table></div>`;
+  const tabella=(rows,leg)=>clTabella(c,rows,{me:n,legenda:leg});
   let sez="";
   if(tt==="pan"){const i=cl.findIndex(r=>r===pos),mini=pos?cl.slice(Math.max(0,i-2),i+3):[];const top=[...ath].sort((a,b)=>espnStat(b,"totalGoals")-espnStat(a,"totalGoals")).filter(a=>espnStat(a,"totalGoals")>0).slice(0,3);
     sez=`${prox[0]?`<h2>Prossima partita</h2>${card([prox[0]])}`:""}${ris[0]?`<h2>Ultima partita</h2>${card([ris[0]])}`:""}
@@ -4041,21 +4055,22 @@ function teamView(c){
   else if(tt==="par"){const G=giornateDi(c).map(g=>({...g,L:g.L.filter(mie)})).filter(g=>g.L.length);
     sez=G.length?`<h2>Partite di campionato</h2>`+gCar("t:"+c.id+":"+n,G,(g,j)=>gHead(g,j,G)+card(g.L))+`<h2>Tutto il calendario</h2><div class="card" style="padding:4px 12px">${G.map(g=>`<div class="glbl">${esc(gLab(g))}${g.tot&&g.n?" · "+(g.rit?"ritorno":"andata"):""}</div>`+g.L.map(m=>mrow(m,n,c)).join("")).join("")}</div>`
       :`<div class="card muted" style="padding:16px">Nessuna partita pubblicata.</div>`}
-  else if(tt==="cla"){sez=cl.length?`<div style="height:6px"></div>`+tabella(cl):`<div class="card muted" style="padding:16px">Classifica non ancora pubblicata.</div>`}
+  else if(tt==="cla"){sez=cl.length?`<div style="height:6px"></div>`+tabella(cl,1):`<div class="card gzvuoto" style="margin-top:8px"><b>${d.clParziale?"Classifica in aggiornamento":"Classifica non ancora disponibile"}</b><p>${d.clParziale?"I comunicati ufficiali arrivati finora coprono solo alcune giornate: la mostriamo quando è completa.":"Compare qui quando la pubblica la Lega."}</p><button class="gzlink" onclick="PUB.tt='par';pubRender()">Vedi le partite di ${esc(n)}</button></div>`}
   else if(tt==="ros"){
-    if(tid&&!(ros&&!ath.length)){if(!ros)sez=`<p class="sub">Caricamento della rosa…</p>`;else if(!ath.length)sez=`<div class="card muted" style="padding:16px">Rosa non disponibile al momento.</div>`;
+    if(tid){if(!ros)sez=`<p class="sub" style="margin-top:12px">Caricamento della rosa…</p>`;else if(!ath.length)sez=`<div class="card gzvuoto" style="margin-top:8px"><b>Rosa non disponibile in questo momento</b><p>Non riusciamo a scaricare la rosa di ${esc(n)} dalla fonte (ESPN). Di solito si risolve in pochi minuti.</p><button class="gzlink" onclick="delete PUB.espn['${esc(lega)}/teams/${esc(tid)}/roster'];pubRender()">Riprova</button></div>`;
       else{const g={};ath.forEach(a=>{const r=RUOLO_ESPN(((a.position||{}).abbreviation||"").charAt(0));(g[r]=g[r]||[]).push(a)});
         sez=["Portieri","Difensori","Centrocampisti","Attaccanti","Altri"].filter(r=>g[r]).map(r=>`<h2>${r} <small class="muted" style="font-weight:600">${g[r].length}</small></h2><div class="card" style="padding:4px 12px">${g[r].sort((a,b)=>(+a.jersey||99)-(+b.jersey||99)).map(a=>`<button class="rsp" onclick="plApri('${esc(a.id)}',${esc(JSON.stringify(n))},'${tcol}')"><span class="rsav">${maglia(tcol,a.jersey||"",30)}</span><span class="rsn"><b>${esc(a.displayName)}</b><small>${a.age?a.age+" anni":""}${(a.citizenship&&NAZ_IT[a.citizenship])?" · "+esc(NAZ_IT[a.citizenship]):a.citizenship?" · "+esc(a.citizenship):""}</small></span><small class="rspr">${espnStat(a,"appearances")} pr.</small><span class="hchev" aria-hidden="true">›</span></button>`).join("")}</div>`).join("")+`<p class="muted" style="font-size:12.5px;margin:10px 4px 0">Tocca un giocatore per la sua scheda. Presenze in campionato · fonte ESPN.</p>`}}
-    else{const rk=keyOf(n);if(!PUB.rose||!PUB.rose[rk])setTimeout(async()=>{await roseLoad(rk);if(PUB.sq===n)pubRender()},0);const RP=(PUB.rose||{})[rk]||[];
+    else{const rk=keyOf(n);if(!PUB.rose||!PUB.rose[rk])setTimeout(async()=>{try{await roseLoad(rk)}catch(e){PUB.rose=PUB.rose||{};PUB.rose[rk]=[]}if(PUB.sq===n)pubRender()},0);const RP=(PUB.rose||{})[rk]||[];
       const isOn=/(^|[^a-z])oneglia/i.test(n)&&S.players&&S.players.length&&S.member;
       sez=RP.length?`<div class="card" style="padding:2px 12px;margin-top:8px">${RP.map((p,i)=>`<button class="rsp" onclick="PUB.pl={loc:1,i:${i},rk:'${esc(rk)}',sq:${esc(JSON.stringify(n))}};pubRender()"><span class="rsav${p.foto?" ph":""}">${p.foto?`<img src="${esc(p.foto)}" alt="">`:maglia(sqColore(n),p.numero??"",30)}</span><span class="rsn"><b>${esc([p.nome,p.cognome].filter(Boolean).join(" "))}</b><small>${esc(RUOLI_P[p.ruolo]||"")}${p.anno_nascita?" · "+(new Date().getFullYear()-p.anno_nascita)+" anni":""}</small></span>${p.numero!=null?`<small class="rspr">#${p.numero}</small>`:""}<span class="hchev" aria-hidden="true">›</span></button>`).join("")}</div>${(PUB.roseFonte||{})[rk]?`<p class="muted" style="font-size:12.5px;margin:10px 4px 0">Rosa 2026/27 · fonte ${esc(PUB.roseFonte[rk])}.</p>`:""}`
         :isOn?`<div class="card" style="padding:4px 12px;margin-top:8px">${sortedPlayers().map(p=>`<div class="arow" style="cursor:default"><b style="width:26px;color:var(--muted)">${esc(p.numero||"")}</b><span>${esc(fullName(p))}</span><small>${ROLE[p.ruolo]?ROLE[p.ruolo].s:""}</small></div>`).join("")}</div>`
-        :`<div class="card muted" style="padding:14px 16px;font-size:14px;margin-top:8px">La rosa compare qui quando la società la inserisce in Golazo.</div>`}}
+        :RP===undefined||!(PUB.rose||{})[rk]?`<p class="sub" style="margin-top:12px">Caricamento della rosa…</p>`
+        :`<div class="card gzvuoto" style="margin-top:8px"><b>Rosa di ${esc(n)} non ancora su Golazo</b><p>La inserisce la società dalla sua area. In pubblico si vedono solo nome, ruolo, età, presenze e gol.</p><button class="gzlink" onclick="pubGo('entra')">Sei della società? Entra</button></div>`}}
   else if(tt==="mar"){if(!ros)sez=`<p class="sub">Caricamento…</p>`;else{const L=[...ath].filter(a=>espnStat(a,"totalGoals")>0||espnStat(a,"goalAssists")>0).sort((a,b)=>espnStat(b,"totalGoals")-espnStat(a,"totalGoals")||espnStat(b,"goalAssists")-espnStat(a,"goalAssists"));
     sez=L.length?`<div class="card" style="padding:6px 8px;margin-top:8px"><table class="cl"><tr><th style="text-align:left">Giocatore</th><th>Gol</th><th>Assist</th><th>Pres.</th></tr>${L.map(a=>`<tr><td class="tm">${esc(a.displayName)}</td><td class="pt">${espnStat(a,"totalGoals")}</td><td>${espnStat(a,"goalAssists")}</td><td>${espnStat(a,"appearances")}</td></tr>`).join("")}</table></div>`:`<div class="card muted" style="padding:16px;margin-top:8px">Ancora nessun gol in campionato.</div>`}}
-  return `<div class="ph"><button class="rbtn" onclick="PUB.tt='pan';pubBack()" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>${sqBadge(n,48)}<h1 style="font-size:25px">${esc(n)}</h1>${starBtn(favIsSq(n),`favSq(${esc(JSON.stringify(n))},'${esc(c.id)}')`,"Squadra preferita")}</div>
-    <button class="tlink" onclick="PUB.sq=null;PUB.tab='cl';PUB.tt='pan';pubRender()">${campBadge(c,22)}<span>${esc(c.categoria)}${c.girone&&c.girone!=="Unico"?" · Girone "+esc(c.girone):""}</span><span class="chev">›</span></button>
-    ${pos?`<div class="tstat"><div><b>${pos.pos}°</b><small>Posizione</small></div><div><b>${pos.pt}</b><small>Punti</small></div><div><b>${pos.g}</b><small>Giocate</small></div><div><span class="forma">${formaPills(R,n)||"—"}</span><small>Ultime 5</small></div></div>`:""}
+  const cn=campNome(c);const giocate=pos?+pos.g||0:R.filter(m=>mie(m)&&m.gc!=null).length;const fp=formaPills(R,n);
+  return pageHead("PUB.tt='pan';pubBack()",sqBadge(n,56),esc(n),`<button class="tlink" onclick="PUB.sq=null;PUB.tab='cl';PUB.tt='pan';pubRender()">${campBadge(c,20)}<span>${esc(cn.n)}${cn.s?" · "+esc(cn.s):""}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`,starBtn(favIsSq(n),`favSq(${esc(JSON.stringify(n))},'${esc(c.id)}')`,"Squadra preferita"))+`
+    ${giocate>=3&&(pos||fp)?`<div class="tstat">${pos?`<div class="tst3"><div><b>${pos.pos}°</b><small>Posizione</small></div><div><b>${pos.pt}</b><small>Punti</small></div><div><b>${pos.g}</b><small>Giocate</small></div></div>`:""}${fp?`<div class="tfo"><small>Ultime ${(fp.match(/fpill /g)||[]).length} partite</small><span class="forma">${fp}</span></div>`:""}</div>`:""}
     <div class="tabs ttabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="${tt===k?"on":""}" onclick="PUB.tt='${k}';pubRender()">${l}</button>`).join("")}</div>
     ${sez}
     ${PUB.admin?`<label class="plink" style="display:block;text-align:center;margin-top:14px">${pubLogo(n)?"Cambia logo":"Carica logo"}<input type="file" accept="image/*" style="display:none" onchange="pubCaricaLogo(this.files[0])"></label>`:""}`}
