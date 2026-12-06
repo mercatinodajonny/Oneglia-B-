@@ -3527,6 +3527,25 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .ttabs button{padding:10px 10px;font-size:14.5px}
 #pub .phd-t .tlink{display:inline-flex;align-items:center;gap:6px;color:var(--gz-muted);text-align:left}#pub .phd-t .tlink span{min-width:0}#pub .phd-t .tlink svg{flex:none}
 #pub .rsp{min-height:56px}
+
+/* ---- DS · scheda partita ---- */
+#pub .mhero{padding:14px 14px 16px}
+#pub .mlab{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:36px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--gz-muted);cursor:pointer;text-align:center;padding:0 6px}#pub .mlab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pub .mvs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:6px;margin-top:10px}
+#pub .mtm{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0;cursor:pointer;padding:4px 0;border-radius:var(--gz-r2)}
+#pub .mtm b{font-size:15px;font-weight:700;line-height:1.2;color:var(--gz-ink);overflow-wrap:anywhere}
+#pub .mctr{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;padding:0 4px;min-width:96px}
+#pub .msc{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--gz-ink);font-variant-numeric:tabular-nums;white-space:nowrap}#pub .msc i{font-style:normal;color:var(--gz-ink);margin:0 6px;font-weight:600}
+#pub .msc.live{color:var(--gz-live)}#pub .msc.live i{color:var(--gz-live)}
+#pub .mtime{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--gz-ink);font-variant-numeric:tabular-nums}#pub .mtime.nd{color:var(--gz-muted);font-weight:600}
+#pub .mst{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--gz-muted);white-space:nowrap}#pub .mst.live{color:var(--gz-live)}#pub .mst.rv{color:var(--gz-amber)}
+#pub .mdate{text-align:center;margin-top:12px;font-size:13.5px;color:var(--gz-muted)}
+#pub .gzfvuota{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:16px 16px 6px}#pub .gzfvuota .gzic{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gz-green-bg);color:var(--gz-green)}
+#pub .gzfvuota b,#pub .gzfvuota p,#pub .gzfvuota .gzlink{grid-column:2;justify-self:start}
+#pub .mforma{padding:0 14px}#pub .mforma>div{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer}#pub .mforma>div+div{border-top:1px solid var(--gz-line)}#pub .mforma b{flex:1;min-width:0;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pub .csch dt{color:var(--gz-muted)}#pub .csch dd{color:var(--gz-ink)}
+
+#pub .fopen{box-shadow:none!important;border:var(--gz-border);border-radius:var(--gz-r3);background:var(--gz-card);min-height:60px}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -3744,18 +3763,31 @@ function pubMatchView(x){const m=x.m,c=x.c||{};const lvB=m.gc==null?(espnHeadLiv
   const ourForm=our&&(our.formPubblica||S.canWrite)?our.formazione:null;const ourHome=our?our.casa:null;
   const mio=n=>/(^|[^a-z])oneglia/i.test(n);
   const g=m.giornata?(m.giornata>100?(m.giornata-100)+"ª giornata · ritorno":m.giornata+"ª giornata"):"";
-  return pubTop("Partita","",true)+`<div class="card mhero"><div class="mlab">${esc(c.categoria||"")}${c.girone&&c.girone!=="Unico"?" · Girone "+esc(c.girone):""}${g?" · "+g:""}</div>
-    <div class="mvs"><div role="button" tabindex="0" style="cursor:pointer" onclick="PUB.match=null;PUB.id='${esc(c.id||"")}';PUB.sq=${esc(JSON.stringify(m.casa))};PUB.tt='pan';pubRender()">${sqBadge(m.casa,64)}<b>${esc(m.casa)}</b></div><div class="msc">${fatto?`<span style="white-space:nowrap${lvB&&lvB.st==="in"?";color:#ff3b30":""}">${m.gc!=null?m.gc:lvB.gc}<i>–</i>${m.gc!=null?m.go:lvB.go}</span>`:`<span>VS</span>`}<small${lvB&&lvB.st==="in"?' style="color:#ff3b30;font-weight:700"':""}>${m.gc!=null?"Finale":m.rinviata?"Partita rinviata":lvB&&lvB.st!=="pre"?esc(lvB.st==="in"?"LIVE · "+lvB.min:lvB.min):esc(m.ora||"Orario da definire")}</small></div><div role="button" tabindex="0" style="cursor:pointer" onclick="PUB.match=null;PUB.id='${esc(c.id||"")}';PUB.sq=${esc(JSON.stringify(m.ospite))};pubRender()">${sqBadge(m.ospite,64)}<b>${esc(m.ospite)}</b></div></div>
-    <div class="mdate">${esc(fmtD(m.data||"",1))}</div></div>
-    ${m.eid&&(c.dati||{}).lega?(()=>{const S1=PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`];return S1&&!S1.errore?espnCronaca(m,c,S1):""})():""}
-    ${bordoSezione(m,c,mi)}
-    ${m.eid&&(c.dati||{}).lega?espnMatchSection(m,c):`<h2>Formazioni</h2>
-    <div class="fseg" role="tablist"><button class="on" data-fi="0" onclick="fScroll(0)">${sqBadge(m.casa,20)}<span>${esc(m.casa)}</span></button><button data-fi="1" onclick="fScroll(1)">${sqBadge(m.ospite,20)}<span>${esc(m.ospite)}</span></button></div>
-    <div class="fcar" id="fcar" onscroll="fSeg()">${pitchHalf(m.casa,mio(m.casa)&&ourForm&&ourHome?ourForm:null)}${pitchHalf(m.ospite,mio(m.ospite)&&ourForm&&!ourHome?ourForm:null)}</div>
-    <p class="muted" style="font-size:12.5px;text-align:center;margin:2px 0 0">Scorri per vedere l'altra squadra · tocca il nome per la sua pagina</p>`}
-    ${m.eid?"":`<div class="card" style="padding:14px 16px;margin-top:12px"><b>Sei il mister o un dirigente?</b><p class="muted" style="margin:4px 0 10px;font-size:14px">Le formazioni le inserisce la società dalla sua area. Compaiono qui quando le rende pubbliche.</p>
-    ${S.session||PUB.loggato?`<button class="cta" onclick="closePublic()">Apri la gestione della squadra</button>`:`<button class="cta" onclick="pubGo('entra')">Accedi o registra la società</button>`}</div>`}
-    <p class="muted" style="font-size:13px;margin:16px 6px 0">Risultato e calendario: ${esc((c.dati&&c.dati.fonte)||"Comunicati Ufficiali LND")}.</p>`}
+  const cn=campNome(c);const lvIn=!!(lvB&&lvB.st==="in");const oggi=isoAdd(0);
+  const vai=n=>`PUB.match=null;PUB.id='${esc(c.id||"")}';PUB.sq=${esc(JSON.stringify(n))};PUB.tt='pan';pubRender()`;
+  const centro=fatto?`<span class="msc${lvIn?" live":""}">${m.gc!=null?esc(m.gc):esc(lvB.gc)}<i>–</i>${m.gc!=null?esc(m.go):esc(lvB.go)}</span><small class="mst${lvIn?" live":""}">${m.gc!=null?"Finale":lvIn?"LIVE · "+esc(lvB.min||""):esc(lvB.min||"Finale")}</small>`
+    :m.rinviata?`<span class="mtime nd">–</span><small class="mst rv">Partita rinviata</small>`
+    :m.ora?`<span class="mtime">${esc(m.ora)}</span><small class="mst">${m.data===oggi?"Oggi":m.data===isoAdd(1)?"Domani":m.data<oggi?"Risultato in arrivo":"Calcio d'inizio"}</small>`
+    :`<span class="mtime nd">–</span><small class="mst">${m.data&&m.data<oggi?"Risultato in arrivo":"Orario da definire"}</small>`;
+  const hero=`<div class="card mhero"><button class="mlab" onclick="PUB.match=null;PUB.id='${esc(c.id||"")}';PUB.sq=null;PUB.tab='cl';pubRender()">${campBadge(c,18)}<span>${esc(cn.n)}${cn.s?" · "+esc(cn.s):""}${g?" · "+g:""}</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="mvs"><div class="mtm" role="button" tabindex="0" onclick="${vai(m.casa)}">${sqBadge(m.casa,64)}<b>${esc(m.casa)}</b></div><div class="mctr">${centro}</div><div class="mtm" role="button" tabindex="0" onclick="${vai(m.ospite)}">${sqBadge(m.ospite,64)}<b>${esc(m.ospite)}</b></div></div>
+    <div class="mdate">${esc(fmtD(m.data||"",1))}${m.data?" "+esc(String(m.data).slice(0,4)):""}</div></div>`;
+  // formazioni: il campo si disegna solo se c'è davvero una formazione
+  const hoForm=!!(ourForm&&ourForm.slots&&ourForm.slots.some(Boolean));
+  const formHTML=m.eid&&(c.dati||{}).lega?espnMatchSection(m,c):hoForm?`<h2>Formazione</h2><div class="fcar" id="fcar">${pitchHalf(mio(m.casa)?m.casa:m.ospite,ourForm)}</div>`
+    :`<h2>Formazioni</h2><div class="card gzvuoto gzfvuota"><span class="gzic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span><b>${fatto?"Formazioni non disponibili":"Formazioni non ancora disponibili"}</b><p>${fatto?"Le società non le hanno rese pubbliche per questa partita.":"Le inserisce la società dalla sua area di gestione. Compaiono qui quando le rende pubbliche."}</p>${S.session||PUB.loggato?`<button class="gzlink" onclick="closePublic()">Apri la gestione della squadra</button>`:`<button class="gzlink" onclick="pubGo('entra')">Sei della società? Entra</button>`}</div>`;
+  // in classifica e forma recente delle due squadre (dati veri del campionato)
+  const cl=((c.dati||{}).classifica||{}).righe||[],R=(c.dati||{}).risultati||[];
+  const rc=[m.casa,m.ospite].map(n=>cl.find(r=>r.squadra===n)).filter(Boolean).sort((a,b)=>+a.pos-+b.pos);
+  const clHTML=rc.length===2?`<h2>In classifica</h2>${clTabella(c,rc,{})}`:"";
+  const fo=[m.casa,m.ospite].map(n=>({n,p:formaPills(R.filter(x=>x.gc!=null&&(x.data||"")<(m.data||"9")),n)})).filter(x=>x.p);
+  const foHTML=fo.length?`<h2>Forma recente</h2><div class="card mforma">${fo.map(x=>`<div role="button" tabindex="0" onclick="${vai(x.n)}">${sqBadge(x.n,24)}<b>${esc(x.n)}</b><span class="forma">${x.p}</span></div>`).join("")}</div>`:"";
+  const info=[["Data",m.data?fmtD(m.data,1)+" "+String(m.data).slice(0,4):""],["Calcio d'inizio",m.ora||(m.gc!=null?"":"Da definire")],["Campionato",cn.n+(cn.s?" · "+cn.s:"")],["Giornata",g]].filter(r=>r[1]);
+  const infoHTML=`<h2>Dettagli</h2><div class="card csch"><dl>${info.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl></div>`;
+  return pubTop("Partita","",true)+hero+
+    (m.eid&&(c.dati||{}).lega?(()=>{const S1=PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`];return S1&&!S1.errore?espnCronaca(m,c,S1):""})():"")+
+    bordoSezione(m,c,mi)+formHTML+clHTML+foHTML+infoHTML+
+    `<p class="muted" style="font-size:13px;margin:16px 6px 0">Risultato e calendario: ${esc((c.dati&&c.dati.fonte)||"Comunicati Ufficiali LND")}.</p>`}
 function fScroll(i){const c=$("#fcar");if(c)c.scrollTo({left:i*c.clientWidth,behavior:"smooth"})}
 function fSeg(){const c=$("#fcar");if(!c)return;const i=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll(".fseg button").forEach(b=>b.classList.toggle("on",+b.dataset.fi===i))}
 function pubGrp(arr){const g={};arr.forEach(m=>{const k=m.cat.id;(g[k]=g[k]||{c:m.cat,l:[]}).l.push(m)});return Object.values(g).sort((a,b)=>campSort(a.c,b.c)).map(x=>`<button class="cc" style="padding:10px 14px;margin:0 0 6px" onclick="PUB.id='${esc(x.c.id)}';PUB.tab='cl';pubRender()">${campBadge(x.c,30)}<div><b style="font-size:15px">${esc(x.c.categoria)}</b><small>Girone ${esc(x.c.girone)}</small></div><span class="chev">›</span></button><div class="card" style="padding:4px 12px;margin-bottom:14px">${x.l.map(m=>mrow(m)).join("")}</div>`).join("")}
@@ -4082,7 +4114,7 @@ const IC_STOP=`<svg class="cx-st" viewBox="0 0 14 14" aria-hidden="true"><rect x
 const IC_SUB=`<svg class="icsub" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 15V5M3 8l3-3 3 3" fill="none" stroke="#1faa59" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 5v10M11 12l3 3 3-3" fill="none" stroke="#ff3b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const IC_BALL=`<svg class="icball" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="#fff" stroke="#1c1c1e" stroke-width="1.2"/><path d="M10 6.2l3.1 2.3-1.2 3.6H8.1L6.9 8.5z" fill="#1c1c1e"/><path d="M10 6.2V2.4M13.1 8.5l3.6-1.2M11.9 12.1l2.2 3.1M8.1 12.1l-2.2 3.1M6.9 8.5L3.3 7.3" stroke="#1c1c1e" stroke-width="1.1"/></svg>`;
 function evTipo(e){const t=((e.type||{}).text||"").toLowerCase();if(/start delay/.test(t))return "stop";if(/end delay/.test(t))return "stopEnd";if(/\bvar\b/.test(t))return "var";if(/injur/.test(t))return "inf";if(/second yellow|yellow.*red/.test(t))return "gr";if(/own goal/.test(t))return "og";if(/penalty - scored/.test(t))return "pen";if(/penalty - missed|penalty - saved/.test(t))return "penmiss";if(/goal/.test(t))return "gol";if(/red card/.test(t))return "rosso";if(/yellow card/.test(t))return "giallo";if(/substitution/.test(t))return "sub";if(/halftime/.test(t))return "ht";if(/end regular|full time|end of game/.test(t))return "ft";if(/kickoff/.test(t))return "ko";return ""}
-function evIcona(k){return k==="sub"?IC_SUB:/gol|pen|og/.test(k)?IC_BALL:k==="giallo"?`<i class="ecard y"></i>`:k==="rosso"?`<i class="ecard r"></i>`:k==="penmiss"?`<i class="epm">✕</i>`:""}
+function evIcona(k){return k==="sub"?IC_SUB:/^(gol|pen|og)$/.test(k)?IC_BALL:k==="giallo"?`<i class="ecard y"></i>`:k==="rosso"?`<i class="ecard r"></i>`:k==="penmiss"?`<i class="epm">✕</i>`:""}
 function espnColori(S1){const o={};((((S1.header||{}).competitions||[])[0]||{}).competitors||[]).forEach((x,i)=>{const t=x.team||{};o[t.id]={c:"#"+(t.color||"0c1f45"),a:"#"+(t.alternateColor||"ffffff"),home:x.homeAway==="home"}});
   const ids=Object.keys(o);if(ids.length===2){const a=o[ids[0]],b=o[ids[1]];const away=a.home?b:a;if(a.c.toLowerCase()===b.c.toLowerCase())away.c=away.a}return o}
 function testoSu(hex){const n=parseInt(hex.slice(1),16);const r=n>>16,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#111":"#fff"}
@@ -4101,7 +4133,7 @@ function espnCronaca(m,c,S1){const ev=(S1.keyEvents||[]).map(e=>({e,k:evTipo(e)}
   const R=ev.map(({e,k})=>{const P=e.participants||[];const p0=(P[0]||{}).athlete,p1=(P[1]||{}).athlete;const tid=String((e.team||{}).id||"");const home=tid===casaId;const min=(e.clock||{}).displayValue||"";
     if(k==="ht"||k==="ft")return `<div class="cx-sep"><span>${k==="ht"?"Intervallo":"Fine partita"} · ${gc}–${go}</span></div>`;
     if(k==="stop")return `<div class="cx-sep cx-stop"><span>${IC_STOP} Gioco fermo${min?" · "+esc(min):""}</span></div>`;
-    const gol=/gol|pen|og/.test(k);if(gol){if(home)gc++;else go++}
+    const gol=/^(gol|pen|og)$/.test(k);if(gol){if(home)gc++;else go++}
     let corpo;
     if(k==="sub")corpo=`<div class="cx-ev cx-sub"><div class="cx-tx"><span class="cx-in">${IC_IN}${nome(p0,home)}</span><span class="cx-out">${IC_OUT}${nome(p1,home,"o")}</span></div></div>`;
     else if(gol)corpo=`<div class="cx-ev cx-gol"><span class="cx-ic">${k==="og"?IC_BALL.replace('fill="#fff"','fill="#ffe1df"'):IC_BALL}</span><div class="cx-tx">${nome(p0,home,"b")}<small>${k==="pen"?"Rigore":k==="og"?"Autogol":p1&&p1.displayName?"Assist "+esc(p1.displayName):"Gol"}</small></div></div>`;
