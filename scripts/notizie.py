@@ -69,11 +69,20 @@ def squadre_note():
     return brevi
 
 
+def maiuscola(titolo, b):
+    tc = "".join(c for c in unicodedata.normalize("NFD", titolo) if unicodedata.category(c) != "Mn")
+    for m in re.finditer(r"(?<![\w])" + re.escape(b) + r"(?![\w])", tc, re.I):
+        if m.group(0)[:1].isupper():
+            return True
+    return False
+
+
 def trova_squadre(titolo, brevi):
     t = norm(titolo)
     trovate = []
     for b, n in sorted(brevi.items(), key=lambda x: -len(x[0])):
-        if re.search(r"(?<![\w])" + re.escape(b) + r"(?![\w])", t) and not any(b in norm(x) for x in trovate):
+        # il nome deve comparire con l'iniziale maiuscola: "gela" (verbo) non è il Gela
+        if re.search(r"(?<![\w])" + re.escape(b) + r"(?![\w])", t) and maiuscola(titolo, b) and not any(b in norm(x) for x in trovate):
             trovate.append(n)
     return trovate[:3]
 
