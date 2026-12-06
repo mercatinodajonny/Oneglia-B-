@@ -1,7 +1,81 @@
 {
-"aggiornato": "2026-12-06T01:40+00:00",
+"aggiornato": "2026-12-06T10:16+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Promozione. Il Ceriale si misura con la Virtus. Finale e Baia nel genovesato, match salvezza per il Loano",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-promozione-il-ceriale-si-misura-con-la-virtus-finale-e-baia-nel-genovesato-match-salvezz.html",
+"d": "2026-12-06T09:51:35+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/finale_-_ceriale_2026-113_01.JPG"
+},
+{
+"t": "Eccellenza. Cairese - Pietra incrocio caldo, il Savona vuole dare un segnale contro la Samm",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-eccellenza-cairese-pietra-incrocio-caldo-il-savona-vuole-dare-un-segnale-contro-la-samm.html",
+"d": "2026-12-06T09:44:13+00:00",
+"sq": [
+"Cairese",
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_pietra_ligure_-_carcarese_2026-27_50.jpg"
+},
+{
+"t": "Pontremolese, Comiti: “Si faccia squadra per ottenere risorse necessarie dal Governo”",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/06/pontremolese-comiti-si-faccia-squadra-per-ottenere-risorse-necessarie-dal-governo-684815/",
+"d": "2026-12-06T09:39:41+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2023/01/luca-comiti-426285.jpg"
+},
+{
+"t": "Serie D. Dopo il Celle Varazze tocca al Millesimo, giallorossi al Viglino con il fanalino di coda Bra",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-serie-d-dopo-il-celle-varazze-tocca-al-millesimo-giallorossi-al-viglino-con-il-fanalino-d.html",
+"d": "2026-12-06T09:30:23+00:00",
+"sq": [
+"Celle Varazze F.b.c.",
+"Millesimo Calcio"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_celle_varazze_-_millesimo_2026-27_115.jpg"
+},
+{
+"t": "Vado, col Guidonia servono punti. Riolfo: \"Loro forti, ma tornare a muovere la classifica è un obbligo\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-vado-col-guidoria-servono-punti-riolfo-loro-forti-ma-tornare-a-muovere-la-classifica.html",
+"d": "2026-12-06T09:13:30+00:00",
+"sq": [
+"Guidonia 1937",
+"Vado"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/calcio_vado_contro_sambenedettese_foto_Cristiano_Forte.jpg"
+},
+{
+"t": "Spagna, Follini: \"La vittoria delle due destre e le contraddizioni sull'Europa\"",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/06/leggi-notizia/articolo/spagna-follini-la-vittoria-delle-due-destre-e-le-contraddizioni-sulleuropa.html",
+"d": "2026-12-06T09:03:59+00:00",
+"sq": [],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-223d8c68e6dc-30f25508760f-1000_format_medium_follini_spagna_elezioni_giornali_afp.jpeg.jpeg"
+},
+{
+"t": "Pontelungo, Zanardini: “Pareggio giusto contro una signora squadra. La società sa che se c’è un’uscita dev’esserci un’entrata”",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/pontelungo-zanardini-pareggio-giusto-contro-una-signora-squadra-la-societa-sa-che-se-ce-unuscita-devesserci-unentrata/",
+"d": "2026-12-06T08:48:08+00:00",
+"sq": [
+"Pontelungo 1949 Sq.b"
+],
+"img": ""
+},
 {
 "t": "L'Italia gela la Finlandia e vola a Brasile 2027",
 "f": "ANSA",
@@ -61,18 +135,6 @@
 "d": "2026-12-05T22:03:51+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/4/18/21718db9eede79ad84acbce300f75bfa.jpg"
-},
-{
-"t": "\"Allegri out\", tifosi del Napoli chiedono l'esonero dopo la sconfitta con il Lecce",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/05/leggi-notizia/articolo/allegri-out-tifosi-del-napoli-chiedono-lesonero-dopo-la-sconfitta-con-il-lecce.html",
-"d": "2026-12-05T21:48:00+00:00",
-"sq": [
-"Napoli",
-"Lecce"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ab-222f3e2e2467-d904ac01f752-1000_format_medium_allegri_ipa.jpeg.jpeg"
 },
 {
 "t": "Under 16 Provinciali, Amir Meziane El Arbi è il Man of the Match Elettricom Mattia Baruzzo di Junior Soccer-Savona 3-3",
@@ -241,18 +303,6 @@
 "Veloce 1910 Sq. B"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-05-at-20.41.15.jpeg"
-},
-{
-"t": "Gaspar pesta il piede di Hojlund, era rigore? Furia Allegri in Napoli-Lecce",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/05/leggi-notizia/articolo/gaspar-pesta-il-piede-di-hojlund-era-rigore-furia-allegri-in-napoli-lecce.html",
-"d": "2026-12-05T20:17:14+00:00",
-"sq": [
-"Napoli",
-"Lecce"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-223c7a329162-be458a245a3d-1000_format_medium_allegri_napoli_ipa_fg.jpeg.jpeg"
 },
 {
 "t": "Lo United si sblocca, dopo la protesta dei tifosi 3-1 al Coventry",
@@ -583,15 +633,6 @@
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/Orlando-scaled-1.png"
 },
 {
-"t": "Torna l’Agroalimentare in piazza Europa, Agata: “Ripreso un cammino di promozione dei territori molto apprezzato”",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/05/torna-lagroalimentare-in-piazza-europa-agata-ripreso-un-cammino-di-promozione-dei-territori-molto-apprezzato-684711/",
-"d": "2026-12-05T13:01:43+00:00",
-"sq": [],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-497676.jpg"
-},
-{
 "t": "Crisi Imperia, cinque giocatori lasciano la società nerazzurra",
 "f": "SvSport",
 "z": "Savona",
@@ -601,46 +642,6 @@
 "Imperia Calcio Srl"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/09/calcio_imperia_-_millesimo_flammia_2026-27__17_.jpg"
-},
-{
-"t": "Promozione. Le terne per la dodicesima giornata di campionato, il derby ingauno a Bergonzi",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/05/leggi-notizia/argomenti/calcio-1/articolo/calcio-promozione-le-terne-per-la-dodicesima-giornata-di-campionato-il-derby-ingauno-a-bergonzi.html",
-"d": "2026-12-05T11:42:51+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2024/11/calcio_arbitro_cristian_bergonzi.jpg"
-},
-{
-"t": "Carlin’s Boys: Luca Oneglio vicino alla panchina nerazzurra",
-"f": "Calcio Flash Ponente",
-"z": "Imperia",
-"u": "https://calcioflashponente.it/carlins-boys-luca-oneglio-vicino-alla-panchina-nerazzurra/",
-"d": "2026-12-05T11:36:46+00:00",
-"sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/Screenshot_2026-12-05-12-35-17-550_com.google.android.googlequicksearchbox-edit.jpg"
-},
-{
-"t": "Prima Categoria B. Sabato senza savonesi, Priamar e Sassello in campo domani",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/05/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-b-sabato-senza-savonesi-priamar-e-sassello-in-campo-domani.html",
-"d": "2026-12-05T11:26:26+00:00",
-"sq": [
-"Sassello"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_priamar_-_serra_ricco_129.jpg"
-},
-{
-"t": "Bardineto in lutto per la scomparsa di Nicola Anselmo",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/05/leggi-notizia/argomenti/calcio-1/articolo/calcio-bardineto-in-lutto-per-la-scomparsa-di-nicola-anselmo.html",
-"d": "2026-12-05T11:06:23+00:00",
-"sq": [
-"Bardineto"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/lutto_2.gif"
 }
 ]
 }
