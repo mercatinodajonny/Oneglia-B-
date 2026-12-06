@@ -3591,6 +3591,15 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .nwsq{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--gz-green);margin-bottom:3px;letter-spacing:.01em}
 #pub .nwb b{font-size:15.5px;line-height:1.3;color:var(--gz-ink)}#pub .nwb small{display:block;margin-top:5px;font-size:12.5px;color:var(--gz-muted)}
 #pub .nwb em{background:var(--gz-green);font-size:11px}
+
+/* ---- DS · icone lineari dei ruoli (Entra + La mia area) ---- */
+#pub .acl .aclic{width:48px!important;height:48px!important;border-radius:50%!important;background:var(--gz-green-bg)!important;color:var(--gz-green)!important}
+#pub .acl .aclic svg,#pub .acl .aclic .lic{width:26px!important;height:26px!important}
+#pub .ma3i.amb{background:var(--gz-green-bg);color:var(--gz-green)}#pub .ma3i.amb svg{width:26px;height:26px}
+#pub .ma3k{color:var(--gz-green)}#pub .ma3k svg{width:15px;height:15px}
+#pub .ma3add button span{color:var(--gz-green)}#pub .ma3add button svg{width:22px;height:22px}
+#pub .aclreg button{min-height:var(--gz-tap);padding:0 12px}
+#pub .aclx{width:var(--gz-tap)!important;height:var(--gz-tap)!important}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -3862,28 +3871,11 @@ const RUOLO_INFO={bor:{k:"bordocampo",t:"Bordocampo",d:"Sei al campo? Aggiorni i
 const STATO_R={in_attesa:["In verifica","w"],verificato:["Verificato","ok"],rifiutato:["Da rivedere","ko"],sospeso:["Sospeso","ko"]};
 function mieiRuoli(){if(PUB.mr===undefined){PUB.mr=null;setTimeout(async()=>{try{const r=await SB.from("ruoli_richiesti").select("id,ruolo,stato,dati,nota_admin,aggiornato").eq("user_id",(await accUserId())||"").order("creato");PUB.mr=r.data||[]}catch(e){PUB.mr=[]}pubRender()},0)}return PUB.mr||[]}
 const RIC_BOR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg>',RIC_ARB='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="14" r="6"/><path d="M15 8H3v4h6"/></svg>';
-var ENT_IC={gio:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="icb1" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#eceef0"/><stop offset="1" stop-color="#a9adb3"/></radialGradient><linearGradient id="icb2" x1="0" x2="1"><stop offset="0" stop-color="#009246" stop-opacity="0"/><stop offset="1" stop-color="#2fd36b"/></linearGradient></defs>
-        <path d="M2 34h12M4 29h10M6 39h8" stroke="url(#icb2)" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="27" cy="43.5" rx="12" ry="2.2" fill="#000" opacity=".18"/>
-        <circle cx="27" cy="24" r="17" fill="url(#icb1)"/>
-        <path d="M27 15.5l6.4 4.6-2.4 7.6h-8l-2.4-7.6z" fill="#1c1c1e"/><path d="M27 7v8.5M33.4 20.1l8.3-2.9M31 27.7l5 7.1M23 27.7l-5 7.1M20.6 20.1l-8.3-2.9" stroke="#1c1c1e" stroke-width="1.6"/>
-        <path d="M17 10.3l4.2 3.6-1.2 5.3-5.6 1.3-3.3-3.6A17 17 0 0 1 17 10.3zM37 10.3a17 17 0 0 1 5.9 6.6l-3.3 3.6-5.6-1.3-1.2-5.3zM43.4 29.5l-5 1.9-3.7 5.8 1.1 4.3a17 17 0 0 0 7.6-12zM10.6 29.5l5 1.9 3.7 5.8-1.1 4.3a17 17 0 0 1-7.6-12z" fill="#1c1c1e"/>
-        <circle cx="27" cy="24" r="17" fill="none" stroke="#1c1c1e" stroke-opacity=".25"/><ellipse cx="21" cy="14" rx="5" ry="2.6" fill="#fff" opacity=".7" transform="rotate(-30 21 14)"/></svg>`,
-        soc:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ics1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77a"/><stop offset=".5" stop-color="#c99a2e"/><stop offset="1" stop-color="#8a6415"/></linearGradient><linearGradient id="ics2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="ics3"><path d="M24 7.5l13 4.4v10c0 8.6-5.6 14.6-13 18-7.4-3.4-13-9.4-13-18v-10z"/></clipPath></defs>
-        <ellipse cx="24" cy="45" rx="11" ry="2" fill="#000" opacity=".16"/>
-        <path d="M24 4l16 5.4v12.4c0 10.6-6.9 18-16 22.2C14.9 39.8 8 32.4 8 21.8V9.4z" fill="url(#ics1)"/>
-        <g clip-path="url(#ics3)"><rect x="10" y="6" width="9.4" height="36" fill="#009246"/><rect x="19.4" y="6" width="9.2" height="36" fill="#fff"/><rect x="28.6" y="6" width="9.4" height="36" fill="#CE2B37"/><rect x="10" y="6" width="28" height="36" fill="url(#ics2)"/></g>
-        <path d="M24 7.5l13 4.4v10c0 8.6-5.6 14.6-13 18-7.4-3.4-13-9.4-13-18v-10z" fill="none" stroke="#6b4c0d" stroke-opacity=".35"/></svg>`,
-        arb:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ica1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".45" stop-color="#c3c7cd"/><stop offset="1" stop-color="#7b8189"/></linearGradient><linearGradient id="ica2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9dce0"/><stop offset="1" stop-color="#8d939b"/></linearGradient></defs>
-        <path d="M36 9l2.6-4.6M40.5 13.3l4.6-2.2M41 19.5h5" stroke="#f5b400" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="22" cy="44" rx="14" ry="2.2" fill="#000" opacity=".16"/>
-        <path d="M17 16h19.5a3 3 0 0 1 3 3v5.5a3 3 0 0 1-3 3H31.6A12.5 12.5 0 1 1 17 16z" fill="url(#ica1)"/>
-        <rect x="21" y="18.5" width="10" height="4" rx="1.2" fill="#3a3f45"/><circle cx="17" cy="28.5" r="5.2" fill="url(#ica2)"/><circle cx="17" cy="28.5" r="5.2" fill="none" stroke="#5f656d" stroke-opacity=".5"/>
-        <path d="M8 22.5a10 10 0 0 1 9-6.5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8" fill="none"/><path d="M17 16h19.5a3 3 0 0 1 3 3v5.5a3 3 0 0 1-3 3H31.6A12.5 12.5 0 1 1 17 16z" fill="none" stroke="#5f656d" stroke-opacity=".55"/></svg>`,
-        bor:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="icv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#26282c"/><stop offset="1" stop-color="#0f1012"/></linearGradient><radialGradient id="icv2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7fa7ff"/><stop offset=".45" stop-color="#1d3f8a"/><stop offset="1" stop-color="#05070d"/></radialGradient><linearGradient id="icv3" x1="0" x2="1"><stop offset="0" stop-color="#2f80ff" stop-opacity="0"/><stop offset="1" stop-color="#5aa0ff"/></linearGradient></defs>
-        <path d="M1 30h7M2 35h6" stroke="url(#icv3)" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="24" cy="44" rx="15" ry="2.2" fill="#000" opacity=".16"/>
-        <rect x="8" y="13" width="27" height="22" rx="5" fill="url(#icv1)"/><path d="M35 20.5l10-5.5v18l-10-5.5z" fill="url(#icv1)"/>
-        <rect x="11" y="9" width="9" height="5" rx="2" fill="#26282c"/><circle cx="21.5" cy="24" r="7.3" fill="#0b0c0e"/><circle cx="21.5" cy="24" r="5.6" fill="url(#icv2)"/><circle cx="19.6" cy="22" r="1.6" fill="#fff" opacity=".85"/>
-        <rect x="9.6" y="30.2" width="7" height="1.6" rx=".8" fill="#009246"/><rect x="9.6" y="32.2" width="7" height="1.6" rx=".8" fill="#fff"/><rect x="9.6" y="34.2" width="7" height="1.6" rx=".8" fill="#CE2B37" transform="translate(0 -1.6) translate(0 1.6)"/>
-        <circle cx="31" cy="16.6" r="1.8" fill="#ff3b30"/><path d="M10 15.5a4 4 0 0 1 4-1.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`};
+// icone lineari dei ruoli (schermata Entra e La mia area): stesso tratto delle icone della barra, colore dal contesto
+var ENT_IC={gio:`<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5L3.5 6.2l1.8 4 2.2-1V20.5h9V9.2l2.2 1 1.8-4-5-2.7a3.5 3.5 0 0 1-7 0z"/></svg>`,
+soc:`<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.6c0 4.6-3.2 8.1-7.5 9.4-4.3-1.3-7.5-4.8-7.5-9.4V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>`,
+arb:`<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14.5" r="4.8"/><path d="M12.6 11.2L21 7v4.2l-6.2 2.2"/><path d="M6 6.5V3.5M9.5 6V4M3 8l1.8 1"/></svg>`,
+bor:`<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="7" width="13" height="10.5" rx="2.5"/><path d="M15.8 11l5.4-3.2v9.4l-5.4-3.2"/><circle cx="7.3" cy="12.2" r="1.6"/></svg>`};
 // ambienti dell'account: uno solo -> si entra diretto; più di uno -> si entra nell'ultimo usato, con "Cambia ruolo" in alto
 function invitiCarica(){if(PUB.inv===undefined){PUB.inv=null;setTimeout(async()=>{try{const r=await SB.rpc("miei_inviti");PUB.inv=Array.isArray(r.data)?r.data:[]}catch(e){PUB.inv=[]}pubRender()},0)}return PUB.inv||[]}
 function invitiHTML(){const L=PUB.inv||[];if(!L.length)return "";
