@@ -698,7 +698,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-06-08";
+const BUILD="2026-12-06-09";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -1167,7 +1167,7 @@ function notizieView(){const N=((PUB.news||{}).notizie)||[],f=favGet();const mie
   const lista=L.map(item).filter(Boolean);
   return pubTop("Notizie","Il calcio della Liguria e d'Italia")+`<div class="popc nfc" role="tablist">${chip("tutte","Tutte")}${chip("mie","Le tue squadre")}</div><label class="srchbox" style="margin:4px 0 12px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="nq" type="search" aria-label="Cerca nelle notizie" placeholder="Cerca squadra, paese o notizia" value="${esc(PUB.nq||"")}" oninput="PUB.nq=this.value;pubRender();const i=$('#nq');i.focus();i.setSelectionRange(i.value.length,i.value.length)">${PUB.nq?`<button type="button" class="srchx" aria-label="Cancella" onclick="PUB.nq='';pubRender()">×</button>`:""}</label>`+
     (lista.length?`<div class="card" style="padding:4px 12px">${lista.join("")}</div>`:`<div class="card muted" style="padding:16px">${PUB.nq?"Nessuna notizia trovata.":PUB.nf==="mie"?((f.sq||[]).length?"Nessuna notizia recente sulle tue squadre.":"Aggiungi le tue squadre per vedere qui le loro notizie."):"Nessuna notizia al momento."}</div>`)+
-    `<p class="hsrc">Foto e articoli delle testate (${esc([...new Set(N.map(x=>x.f))].join(", "))}): tocca per leggere l'articolo sul loro sito.</p>`}
+    (N.length?`<p class="hsrc">Foto e articoli delle testate (${esc([...new Set(N.map(x=>x.f))].join(", "))}): tocca per leggere l'articolo sul loro sito.</p>`:"")}
 // ================= HOME DI BENVENUTO (nessun preferito) =================
 function homeSquadre(k){const C=PUB.camp||[];
   if(k==="lig"){const L=C.filter(c=>/^(Eccellenza|Promozione)$/i.test(c.categoria)&&/regionale/i.test(c.delegazione||""));const out=[];L.forEach(c=>((c.dati.classifica||{}).righe||[]).forEach(r=>out.push({n:r.squadra,c:c.id})));
@@ -4617,6 +4617,7 @@ function _pubRender(){
   } else {
     body=pubBrand()+campionatiHTML(tabs,false);
   }
+  if(!C.length&&["partite","live","cerca"].includes(PUB.vista)&&!PUB.id){const br=pubBrand(),ko=`<div class="card" role="alert" style="padding:14px 16px;margin:10px 0 14px"><b>Partite e classifiche non caricate</b><p class="muted" style="margin:4px 0 10px;font-size:14px">Controlla la connessione a internet e riprova.</p><button class="cta" onclick="location.reload()">Riprova</button></div>`;body=body.startsWith(br)?br+ko+body.slice(br.length):ko+body}
   el.innerHTML=pubCSS+`<div class="lg">${body}</div>`+pubBar();PUB.mmLast=PUB.mm;
   if(PUB.vista==="account")bindDisp(()=>pubRender(),el);
 }
