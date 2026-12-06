@@ -673,7 +673,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-06-04";
+const BUILD="2026-12-06-05";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -1463,7 +1463,7 @@ function vSegreteria(){
   if(tab==="pag")return `<div class="view">${header("Pagamenti")}${back}
     <div class="stat3"><div><b style="color:var(--amber)">${euro(s.daInc)}</b><span>da incassare</span></div><div><b>${debs.length}</b><span>devono pagare</span></div><div><b>${pagati.length}</b><span>in regola</span></div></div>
     <div class="row wrap2" style="margin-top:12px"><button class="btn sm p" onclick="quotaSheet()">+ Quota a tutti</button><button class="btn sm" onclick="multaSheet()">+ Multa</button></div>
-    <h3>Devono ancora pagare</h3>${debs.length?`<div class="list">${debs.map(([id,v])=>`<div class="li" onclick="debSheet('${id}')">${avatar(P(id))}<div class="nm"><b>${esc(fullName(P(id)))}</b><span>${S.cassa.filter(c=>c.pid===id&&!c.pagato&&(c.tipo==="multa"||c.tipo==="quota")).length} da saldare</span></div><div class="pct" style="color:var(--amber)">${euro(v)}</div></div>`).join("")}</div>`:`<div class="card muted small">Tutti in regola.</div>`}
+    <h3>Devono ancora pagare</h3>${debs.length?`<div class="list">${debs.map(([id,v])=>`<div class="li" onclick="gzDebSheet('${id}')">${avatar(P(id))}<div class="nm"><b>${esc(fullName(P(id)))}</b><span>${S.cassa.filter(c=>c.pid===id&&!c.pagato&&(c.tipo==="multa"||c.tipo==="quota")).length} da saldare</span></div><div class="pct" style="color:var(--amber)">${euro(v)}</div></div>`).join("")}</div>`:`<div class="card muted small">Tutti in regola.</div>`}
     <h3>Hanno pagato</h3>${pagati.length?`<div class="list">${pagati.map(p=>`<div class="li" onclick="openPlayer('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>In regola</span></div><span class="tag g">pagato</span></div>`).join("")}</div>`:`<div class="card muted small">Nessun pagamento registrato finora.</div>`}
     <button class="btn sm" style="margin-top:14px" onclick="S.staffTab='cassa';go('staff')">Apri la cassa completa</button></div>`;
   if(tab==="cert"){const ok=sortedPlayers().filter(p=>p.certScad&&daysTo(p.certScad)>30),man=sortedPlayers().filter(p=>!p.certScad);
@@ -1580,7 +1580,7 @@ function openPlayer(id){
   ${rows.length&&S.mode!=="gioc"?`<h3>Ultimi allenamenti</h3><div class="row wrap2">${rows.map(t=>`<span class="tag ${t.presenze[id]==="P"?"g":t.presenze[id]==="G"?"a":"r"}">${fmtD(t.data).slice(0,-5)} · ${t.presenze[id]==="P"?"presente":t.presenze[id]==="G"?"giustif.":"assente"}</span>`).join("")}</div>`:""}
   ${S.canWrite?(()=>{const inj=S.infortuni.filter(i=>i.pid===id).sort((a,b)=>String(b.inizio).localeCompare(String(a.inizio)));const deb=cassaSummary().deb[id];
     return `${inj.length?`<h3>Infortuni</h3><div class="list">${inj.map(i=>`<div class="li" onclick="injSheet('${i.id}')"><div class="nm"><b>${esc(i.tipo||"Infortunio")}${i.zona?" · "+esc(i.zona):""}</b><span>dal ${fmtD(i.inizio)}${i.chiuso?" al "+fmtD(i.fine):i.rientro?" · rientro "+fmtD(i.rientro):""}</span></div>${i.chiuso?`<span class="tag g">ok</span>`:`<span class="tag a">in corso</span>`}</div>`).join("")}</div>`:""}
-    <div class="row wrap2" style="margin-top:14px"><button class="btn sm" onclick="injSheet(null,'${id}')">Segna infortunio</button><button class="btn sm" onclick="multaSheet('${id}')">Multa</button>${deb?`<button class="btn sm" onclick="debSheet('${id}')">Deve ${euro(deb)}</button>`:""}</div>`})():""}
+    <div class="row wrap2" style="margin-top:14px"><button class="btn sm" onclick="injSheet(null,'${id}')">Segna infortunio</button><button class="btn sm" onclick="multaSheet('${id}')">Multa</button>${deb?`<button class="btn sm" onclick="gzDebSheet('${id}')">Deve ${euro(deb)}</button>`:""}</div>`})():""}
   <div class="actions"><button class="btn" onclick="closeSheet()">Chiudi</button>${S.canWrite?`<button class="btn p" onclick="editPlayer('${id}')">Modifica</button>`:""}</div>`);
 }
 function editPlayer(id){
@@ -2353,7 +2353,7 @@ function vCassa(){
   const lab={multa:"Multa",quota:"Quota",entrata:"Entrata",uscita:"Uscita"};
   return `<div class="stat3"><div><b>${euro(s.saldo)}</b><span>in cassa</span></div><div><b style="color:var(--amber)">${euro(s.daInc)}</b><span>da incassare</span></div><div><b>${debs.length}</b><span>devono pagare</span></div></div>
   <div class="row wrap2" style="margin-top:12px"><button class="btn sm p" onclick="multaSheet()">+ Multa</button><button class="btn sm" onclick="quotaSheet()">+ Quota a tutti</button><button class="btn sm" onclick="movSheet('entrata')">+ Entrata</button><button class="btn sm" onclick="movSheet('uscita')">− Uscita</button></div>
-  <h3>Chi deve pagare</h3>${debs.length?`<div class="list">${debs.map(([id,v])=>`<div class="li" onclick="debSheet('${id}')">${avatar(P(id))}<div class="nm"><b>${esc(fullName(P(id)))}</b><span>${S.cassa.filter(c=>c.pid===id&&!c.pagato&&(c.tipo==="multa"||c.tipo==="quota")).length} da saldare</span></div><div class="pct" style="color:var(--amber)">${euro(v)}</div></div>`).join("")}</div>`:`<div class="card muted small">Tutti in regola 👍</div>`}
+  <h3>Chi deve pagare</h3>${debs.length?`<div class="list">${debs.map(([id,v])=>`<div class="li" onclick="gzDebSheet('${id}')">${avatar(P(id))}<div class="nm"><b>${esc(fullName(P(id)))}</b><span>${S.cassa.filter(c=>c.pid===id&&!c.pagato&&(c.tipo==="multa"||c.tipo==="quota")).length} da saldare</span></div><div class="pct" style="color:var(--amber)">${euro(v)}</div></div>`).join("")}</div>`:`<div class="card muted small">Tutti in regola 👍</div>`}
   <h3>Movimenti</h3>${mov.length?`<div class="list">${mov.map(c=>{const p=c.pid&&P(c.pid);const neg=c.tipo==="uscita";return `<div class="li" onclick="movDetail('${c.id}')"><div class="nm"><b>${esc(c.desc||lab[c.tipo])}${p?" · "+esc(p.cognome):""}</b><span>${lab[c.tipo]} · ${fmtD(c.data)}${(c.tipo==="multa"||c.tipo==="quota")?(c.pagato?" · ✅ pagato":" · ⏳ da pagare"):""}</span></div><div class="pct" style="color:${neg?"var(--red)":"inherit"}">${neg?"−":""}${euro(+c.importo||0)}</div></div>`}).join("")}</div>`:`<div class="card muted small">Nessun movimento.</div>`}`;
 }
 function playerPick(id,label,sel){return `<div class="f"><label for="${id}">${label}</label><select id="${id}"><option value="">—</option>${sortedPlayers().map(p=>`<option value="${p.id}" ${sel===p.id?"selected":""}>${esc(fullName(p))}</option>`).join("")}</select></div>`}
