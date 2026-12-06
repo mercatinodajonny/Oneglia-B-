@@ -586,6 +586,10 @@ button.gzctx{cursor:pointer}button.gzctx small{color:var(--gz-green);font-weight
 #pub .mqr{display:flex;gap:10px;align-items:flex-start;padding:5px 0}#pub .mqr .gzdot{margin-top:6px}#pub .mqr b{display:block;font-size:15.5px}#pub .mqr small{display:block;font-size:13.5px;color:var(--muted)}
 #sheet .att{gap:4px}#sheet .att button{width:44px;height:44px;font-size:15px}
 #sheet [data-dcy]{min-height:44px;padding:0 14px;font-size:14px}
+.sqchip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;margin-left:6px;flex:none}.sqchip.w{background:var(--gz-amber-bg);color:var(--gz-amber)}.sqchip.ok{background:var(--gz-green-bg);color:var(--gz-green)}.sqchip.ko{background:var(--gz-red-bg);color:var(--gz-red)}
+.sqbox{background:var(--gz-card);border-radius:var(--gz-r3);padding:12px 12px 8px;margin:0 0 12px;border:var(--gz-border);box-shadow:var(--gz-shadow)}.sqbox .list{box-shadow:none;border:0}
+.sqhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 6px}.sqhd b{display:block;font-size:17px}.sqhd small{display:block;color:var(--gz-muted);font-size:13px}
+#app .back{border:0;background:none;color:var(--gz-green);font:inherit;font-weight:600;font-size:16px;min-height:var(--gz-tap);padding:0 4px;margin:0 0 -4px -4px;cursor:pointer;display:inline-flex;align-items:center}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -669,7 +673,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-06-03";
+const BUILD="2026-12-06-04";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -1403,11 +1407,12 @@ function vStaff(){
   const list=[...S.staff].sort((a,b)=>ord(a.ruolo)-ord(b.ruolo)||fullName(a).localeCompare(fullName(b)));
   const tab=S.canWrite?S.staffTab:"staff";
   const segs=S.canWrite?`<div class="seg" style="margin-bottom:12px">${[["staff","Staff"],...(can("cassa.leggere")?[["cassa","Cassa"]]:[]),["inf","Infort."],...(S.isManager?[["acc","Account"]]:[]),...(can("societa.gestire")?[["sq","Squadre"]]:[])].map(([k,l])=>`<button class="${tab===k?"on":""}" onclick="S.staffTab='${k}';render()">${l}</button>`).join("")}</div>`:"";
-  if(tab==="sq"&&can("societa.gestire"))return `<div class="view">${header("Squadre e staff")}${segs}${vSquadre()}</div>`;
-  if(tab==="cassa"&&can("cassa.leggere"))return `<div class="view">${header("Cassa squadra")}${segs}${vCassa()}</div>`;
-  if(tab==="inf")return `<div class="view">${header("Infortuni")}${segs}${vInfortuni()}</div>`;
-  if(tab==="acc"&&S.isManager)return `<div class="view">${header("Account della squadra")}${segs}${vAccount()}</div>`;
-  return `<div class="view">${header("Staff tecnico e società")}${segs}
+  const bk=canSeg()?`<button class="back" onclick="go('segreteria')">‹ Segreteria</button>`:"";
+  if(tab==="sq"&&can("societa.gestire"))return `<div class="view">${header(S.clubName||"","Squadre e inviti")}${bk}${segs}${vSquadre()}</div>`;
+  if(tab==="cassa"&&can("cassa.leggere"))return `<div class="view">${header(gzTeamName(),"Cassa e multe")}${bk}${segs}${vCassa()}</div>`;
+  if(tab==="inf")return `<div class="view">${header(gzTeamName(),"Infortuni")}${bk}${segs}${vInfortuni()}</div>`;
+  if(tab==="acc"&&S.isManager)return `<div class="view">${header(gzTeamName(),"Account")}${bk}${segs}${vAccount()}</div>`;
+  return `<div class="view">${header(gzTeamName(),"Staff tecnico")}${bk}${segs}
   ${S.canWrite?`<button class="btn sm" style="margin-bottom:12px" onclick="regoleSheet()">Regole diffide e squalifiche (${(S.info.regole&&S.info.regole.sqGialli)||4} gialli)</button>`:""}
   ${list.length?`<div class="list">${list.map(s=>`<div class="li" onclick="openStaff('${s.id}')">${avatar({...s,ruolo:"STF",numero:""})}<div class="nm"><b>${esc(fullName(s))}</b><span>${esc(s.ruolo||"")}</span></div>${s.telefono?`<span class="tag">📞</span>`:""}</div>`).join("")}</div>`:`<div class="empty">Nessun membro dello staff.</div>`}
   </div>`;
@@ -1452,10 +1457,10 @@ function vSegreteria(){
   const certTag=p=>{if(!p.certScad)return `<span class="tag">cert. mancante</span>`;const n=daysTo(p.certScad);return `<span class="tag ${n<0?"r":n<=30?"a":"g"}">${n<0?"scaduto":"cert. "+fmtD(p.certScad)}</span>`};
   const back=`<button class="back" onclick="S.segTab='home';render()">‹ Segreteria</button>`;
   if(tab==="tes"){const q=tkey(S.segQ||"");const L=sortedPlayers().filter(p=>!q||tkey(fullName(p)+" "+(p.tessera||"")).includes(q));
-    return `<div class="view">${back}${header(S.players.length+" tesserati")}<input class="search" id="sq" placeholder="Cerca nome o n° tessera" value="${esc(S.segQ||"")}" oninput="S.segQ=this.value;renderKeep('sq')">
+    return `<div class="view">${header(S.players.length+" tesserati")}${back}<input class="search" id="sq" placeholder="Cerca nome o n° tessera" value="${esc(S.segQ||"")}" oninput="S.segQ=this.value;renderKeep('sq')">
     <div class="list">${L.map(p=>`<div class="li" onclick="openPlayer('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>${p.tessera?"Tessera "+esc(p.tessera):"Tessera non inserita"}${p.nascita?" · "+esc(fmtD(p.nascita)):""}</span></div>${certTag(p)}${s.deb[p.id]?`<span class="tag a">${euro(s.deb[p.id])}</span>`:""}</div>`).join("")||`<div class="empty">Nessun tesserato trovato.</div>`}</div></div>`}
   if(tab==="pag"||tab==="cert"){S.segTab="home";setTimeout(()=>go(tab==="pag"?"quote":"certificati"),0)}
-  if(tab==="pag")return `<div class="view">${back}${header("Pagamenti")}
+  if(tab==="pag")return `<div class="view">${header("Pagamenti")}${back}
     <div class="stat3"><div><b style="color:var(--amber)">${euro(s.daInc)}</b><span>da incassare</span></div><div><b>${debs.length}</b><span>devono pagare</span></div><div><b>${pagati.length}</b><span>in regola</span></div></div>
     <div class="row wrap2" style="margin-top:12px"><button class="btn sm p" onclick="quotaSheet()">+ Quota a tutti</button><button class="btn sm" onclick="multaSheet()">+ Multa</button></div>
     <h3>Devono ancora pagare</h3>${debs.length?`<div class="list">${debs.map(([id,v])=>`<div class="li" onclick="debSheet('${id}')">${avatar(P(id))}<div class="nm"><b>${esc(fullName(P(id)))}</b><span>${S.cassa.filter(c=>c.pid===id&&!c.pagato&&(c.tipo==="multa"||c.tipo==="quota")).length} da saldare</span></div><div class="pct" style="color:var(--amber)">${euro(v)}</div></div>`).join("")}</div>`:`<div class="card muted small">Tutti in regola.</div>`}
@@ -1463,7 +1468,7 @@ function vSegreteria(){
     <button class="btn sm" style="margin-top:14px" onclick="S.staffTab='cassa';go('staff')">Apri la cassa completa</button></div>`;
   if(tab==="cert"){const ok=sortedPlayers().filter(p=>p.certScad&&daysTo(p.certScad)>30),man=sortedPlayers().filter(p=>!p.certScad);
     const li=p=>`<div class="li" onclick="openPlayer('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>${p.certScad?(daysTo(p.certScad)<0?"Scaduto "+rel(p.certScad):"Scade "+rel(p.certScad)):"Data non inserita · tocca per aggiungerla"}</span></div>${certTag(p)}</div>`;
-    return `<div class="view">${back}${header("Certificati medici")}
+    return `<div class="view">${header("Certificati medici")}${back}
     <h3>Scaduti o in scadenza (30 giorni)</h3>${scad.length?`<div class="list">${scad.map(li).join("")}</div>`:`<div class="card muted small">Nessun certificato in scadenza.</div>`}
     ${man.length?`<h3>Da inserire · ${man.length}</h3><div class="list">${man.map(li).join("")}</div>`:""}
     ${ok.length?`<h3>Validi · ${ok.length}</h3><div class="list">${ok.map(li).join("")}</div>`:""}</div>`}
@@ -1494,7 +1499,7 @@ const VIEWS_GIOC={home:vHome,partite:vPartite,allenamenti:vGAllen,squadra:vGSqua
 const VIEWS=new Proxy({},{get:(o,k)=>(S.mode==="gioc"?VIEWS_GIOC:VIEWS_GEST)[k]});
 const FAB={calendario:["Nuovo",()=>S.calTab==="all"?editTraining():editMatch()],rosa:["Giocatore",()=>editPlayer()],allenamenti:["Nuovo",()=>editTraining()],partite:["Partita",()=>editMatch()],staff:["Membro",()=>S.staffTab==="cassa"?multaSheet():S.staffTab==="inf"?injSheet():S.staffTab==="acc"?accSheet():editStaff()]};
 // ---------- pulsanti ordinati: due per riga, il verde sotto a tutta larghezza
-const BTN_SKIP=".gzacts,.gzempty,.gztop,.dcard,.actions,.seg,.chips,.li,.frow2,.vs,.mvp,#nav,#fab,.grab,.fbench";
+const BTN_SKIP=".sqhd,.gzacts,.gzempty,.gztop,.dcard,.actions,.seg,.chips,.li,.frow2,.vs,.mvp,#nav,#fab,.grab,.fbench";
 function tidyBtns(root){
   if(!root)return;
   root.querySelectorAll(".row.wrap2").forEach(r=>{const k=[...r.children];if(k.length&&k.every(c=>c.classList.contains("btn"))){r.className="btns";r.removeAttribute("style")}});
@@ -1679,7 +1684,7 @@ function openTraining(id){
     ${daysTo(t.data)>=0?dispBlock("t",id):""}
     ${fasiHTML(t.fasi)}
     ${daysTo(t.data)>=0?`<div class="row wrap2" style="margin-top:12px">${calBtn(gcal("Allenamento "+TEAM+(t.tipo&&t.tipo!=="Allenamento"?" · "+t.tipo:""),t.data,t.ora,90,t.luogo,""))}</div>`:""}
-    <div class="stat3"><div><b style="color:#8fe07f">${cnt("P")}</b><span>presenti</span></div><div><b style="color:#ff8f86">${cnt("A")}</b><span>assenti</span></div><div><b style="color:#ffd36b">${cnt("G")}</b><span>giustificati</span></div></div>
+    <div class="stat3"><div><b style="color:var(--gz-green)">${cnt("P")}</b><span>presenti</span></div><div><b style="color:var(--gz-red)">${cnt("A")}</b><span>assenti</span></div><div><b style="color:var(--gz-amber)">${cnt("G")}</b><span>giustificati</span></div></div>
     <div class="row" style="margin-top:14px"><h3 style="margin:0" class="sp">Appello</h3>${S.canWrite?`<button class="btn sm" id="allP">Tutti presenti</button>`:""}</div>
     ${ROLES.map(r=>{const g=ps.filter(p=>p.ruolo===r.k);return g.length?`<h3>${r.l}</h3><div class="list">${g.map(p=>`<div class="li" style="cursor:default">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b></div><div class="att">${["P","A","G"].map(k=>`<button class="${k} ${draft[p.id]===k?"on":""}" data-p="${p.id}" data-k="${k}" ${ro()} aria-label="${k==="P"?"Presente":k==="A"?"Assente":"Giustificato"}">${k}</button>`).join("")}</div></div>`).join("")}</div>`:""}).join("")}
     <p class="muted small">P = presente · A = assente · G = giustificato</p>
@@ -2463,13 +2468,13 @@ function stTag(p){const d=discipline()[p.id]||{};if(p.stato==="infortunato")retu
 function vAdmin(){
   if(!S.canWrite){return vHome()}
   const t=S.adminTab||"home";
-  TITLES.admin={gioc:"Giocatori",disp:"Disponibilità",cart:"Cartellini",pdg:"Da giocare",pgi:"Già giocate"}[t]||"Admin";
-  const back=`<button class="back" onclick="S.adminTab='home';render()">‹ Admin</button>`;
+  TITLES.admin={gioc:"Giocatori",disp:"Disponibilità",cart:"Cartellini",pdg:"Da giocare",pgi:"Già giocate"}[t]||"Gestione squadra";
+  const back=`<button class="back" onclick="S.adminTab='home';render()">‹ Gestione squadra</button>`;
   if(t==="gioc"){
     const q=(S.aq||"").toLowerCase();const RO={POR:3,DIF:2,CEN:1,ATT:0};
     const list=[...S.players].filter(p=>!q||fullName(p).toLowerCase().includes(q)).sort((a,b)=>((RO[a.ruolo]??9)-(RO[b.ruolo]??9))||fullName(a).localeCompare(fullName(b),"it"));
     const groups=["ATT","CEN","DIF","POR"].map(k=>({k,ps:list.filter(p=>p.ruolo===k)})).concat([{k:"",ps:list.filter(p=>!["ATT","CEN","DIF","POR"].includes(p.ruolo))}]).filter(g=>g.ps.length);
-    return `<div class="view">${back}${header(S.players.length+" giocatori")}
+    return `<div class="view">${header(S.players.length+" giocatori")}${back}
     <input class="search" id="aq" placeholder="Cerca un giocatore" value="${esc(S.aq||"")}" oninput="S.aq=this.value;renderKeep('aq')">
     <button class="btn sm" style="margin-top:12px" onclick="editPlayer()">Aggiungi giocatore</button>
     ${groups.map(g=>`<h3>${g.k&&ROLE[g.k]?ROLE[g.k].l:"Altri"} · ${g.ps.length}</h3><div class="list">${g.ps.map(p=>`<div class="li nochev" onclick="openPlayer('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>${stTag(p)}</span></div><button class="dots" onclick="event.stopPropagation();playerActions('${p.id}')" aria-label="Azioni per ${esc(fullName(p))}">•••</button></div>`).join("")}</div>`).join("")}
@@ -2482,7 +2487,7 @@ function vAdmin(){
     const cert=S.players.filter(p=>p.certScad&&daysTo(p.certScad)<=30);
     const sect=(lab,arr,sub)=>arr.length?`<h3>${lab} · ${arr.length}</h3><div class="list">${arr.map(p=>`<div class="li nochev" onclick="openPlayer('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>${sub(p)}</span></div><button class="dots" onclick="event.stopPropagation();playerActions('${p.id}')" aria-label="Azioni">•••</button></div>`).join("")}</div>`:"";
     const injOf=p=>{const i=S.infortuni.find(x=>x.pid===p.id&&!x.chiuso);return i?[i.tipo,i.zona,i.rientro?"rientro "+fmtD(i.rientro,1):""].filter(Boolean).join(" · "):"Infortunato"};
-    return `<div class="view">${back}${header("Chi è a disposizione")}
+    return `<div class="view">${header("Chi è a disposizione")}${back}
     <div class="stat3"><div><b style="color:var(--green)">${ok.length}</b><span>disponibili</span></div><div><b style="color:var(--amber)">${inf.length}</b><span>infortunati</span></div><div><b style="color:var(--red)">${sq.length}</b><span>squalificati</span></div></div>
     ${sect("Infortunati",inf,injOf)}${sect("Squalificati",sq,p=>(dd[p.id]||{}).squalificato||"Squalificato")}${sect("Diffidati",dif,p=>(dd[p.id]||{}).gialli+" gialli")}${sect("Certificato medico",cert,p=>daysTo(p.certScad)<0?"Scaduto":"Scade "+rel(p.certScad))}
     ${!inf.length&&!sq.length&&!dif.length&&!cert.length?`<div class="card muted small" style="margin-top:12px">Tutti disponibili.</div>`:""}
@@ -2492,7 +2497,7 @@ function vAdmin(){
     const dd=discipline();
     const rows=S.players.map(p=>({p,d:dd[p.id]||{},s:playerStats(p.id)})).filter(x=>x.s.gia||x.s.ros||x.d.squalificato).sort((a,b)=>(b.d.squalificato?1:0)-(a.d.squalificato?1:0)||b.s.gia-a.s.gia||b.s.ros-a.s.ros);
     const th=(S.info.regole&&S.info.regole.sqGialli)||4;
-    return `<div class="view">${back}${header("Cartellini e squalifiche")}
+    return `<div class="view">${header("Cartellini e squalifiche")}${back}
     <p class="muted small" style="margin:0 4px 10px">Squalifica automatica ogni ${th} gialli. I cartellini si inseriscono dal report della partita.</p>
     ${rows.length?`<div class="list">${rows.map(x=>`<div class="li nochev" onclick="openPlayer('${x.p.id}')">${avatar(x.p)}<div class="nm"><b>${esc(fullName(x.p))}</b><span>${x.d.squalificato?"Squalificato prossima partita":x.d.diffidato?"Diffidato":"Ammonizioni nel ciclo: "+(x.d.gialli||0)+" su "+th}</span></div><span class="cards"><i class="cy">${x.s.gia}</i><i class="cr">${x.s.ros}</i></span></div>`).join("")}</div>`:`<div class="card muted small">Nessun cartellino finora.</div>`}
     <button class="btn sm" style="margin-top:12px" onclick="regoleSheet()">Regole diffide e squalifiche</button>
@@ -2500,7 +2505,7 @@ function vAdmin(){
   }
   if(t==="pdg"||t==="pgi"){
     const L=t==="pdg"?upcoming(S.matches).filter(m=>!isPlayed(m)):S.matches.filter(isPlayed).sort((a,b)=>(b.data||"").localeCompare(a.data||""));
-    return `<div class="view">${back}${header(t==="pdg"?"Partite da giocare":"Partite già giocate")}
+    return `<div class="view">${header(t==="pdg"?"Partite da giocare":"Partite già giocate")}${back}
     ${L.length?`<div class="list">${t==="pdg"?L.map(m=>`<div class="li" onclick="adminMatch('${m.id}')">${badge(m.avversario,36)}<div class="nm"><b>${m.casa?"vs ":"@ "}${esc(m.avversario)}</b><span>${fmtD(m.data,1)}${m.ora?" · "+esc(m.ora):""}</span></div><span class="astat">${(m.convocati||[]).length?(m.convocati.length+" conv."):"Da convocare"}<small>${m.convPubblici?"Pubblicati":"Non pubblicati"}</small></span></div>`).join(""):L.map(m=>{const mv=m.mvp&&S.players.find(p=>p.id===m.mvp);return `<div class="li" onclick="resultSheet('${m.id}')">${badge(m.avversario,36)}<div class="nm"><b>${m.casa?"vs ":"@ "}${esc(m.avversario)} · ${m.casa?m.golFatti+"–"+m.golSubiti:m.golSubiti+"–"+m.golFatti}</b><span>${fmtD(m.data,1)} · ${mv?"Migliore in campo: "+esc(fullName(mv)):"Manca il migliore in campo"}</span></div></div>`}).join("")}</div>`:`<div class="card muted small">${t==="pdg"?"Nessuna partita in programma.":"Nessuna partita giocata."}</div>`}
     </div>`;
   }
@@ -2526,7 +2531,7 @@ function vAdmin(){
      ${step("Ritrovo e messaggio",nx.ritrovo||nx.ritrovoOra?esc([nx.ritrovoOra,nx.ritrovo].filter(Boolean).join(" · ")):"Ora e luogo del ritrovo",!!(nx.ritrovo||nx.ritrovoOra),`editMatch('${nx.id}')`)}
      ${step("Distinta",nx.numMode?"Pronta da stampare"+(nx.divisa?" · maglia "+esc(nx.divisa):""):"Maglia, numeri e stampa",!!nx.numMode,`distintaSheet('${nx.id}')`)}
     </div>`})():"";
-  return `<div class="view">${header("Gestione squadra")}
+  return `<div class="view">${header(gzTeamName())}
   ${nxCard}
   <h3>Squadra</h3><div class="list">
    ${aRow("Giocatori",S.players.length+" in rosa · modifica, stato, multe","S.adminTab='gioc';render()")}
