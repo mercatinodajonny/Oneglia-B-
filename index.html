@@ -590,6 +590,17 @@ button.gzctx{cursor:pointer}button.gzctx small{color:var(--gz-green);font-weight
 .sqbox{background:var(--gz-card);border-radius:var(--gz-r3);padding:12px 12px 8px;margin:0 0 12px;border:var(--gz-border);box-shadow:var(--gz-shadow)}.sqbox .list{box-shadow:none;border:0}
 .sqhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 6px}.sqhd b{display:block;font-size:17px}.sqhd small{display:block;color:var(--gz-muted);font-size:13px}
 #app .back{border:0;background:none;color:var(--gz-green);font:inherit;font-weight:600;font-size:16px;min-height:var(--gz-tap);padding:0 4px;margin:0 0 -4px -4px;cursor:pointer;display:inline-flex;align-items:center}
+
+/* === collaudo (Bot 3): segmenti a pillola, tocco >= 44 px, contrasto === */
+#app .seg,#sheet .seg{border-radius:999px}
+#app .seg button,#sheet .seg button{min-height:44px;border-radius:999px}
+#app .search,#sheet .search{min-height:44px}
+.sw::after{content:"";position:absolute;inset:-7px -2px}
+.gchip{height:44px}
+#app .btn:not(.p):not(.d),#sheet .btn:not(.p):not(.d),#picker .btn:not(.p):not(.d){color:#17692c}
+.gchip{color:#48484a}.tlogo.ph{color:#48484a}
+.tag.b{color:#0058d0}
+#app .chip,#sheet .chip{min-height:44px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -673,7 +684,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-06-05";
+const BUILD="2026-12-06-06";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -1152,7 +1163,7 @@ function cercaFocus(){if(PUB.vista!=="cerca"){pubGo("cerca")}const i=document.ge
 function sezTabs(){return `<div class="tabs" role="tablist">${PUB_SEZ.filter(s=>{if(s.k==="dil")return true;const o=PUB.sez;PUB.sez=s.k;const n=pubCampSez().length;PUB.sez=o;return n>0}).map(s=>`<button role="tab" class="${PUB.sez===s.k?"on":""}" onclick="PUB.sez='${s.k}';pubRender()">${s.l}</button>`).join("")}</div>`}
 function stella(id){const on=favIsCamp(id);return `<button class="cfav${on?" on":""}" aria-pressed="${on}" aria-label="${on?"Non seguire più":"Segui"}" onclick="event.stopPropagation();favCamp('${esc(id)}')">${on?"★ Segui già":"+ Segui"}</button>`}
 function catCards(){const n=k=>{const o=PUB.sez;PUB.sez=k;const x=pubCampSez().filter(c=>!/nazionale/i.test(c.delegazione||"")&&!(/interregional/i.test(c.delegazione||"")&&c.girone!=="A")).length;PUB.sez=o;return x};
-  const card=([k,l,img])=>{const c=n(k);if(!c)return"";return `<button class="ccat${PUB.sez===k?" on":""}" onclick="PUB.sez='${k}';pubRender();setTimeout(()=>{const e=document.querySelector('#pub .tabs');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)">${img?`<img src="assets/leghe/${img}.png" alt="" width="46" height="46">`:`<span class="ccico2" style="--cc:${({l6:"#0a7d5a",gio:"#1e88e5",c5:"#f4511e",fem:"#d81b60"})[k]||"#555"}">${({l6:"U19",gio:"U17",c5:"C5",fem:"F"})[k]||l.slice(0,2).toUpperCase()}</span>`}<b>${l}</b><small>${c} ${c===1?"girone":"gironi"}</small></button>`};
+  const card=([k,l,img])=>{const c=n(k);if(!c)return"";return `<button class="ccat${PUB.sez===k?" on":""}" onclick="PUB.sez='${k}';pubRender();setTimeout(()=>{const e=document.querySelector('#pub .tabs');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)">${img?`<img src="assets/leghe/${img}.png" alt="" width="46" height="46">`:`<span class="ccico2" style="--cc:${({l6:"#0a7d5a",gio:"#1c6fc0",c5:"#c2410c",fem:"#d81b60"})[k]||"#555"}">${({l6:"U19",gio:"U17",c5:"C5",fem:"F"})[k]||l.slice(0,2).toUpperCase()}</span>`}<b>${l}</b><small>${c} ${c===1?"girone":"gironi"}</small></button>`};
   const a=[["l0","Serie D","serie-d"],["l1","Eccellenza","eccellenza"],["l2","Promozione","promozione"],["l3","Prima Cat.","prima"],["l4","Seconda Cat.","seconda"],["l5","Terza Cat.","terza"]].map(card).join("");
   const b=[["l6","Juniores",""],["gio","Giovanili",""],["c5","Calcio a 5",""],["fem","Femminile",""]].map(card).join("");
   return `<div class="ccats">${a}</div>${b?`<h2>Altre competizioni</h2><div class="ccats">${b}</div>`:""}<h2 style="margin-top:22px">Tutti i campionati</h2>`}
@@ -1258,7 +1269,9 @@ function navFor(){const nav=$("#nav");if(!nav)return;if(NAV_GEST_HTML===null)NAV
   else{it=[["home","Home"],["rosa","Rosa"]];if(S.isSoc||canQuote()||canSeg()){it.push(["calendario","Calendario"]);if(canQuote())it.push(["quote","Quote"]);if(canSeg())it.push(["segreteria","Segreteria"])}else{if(S.canWrite)it.push(["allenamenti","Allenamenti"]);it.push(["partite","Partite"])}}
   const key=S.mode+":"+it.map(x=>x[0]).join();if(nav.dataset.m===key)return;nav.dataset.m=key;
   nav.innerHTML=it.map(([k,l])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S.mode==="gioc"?NAV_IC[k]:GZI[k]}</svg>${l}</a>`).join("")}
-function toGolazo(sc){try{sessionStorage.removeItem("fc_app")}catch(e){}PUB.vista=sc?"account":"partite";PUB.scegli=!!sc;PUB.acc=null;showPublic()}
+function toGolazo(sc){try{sessionStorage.removeItem("fc_app")}catch(e){}closeSheet();PUB.vista=sc?"account":"partite";PUB.scegli=!!sc;PUB.acc=null;PUB.id=null;PUB.sq=null;PUB.match=null;PUB.pl=null;PUB.mioV=null;
+  // dal gestionale: il tasto indietro del telefono riporta al gestionale
+  PUB._stk=[];PUB._nk=null;PUB._daGest=location.hash||"#home";try{history.pushState({pubOpen:1},"")}catch(e){}showPublic()}
 function vGAllen(){
   if(loading(["trainings","disp"]))return `<div class="view">${header("")}<div class="skel"></div><div class="skel"></div></div>`;
   const mp=meP();const pid=mp&&mp.id;const st=pid?playerStats(pid):null;
@@ -1535,8 +1548,15 @@ window.addEventListener("hashchange",route);
 
 // ---------- sheet
 let sheetRefresh=null;
-function openSheet(html,refresh){$("#sheet").innerHTML=`<div class="grab"></div>`+html;$("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet").scrollTop=0;sheetRefresh=refresh||null}
-function closeSheet(){const pk=$("#picker");if(pk){pk.classList.remove("on");$("#pscrim").classList.remove("on")}$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");sheetRefresh=null}
+// Il tasto indietro del telefono chiude il foglio aperto (invece di cambiare schermata sotto al foglio)
+function sheetHist(){try{const st=history.state||{};if(st.gzs===1)return;if(st.gzs===0){history.replaceState({...st,gzs:1},"")}else history.pushState({gzs:1},"");S._onDead=false}catch(e){}}
+function openSheet(html,refresh){$("#sheet").innerHTML=`<div class="grab"></div>`+html;if(!$("#sheet").classList.contains("on"))sheetHist();$("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet").scrollTop=0;sheetRefresh=refresh||null}
+function closeSheet(dalTasto){const pk=$("#picker");if(pk){pk.classList.remove("on");$("#pscrim").classList.remove("on")}const era=$("#sheet").classList.contains("on");$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");sheetRefresh=null;
+  if(era&&dalTasto!==true){try{const st=history.state||{};if(st.gzs===1){history.replaceState({...st,gzs:0},"");S._onDead=true}}catch(e){}}}
+addEventListener("popstate",e=>{const sh=$("#sheet");if(sh&&sh.classList.contains("on")){e.gzDone=1;closeSheet(true);return}
+  if(S._onDead){S._onDead=false;e.gzDone=1;history.back();return}
+  const st=history.state||{};if(st.gzs!=null){e.gzDone=1;history.back();return}});
+addEventListener("hashchange",()=>{S._onDead=false});
 $("#scrim").onclick=closeSheet;
 (function(){const sh=$("#sheet");let y0=null,dy=0,hist=[];
   sh.addEventListener("pointerdown",e=>{if(!e.target.closest(".grab")&&!(sh.scrollTop<=0&&e.target.closest("h2,.grab")))return;y0=e.clientY;dy=0;hist=[[e.clientY,e.timeStamp]];sh.classList.add("drag");sh.setPointerCapture(e.pointerId)});
@@ -2891,7 +2911,7 @@ function keyOf(n){return tkey((PUB.alias||{})[n]||n)}
 
 const LOGO_ALIAS=[[/^entella$/,"virtusentella"],[/^genoacricket/,"genoa"],[/^vadoacademy/,"vado"],[/^atleticoceparana/,"atleticoceparana2025"]];
 function pubLogo(n){const k=tkey(n);if(!k)return"";const L=PUB.loghi||{};const al=LOGO_ALIAS.find(a=>a[0].test(k));if(al&&L[al[1]])return L[al[1]];const ka=keyOf(n);if(L[ka])return L[ka];if(L[k])return L[k];const hit=Object.keys(L).find(x=>x.length>5&&k.startsWith(x)&&/^(sqb|sqc|u\d\d|nextgen|b|primavera)?$/.test(k.slice(x.length)));return hit?L[hit]:logoFor(n)}
-function sqBadge(n,sz){sz=sz||34;if(/^(Vinc\.|Vincente |Da definire)|\//.test(n||""))return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:${Math.round(sz*.42)}px;color:#6c6c70;background:#e5e5ea">?</span>`;const lg=pubLogo(n);if(lg)return `<img src="${lg}" alt="" decoding="async"${sz<40?' loading="lazy"':""} width="${sz}" height="${sz}" style="flex:none;width:${sz}px;height:${sz}px;object-fit:contain">`;const h=sqColor(n);return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(sz*.38)}px;letter-spacing:-.02em;color:#fff;background:hsl(${h} 55% 38%);box-shadow:inset 0 0 0 2px hsl(${h} 55% 52%)">${esc(sqIniz(n))}</span>`}
+function sqBadge(n,sz){sz=sz||34;if(/^(Vinc\.|Vincente |Da definire)|\//.test(n||""))return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:${Math.round(sz*.42)}px;color:#6c6c70;background:#e5e5ea">?</span>`;const lg=pubLogo(n);if(lg)return `<img src="${lg}" alt="" decoding="async"${sz<40?' loading="lazy"':""} width="${sz}" height="${sz}" style="flex:none;width:${sz}px;height:${sz}px;object-fit:contain">`;const h=sqColor(n);return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(sz*.38)}px;letter-spacing:-.02em;color:#fff;background:hsl(${h} 50% 30%);box-shadow:inset 0 0 0 2px hsl(${h} 50% 44%)">${esc(sqIniz(n))}</span>`}
 function campBadge(c,sz){sz=sz||40;const lg=c.delegazione==="Estero"&&/^(laliga|premier-league|bundesliga|ligue-1|champions-league|europa-league)$/.test(c.id)?c.id:/^coppa italia$/i.test(c.categoria)?"coppa-italia":/^serie a$/i.test(c.categoria)?"serie-a":/^serie b$/i.test(c.categoria)?"serie-b":/^serie c$/i.test(c.categoria)?"serie-c":/^serie d/i.test(c.categoria)?"serie-d":/^eccellenza$/i.test(c.categoria)?"eccellenza":/^promozione$/i.test(c.categoria)?"promozione":/^prima categoria/i.test(c.categoria)?"prima":/^seconda categoria/i.test(c.categoria)?"seconda":/^terza categoria/i.test(c.categoria)?"terza":"";if(lg)return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line,#e5e5ea)"><img src="assets/leghe/${lg}.png" alt="" style="width:72%;height:72%;object-fit:contain"></span>`;const ti=campTile(c);if(ti)return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line,#e5e5ea)"><span style="width:72%;height:72%;border-radius:${Math.round(sz*.18)}px;background:${ti.c};color:#fff;display:grid;place-items:center;font-weight:900;font-size:${Math.round(sz*(ti.t.length>2?.24:.3))}px;letter-spacing:-.02em;transform:skewX(-8deg)">${esc(ti.t)}</span></span>`;
   const t=/seconda/i.test(c.categoria)?"2ª":/prima/i.test(c.categoria)?"1ª":/terza/i.test(c.categoria)?"3ª":(c.categoria.match(/U\d\d/i)||[c.categoria.slice(0,2)])[0].toUpperCase();return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(sz*.34)}px;background:#fff;color:#157A3A;box-shadow:inset 0 0 0 3px #157A3A">${esc(t)}</span>`}
 // stesse icone colorate della sezione Cerca (Juniores, Giovanili, Calcio a 5, Femminile)
@@ -3660,6 +3680,23 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .hv3 .hdays button{flex:1 1 40px!important;min-width:40px!important}
 
 #pub .pback{min-height:var(--gz-tap);color:var(--gz-green)}
+
+/* === collaudo (Bot 3): aree di tocco >= 44 px, contrasto leggibile === */
+#pub .cfav{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
+#pub .mchg{min-height:44px;display:inline-flex;align-items:center}
+#pub .pwshow{min-height:36px}#pub .pwshow::after{content:"";position:absolute;inset:-6px -4px}
+#pub .maccb{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#pub .mgo{min-height:44px;display:flex;align-items:center;margin-top:2px}
+#pub .accfoto{min-height:44px}
+#pub .bdday button{min-height:44px}
+#pub .invc .inva button,.invc .inva button{min-height:44px}
+#pub .csrc a,#pub figcaption a,#pub .pterms a{display:inline-block;padding:14px 2px;margin:-14px -2px}
+#pub .pterms a{padding:12px 2px;margin:-12px -2px}
+#pub .cx-n{position:relative;min-height:44px;display:inline-flex;align-items:center}
+#pub .pseg button{min-height:44px}
+#pub .cx-row.g .cx-min{color:#157a3a}#pub .cx-sc{background:#157a3a}
+#pub .cx-pm i{color:#d70015}#pub .nfi.new .nfk{color:#d70015}
+#pub .pseg button{color:#48484a}#pub .pseg button.on{color:var(--text)}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -3681,8 +3718,10 @@ async function pubLoad(){if(PUB.camp)return PUB.camp;try{if(!SB)SB=window.supaba
     aggiorna().then(ok=>{if(ok){PUB._lc=null;if(document.querySelector("#pub.on"))pubRenderSoft()}});}
   else{await aggiorna();if(!PUB.camp||!PUB.camp.length){const r=await SB.from("campionati").select("id,categoria,girone,delegazione,stagione,dati,aggiornato").order("categoria");campCostruisci({campionati:r.data||[]},null,null,null)}}
   bordoCarica();bordoTimer()}catch(e){PUB.camp=PUB.camp||[];PUB.loghi=PUB.loghi||{}}return PUB.camp}
-function pubBack(){if(PUB._hd>0){history.back();return}pubBackDo()}
-async function showPublic(){pubEl().innerHTML=pubCSS+`<div class="lg"><p class="sub">Caricamento…</p></div>`;await pubLoad();favPull();try{const {data}=await SB.auth.getSession();if(data&&data.session){PUB.loggato=true;PUB.email=data.session.user.email}}catch(e){}pubRender();if(PUB.loggato){try{const [r,a]=await Promise.all([SB.rpc("my_access"),SB.rpc("is_platform_admin")]);PUB.acc=r.data||[];PUB.admin=a.data===true;pubRenderSoft()}catch(e){}}}
+// errori in italiano chiaro: senza rete non mostriamo "Failed to fetch"
+function errTesto(m){m=String(m||"");if(/fetch|network|load failed|offline|timeout|ERR_/i.test(m)||!navigator.onLine)return "Nessuna connessione: controlla internet e riprova";return "Non riuscito, riprova tra poco"+(m?" ("+m.slice(0,80)+")":"")}
+function pubBack(){if((PUB._stk||[]).length){history.back();return}PUB._noPush=1;pubBackDo()}
+async function showPublic(){pubEl().innerHTML=pubCSS+`<div class="lg"><p class="sub" id="pubLoadMsg" role="status">Caricamento…</p></div>`;const tLento=setTimeout(()=>{const m=$("#pubLoadMsg");if(m)m.textContent="La connessione è lenta: sto ancora caricando partite e classifiche…"},6000);await pubLoad();clearTimeout(tLento);favPull();try{const {data}=await SB.auth.getSession();if(data&&data.session){PUB.loggato=true;PUB.email=data.session.user.email}}catch(e){}pubRender();if(PUB.loggato){try{const [r,a]=await Promise.all([SB.rpc("my_access"),SB.rpc("is_platform_admin")]);PUB.acc=r.data||[];PUB.admin=a.data===true;pubRenderSoft()}catch(e){}}}
 function allTeams(){const n=new Set();(PUB.camp||[]).forEach(c=>{((c.dati.classifica||{}).righe||[]).forEach(r=>n.add(r.squadra));(c.dati.risultati||[]).concat(c.dati.programma||[]).forEach(m=>{n.add(m.casa);n.add(m.ospite)})});return [...n].filter(Boolean).sort()}
 function guessTeam(fn){const STOP=/^(logo|stemma|scudetto|png|jpe?g|webp|svg|image|img|calcio|asd|ssd|fc|ac|us|a|s|d|download|vector|hd|\d{1,3})$/;const tk=fn.toLowerCase().replace(/\.[a-z]+$/,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(w=>w&&!STOP.test(w));if(!tk.length)return"";let best="",bs=0;
   allTeams().forEach(t=>{const tt=tkey(t);let sc=0;tk.forEach(w=>{if(tt.includes(w))sc+=w.length});if(sc>bs||(sc===bs&&sc&&t.length<best.length)){bs=sc;best=t}});return bs>=4?best:""}
@@ -3695,7 +3734,7 @@ async function logoPrep(f){const img=new Image();img.src=URL.createObjectURL(f);
   let u=o.toDataURL("image/webp",.88);if(!u.startsWith("data:image/webp"))u=o.toDataURL("image/png");return u}
 async function pubBulkLoghi(files){PUB.bulk=[];toast("Preparo i loghi…");for(const f of files){PUB.bulk.push({img:await logoPrep(f),team:guessTeam(f.name),fn:f.name})}pubRender()}
 async function pubBulkSalva(){const rows=(PUB.bulk||[]).filter(b=>b.team).map(b=>({chiave:tkey(b.team),nome:b.team,img:b.img,updated_at:new Date().toISOString()}));if(!rows.length){toast("Scegli almeno una squadra");return}
-  const {error}=await SB.from("loghi").upsert(rows);if(error){toast("Non salvati: "+error.message);return}rows.forEach(r=>PUB.loghi[r.chiave]=r.img);toast(rows.length+" loghi salvati");PUB.bulk=null;pubRender()}
+  const {error}=await SB.from("loghi").upsert(rows);if(error){toast("Non salvati. "+errTesto(error.message));return}rows.forEach(r=>PUB.loghi[r.chiave]=r.img);toast(rows.length+" loghi salvati");PUB.bulk=null;pubRender()}
 async function pubCaricaLogo(f){if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);await img.decode().catch(()=>{});const S2=160,cv=document.createElement("canvas");cv.width=cv.height=S2;const r=Math.min(S2/img.width,S2/img.height);const w=img.width*r,h=img.height*r;const ctx=cv.getContext("2d");ctx.drawImage(img,(S2-w)/2,(S2-h)/2,w,h);let d=cv.toDataURL("image/webp",.85);if(!d.startsWith("data:image/webp"))d=cv.toDataURL("image/png");
   const nome=PUB.sq,chiave=tkey(nome);const {error}=await SB.from("loghi").upsert({chiave,nome,img:d,updated_at:new Date().toISOString()});if(error){toast("Logo non salvato");return}PUB.loghi[chiave]=d;toast("Logo salvato");pubRender()}
 function favGet(){try{return JSON.parse(localStorage.getItem("fc_pref")||"{}")}catch(e){return {}}}
@@ -3743,7 +3782,7 @@ async function pubDoLogin(){const E=$("#plE"),P=$("#plP"),M=t=>{const m=$("#plMs
     if(!(($("#plT")||{}).checked)){M("Per continuare accetta termini e privacy");return}}
   const g=$("#plGo");g.disabled=true;M("Un attimo…");
   const r=up?await SB.auth.signUp({email,password,options:{data:{nome,cognome}}}):await SB.auth.signInWithPassword({email,password});g.disabled=false;
-  if(r.error){M(/invalid login/i.test(r.error.message)?"Email o password sbagliate":/already registered|already been registered/i.test(r.error.message)?"Hai già un account: usa Accedi":/rate/i.test(r.error.message)?"Troppi tentativi, riprova tra poco":/not confirmed/i.test(r.error.message)?"Account non ancora attivo: chiedi alla tua società di sbloccarlo":"Errore: "+r.error.message);return}
+  if(r.error){M(/invalid login/i.test(r.error.message)?"Email o password sbagliate":/already registered|already been registered/i.test(r.error.message)?"Hai già un account: usa Accedi":/rate/i.test(r.error.message)?"Troppi tentativi, riprova tra poco":/not confirmed/i.test(r.error.message)?"Account non ancora attivo: chiedi alla tua società di sbloccarlo":errTesto(r.error.message));return}
   if(!r.data.session){M("Controlla la tua email per confermare, poi accedi.");return}
   PUB.loggato=true;PUB.email=email;PUB.acc=null;PUB.mr=undefined;if(up&&nome){try{await accSave({nome,cognome})}catch(e){}}try{const x=await SB.rpc("my_access");PUB.acc=x.data||[];const a=await SB.rpc("is_platform_admin");PUB.admin=a.data===true}catch(e){PUB.acc=[]}
   const dopo=PUB.dopo;PUB.dopo=null;
@@ -3762,10 +3801,13 @@ function addHint(){if(!PUB.addMode)return"";const f=favGet(),n=(f.sq||[]).length
   return `<div class="addh"><div><b>Aggiungi ai preferiti</b><small>Cerca una squadra o un campionato e tocca la stella. Le partite e le notizie arriveranno nella Home.</small></div>${n?`<button onclick="pubGo('partite')">Fatto</button>`:""}</div>`}
 function segStar(on,click,nome){return `<button class="sstar${on?" on":""}" aria-pressed="${on}" aria-label="${on?"Togli dai preferiti":"Aggiungi ai preferiti"}: ${esc(nome)}" onclick="event.stopPropagation();${click}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>`}
 function pubAggiungi(){PUB.onb=false;PUB.q="";PUB.vista="cerca";PUB.id=null;PUB.sq=null;PUB.match=null;PUB.addMode=true;window.scrollTo(0,0);pubRender()}
-function pubGo(v){PUB.addMode=false;if(v==="account"){PUB.scegli=false;PUB.mioV=null}if(v==="entra")PUB.chiSel=false;PUB.vista=v;PUB.id=null;PUB.sq=null;PUB.match=null;pubRender()}
+function pubGo(v){if(v===PUB.vista&&!PUB.id&&!PUB.sq&&PUB.match==null&&!PUB.pl&&!PUB.mioV&&["partite","live","notizie","cerca"].includes(v)){const el=pubEl();if(el.scrollTop>0){el.scrollTo({top:0,behavior:"smooth"});return}}PUB.addMode=false;if(v==="account"){PUB.scegli=false;PUB.mioV=null}if(v==="entra")PUB.chiSel=false;PUB.vista=v;PUB.id=null;PUB.sq=null;PUB.match=null;pubRender()}
 function pubBar(){const b=(k,l,ico)=>`<button class="${PUB.vista===k&&!PUB.id?"on":""}" onclick="pubGo('${k}')">${ico}${l}</button>`;const s=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   return `<nav class="pbar">${b("partite","Home",s('<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>'))}${(()=>{const o=isoAdd(0);let nl=0;(PUB.camp||[]).forEach(c=>[...((c.dati||{}).risultati||[]),...((c.dati||{}).programma||[])].forEach(m=>{if(m.data===o){const x=liveDi(m);if(x&&x.st==="in")nl++}}));return `<button class="${PUB.vista==="live"&&!PUB.id?"on":""}" onclick="pubGo('live')"><span class="plive">${s('<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>')}${nl?`<em>${nl>9?"9+":nl}</em>`:""}</span>Live</button>`})()}${b("notizie","Notizie",s('<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2H5M7 8h6M7 12h6M7 16h4"/>'))}${b("cerca","Cerca",s('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'))}</nav>`}
-function pubAcct(){const io=S.session||PUB.loggato;const a=(PUB.acc||[])[0];if(io&&a)return `<button class="acct" onclick="pubGo('account')" aria-label="La mia area">${sqBadge(a.team||a.club,30)}</button>`;const ini=(S.session||PUB.loggato)&&PUB.acc&&PUB.acc[0]&&PUB.acc[0].nome?sqIniz(PUB.acc[0].nome):"";return `<button class="acct" onclick="pubGo(S.session||PUB.loggato?'account':'entra')" aria-label="Account">${S.session||PUB.loggato?(ini?`<b>${esc(ini)}</b>`:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`):`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`}</button>`}
+// tasto account in alto: da Home/Live/... porta nella propria area; se sei già in un'area (giocatore, arbitro, bordocampo) apre "La mia area" con account e ruoli
+function pubAcctGo(){if(!(S.session||PUB.loggato))return pubGo("entra");const inArea=["arbitro","bordo","account","impostazioni","ruolo"].includes(PUB.vista);if(inArea&&PUB.vista==="account"&&PUB.scegli){pubEl().scrollTo({top:0,behavior:"smooth"});return}
+  PUB.addMode=false;PUB.vista="account";PUB.id=null;PUB.sq=null;PUB.match=null;PUB.pl=null;PUB.mioV=null;PUB.scegli=inArea;pubRender()}
+function pubAcct(){const io=S.session||PUB.loggato;const a=(PUB.acc||[])[0];if(io&&a)return `<button class="acct" onclick="pubAcctGo()" aria-label="La mia area">${sqBadge(a.team||a.club,30)}</button>`;const ini=(S.session||PUB.loggato)&&PUB.acc&&PUB.acc[0]&&PUB.acc[0].nome?sqIniz(PUB.acc[0].nome):"";return `<button class="acct" onclick="pubAcctGo()" aria-label="Account">${S.session||PUB.loggato?(ini?`<b>${esc(ini)}</b>`:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`):`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`}</button>`}
 function pubBrand(){const n=notifNuove();return `<div class="ph"><h1 style="margin:0;line-height:0"><img src="assets/golazo-scritta.svg" alt="Golazo" style="height:38px;width:auto;display:block"></h1><button class="nbell" onclick="pubGo('notifiche')" aria-label="Notifiche${n?", "+n+" nuove":""}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>${n?`<em>${n>9?"9+":n}</em>`:""}</button>${pubAcct()}</div>`}
 // ================= CENTRO NOTIFICHE (v1) =================
 // Le notifiche nascono dalle squadre e dai campionati seguiti: risultati finali, partite di oggi e domani, notizie.
@@ -3794,7 +3836,7 @@ function notifView(){const L=notifList(),v=PUB._nVisto??notifVisto(),f=favGet(),
     :!L.length?`<div class="card muted" style="padding:16px">Nessuna novità per le tue squadre negli ultimi giorni.</div>`
     :["Oggi","Ieri","Questa settimana"].filter(g=>gr[g]).map(g=>`<p class="nfg">${g}</p><div class="card" style="padding:2px 12px">${gr[g].map(item).join("")}</div>`).join("");
   const tg=(k,l,d)=>`<div class="nset"><div><b style="font-size:15.5px">${l}</b><small class="muted" style="display:block;font-size:13px">${d}</small></div><button class="tgl${P[k]?" on":""}" role="switch" aria-checked="${P[k]}" aria-label="${l}" onclick="notifPrefSet('${k}')"></button></div>`;
-  return `<div class="ph"><button class="rbtn" onclick="PUB._nVisto=null;pubGo('partite')" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="font-size:28px">Notifiche</h1></div>`+lista+
+  return `<div class="ph"><button class="rbtn" onclick="PUB._nVisto=null;pubBack()" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="font-size:28px">Notifiche</h1></div>`+lista+
     `<p class="nfg">Cosa ricevere</p><div class="card" style="padding:2px 12px">${tg("ris","Risultati","Il risultato finale delle tue squadre")}${tg("par","Partite del giorno","Le partite di oggi e di domani")}${tg("new","Notizie","Articoli che parlano delle tue squadre")}</div>
     <p class="muted" style="font-size:13px;margin:12px 6px 0">Per ora le notifiche si leggono qui. Gli avvisi sul telefono arriveranno in seguito.</p>`}
 function campChip(){const L=PUB.reg==="Liguria"?(PUB.camp||[]):[];if(!L.length)return"";const cur=L.find(c=>c.id===PUB.campSel);return `<span class="regchip"><span>${cur?esc(cur.categoria+" "+cur.girone):"Tutti i campionati"}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select aria-label="Scegli il campionato" onchange="PUB.campSel=this.value||null;pubRender()"><option value="">Tutti i campionati</option>${L.map(c=>`<option value="${esc(c.id)}" ${c.id===PUB.campSel?"selected":""}>${esc(c.categoria)} · Girone ${esc(c.girone)}</option>`).join("")}</select></span>`}
@@ -4023,7 +4065,7 @@ function arbitroArea(){const r=(PUB.mr||[]).find(x=>x.ruolo==="arbitro")||{};con
     <div class="agk"><div><b>${dir.length}</b><small>Gare dirette</small></div><div><b>${P.filter(g=>g.ruolo==="assistente").length}</b><small>Da assistente</small></div><div><b>${sum("gialli")}</b><small>Gialli</small></div><div><b>${sum("rossi")}</b><small>Rossi</small></div></div>
     ${dir.length?`<p class="muted agmed">Media ${(sum("gialli")/dir.length).toFixed(1).replace(".",",")} gialli e ${(sum("rossi")/dir.length).toFixed(1).replace(".",",")} rossi a gara</p>`:""}
     ${catL.length?`<h2>Per campionato</h2><div class="card agcat">${catL.map(([k,n])=>`<div class="agcr"><span>${esc(k)}</span><span class="agbar"><i style="width:${Math.round(n/mx*100)}%"></i></span><b>${n}</b></div>`).join("")}</div>`:""}
-    <h2>Gare dirette</h2>${P.length?`<div class="card agl">${P.map(agRow).join("")}</div>`:`<div class="card muted" style="padding:16px">Nessuna gara in questa stagione.</div>`}
+    <h2>Gare della stagione</h2>${P.length?`<div class="card agl">${P.map(agRow).join("")}</div>`:`<div class="card muted" style="padding:16px">Nessuna gara in questa stagione.</div>`}
     <p class="muted agnote">Le gare le inserisci tu e le vedi solo tu. Non sono designazioni ufficiali AIA.</p>`}
   return pubBrand()+`<div class="amtop"><h1 class="ptit">Area arbitro</h1>${ambBar(1)}</div>`+`<div class="card arbh"><span class="arbav" aria-hidden="true">${esc(ini)}</span><div><b>${esc(nome||PUB.email||"")}</b><small>${esc([d.organico?d.organico.split(" – ")[0]:"Arbitro",d.sezione?"Sezione AIA "+d.sezione:""].filter(Boolean).join(" · "))}</small><span class="mpill rs ${st[1]}">${ok?"Arbitro verificato":st[0]}</span></div></div>
   ${avv?`<div class="card arbav2"><p>${esc(avv)}</p><button class="cfav on" onclick="PUB.chi='arb';pubGo('ruolo')">${r.stato?"Rivedi i tuoi dati":"Chiedi la verifica"}</button></div>`:""}
@@ -4248,7 +4290,7 @@ const NAZ_IT={"Italy":"Italia","France":"Francia","Spain":"Spagna","Germany":"Ge
 const RUOLO_IT={Goalkeeper:"Portiere",Defender:"Difensore",Midfielder:"Centrocampista",Forward:"Attaccante"};
 async function espnURL(u){if(PUB.espn[u])return PUB.espn[u];try{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();PUB.espn[u]=j;return j}catch(e){PUB.espn[u]={errore:1};return PUB.espn[u]}}
 function espnURLLater(u){if(PUB.espn[u])return PUB.espn[u];setTimeout(async()=>{await espnURL(u);if(PUB.pl)pubRender()},0);return null}
-function sqColore(n){let c=null;try{c=logoCol(n)}catch(e){}if(c&&c.h!=null){const h=c.h/360,sa=Math.min(.85,c.s/100),l=Math.max(.3,Math.min(.45,c.l>1?c.l/100:c.l));const f=k=>{const x=(k+h*12)%12,a2=sa*Math.min(l,1-l);return Math.round(255*(l-a2*Math.max(-1,Math.min(x-3,9-x,1))))};return "#"+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,"0")).join("")}return c&&c.neutro==="scuro"?"#1c1c1e":"#1a9e52"}
+function sqColore(n){let c=null;try{c=logoCol(n)}catch(e){}if(c&&c.h!=null){const h=c.h/360,sa=Math.min(.85,c.s/100),l=Math.max(.24,Math.min(.36,c.l>1?c.l/100:c.l));const f=k=>{const x=(k+h*12)%12,a2=sa*Math.min(l,1-l);return Math.round(255*(l-a2*Math.max(-1,Math.min(x-3,9-x,1))))};return "#"+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,"0")).join("")}return c&&c.neutro==="scuro"?"#1c1c1e":"#1a9e52"}
 function plLocView(c){const pl=PUB.pl;const p=((PUB.rose||{})[pl.rk]||[])[pl.i];const top=`<div class="ph"><button class="rbtn" onclick="pubBack()" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Giocatore</h1></div>`;
   if(!p)return top+`<div class="card muted" style="padding:16px">Giocatore non trovato.</div>`;
   const nm=[p.nome,p.cognome].filter(Boolean).join(" ");const eta=p.anno_nascita?new Date().getFullYear()-p.anno_nascita:null;
@@ -4332,10 +4374,20 @@ function espnMatchSection(m,c){const lega=(c.dati||{}).lega;if(!m.eid||!lega)ret
 function pubScrKey(){return [PUB.vista,PUB.id,PUB.sq,PUB.match,PUB.pl&&PUB.pl.id,PUB.sez,PUB.tab,PUB.tt,PUB.scegli].join("|")}
 function pubLvl(){return PUB.pl?4:PUB.match!=null?3:PUB.sq?2:(PUB.id||/^(bordo|arbitro)$/.test(PUB.vista))?1:0}
 // indietro "vero": tasto ‹, gesto del pollice da sinistra (cronologia del browser) e ritorno nel punto esatto dove eri
-PUB._hd=0;
-function pubBackDo(){if(PUB.pl){PUB.pl=null}else if(PUB.match!=null){PUB.match=null}else if(PUB.sq){PUB.sq=null}else if(/^(bordo|arbitro)$/.test(PUB.vista)&&!PUB.id){PUB.vista="account"}else{PUB.id=null}pubRender()}
-addEventListener("popstate",e=>{if(!document.querySelector("#pub.on"))return;if(PUB._hd>0){PUB._hd--;PUB._noPush=1;pubBackDo()}});
+function pubBackDo(){if(PUB.pl){PUB.pl=null}else if(PUB.match!=null){PUB.match=null}else if(PUB.sq){PUB.sq=null}else if(PUB.id){PUB.id=null}else if(/^(bordo|arbitro|impostazioni|ruolo)$/.test(PUB.vista)){PUB.vista="account";PUB.scegli=true}else if(PUB.vista==="login"){PUB.vista="entra"}else if(PUB.vista!=="partite"){PUB.vista="partite"}pubRender()}
+// cronologia unica: ogni cambio di schermata (scheda in basso, campionato, squadra, partita, Entra, La mia area…) aggiunge un passo;
+// il tasto indietro del telefono riporta alla schermata precedente, nello stesso punto.
+PUB._stk=[];
+function pubNavKey(){return [PUB.vista,PUB.id,PUB.sq,PUB.match,PUB.pl&&PUB.pl.id,PUB.mioV,PUB.vista==="account"?!!PUB.scegli:""].join("|")}
+function pubSnap(){return {mmObj:PUB.match!=null&&PUB.mmLast?PUB.mmLast[PUB.match]:null,vista:PUB.vista,id:PUB.id,sq:PUB.sq,match:PUB.match,pl:PUB.pl,mioV:PUB.mioV,scegli:PUB.scegli,tab:PUB.tab,tt:PUB.tt,_ttN:PUB._ttN,chi:PUB.chi,lm:PUB.lm}}
+addEventListener("popstate",e=>{if(e.gzDone||!document.querySelector("#pub.on"))return;const s=PUB._stk.pop();if(!s){if(PUB._daGest&&S.club&&(S.session||S.mode)){const h=PUB._daGest;PUB._daGest=null;try{sessionStorage.setItem("fc_app","1")}catch(e){}const el=$("#pub");if(el)el.classList.remove("on");if(location.hash!==h)location.hash=h;else route();return}if(history.state&&history.state.pub)history.back();return}
+  const y=s.y;delete s.y;if(s.mmObj&&s.match!=null){const a=[];a[s.match]=s.mmObj;PUB.mmLast=a}delete s.mmObj;if(s.vista==="account"&&!s.scegli&&!s.mioV){const A=ambientiDi();if(!(A.length===1&&A[0].k==="gio"))s.scegli=true}Object.assign(PUB,s);PUB._noPush=1;PUB._yRest=y;pubRender()});
 function pubRender(){const el=pubEl(),k0=PUB._sk,y0=el.scrollTop;PUB._sc=PUB._sc||{};if(k0!=null)PUB._sc[k0]=y0;
+  if(PUB._inR)return pubRender2.apply(this,arguments);
+  const nP=PUB._noPush;PUB._inR=1;try{pubRender2.apply(this,arguments)}finally{PUB._inR=0;PUB._noPush=0}
+  const nk=pubNavKey();if(PUB._nk!=null&&nk!==PUB._nk&&PUB._cur&&!nP){PUB._stk.push({...PUB._cur,y:y0});try{history.pushState({pub:PUB._stk.length},"");S._onDead=false}catch(e){}}
+  PUB._nk=nk;PUB._cur=pubSnap();if(nP&&PUB._yRest!=null)el.scrollTop=PUB._yRest;PUB._yRest=null}
+function pubRender2(){const el=pubEl(),k0=PUB._sk,y0=el.scrollTop;PUB._sc=PUB._sc||{};if(k0!=null)PUB._sc[k0]=y0;
   const l0=PUB._lv0??0;PUB._ys=PUB._ys||{};
   const tb0=el.querySelector(".ttabs")||el.querySelector("#pub .tabs"),ty0=tb0?tb0.getBoundingClientRect().top:null,kt0=PUB._skt;
   _pubRender.apply(this,arguments);
@@ -4343,7 +4395,7 @@ function pubRender(){const el=pubEl(),k0=PUB._sk,y0=el.scrollTop;PUB._sc=PUB._sc
   // cambio solo scheda della squadra (Panoramica/Partite/Classifica/Rosa): la barra delle schede resta dov'era
   const kt=[PUB.vista,PUB.id,PUB.sq,PUB.match].join("|");PUB._skt=kt;const tb1=el.querySelector(".ttabs")||el.querySelector("#pub .tabs");
   const l1=pubLvl();PUB._lv0=l1;const cambioVista=PUB.vista!==PUB._vis0;if(cambioVista){PUB._vis0=PUB.vista;PUB._ys={}}
-  if(l1>l0&&!cambioVista){PUB._ys[l0]=y0;if(!PUB._noPush){try{history.pushState({pub:l1},"");PUB._hd++}catch(e){}}PUB._noPush=0;document.body.classList.toggle("acl-on",!!el.querySelector(".acl"));PUB._sk=pubScrKey();el.scrollTop=0;return}
+  if(l1>l0&&!cambioVista){PUB._ys[l0]=y0;document.body.classList.toggle("acl-on",!!el.querySelector(".acl"));PUB._sk=pubScrKey();el.scrollTop=0;return}
   PUB._noPush=0;
   if(l1<l0&&!cambioVista){const y=PUB._ys[l1];document.body.classList.toggle("acl-on",!!el.querySelector(".acl"));PUB._sk=pubScrKey();el.scrollTop=y!=null?y:0;return}
   if(tb1&&ty0!=null&&kt===kt0&&PUB._sk!==pubScrKey()){document.body.classList.remove("acl-on");PUB._sk=pubScrKey();el.scrollTop=Math.max(0,y0+(tb1.getBoundingClientRect().top-ty0));return}document.body.classList.toggle("acl-on",!!el.querySelector(".acl"));const k=pubScrKey();PUB._sk=k;
@@ -4576,7 +4628,7 @@ function showLogin(mode){
     $("#lgGo").disabled=true;msg("Un attimo…");
     const r=m==="in"?await SB.auth.signInWithPassword({email,password}):await SB.auth.signUp({email,password});
     $("#lgGo").disabled=false;
-    if(r.error){msg(/invalid login/i.test(r.error.message)?"Email o password sbagliate":/already registered|already been registered/i.test(r.error.message)?"Hai già un account: usa Accedi":/rate/i.test(r.error.message)?"Troppi tentativi, riprova tra poco":/not confirmed/i.test(r.error.message)?"Account non ancora attivo: chiedi allo staff di sbloccarlo, poi riprova":"Errore: "+r.error.message);return}
+    if(r.error){msg(/invalid login/i.test(r.error.message)?"Email o password sbagliate":/already registered|already been registered/i.test(r.error.message)?"Hai già un account: usa Accedi":/rate/i.test(r.error.message)?"Troppi tentativi, riprova tra poco":/not confirmed/i.test(r.error.message)?"Account non ancora attivo: chiedi allo staff di sbloccarlo, poi riprova":errTesto(r.error.message));return}
     if(!r.data.session){msg("Controlla la tua email per confermare, poi accedi.");return}
     startSession(r.data.session)};
   $("#lgReset").onclick=async()=>{const email=val("lgE").toLowerCase();if(!email){msg("Scrivi prima la tua email");return}const {error}=await SB.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(error?"Non riuscito, riprova più tardi":"Ti ho mandato un'email per cambiare la password")};
@@ -4614,7 +4666,7 @@ function nuovaSquadraSheet(){
     const se=(S.clubTeams.find(t=>t.season_id)||{}).season_id||null;
     const id=S.club+"-"+nome.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Math.random().toString(36).slice(2,6);
     const {error}=await SB.from("teams").insert({id,club_id:S.club,season_id:se,nome,categoria:val("nsC")||null});
-    if(error){toast(error.code==="42501"?"Non hai il permesso":"Errore: "+error.message);return}
+    if(error){toast(error.code==="42501"?"Non hai il permesso":errTesto(error.message));return}
     toast("Squadra creata");closeSheet();loadClubAll()}}
 function invTesto(nome,email,ruolo,team){const club=S.clubName||"la società";return `Ciao${nome?" "+nome.split(" ")[0]:""}! ${club} ti ha invitato su Golazo come ${(RUOLI[ruolo]||ruolo).toLowerCase()}${team?" della "+team:""} ⚽\n\n1. Apri ${location.origin+location.pathname}\n2. Accedi o crea l'account con questa email: ${email}\n3. In “La mia area” conferma: “Sì, sono io”\n\nDa lì entri direttamente nella tua squadra.`}
 function invSheet(teamId,mid){
@@ -4630,7 +4682,7 @@ function invSheet(teamId,mid){
     if(!/^\S+@\S+\.\S+$/.test(em)){toast("Email non valida");return}if(!nome){toast("Scrivi nome e cognome");return}
     const r={email:em,nome,ruolo,club_id:S.club,team_id:m.team_id||teamId||null};
     const q=mid?SB.from("memberships").update(r).eq("id",mid):SB.from("memberships").insert(r);const {error}=await q;
-    if(error){toast(error.code==="42501"||/policy/.test(error.message)?"Non hai il permesso":"Errore: "+error.message);return}
+    if(error){toast(error.code==="42501"||/policy/.test(error.message)?"Non hai il permesso":errTesto(error.message));return}
     closeSheet();await loadClubAll();if(!mid){const txt=invTesto(nome,em,ruolo,T&&T.nome);
       openSheet(`<h2>Invito creato</h2><p class="muted small" style="margin:0 16px 10px">Mandagli questo messaggio:</p><div class="card small" style="white-space:pre-wrap">${esc(txt)}</div>
       <div class="actions"><button class="btn" id="ivCp">Copia</button><a class="btn p" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a></div>`);
@@ -4669,10 +4721,10 @@ function accSheet(email,pid){
     const row={email:em,ruolo:val("aR"),pid:val("aP")||null,nome:val("aN")||null};
     if(S.fcore){const r={email:em,ruolo:val("aR"),pid:val("aP")||null,nome:val("aN")||null,club_id:S.club,team_id:val("aT")==="club"?null:S.team};
       const q=m.id?SB.from("memberships").update(r).eq("id",m.id):SB.from("memberships").insert(r);const {error}=await q;
-      if(error){toast(error.message.includes("policy")||error.code==="42501"?"Non hai il permesso di gestire gli account":"Errore: "+error.message);return}
+      if(error){toast(error.message.includes("policy")||error.code==="42501"?"Non hai il permesso di gestire gli account":errTesto(error.message));return}
       toast(m.id?"Account aggiornato":"Account creato: ora mandagli il link");if(!m.id){await navigator.clipboard.writeText(txt()).catch(()=>{})}await loadMembers();closeSheet();return}
     if(!SB){S.members=(S.members||[]).filter(x=>x.email!==em).concat(row);toast("Salvato (prova locale)");closeSheet();render();return}
-    const {error}=await SB.from("members").upsert(row);if(error){toast(error.message.includes("policy")?"Solo mister, dirigenti e amministratori possono creare account":"Errore: "+error.message);return}
+    const {error}=await SB.from("members").upsert(row);if(error){toast(error.message.includes("policy")?"Solo mister, dirigenti e amministratori possono creare account":errTesto(error.message));return}
     toast(email?"Account aggiornato":"Account creato: ora mandagli il link");if(!email){await navigator.clipboard.writeText(txt()).catch(()=>{})}await loadMembers();closeSheet()};
   const d=$("#del");if(d)d.onclick=()=>askDelete("l'account "+email,async()=>{if(!SB){S.members=S.members.filter(x=>x.email!==email);render();return true}const {error}=S.fcore?await SB.from("memberships").delete().eq("id",m.id):await SB.from("members").delete().eq("email",email);if(error){toast("Non riuscito");return false}await loadMembers();return true});
 }
