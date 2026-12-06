@@ -1055,16 +1055,25 @@ function homeNotizie(f){const N=((PUB.news||{}).notizie)||[];if(!N.length)return
     return `<a class="hnew hnimg" href="${esc(u)}" target="_blank" rel="noopener"><span class="hnph hnpos" style="background:${th.bg};color:${th.fg}">${n?sqBadge(nb,64):`<span class="hnsrc">${esc(x.f)}</span>`}${mia(x)?'<em>La tua squadra</em>':""}</span><span class="hnb"><b>${esc(x.t)}</b><span class="hnf">${esc(x.f)}${x.d?" · "+esc(fa(x.d)):""} <span aria-hidden="true">↗</span></span></span></a>`};
   const cards=L.map(card).filter(Boolean);return `<h2 class="hh">Notizie</h2><div class="hnews" onscroll="clearTimeout(this._t);this._t=setTimeout(()=>{const c=this.children[0];if(!c)return;const i=Math.round(this.scrollLeft/(c.offsetWidth+12));[...this.nextElementSibling.children].forEach((d,j)=>d.classList.toggle('on',j===i))},60)">${cards.join("")}</div><div class="hndots" aria-hidden="true">${cards.map((x,j)=>`<i class="${j?"":"on"}"></i>`).join("")}</div><p class="hsrc">Notizie e foto delle testate (${esc([...new Set(L.map(x=>x.f))].join(", "))}): tocca per leggere l'articolo sul loro sito.</p>`}
 // ================= NOTIZIE (scheda in basso) =================
+// stessa notizia da più testate o ripubblicata con titolo quasi uguale: ne teniamo una sola (la più recente, meglio se con foto)
+function newsUniche(L){const STOP=new Set(["a","e","il","la","lo","i","gli","le","di","da","in","con","su","per","tra","fra","al","alla","del","della","dei","degli","un","una","uno","che","non","si","ed","o","ma","cronaca","foto","video","diretta","live","termina","finale","oggi","news","ultime","ultimora","gallery"]);
+  const tok=t=>new Set(String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w&&!STOP.has(w)));
+  const out=[];for(const x of L){const T=tok(x.t);if(T.size<2){out.push(x);continue}
+    const d=out.findIndex(y=>{const U=y._tok;if(!U||U.size<2)return false;let k=0;T.forEach(w=>{if(U.has(w))k++});return k>=3&&k/Math.min(T.size,U.size)>=.8&&k/Math.max(T.size,U.size)>=.5});
+    if(d<0){x._tok=T;out.push(x)}else if(!out[d].img&&x.img){x._tok=T;out[d]=x}}
+  return out}
 function notizieView(){const N=((PUB.news||{}).notizie)||[],f=favGet();const mie=new Set((f.sq||[]).map(x=>keyOf(x.n)));const mia=x=>(x.sq||[]).some(n=>mie.has(tkey(n))||mie.has(keyOf(nomeBreve(n))));
   const filt=PUB.nf||"tutte";const zone=[...new Set(N.map(x=>x.z).filter(Boolean))];
-  let L=[...N].sort((a,b)=>(b.d||"").localeCompare(a.d||""));if(filt!=="tutte"&&filt!=="mie")PUB.nf="tutte";if(PUB.nf==="mie")L=L.filter(mia);const nq=tkey(PUB.nq||"");if(nq)L=L.filter(x=>tkey((x.t||"")+" "+(x.sq||[]).join(" ")+" "+(x.f||"")).includes(nq));
+  let L=newsUniche([...N].sort((a,b)=>(b.d||"").localeCompare(a.d||"")));if(filt!=="tutte"&&filt!=="mie")PUB.nf="tutte";if(PUB.nf==="mie")L=L.filter(mia);const nq=tkey(PUB.nq||"");if(nq)L=L.filter(x=>tkey((x.t||"")+" "+(x.sq||[]).join(" ")+" "+(x.f||"")).includes(nq));
   const chip=(k,l)=>`<button class="${filt===k?"on":""}" onclick="PUB.nf='${esc(k)}';pubRender()">${esc(l)}</button>`;
   const item=x=>{let u="";try{const q=new URL(x.u);if(/^https?:$/.test(q.protocol))u=q.href}catch(e){}if(!u)return"";let im="";try{const q=new URL(x.img||"");if(q.protocol==="https:")im=q.href}catch(e){}
     const n=(x.sq||[])[0],nb=n?nomeBreve(n):"";
-    return `<a class="nwi" href="${esc(u)}" target="_blank" rel="noopener">${im?`<span class="nwph"><img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('ko')"></span>`:`<span class="nwph ko"></span>`}
-      <span class="nwb">${mia(x)?'<em>La tua squadra</em>':""}<b>${esc(x.t)}</b><small>${n?sqBadge(nb,18)+" ":""}${esc(x.f)}${x.d?" · "+esc(fa(x.d)):""} ↗</small></span></a>`};
+    // miniatura: la foto della testata; se manca o non si carica resta un segnaposto pieno (stemma della squadra o icona)
+    const ph=`<span class="nwpf" aria-hidden="true">${n?sqBadge(nb,40):`<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2H5M7 8h6M7 12h6M7 16h4"/></svg>`}</span>`;
+    return `<a class="nwi" href="${esc(u)}" target="_blank" rel="noopener"><span class="nwph">${ph}${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>
+      <span class="nwb">${mia(x)?'<em>La tua squadra</em>':n?`<span class="nwsq">${sqBadge(nb,16)}<span>${esc(nb)}</span></span>`:""}<b>${esc(x.t)}</b><small>${esc(x.f)}${x.d?" · "+esc(fa(x.d)):""} <span aria-hidden="true">↗</span></small></span></a>`};
   const lista=L.map(item).filter(Boolean);
-  return pubTop("Notizie","Il calcio della Liguria e d'Italia")+`<div class="popc nfc">${chip("tutte","Tutte")}${chip("mie","Le tue squadre")}</div><label class="srchbox" style="margin:4px 0 12px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="nq" type="search" aria-label="Cerca nelle notizie" placeholder="Cerca squadra, paese o notizia" value="${esc(PUB.nq||"")}" oninput="PUB.nq=this.value;pubRender();const i=$('#nq');i.focus();i.setSelectionRange(i.value.length,i.value.length)">${PUB.nq?`<button type="button" class="srchx" aria-label="Cancella" onclick="PUB.nq='';pubRender()">×</button>`:""}</label>`+
+  return pubTop("Notizie","Il calcio della Liguria e d'Italia")+`<div class="popc nfc" role="tablist">${chip("tutte","Tutte")}${chip("mie","Le tue squadre")}</div><label class="srchbox" style="margin:4px 0 12px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="nq" type="search" aria-label="Cerca nelle notizie" placeholder="Cerca squadra, paese o notizia" value="${esc(PUB.nq||"")}" oninput="PUB.nq=this.value;pubRender();const i=$('#nq');i.focus();i.setSelectionRange(i.value.length,i.value.length)">${PUB.nq?`<button type="button" class="srchx" aria-label="Cancella" onclick="PUB.nq='';pubRender()">×</button>`:""}</label>`+
     (lista.length?`<div class="card" style="padding:4px 12px">${lista.join("")}</div>`:`<div class="card muted" style="padding:16px">${PUB.nq?"Nessuna notizia trovata.":PUB.nf==="mie"?((f.sq||[]).length?"Nessuna notizia recente sulle tue squadre.":"Aggiungi le tue squadre per vedere qui le loro notizie."):"Nessuna notizia al momento."}</div>`)+
     `<p class="hsrc">Foto e articoli delle testate (${esc([...new Set(N.map(x=>x.f))].join(", "))}): tocca per leggere l'articolo sul loro sito.</p>`}
 // ================= HOME DI BENVENUTO (nessun preferito) =================
@@ -3572,6 +3581,16 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .rrnew .cfav{min-height:36px}
 
 #pub .srchbox{margin:8px 0 6px}#pub .srchbox+h2{margin-top:22px}
+
+/* ---- DS · Notizie ---- */
+#pub .nfc button{min-height:40px;padding:0 18px;border:var(--gz-border);box-shadow:none;font-size:15px}#pub .nfc button.on{border-color:var(--gz-ink)}
+#pub .nwi{gap:14px;padding:14px 0;border-bottom:1px solid var(--gz-line)}
+#pub .nwph{position:relative;flex:0 0 104px;width:104px;height:78px;border-radius:var(--gz-r2);overflow:hidden;background:var(--gz-green-bg)}
+#pub .nwph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#pub .nwpf img{position:static;width:40px!important;height:40px!important;object-fit:contain}
+#pub .nwpf{position:absolute;inset:0;display:grid;place-items:center;color:var(--gz-green)}
+#pub .nwsq{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--gz-green);margin-bottom:3px;letter-spacing:.01em}
+#pub .nwb b{font-size:15.5px;line-height:1.3;color:var(--gz-ink)}#pub .nwb small{display:block;margin-top:5px;font-size:12.5px;color:var(--gz-muted)}
+#pub .nwb em{background:var(--gz-green);font-size:11px}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
