@@ -698,7 +698,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-07-02";
+const BUILD="2026-12-07-03";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -980,7 +980,7 @@ function rigaHTML(m,c,o){o=o||{};PUB.mm=PUB.mm||[];const mi=PUB.mm.push({m,c})-1
   const gc=fatto?m.gc:lv&&lv.gc!=null?lv.gc:null,go=fatto?m.go:lv&&lv.go!=null?lv.go:null;const fin=!inC&&gc!=null&&go!=null&&(fatto||!!(lv&&lv.st==="post"));
   const oggi=isoAdd(0);const iniziata=!fin&&!inC&&!m.rinviata&&(m.data<oggi||(m.data===oggi&&!!m.ora&&new Date().toTimeString().slice(0,5)>m.ora&&!lv&&fonteDi(c)!=="espn"));
   const dt=esc(fmtD(m.data||"").replace(/ \d{4}$/,""));const mie=o.mie||new Set();
-  const st=m.rinviata&&!fatto?`<b class="rv">Rinviata</b>${o.data?`<span>${dt}</span>`:""}`:inC?`<b class="lvm">${esc(lv.min||"Live")}</b><span class="lvt">LIVE</span>`:fin?(o.data?`<span>${dt}</span><span>Finale</span>`:`<span>Finale</span>`):iniziata?(o.data?`<span>${dt}</span><span>In arrivo</span>`:`<b class="nd">–</b><span>In arrivo</span>`):m.ora?`<b>${esc(m.ora)}</b>${o.data?`<span>${dt}</span>`:""}`:`<b class="nd" title="Orario da definire">–</b>${o.data?`<span>${dt}</span>`:""}`;
+  const st=m.rinviata&&!fatto?`<b class="rv">Rinviata</b>${o.data?`<span>${dt}</span>`:""}`:inC?`<b class="lvm">${esc(lv.min||"Live")}</b><span class="lvx"><i aria-hidden="true"></i>LIVE</span>`:fin?(o.data?`<span>${dt}</span><span>Finale</span>`:`<span>Finale</span>`):iniziata?(o.data?`<span>${dt}</span><span>In arrivo</span>`:`<b class="nd">–</b><span>In arrivo</span>`):m.ora?`<b>${esc(m.ora)}</b>${o.data?`<span>${dt}</span>`:""}`:`<b class="nd" title="Orario da definire">–</b>${o.data?`<span>${dt}</span>`:""}`;
   const win=n=>fin&&+gc!==+go&&((n===m.casa&&+gc>+go)||(n===m.ospite&&+go>+gc)),lose=n=>fin&&+gc!==+go&&!win(n);
   const tm=(n,g)=>`<div class="mr-t${mie.has(n)?" my":""}${o.evid===n?" ev":""}${win(n)?" win":""}${lose(n)?" lose":""}">${sqBadge(n,22)}<span class="n">${esc(n)}</span>${fin||inC?`<b class="g">${esc(g??0)}</b>`:""}</div>`;
   const my=mie.has(m.casa)||mie.has(m.ospite);const cn=o.cat?campNome(c):null;
@@ -3607,7 +3607,7 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .mr{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;column-gap:12px}
 #pub .mr-st{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;min-height:50px;padding-right:10px;border-right:1px solid var(--gz-line);font-size:11.5px;line-height:1.25;color:var(--gz-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #pub .mr-st b{font-size:14.5px;font-weight:700;color:var(--gz-ink)}#pub .mr-st b.nd{color:var(--gz-muted);font-weight:500}
-#pub .mr-st .lvm{color:var(--gz-live)}#pub .mr-st .lvt{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--gz-live)}
+#pub .mr-st .lvm{color:var(--gz-live)}#pub .mr-st .lvm{font-size:16px;font-weight:800}#pub .mr-st .lvx{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gz-live)}#pub .mr-st .lvx i{width:6px;height:6px;border-radius:50%;background:var(--gz-live);animation:hpulse 1.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#pub .mr-st .lvx i{animation:none}}#pub .hrow.in::before,.hv3 .hrow.in::before,.lv3 .hrow.in::before{display:none}
 #pub .mr-st .rv{font-size:12px;color:var(--gz-amber)}
 #pub .mr-tm{display:flex;flex-direction:column;gap:7px;min-width:0}
 #pub .mr-t{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;line-height:1.25;color:var(--gz-ink)}
