@@ -1614,8 +1614,8 @@ function vPiano(back){const u=gzPianoUso();
   return `<div class="view">${header(S.clubName||"","Il tuo piano")}${back}
   <div class="card"><b>${u.pro?"Il tuo uso rientra nel piano Pro":"Sei nel piano Gratis"}</b><p class="muted small" style="margin:6px 0 0">Ora: ${u.nT} ${u.nT===1?"squadra":"squadre"}${u.quote?" · quote attive":" · quote non usate"}. ${u.pro?"Nessun blocco: tutto continua a funzionare. Contattaci per attivare il piano.":"Puoi usare il gestionale senza pagare."}</p></div>
   <div class="piano">
-   <div class="card${u.pro?"":" on"}"><span class="tag ptag ${u.pro?"":"g"}">${u.pro?"":"Il tuo piano"}</span><b style="font-size:20px">Gratis</b><p class="muted small" style="margin:4px 0 0">Per una squadra</p>${li(["Rosa, calendario e risultati","Convocazioni con “ci sono / non ci sono”","Presenze agli allenamenti","Certificati medici con semaforo","Pagina pubblica della squadra su Golazo"])}</div>
-   <div class="card${u.pro?" on":""}">${u.pro?`<span class="tag g ptag">Il tuo uso</span>`:""}<b style="font-size:20px">Pro</b><p class="muted small" style="margin:4px 0 0">Dalla seconda squadra, oppure con le quote</p>${li(["Più squadre della stessa società","Quote con solleciti su WhatsApp e ricevute PDF","Cassa e multe, esportazione per Excel","Import della rosa da Excel","Un aiuto diretto per partire"])}</div>
+   <div class="card${u.pro?"":" on"}">${u.pro?"":`<span class="tag g ptag">Il tuo piano</span>`}<b style="font-size:20px">Gratis</b><p class="muted small" style="margin:4px 0 0">Per una squadra</p>${li(["Rosa, calendario e risultati","Convocazioni con “ci sono / non ci sono”","Presenze agli allenamenti","Certificati medici con semaforo","Pagina pubblica della squadra su Golazo"])}</div>
+   <div class="card${u.pro?" on":""}">${u.pro?`<span class="tag g ptag">Il tuo uso</span>`:""}<b style="font-size:20px">Pro</b><p class="muted small" style="margin:4px 0 0">Dalla seconda squadra, oppure con le quote</p>${li(["Più squadre della stessa società","Quote con solleciti su WhatsApp e ricevute PDF","Cassa e multe, esportazione per Excel","Import della rosa da Excel"])}</div>
   </div>
   <p class="muted small" style="margin:12px 4px 0">Nessun pagamento online dall'app: il prezzo lo concordiamo con te.</p>
   <div class="gzacts"><button class="btn p" onclick="pianoContatto()">Contattaci</button>${GZ_CONTATTI.whatsapp?`<a class="btn gzwa" href="${waHref(GZ_CONTATTI.whatsapp,"Ciao! Vorrei informazioni sul piano Pro di Golazo per "+(S.clubName||"la mia società"))}" target="_blank" rel="noopener">${gzIc("wa",18)}<span>WhatsApp</span></a>`:""}${GZ_CONTATTI.email?`<a class="btn" href="mailto:${esc(GZ_CONTATTI.email)}?subject=${encodeURIComponent("Piano Pro Golazo · "+(S.clubName||""))}">Email</a>`:""}</div></div>`}
@@ -2989,7 +2989,7 @@ const CLUBWIDE=new Set(["proprietario","presidente","amministratore","segretario
 const can=p=>!!(S.perms&&S.perms.has(p));
 // permessi di scrittura identici al database (funzione write_perm + policy della tabella docs)
 const WRITE_PERM={players:"rosa.modificare",staff:"rosa.modificare",trainings:"allenamenti.gestire",matches:"partite.gestire",news:"comunicazioni.inviare",cassa:"cassa.gestire",infortuni:"salute.scrivere",info:"partite.gestire",disp:"societa.gestire"};
-const cw=col=>S.mode!=="gioc"&&can(WRITE_PERM[col]||"societa.gestire");
+const cw=col=>S.mode!=="gioc"&&(S.perms?can(WRITE_PERM[col]||"societa.gestire"):!!S.canWrite);
 const COL_NOME={players:"la rosa",staff:"lo staff",trainings:"gli allenamenti",matches:"le partite",news:"le comunicazioni",cassa:"la cassa",infortuni:"gli infortuni",info:"classifica e impostazioni",disp:"le risposte dei giocatori"};
 function noPerm(col){toast("Il tuo ruolo non può modificare "+(COL_NOME[col]||"questi dati"));return false}
 const canInf=()=>can("salute.leggere")||can("salute.disponibilita")||cw("infortuni");
@@ -5214,14 +5214,14 @@ async function gzClubLoad(force){if(!S.isSoc||!SB||!S.club||!S.fcore)return;if(S
   S.clubDocs=out;if(S.view==="home")render()}
 function gzDati(tid){if(tid===S.team)return {players:S.players,matches:S.matches,trainings:S.trainings,cassa:S.cassa,disp:S.disp};const d=(S.clubDocs||{})[tid];return d||{players:[],matches:[],trainings:[],cassa:[],disp:[]}}
 // cambio squadra senza ricaricare la pagina
-async function gzTeam(id,poi){if(!id)return;if(id===S.team){if(poi)poi();return}
+async function gzTeam(id,poi){if(!id)return;if(id===S.team){closeSheet();if(poi)poi();else toast("Sei già in "+gzTeamName());return}
   if(S.clubDocs)S.clubDocs[S.team]={players:S.players,matches:S.matches,trainings:S.trainings,cassa:S.cassa,disp:S.disp};
   S.team=id;try{localStorage.setItem("og_team",id)}catch(e){}gzPerms();gzRuolo();S.clubTeams=S.clubTeams||null;
   if(!SB||S.demo){const d=(S.clubDocs||{})[id]||{};["players","matches","trainings","cassa","disp"].forEach(c=>S[c]=(d[c]||[]).slice());S.staff=[];S.infortuni=[];S.news=[];S.info={};closeSheet();render();toast("Squadra: "+gzTeamName());if(poi)poi();return}
   S.loaded={};closeSheet();render();await gzDocs();if(S.isManager)loadMembers();toast("Squadra: "+gzTeamName());if(poi)poi()}
 function gzTeamSheet(){if(!S.teams||S.teams.length<2)return;
   openSheet(`<h2>Scegli la squadra</h2><p class="muted small" style="margin:2px 0 12px">${esc(S.clubName||"")}</p><div class="list">${S.teams.map(t=>`<div class="li" onclick="gzTeam('${esc(t.id)}')"><div class="nm"><b>${esc(t.nome)}</b>${t.categoria?`<span>${esc(t.categoria)}</span>`:""}</div>${t.id===S.team?`<span class="tag g">Attiva</span>`:""}</div>`).join("")}</div><div class="actions"><button class="btn" onclick="closeSheet()">Chiudi</button></div>`)}
-function gzEsci(){toGolazo(false,true)}
+function gzEsci(){toGolazo()}
 // ---------- semaforo certificati
 function certSem(p){if(!p||!p.certScad)return {k:"n",t:"Data mancante",c:"gzsn"};const n=daysTo(p.certScad);
   if(n<0)return {k:"r",n,t:"Scaduto "+(n===-1?"ieri":"da "+(-n)+" giorni"),c:"gzsr"};
@@ -5256,7 +5256,7 @@ function vQuote(){
   else{const per={};pagate.forEach(c=>{(per[c.pid]=per[c.pid]||[]).push(c)});const L=Object.entries(per).map(([pid,it])=>({p:S.players.find(p=>p.id===pid),it})).sort((a,b)=>fullName(a.p).localeCompare(fullName(b.p),"it"));
     body=L.length?`<div class="list">${L.map(({p,it})=>`<div class="li" onclick="gzDebSheet('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>${it.length} ${it.length===1?"pagamento":"pagamenti"} · ricevute pronte</span></div><b class="gzamt g">${euro(it.reduce((a,c)=>a+(+c.importo||0),0))}</b></div>`).join("")}</div>`:`<div class="gzempty">${gzIc("quote",30)}<b>Nessun pagamento registrato</b><p>Quando segni una quota come pagata la trovi qui, con la ricevuta.</p></div>`}
   return `<div class="view">${header(gzTeamName())}
-  <div class="gzkpi"><button onclick="S.qTab='da';render();const g=document.querySelector('#app .gzseg');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})"><b class="a">${euro(daInc)}</b><span>da incassare</span></button><button onclick="S.qTab='pa';render()"><b>${euro(inc)}</b><span>incassato</span></button><button onclick="S.qTab='da';render()"><b>${inRegola}<small>/${S.players.length}</small></b><span>in regola</span></button></div>
+  <div class="gzkpi"><button onclick="S.qTab='da';render();const g=document.querySelector('#app .gzseg');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})"><b class="a">${euro(daInc)}</b><span>da incassare</span></button><button onclick="S.qTab='pa';render()"><b>${euro(inc)}</b><span>incassato</span></button><button onclick="S.qTab='da';render();const g=document.querySelector('#app .gzseg');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})"><b>${inRegola}<small>/${S.players.length}</small></b><span>in regola</span></button></div>
   <div class="gzacts">${can("cassa.gestire")||S.offline?`<button class="btn p" onclick="gzQuotaSheet()">+ Nuova quota</button>`:""}${deb.length?`<button class="btn" onclick="gzSollecitiSheet()">${gzIc("wa",18)}<span>Sollecita</span></button>`:""}</div>
   <div class="seg gzseg"><button class="${tab==="da"?"on":""}" onclick="S.qTab='da';render()">Chi deve pagare · ${deb.length}</button><button class="${tab==="pa"?"on":""}" onclick="S.qTab='pa';render()">Pagate</button></div>
   ${body}
