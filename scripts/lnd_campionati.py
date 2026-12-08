@@ -215,8 +215,11 @@ def leggi_area(area, nome_area, pref):
     letti = []
     prec = None
     for n, page in lista:
-        if prec is not None and n > prec: break  # numerazione ricominciata: stagione precedente
-        prec = n
+        # numerazione ricominciata = stagione precedente. Piccoli salti all'indietro nell'elenco sono normali
+        # (es. il regionale pubblica "c-u-36-...-2" che in realtà è il C.U. 41, prima del 40): prima qui ci si
+        # fermava e del regionale si leggeva un solo comunicato.
+        if prec is not None and n > prec + 10: break
+        prec = n if prec is None else min(prec, n)
         html = get(page)
         pdfs = [u for u in re.findall(r'href="([^"]+\.pdf)"', html) if re.search(r"c\.?\s?-?u\.?|comunicato", u, re.I)]
         if not pdfs: continue
@@ -232,6 +235,14 @@ def leggi_area(area, nome_area, pref):
         k = f"{pref}{cat_key(cat)}-{gir.lower()}"
         return camp.setdefault(k, {"id": k, "categoria": cat.title().replace("Calcio A 5", "Calcio a 5").replace("Fase Provinciale", "fase provinciale"),
                                    "girone": gir, "risultati": {}, "programma": {}, "classifica": None, "cu": None, "aggiornato": None})
+    # classifica: quella dell'ultimo comunicato in cui è COMPLETA. Un comunicato può averla a metà
+    # (pagina spezzata) o solo per alcuni gironi: in quel caso resta la precedente completa.
+    righe_max = {}
+    for c in letti:
+        for k, righe in c["cl"].items():
+            righe_max[k] = max(righe_max.get(k, 0), len(righe))
+    def completa(k, righe):
+        return len(righe) >= max(righe_max.get(k, 0) - 1, 0.8 * righe_max.get(k, 0))  # -1: squadra ritirata
     for c in reversed(letti):  # dal più vecchio al più nuovo: i più recenti vincono
         for r in c["ris"]:
             x = C(r["cat"], r["girone"]); x["risultati"][(norm(r["casa"]), norm(r["ospite"]))] = r
@@ -240,13 +251,17 @@ def leggi_area(area, nome_area, pref):
             x = C(p["cat"], p["girone"]); x["programma"][(norm(p["casa"]), norm(p["ospite"]))] = p
             x["cu"], x["aggiornato"] = c["n"], c["data"]
         for (cat, gir), righe in c["cl"].items():
+            if not completa((cat, gir), righe): continue
             x = C(cat, gir); x["classifica"] = {"righe": [{**r, "squadra": titolo_squadra(r["squadra"])} for r in righe], "cu": c["n"], "aggiornata": c["data"]}
     righe_db = []
     stagione = None
     for x in camp.values():
         tutto_prog = list(x["programma"].items())
         for k, r in x["risultati"].items():
-            p = x["programma"].get(k) or next((v for (c, o), v in tutto_prog if simile(c, k[0]) and simile(o, k[1])), None)
+            p = x["programma"].get(k)
+            if not p:  # nome scritto diversamente: solo se la partita simile è una sola ("Sanremese" ~ "Virtus Sanremese")
+                cand = [v for (c, o), v in tutto_prog if simile(c, k[0]) and simile(o, k[1])]
+                p = cand[0] if len(cand) == 1 else None
             if p and p.get("giornata"): r["giornata"] = p["giornata"]
         ris = sorted(x["risultati"].values(), key=lambda r: (r["giornata"] or 0, r["casa"]))
         giocate = list(x["risultati"].keys())
@@ -281,6 +296,9 @@ def leggi_area(area, nome_area, pref):
     return righe_db
 
 def salva(righe_db):
+    # nomi unificati (data/alias_squadre.json), campionati e partite doppie, giornate: vedi scripts/pulizia_dati.py
+    from pulizia_dati import pulisci_tutto
+    D = {"campionati": righe_db}; pulisci_tutto(D); righe_db = D["campionati"]
     if "--out" in sys.argv:
         dest = sys.argv[sys.argv.index("--out") + 1]
         os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)

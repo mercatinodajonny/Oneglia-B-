@@ -175,8 +175,11 @@ def main():
             dd = datetime.date.fromisoformat(r["data"])
             p = next((v for v in prog.values() if v.get("data") and abs((datetime.date.fromisoformat(v["data"]) - dd).days) <= 2), None)
         if p: r["giornata"] = p["giornata"]
-    cl = next((c["classifica"] for c in letti if c["classifica"]), [])
-    cl_cu = next((c for c in letti if c["classifica"]), ultimo)
+    # classifica: l'ultimo comunicato in cui è completa (non una pagina spezzata a metà)
+    righe_max = max((len(c["classifica"]) for c in letti), default=0)
+    completa = lambda c: c["classifica"] and len(c["classifica"]) >= max(righe_max - 1, 0.8 * righe_max)
+    cl = next((c["classifica"] for c in letti if completa(c)), [])
+    cl_cu = next((c for c in letti if completa(c)), ultimo)
     print(f"Risultati: {len(ris)} · Partite in programma: {len(prog)} · Righe classifica: {len(cl)}")
     if KEY == "" and not DRY:
         print("Manca SUPABASE_SERVICE_KEY"); sys.exit(1)

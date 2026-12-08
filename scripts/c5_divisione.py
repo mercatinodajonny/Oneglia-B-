@@ -138,6 +138,9 @@ def main():
     D = json.load(open(out))
     ids = {c["id"] for c in nuovi}
     D["campionati"] = [c for c in D["campionati"] if c["id"] not in ids] + nuovi
+    sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+    from pulizia_dati import pulisci_tutto  # nomi unificati, doppioni, giornate (vedi scripts/pulizia_dati.py)
+    pulisci_tutto(D)
     json.dump(D, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
     print("salvati", len(nuovi), "campionati di calcio a 5 in", out)
 

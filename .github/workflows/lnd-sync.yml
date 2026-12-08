@@ -37,8 +37,12 @@ jobs:
           SUPABASE_URL: https://xgsmvirezubvgpqcfxjp.supabase.co
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 scripts/bordo_valuta.py data/campionati.json
-      - name: Pubblica i dati aggiornati
+      - name: Controllo dei dati (se ci sono errori bloccanti non si pubblica)
+        id: controllo
         if: always()
+        run: python3 scripts/controllo_dati.py data/campionati.json
+      - name: Pubblica i dati aggiornati
+        if: always() && steps.controllo.outcome == 'success'
         run: |
           git config user.name "FootCore bot"
           git config user.email "footcore-bot@users.noreply.github.com"
