@@ -698,7 +698,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-08-01";
+const BUILD="2026-12-08-02";
 async function checkUpdate(){try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
 setTimeout(checkUpdate,1500);
@@ -4022,7 +4022,7 @@ function pubMatchView(x){const m=x.m,c=x.c||{};const lvB=m.gc==null?(espnHeadLiv
   if(S1e&&!S1e.errore){if(PUB._mtFor!==m.eid){PUB._mtFor=m.eid;PUB.mTab=fatto||lvIn?"det":"det";PUB.crSolo=false}
     const tabs=[["det","Dettagli"],...((S1e.commentary||[]).length?[["cr","Cronaca"]]:[]),["form","Formazioni"],...(((S1e.boxscore||{}).teams||[]).some(t=>(t.statistics||[]).length)&&(fatto||lvIn)?[["st","Statistiche"]]:[]),...(clHTML?[["cl","Classifica"]]:[]),["pr","Precedenti"]];
     if(!tabs.some(t=>t[0]===PUB.mTab))PUB.mTab="det";const T=PUB.mTab;
-    const bar=`<div class="hdt mtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${k===T}" class="${k===T?"on":""}" onclick="PUB.mTab='${k}';pubRenderSoft()">${l}</button>`).join("")}</div>`;
+    const bar=`<div class="hdt mtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${k===T}" class="${k===T?"on":""}" onclick="PUB.mTab='${k}';pubRender()">${l}</button>`).join("")}</div>`;
     const loc=(((S1e.gameInfo||{}).venue)||{}).fullName;const info2=loc?infoHTML.replace("</dl>",`<div><dt>Stadio</dt><dd>${esc(loc)}</dd></div></dl>`):infoHTML;
     const body=T==="cr"?mCron(m,c,S1e):T==="form"?formHTML:T==="st"?mStat(m,c,S1e):T==="cl"?clHTML:T==="pr"?mPrec(m,c,S1e)
       :espnCronaca(m,c,S1e).replace(/<h2>Cronaca([^<]*)<\/h2>/,"<h2>Eventi chiave$1</h2>")+(fatto||lvIn?"":mPron(m,S1e))+foHTML+info2;
@@ -4574,7 +4574,7 @@ function mCron(m,c,S1){const L=(S1.commentary||[]).slice().reverse();if(!L.lengt
     const ic=k==="gol"?IC_BALL:k==="y"?'<i class="ecard y"></i>':k==="r"?'<i class="ecard r"></i>':k==="sub"?IC_IN:k==="cor"?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3l12 4-12 4"/></svg>':'<i class="zcrd"></i>';
     const big=k==="gol"||k==="r";
     return `<div class="zcr-r${big?" big":""}${k==="gol"?" g":""}"><span class="zcr-m">${esc(mn)}</span><span class="zcr-i">${ic}</span><p>${esc(t)}</p></div>`}).join("");
-  return `<div class="zcrf"><button class="${solo?"":"on"}" onclick="PUB.crSolo=false;pubRenderSoft()">Tutto</button><button class="${solo?"on":""}" onclick="PUB.crSolo=true;pubRenderSoft()">Eventi chiave</button></div><div class="card zcrw">${rows||`<p class="muted" style="padding:14px">Nessun evento chiave.</p>`}</div><p class="muted" style="font-size:12.5px;margin:10px 6px 0">Cronaca: ESPN, tradotta in automatico.</p>`}
+  return `<div class="zcrf"><button class="${solo?"":"on"}" onclick="PUB.crSolo=false;pubRender()">Tutto</button><button class="${solo?"on":""}" onclick="PUB.crSolo=true;pubRender()">Eventi chiave</button></div><div class="card zcrw">${rows||`<p class="muted" style="padding:14px">Nessun evento chiave.</p>`}</div><p class="muted" style="font-size:12.5px;margin:10px 6px 0">Cronaca: ESPN, tradotta in automatico.</p>`}
 function mPron(m,S1){const o=(S1.odds||[])[0];if(!o)return "";const ml=x=>{const v=+((x||{}).moneyLine);if(!v)return null;return v>0?100/(v+100):-v/(-v+100)};
   const p=[ml(o.homeTeamOdds),ml(o.drawOdds),ml(o.awayTeamOdds)];if(p.some(x=>x==null))return "";const t=p[0]+p[1]+p[2];const q=p.map(x=>Math.round(x/t*100));
   return `<h2>Pronostico</h2><div class="card prw"><div class="pr3">${[[m.casa,q[0],"1"],["Pareggio",q[1],"X"],[m.ospite,q[2],"2"]].map(([n,v,s])=>`<div><small>${esc(s)}</small><b>${v}%</b><span>${esc(nomeBreve(n))}</span></div>`).join("")}</div><div class="prb"><i style="width:${q[0]}%"></i><i style="width:${q[1]}%"></i><i style="width:${q[2]}%"></i></div><p class="muted" style="font-size:12.5px;margin:8px 0 0">Probabilità prima del calcio d'inizio, solo a titolo informativo.</p></div>`}
