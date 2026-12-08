@@ -28,6 +28,13 @@ SETUP={
  "entra":"PUB.chi='gio';pubGo('entra')",
  "login_soc":"PUB.chi='soc';PUB.lm='up';pubGo('login')",
 }
+def scrivi_versione():
+    # version.txt accompagna sempre index.html: l'app controlla solo questo file per sapere se c'è un aggiornamento
+    import re,os
+    here=os.path.dirname(os.path.abspath(__file__));root=os.path.dirname(here)
+    m=re.search(r'const BUILD="([^"]+)"',open(os.path.join(root,"index.html"),encoding="utf-8").read())
+    if m:open(os.path.join(root,"version.txt"),"w").write(m.group(1)+"\n")
+scrivi_versione()
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome");pg=await b.new_page(viewport={"width":390,"height":844})
