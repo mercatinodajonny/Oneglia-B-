@@ -683,6 +683,7 @@ nav.bar a{font-size:12px!important}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
+<link rel="stylesheet" href="societa.css?v=2026-12-11-25">
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -764,7 +765,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-11-24";
+const BUILD="2026-12-11-25";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -3259,7 +3260,7 @@ async function gzDocs(){
   clearTimeout(timer);S.slow=false;S.info={};COLS.filter(c=>c!=="info").forEach(c=>S[c]=[]);all.forEach(r=>applyRow(r));await rosaSicura();markAll();render();
 }
 // chi non può leggere la rosa completa (giocatori, genitori) riceve solo nome, numero, ruolo e foto dei compagni
-async function rosaSicura(){if(!SB||!S.club||!S.team)return;if(can("rosa.leggere")||can("rosa.modificare"))return;
+async function rosaSicura(){if(!SB||!S.club||!S.team)return;if(can("anagrafica.leggere"))return;
   try{const r=await SB.rpc("rosa_squadra",{c:S.club,t:S.team});if(r.error||!Array.isArray(r.data))return;const have=new Set((S.players||[]).map(p=>p.id));
     r.data.forEach(x=>{if(!have.has(x.id))applyRow({col:"players",id:x.id,data:x.data||{}})})}catch(e){}}
 function markAll(){COLS.forEach(c=>S.loaded[c]=true)}
@@ -4254,17 +4255,30 @@ async function pubDoLogin(){const E=$("#plE"),P=$("#plP"),M=t=>{const m=$("#plMs
   if(up){if($("#plN")&&(!nome||!cognome)){M("Scrivi nome e cognome");return}
     if(password.length<8||!/[a-z]/i.test(password)||!/\d/.test(password)){M("La password deve avere almeno 8 caratteri, con lettere e numeri");return}
     if(password!==(($("#plP2")||{}).value||"")){M("Le due password non coincidono");return}
-    if(!(($("#plT")||{}).checked)){M("Per continuare accetta termini e privacy");return}}
+    if(!(($("#plT")||{}).checked)){M("Per continuare accetta termini e privacy");return}
+    if(PUB.chi==="soc"){const sv=id=>(($("#"+id)||{}).value||"").trim();PUB.rsS=sv("rsS");PUB.rsF=sv("rsF");PUB.rsCF=sv("rsCF").toUpperCase().replace(/\s/g,"");
+      if(PUB.rsS.length<3){M("Scrivi il nome esatto della società");return}if(!/^([0-9]{11}|[A-Z0-9]{16})$/.test(PUB.rsCF)){M("Codice fiscale della società: 11 cifre");return}
+      try{localStorage.setItem("gz_soc_pend",JSON.stringify({nome:PUB.rsS,forma_giuridica:PUB.rsF,codice_fiscale:PUB.rsCF,referente:[nome,cognome].filter(Boolean).join(" "),email}))}catch(e){}}}
   const g=$("#plGo");g.disabled=true;M("Un attimo…");
   const r=up?await SB.auth.signUp({email,password,options:{data:{nome,cognome}}}):await SB.auth.signInWithPassword({email,password});g.disabled=false;
   if(r.error){M(/invalid login/i.test(r.error.message)?"Email o password sbagliate":/already registered|already been registered/i.test(r.error.message)?"Hai già un account: usa Accedi":/rate/i.test(r.error.message)?"Troppi tentativi, riprova tra poco":/not confirmed/i.test(r.error.message)?"Account non ancora attivo: chiedi alla tua società di sbloccarlo":errTesto(r.error.message));return}
   if(!r.data.session){M("Controlla la tua email per confermare, poi accedi.");return}
-  PUB.loggato=true;PUB.email=email;PUB.acc=null;PUB.mr=undefined;if(up&&nome){try{await accSave({nome,cognome})}catch(e){}}try{const x=await SB.rpc("my_access");PUB.acc=x.data||[];const a=await SB.rpc("is_platform_admin");PUB.admin=a.data===true}catch(e){PUB.acc=[]}
+  PUB.loggato=true;PUB.email=email;PUB.acc=null;PUB.mr=undefined;if(up&&nome){try{await accSave({nome,cognome})}catch(e){}}
+  if(await socPendente(M))return;try{const x=await SB.rpc("my_access");PUB.acc=x.data||[];const a=await SB.rpc("is_platform_admin");PUB.admin=a.data===true}catch(e){PUB.acc=[]}
   const dopo=PUB.dopo;PUB.dopo=null;
   // chi entra come società va dritto nella schermata della sua società
   if(!dopo&&PUB.acc&&PUB.acc.length){const staff=PUB.acc.map((x,i)=>({x,i})).filter(o=>!GIOC_RUOLI.includes(o.x.ruolo));const soloStaff=staff.length===PUB.acc.length;
     if(staff.length&&(PUB.chi==="soc"||PUB.chi==="mis"||(soloStaff&&!PUB.admin&&!["arb","bor","gio","gen"].includes(PUB.chi)))){let k=null;try{k=localStorage.getItem("og_acc")}catch(e){}const s=staff.find(o=>accKey(o.x)===k)||staff.find(o=>PUB.chi==="mis"?!!o.x.team_id:PUB.chi==="soc"?!o.x.team_id:false)||staff[0];entraCome(s.i);return}}
   pubGo(dopo||"account")}
+// società registrata: si crea appena c'è una sessione (subito, o al primo accesso dopo la conferma dell'email)
+async function socPendente(M){let p=null;try{p=JSON.parse(localStorage.getItem("gz_soc_pend")||"null")}catch(e){}if(!p||!SB)return false;
+  const {data:{user}}=await SB.auth.getUser();if(!user||(p.email&&user.email&&p.email!==user.email.toLowerCase()))return false;
+  M&&M("Creo la società…");const r=await SB.rpc("crea_societa",{p});
+  if(r.error){if(/function|schema cache|PGRST202/i.test((r.error.code||"")+r.error.message)){await SB.from("richieste_societa").insert({societa:p.nome,referente:p.referente,email:p.email,ruolo:"Presidente"});try{localStorage.removeItem("gz_soc_pend")}catch(e){}M&&M("Richiesta inviata: ti attiviamo il gestionale a breve");return true}
+    M&&M(r.error.message||"Registrazione non riuscita");try{localStorage.removeItem("gz_soc_pend")}catch(e){}return true}
+  try{localStorage.removeItem("gz_soc_pend");localStorage.setItem("og_club",r.data);localStorage.removeItem("og_acc")}catch(e){}
+  toast("Società creata: sei in prova");try{const x=await SB.rpc("my_access");PUB.acc=x.data||[]}catch(e){}
+  const i=(PUB.acc||[]).findIndex(a=>a.club_id===r.data);if(i>=0){entraCome(i);return true}closePublic();location.reload();return true}
 async function pubRichiesta(){const v=id=>(($("#"+id)||{}).value||"").trim();const M=t=>{const m=$("#plMsg");if(m)m.textContent=t};
   const d={societa:v("rsS"),citta:v("rsC"),referente:v("rsN"),ruolo:v("rsR"),email:v("plE").toLowerCase(),telefono:v("rsT")};
   if(d.societa.length<2||!/^\S+@\S+\.\S+$/.test(d.email)){M("Scrivi almeno il nome della società e un'email valida");return}
@@ -5213,21 +5227,19 @@ function _pubRender(){
     const icS='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
     const area=PUB.chi==="acc"?"":rr?(PUB.chi==="arb"?"Area arbitri":"Bordocampo"):soc?"Area società":({gen:"Area genitore",mis:"Area mister"}[PUB.chi]||"Area giocatore");
     const tit=soc&&up?"Registra la società":up?(rr||PUB.chi==="acc"?"Crea il tuo account":"Primo accesso"):"Accedi";
-    const sot=soc?(up?"Compila i dati: ti attiviamo il gestionale.":"Entra con l'account della società."):rr?"Entra con il tuo account Golazo.":PUB.chi==="acc"?"Un solo account per tutti i tuoi ruoli.":(up?"Usa l'email che hai dato alla società e scegli una password.":"Usa l'email che hai dato alla società.");
+    const sot=soc?(up?"Sei il presidente o il legale rappresentante? Crea l'account della società.":"Entra con l'account della società."):rr?"Entra con il tuo account Golazo.":PUB.chi==="acc"?"Un solo account per tutti i tuoi ruoli.":(up?"Usa l'email che hai dato alla società e scegli una password.":"Usa l'email che hai dato alla società.");
     const hero=`<div class="ph"><button class="lback" onclick="pubVaiA('entra')" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="margin:0;line-height:0"><img src="assets/golazo-scritta.svg" alt="Golazo" style="height:30px;width:auto;display:block"></h1><span style="width:44px"></span></div>
       <div class="lhead">${area?`<span class="lkick">${area}</span>`:""}<h2 class="ltit">${tit}</h2><p class="lsot">${sot}</p></div>`;
     const seg=`<div class="pseg"><button class="${up?"":"on"}" onclick="PUB.lm='in';pubRender()">Accedi</button><button class="${up?"on":""}" onclick="PUB.lm='up';pubRender()">${rr||PUB.chi==="acc"?"Crea account":soc?"Registra la società":"Primo accesso"}</button></div>`;
     const f=(id,l,t,ph,ac,v)=>`<label class="pf"><span>${l}</span><input id="${id}" type="${t}" ${ac?`autocomplete="${ac}"`:""} placeholder="${ph}" value="${esc(v||"")}"></label>`;
-    const form=soc&&up?`${f("rsS","Nome della società","text","Es. ASD Oneglia Calcio","organization")}${f("rsC","Città","text","Es. Imperia","address-level2")}${f("rsN","Il tuo nome e cognome","text","Nome e cognome","name")}
-      <label class="pf"><span>Il tuo ruolo</span><select id="rsR">${["Presidente","Segretario","Dirigente","Direttore sportivo","Allenatore","Altro"].map(x=>`<option>${x}</option>`).join("")}</select></label>
-      ${f("plE","Email","email","nome@email.it","email",PUB.lE)}${f("rsT","Telefono","tel","Per richiamarti","tel")}
-      <button class="cta" id="plGo" onclick="pubRichiesta()">Invia la richiesta</button>`
-      :`${up&&!["gio","gen","mis"].includes(PUB.chi)?`<div class="f2l">${f("plN","Nome","text","Nome","given-name",PUB.lN)}${f("plC","Cognome","text","Cognome","family-name",PUB.lC)}</div>`:""}${f("plE","Email","email","nome@email.it","email",PUB.lE)}
+    const form=(soc&&up?`<div class="lsoc">${f("rsS","Nome esatto della società","text","Es. A.S.D. Riviera Calcio","organization",PUB.rsS)}
+      <label class="pf"><span>Forma giuridica</span><select id="rsF">${["ASD","SSD a r.l.","Altro"].map(x=>`<option ${PUB.rsF===x?"selected":""}>${x}</option>`).join("")}</select></label>
+      ${f("rsCF","Codice fiscale della società","text","11 cifre","off",PUB.rsCF)}<p class="lnote">Entri subito in prova con il gestionale. L'abbonamento lo attiviamo dopo aver controllato i dati.</p></div>`:"")+`${up&&!["gio","gen","mis"].includes(PUB.chi)?`<div class="f2l">${f("plN","Nome","text","Nome","given-name",PUB.lN)}${f("plC","Cognome","text","Cognome","family-name",PUB.lC)}</div>`:""}${f("plE","Email","email","nome@email.it","email",PUB.lE)}
       <label class="pf"><span>Password</span><span class="pwrap"><input id="plP" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="${up?"Almeno 8 caratteri":"La tua password"}" ${up?`oninput="pwMeter(this.value)"`:""}><button type="button" class="pwshow" onclick="pwToggle(this)" aria-label="Mostra password">Mostra</button></span></label>
       ${up?`<div class="pwbar"><i id="pwB"></i></div><small class="pwtxt" id="pwT">Usa almeno 8 caratteri, con lettere e numeri</small>
       <label class="pf"><span>Conferma password</span><input id="plP2" type="password" autocomplete="new-password" placeholder="Ripeti la password"></label>
       <label class="pterms"><input type="checkbox" id="plT"><span>Ho letto e accetto i <a href="#" onclick="event.preventDefault();pubTermini()">termini d'uso</a> e l'<a href="#" onclick="event.preventDefault();pubTermini()">informativa privacy</a>. Ho almeno 14 anni.</span></label>`:""}
-      <button class="cta" id="plGo" onclick="pubDoLogin()">${up?(["gio","gen","mis"].includes(PUB.chi)?"Attiva il mio profilo":"Crea account"):"Accedi"}</button>${up?"":`<button class="plink" onclick="pubReset()">Password dimenticata?</button>`}`;
+      <button class="cta" id="plGo" onclick="pubDoLogin()">${up?(soc?"Registra la società":["gio","gen","mis"].includes(PUB.chi)?"Attiva il mio profilo":"Crea account"):"Accedi"}</button>${up?"":`<button class="plink" onclick="pubReset()">Password dimenticata?</button>`}`;
     const altro=rr||PUB.chi!=="soc"?`<button class="plink" onclick="pubVaiA('entra')">‹ Torna alle scelte</button>`:`<button class="plink" onclick="PUB.chi='${soc?"gio":"soc"}';PUB.lm='in';pubRender()">${soc?"Sei un giocatore? Entra da qui":"Sei della società? Entra da qui"}</button>`;
     body=`<div class="plog2">${hero}<div class="lcard">${seg}${form}<p class="pmsg" id="plMsg" role="status"></p></div>${altro}</div>`;
   } else if(PUB.vista==="bordo"){
@@ -5819,5 +5831,6 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
+<script src="societa.js?v=2026-12-11-25"></script>
 </body>
 </html>
