@@ -764,7 +764,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-11-21";
+const BUILD="2026-12-11-22";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -5700,9 +5700,11 @@ function vHomeSoc(){
   const nm=(S.member&&(S.member.nome||"").split(" ")[0])||"";const h=new Date().getHours();
   return `<div class="view">${header(gzOggi()+" · "+(T.length>1?T.length+" squadre":gzTeamName()),(h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera")+(nm?", "+nm:""))}
   ${T.length>1?`<div class="chips gzteams" role="tablist" aria-label="Squadra attiva">${T.map(t=>`<button class="chip ${t.id===S.team?"on":""}" role="tab" aria-selected="${t.id===S.team}" onclick="gzTeam('${esc(t.id)}')">${esc(t.nome)}</button>`).join("")}</div>`:""}
-  <div class="gzkpi">${canQuote()?`<button onclick="go('quote')"><b class="${daInc?"a":""}">${euro(daInc)}</b><span>da incassare</span></button>`:""}<button onclick="go('certificati')"><b class="${cr?"r":""}">${cr}</b><span>certificati da rinnovare</span></button><button onclick="go('rosa')"><b>${nP}</b><span>tesserati${T.length>1?" in "+T.length+" squadre":""}</span></button></div>
+  ${(()=>{const pm=gzEventi(60).filter(e=>e.k==="m");const una=[];const vis=new Set();pm.forEach(e=>{if(!vis.has(e.t.id)){vis.add(e.t.id);una.push(e)}});
+    return `<h3>Prossime partite</h3>${una.length?`<div class="list">${una.slice(0,6).map(e=>gzEvRow(e,T.length>1)).join("")}</div>`:`<div class="gzempty sm">${gzIc("partite",22)}<b>Nessuna partita in programma</b></div>`}`})()}
+  <div class="gzkpi" style="margin-top:14px">${canQuote()?`<button onclick="go('quote')"><b class="${daInc?"a":""}">${euro(daInc)}</b><span>da incassare</span></button>`:""}<button onclick="go('certificati')"><b class="${cr?"r":""}">${cr}</b><span>certificati da rinnovare</span></button><button onclick="go('rosa')"><b>${nP}</b><span>tesserati${T.length>1?" in "+T.length+" squadre":""}</span></button></div>
   <h3>Da fare</h3>${gzTodoHTML(todo,"Tutto in regola per oggi")}
-  <h3>Prossimi 7 giorni${T.length>1?" · tutte le squadre":""}</h3>${ev.length?`<div class="list">${ev.slice(0,8).map(e=>gzEvRow(e,T.length>1)).join("")}</div>`:`<div class="gzempty">${gzIc("calendario",30)}<b>Nessun impegno nei prossimi 7 giorni</b><p>Aggiungi partite e allenamenti dal Calendario.</p></div>`}
+  <h3>Settimana${T.length>1?" · tutte le squadre":""}</h3>${ev.length?`<div class="list">${ev.slice(0,8).map(e=>gzEvRow(e,T.length>1)).join("")}</div>`:`<div class="gzempty">${gzIc("calendario",30)}<b>Nessun impegno nei prossimi 7 giorni</b><p>Aggiungi partite e allenamenti dal Calendario.</p></div>`}
   </div>`}
 // ---------- Home del mister (solo la sua squadra)
 function vHomeMister(){
