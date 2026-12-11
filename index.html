@@ -750,7 +750,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-08-20";
+const BUILD="2026-12-11-01";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1342,7 +1342,11 @@ function mioView(a){
     <div class="mhb">${sqBadge(a.club||team,60)}<div class="mhn"><h1>${esc(team)}</h1>${club?`<small>${esc(club)}</small>`:""}</div></div>
     <div class="mhq"><button onclick="mioApri('cal')">Calendario</button><button onclick="mioApri('rosa')">Rosa</button><button onclick="mioApri('all')">Allenamenti</button></div></div>`;
   let top=topF(a.ruolo==="genitore"?"La squadra di tuo figlio":"La tua squadra");
-  if(S.accKey!==k||!S.loaded.players||!S.loaded.matches||!S.loaded.trainings){if(!PUB.mioL){PUB.mioL=1;mioLoad().finally(()=>{PUB.mioL=0;pubRender()})}return top+`<div class="mcard"><p class="sub" style="margin:0">Carico la tua squadra…</p></div>`}
+  if(S.accKey!==k||!S.loaded.players||!S.loaded.matches||!S.loaded.trainings){
+    // carica proprio questo ruolo (non l'ultimo usato, es. la società): senza questo restava "Carico…" all'infinito
+    if((PUB.mioTry||{})[k]>=3)return top+`<div class="mcard"><b>Non riesco a caricare la tua squadra</b><p class="sub" style="margin:6px 0 10px">Controlla la connessione e riprova.</p><button class="cfav on" onclick="PUB.mioTry={};pubRender()">Riprova</button></div>`;
+    if(!PUB.mioL){PUB.mioL=1;PUB.mioTry=PUB.mioTry||{};PUB.mioTry[k]=(PUB.mioTry[k]||0)+1;try{localStorage.setItem("og_acc",k)}catch(e){}mioLoad().finally(()=>{PUB.mioL=0;if(S.accKey===k)PUB.mioTry[k]=0;pubRender()})}
+    return top+`<div class="mcard"><p class="sub" style="margin:0">Carico la tua squadra…</p></div>`}
   const p=meP();
   if(!p)return top+`<div class="mcard"><b>${esc(a.nome||PUB.email||"")}</b><p class="sub" style="margin:6px 0 0">Il tuo account non è ancora collegato a una scheda giocatore: chiedi alla tua società di collegarlo.</p></div>`;
   const pid=p.id,st=playerStats(pid),d=discipline()[pid]||{};PUB._genN=p.nome||"";if(PUB._gen)top=topF("La squadra di "+(p.nome||"tuo figlio"));
