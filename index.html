@@ -765,7 +765,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-11-25";
+const BUILD="2026-12-12-01";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -967,7 +967,7 @@ function fonteDi(c){const d=(c&&c.dati)||{};if(d.lega)return "espn";if(/wikipedi
 const LIVE_PROV={
   espn:{async giorno(lega,day){const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lega}/scoreboard?dates=${day.replace(/-/g,"")}&_=${Date.now()}`);if(!r.ok)throw 0;const j=await r.json();const out={};
     (j.events||[]).forEach(e=>{const st=(e.status||{}).type||{};const cp=((e.competitions||[])[0]||{}).competitors||[];const h=cp.find(x=>x.homeAway==="home")||{},a=cp.find(x=>x.homeAway==="away")||{};
-      const pre=st.state==="pre";out[e.id]={st:st.state,fin:!!st.completed,min:st.state==="post"?"Finale":/halftime/i.test((st.name||"")+(st.description||""))?"Intervallo":(e.status||{}).displayClock||"",det:st.shortDetail||"",gc:pre?null:h.score,go:pre?null:a.score}});return out}}};
+      const pre=st.state==="pre";out[e.id]={st:st.state,fin:!!st.completed,min:st.state==="post"?"Finita":/halftime/i.test((st.name||"")+(st.description||""))?"Intervallo":(e.status||{}).displayClock||"",det:st.shortDetail||"",gc:pre?null:h.score,go:pre?null:a.score}});return out}}};
 // Partite di leghe con diretta (oggi) nella finestra utile: da 10' prima del via a 2h30 dopo, o già segnate "in corso".
 function liveFinestra(day){PUB.live=PUB.live||{};PUB.liveTs=PUB.liveTs||{};const C=PUB.camp||[];const now=new Date(),hm=now.getHours()*60+now.getMinutes();const out={};
   C.forEach(c=>{const l=c.dati&&c.dati.lega;if(!l||!FONTI[fonteDi(c)].live)return;[...(c.dati.programma||[])].forEach(m=>{if(m.data!==day||!m.eid)return;const x=PUB.live[m.eid];if(x&&x.st==="post")return;
@@ -987,7 +987,7 @@ function bordoId(m){return (m.data||"")+"|"+tkey(m.casa||"")+"|"+tkey(m.ospite||
 function bordoSt(b){return b.stato==="pre"&&b.inizio&&Date.now()>=Date.parse(b.inizio)?"1t":b.stato}
 function bordoMin(b){const now=Date.now(),st=bordoSt(b);if(st==="1t"&&b.inizio){const n=Math.max(1,Math.floor((now-Date.parse(b.inizio))/60000)+1);return n>60?"1° tempo":n>45?"45+"+Math.min(n-45,(b.rec||{})["1t"]||n-45)+"'":n+"'"}
   if(st==="2t"&&b.ripresa){const n=45+Math.floor((now-Date.parse(b.ripresa))/60000)+1;return n>105?"2° tempo":n>90?"90+"+Math.min(n-90,(b.rec||{})["2t"]||n-90)+"'":n+"'"}
-  return {int:"Intervallo",sup:"Supplementari",fin:"Finale",pre:"Pre-partita","1t":"1° tempo","2t":"2° tempo"}[b.stato]||""}
+  return {int:"Intervallo",sup:"Supplementari",fin:"Finita",pre:"Pre-partita","1t":"1° tempo","2t":"2° tempo"}[b.stato]||""}
 function bordoLive(b){const s0=bordoSt(b);const st=s0==="fin"?"post":s0==="pre"?"pre":"in";return {st,gc:s0==="pre"?null:b.gc,go:s0==="pre"?null:b.go,min:bordoMin(b),bordo:b}}
 async function bordoCarica(){try{if(!SB)return;const r=await SB.from("live_bordo").select("id,camp_id,casa,ospite,data,gc,go,stato,inizio,ripresa,eventi,aggiornato,fonti,ufficiale,valutata,rec").gte("data",isoAdd(-1)).lte("data",isoAdd(1));if(r.error)return;const N={};(r.data||[]).forEach(x=>N[x.id]=x);
     const prima=JSON.stringify(PUB.bordo||{}),dopo=JSON.stringify(N);PUB.bordo=N;if(prima!==dopo&&PUB.camp&&!document.querySelector("#pub .blpan input:focus"))pubRenderSoft()}catch(e){}}
@@ -1066,7 +1066,7 @@ function rigaHTML(m,c,o){o=o||{};PUB.mm=PUB.mm||[];const mi=PUB.mm.push({m,c})-1
   const gc=fatto?m.gc:lv&&lv.gc!=null?lv.gc:null,go=fatto?m.go:lv&&lv.go!=null?lv.go:null;const fin=!inC&&gc!=null&&go!=null&&(fatto||!!(lv&&lv.st==="post"));
   const oggi=isoAdd(0);const iniziata=!fin&&!inC&&!m.rinviata&&(m.data<oggi||(m.data===oggi&&!!m.ora&&new Date().toTimeString().slice(0,5)>m.ora&&!lv&&fonteDi(c)!=="espn"));
   const dt=esc(fmtD(m.data||"").replace(/ \d{4}$/,""));const mie=o.mie||new Set();
-  const st=m.rinviata&&!fatto?`<b class="rv">Rinviata</b>${o.data?`<span>${dt}</span>`:""}`:inC?`<b class="lvm">${esc(lv.min||"Live")}</b><span class="lvx"><i aria-hidden="true"></i>LIVE</span>`:fin?(o.data?`<span>${dt}</span><span>Finale</span>`:`<span>Finale</span>`):iniziata?(o.data?`<span>${dt}</span><span>In arrivo</span>`:`<b class="nd">–</b><span>In arrivo</span>`):m.ora?`<b>${esc(m.ora)}</b>${o.data?`<span>${dt}</span>`:""}`:`<b class="nd" title="Orario da definire">–</b>${o.data?`<span>${dt}</span>`:""}`;
+  const st=m.rinviata&&!fatto?`<b class="rv">Rinviata</b>${o.data?`<span>${dt}</span>`:""}`:inC?`<b class="lvm${String(lv.min||"").length>6?" lng":""}">${esc(lv.min||"Live")}</b><span class="lvx"><i aria-hidden="true"></i>LIVE</span>`:fin?(o.data?`<span>${dt}</span><span>Finita</span>`:`<span>Finita</span>`):iniziata?(o.data?`<span>${dt}</span><span>In arrivo</span>`:`<b class="nd">–</b><span>In arrivo</span>`):m.ora?`<b>${esc(m.ora)}</b>${o.data?`<span>${dt}</span>`:""}`:`<b class="nd" title="Orario da definire">–</b>${o.data?`<span>${dt}</span>`:""}`;
   const win=n=>fin&&+gc!==+go&&((n===m.casa&&+gc>+go)||(n===m.ospite&&+go>+gc)),lose=n=>fin&&+gc!==+go&&!win(n);
   const tm=(n,g)=>`<div class="mr-t${mie.has(n)?" my":""}${o.evid===n?" ev":""}${win(n)?" win":""}${lose(n)?" lose":""}">${sqBadge(n,22)}<span class="n">${esc(n)}</span>${fin||inC?`<b class="g">${esc(g??0)}</b>`:""}</div>`;
   const my=mie.has(m.casa)||mie.has(m.ospite);const cn=o.cat?campNome(c):null;
@@ -1086,7 +1086,7 @@ function clZone(c,n){const id=c.id||"",t=c.categoria||"";const Z=(a,b,k,l)=>({a,
 function drFmt(v){const n=+v;if(v==null||v===""||isNaN(n))return esc(v??"");return n>0?"+"+n:n<0?"\u2212"+Math.abs(n):"0"}
 function clTabella(c,rows,o){o=o||{};const tutte=((c.dati||{}).classifica||{}).righe||rows;const Z=clZone(c,tutte.length);const zona=p=>Z.find(z=>p>=z.a&&p<=z.b);
   const tr=r=>{const z=zona(+r.pos);return `<tr class="${r.squadra===o.me?"me":""}"${r.squadra===o.me?' aria-current="true"':` onclick="PUB.sq=${esc(JSON.stringify(r.squadra))};PUB.tt='pan';pubRender()"`}><td class="ps">${z?`<i class="zb ${z.k}" title="${esc(z.l)}"></i>`:""}${esc(r.pos)}</td><td class="sq"><span class="sqc">${sqBadge(r.squadra,24)}<span class="n">${esc(r.squadra)}</span></span></td><td class="pt">${esc(r.pt)}</td><td>${esc(r.g)}</td><td>${esc(r.v)}</td><td>${esc(r.n)}</td><td>${esc(r.p)}</td><td class="dr">${drFmt(r.dr)}</td></tr>`};
-  const leg=`<div class="clleg">${Z.map(z=>`<span><i class="zb ${z.k}"></i>${esc(z.l)}</span>`).join("")}<span class="clsig">PT punti · G giocate · V vinte · N pari · P perse · DR differenza reti</span></div>`;
+  const leg=`<div class="card clleg2">${Z.length?`<div class="clz">${Z.map(z=>`<div class="clzr"><i class="zb ${z.k}"></i><span>${esc(z.l)}</span><small>${z.a===z.b?z.a+"°":z.a+"°–"+z.b+"°"} posto</small></div>`).join("")}</div>`:""}<div class="clab">${[["PT","Punti"],["G","Giocate"],["V","Vinte"],["N","Pareggiate"],["P","Perse"],["DR","Diff. reti"]].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join("")}</div></div>`;
   return `<div class="card cltab"><table class="cl gzcl"><thead><tr><th class="ps">#</th><th class="sq">Squadra</th><th class="pt">PT</th><th>G</th><th>V</th><th>N</th><th>P</th><th class="dr">DR</th></tr></thead><tbody>${rows.map(tr).join("")}</tbody></table></div>${leg}`}
 function clVuota(c){const d=c.dati||{};return `<div class="card gzvuoto"><b>${d.clParziale?"Classifica in aggiornamento":"Classifica non ancora disponibile"}</b><p>${d.clParziale?"I comunicati ufficiali arrivati finora coprono solo alcune giornate: la mostriamo quando è completa.":"Compare qui quando la pubblica la Lega."}</p><button class="gzlink" onclick="PUB.tab='${(d.risultati||[]).length?"ris":"gio"}';pubRender()">${(d.risultati||[]).length?"Tutti i risultati":"Vedi il calendario"}</button></div>${(()=>{const R=(d.risultati||[]).filter(m=>m.gc!=null);if(!R.length)return"";const ug=R.map(m=>m.data||"").sort().pop();const L=R.filter(m=>m.data&&ug&&Math.abs(Date.parse(m.data)-Date.parse(ug))<4*864e5).sort((a,b)=>((a.data||"")+(a.ora||"")).localeCompare((b.data||"")+(b.ora||"")));const g=L[0]&&L[0].giornata;return `<h2>Ultimi risultati${g?` <small class="muted" style="font-weight:600;font-size:16px">· ${g>100?(g-100)+"ª giornata · ritorno":g+"ª giornata"}</small>`:""}</h2><div class="card">${L.map(m=>mrow(m)).join("")}</div>`})()}`}
 // testata delle schede (campionato, squadra): in alto indietro e stella, sotto stemma grande, nome e dettagli a tutta larghezza
@@ -1254,7 +1254,7 @@ function homeHero(sq,cs){cs=cs||[];const C=PUB.camp||[];const oggi=isoAdd(0);con
   PUB.mm=PUB.mm||[];
   const card=({m,c,lv,tua})=>{const mi=PUB.mm.push({m,c})-1;const live=lv&&lv.st==="in";
     const gc=lv&&lv.gc!=null?lv.gc:m.gc,go=lv&&lv.go!=null?lv.go:m.go;const sc=gc!=null&&go!=null;
-    const tag=live?`<span class="hhl live">● LIVE</span>`:sc?`<span class="hhl">Finale</span>`:m.rinviata?`<span class="hhl">Rinviata</span>`:m.data===oggi?`<span class="hhl">Oggi</span>`:`<span class="hhl">In programma</span>`;
+    const tag=live?`<span class="hhl live">● LIVE</span>`:sc?`<span class="hhl">Finita</span>`:m.rinviata?`<span class="hhl">Rinviata</span>`:m.data===oggi?`<span class="hhl">Oggi</span>`:`<span class="hhl">In programma</span>`;
     const sub=live?esc(lv.min||"In corso"):sc?esc(giornoLab(m.data)):esc(giornoLab(m.data));
     return `<button class="hhero ${hhTema(c)}${tua?" tua":""}" onclick="if(Date.now()-(this.parentElement._sw||0)<400)return;PUB.match=${mi};pubRender()" aria-label="${esc(m.casa+" contro "+m.ospite)}"><span class="hhbg" aria-hidden="true"></span>${tag}${tua?`<span class="hhq">★ ${esc(tua)}</span>`:""}
       <span class="hhm"><span class="hht">${sqBadge(m.casa,58)}<b>${esc(m.casa)}</b></span><span class="hhs"><b>${sc?`${gc} - ${go}`:esc(m.ora||"–")}</b><small>${sub}</small></span><span class="hht">${sqBadge(m.ospite,58)}<b>${esc(m.ospite)}</b></span></span>
@@ -1560,7 +1560,7 @@ function vPartite(){
     if(S.gSel!=null&&all.some(m=>m.id===S.gSel))idx=all.findIndex(m=>m.id===S.gSel);
     const card=(m,i)=>{const pl=isPlayed(m);const home=m.casa?TEAM:m.avversario,away=m.casa?m.avversario:TEAM;const hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?m.golSubiti:m.golFatti;const res=pl?(m.golFatti>m.golSubiti?"g":m.golFatti<m.golSubiti?"r":"a"):"";
       return `<div class="gcard" data-i="${i}" onclick="openMatch('${m.id}')"><div class="gh"><b>${gN(m)?"Giornata "+gN(m):esc(m.giornata||"Partita")}</b><span>${esc(fmtD(m.data,1))}</span></div>
-        <div class="gm"><div class="gt">${badge(home,56)}<span>${esc(home)}</span></div><div class="gc">${isLive(m)?`<b class="gs">${m.casa?m.live.gf:m.live.gs}<i>–</i>${m.casa?m.live.gs:m.live.gf}</b>${liveBadge(m.live)}`:pl?`<b class="gs">${hs}<i>–</i>${as}</b><span>Finale</span>`:`<b class="gv">VS</b><span>${esc(m.ora||"Orario da definire")}</span>`}</div><div class="gt">${badge(away,56)}<span>${esc(away)}</span></div></div>
+        <div class="gm"><div class="gt">${badge(home,56)}<span>${esc(home)}</span></div><div class="gc">${isLive(m)?`<b class="gs">${m.casa?m.live.gf:m.live.gs}<i>–</i>${m.casa?m.live.gs:m.live.gf}</b>${liveBadge(m.live)}`:pl?`<b class="gs">${hs}<i>–</i>${as}</b><span>Finita</span>`:`<b class="gv">VS</b><span>${esc(m.ora||"Orario da definire")}</span>`}</div><div class="gt">${badge(away,56)}<span>${esc(away)}</span></div></div>
         <div class="gf">${cw("matches")&&!pl&&daysTo(m.data)<=0?`<button class="livebtn dark" onclick="event.stopPropagation();liveSheet('${m.id}')">${isLive(m)?"Aggiorna risultato":"Risultato live"}</button><span class="lk">Dettagli ›</span>`:pl?`<span class="tag ${res}">${res==="g"?"Vittoria":res==="r"?"Sconfitta":"Pareggio"}</span><span class="lk">Report partita ›</span>`:`<span class="tag">${m.casa?"In casa":"In trasferta"}</span><span class="lk">Dettagli ›</span>`}</div></div>`};
     const row=m=>{const pl=isPlayed(m);const home=m.casa?TEAM:m.avversario,away=m.casa?m.avversario:TEAM;const hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?m.golSubiti:m.golFatti;const win=(a,b)=>pl&&+a>+b?" w":"";
       return `<div class="grow ${m.id===all[idx].id?"cur":""}" onclick="openMatch('${m.id}')"><span class="gn">G${gN(m)||"–"}<small>${esc(fmtD(m.data).replace(/\s\d{4}$/,""))}</small></span><span class="tt"><span class="tl${win(hs,as)}">${badge(home,20)}<em>${esc(home)}</em></span><span class="tl${win(as,hs)}">${badge(away,20)}<em>${esc(away)}</em></span></span>${pl?`<span class="ss"><b class="${win(hs,as)}">${hs}</b><b class="${win(as,hs)}">${as}</b></span>`:`<span class="ss tm">${esc(m.ora||"–")}</span>`}</div>`};
@@ -2010,7 +2010,7 @@ function openMatch(id){
     :(staff?`<h3>Formazione</h3><div class="list">${`<div class="li" onclick="formationSheet('${id}')"><div class="nm"><b>Prepara la formazione</b><span>Schiera i titolari sul campo</span></div></div>`}</div>`:"");
   const cron=(m.cronaca||[]).slice().sort((x,y)=>(+x.min||0)-(+y.min||0));
   openSheet(`<div class="row wrap2"><span class="tag b">${esc(m.competizione||"Campionato")}</span>${m.giornata?`<span class="tag">${esc(m.giornata)}</span>`:""}${played?`<span class="tag g">Report partita</span>`:""}</div>
-  <div class="vs"><div class="tm">${badge(h,64)}<span>${esc(h)}</span></div><div class="mid">${sc}<small>${played?"Finale":esc(m.ora||fmtD(m.data))}</small></div><div class="tm">${badge(a,64)}<span>${esc(a)}</span></div></div>
+  <div class="vs"><div class="tm">${badge(h,64)}<span>${esc(h)}</span></div><div class="mid">${sc}<small>${played?"Finita":esc(m.ora||fmtD(m.data))}</small></div><div class="tm">${badge(a,64)}<span>${esc(a)}</span></div></div>
   <p class="muted small" style="text-align:center;margin:10px 0 0">${fmtD(m.data,1)} ${esc(m.ora||"")} ${m.luogo?"· "+esc(m.luogo):""}</p>
   ${!played&&(m.ritrovo||m.ritrovoOra||m.info)?`<div class="card" style="margin-top:12px;border-left:4px solid var(--tint)">${m.ritrovo||m.ritrovoOra?`<div class="row"><span style="font-size:20px;line-height:1;color:var(--tint)">${GZE.pin}</span><div class="sp"><div class="muted small" style="font-weight:600">RITROVO</div><b>${m.ritrovoOra?esc(m.ritrovoOra)+" · ":""}${esc(m.ritrovo||"")}</b></div></div>`:""}${m.info?`<p style="margin:${m.ritrovo||m.ritrovoOra?"12px":"0"} 0 0;white-space:pre-wrap">${GZE.msg} ${esc(m.info)}</p>`:""}</div>`:""}
   ${mvpStaffHTML(m)}
@@ -2598,7 +2598,9 @@ function distintaSheet(id){
     <p class="muted small" style="margin:8px 0 0">${d.numMode==="rosa"?"Usa i numeri scritti nella scheda di ogni giocatore.":d.numMode==="partita"?"Valgono solo per questa distinta: i numeri fissi della rosa non vengono toccati.":"La colonna dei numeri resta vuota, da scrivere a penna."}</p>
     ${d.numMode==="partita"?`<div class="row wrap2" style="margin-top:10px"><button class="btn sm" id="dAuto">Auto: titolari 1–11, panchina dal 12</button><button class="btn sm" id="dRosa">Copia i numeri della rosa</button>${last(d.divisa)&&last(d.divisa).numMode==="partita"?`<button class="btn sm" id="dLast">Come l'ultima con maglia ${esc(d.divisa)}</button>`:""}<button class="btn sm" id="dClr">Cancella tutti i numeri</button></div>`:""}
     <h3>Giocatori · ${all.length}</h3>
-    ${!all.length?`<div class="card muted small">Prima scegli i convocati della partita.</div>`:`
+    ${(!all.length||d.pick)?`<p class="muted small" style="margin:0 0 8px">Tocca i giocatori che vanno in distinta.</p><div class="list">${sortedPlayers().filter(p=>p.stato!=="inattivo").map(p=>{const on=(d.conv||m.convocati||[]).includes(p.id);return `<label class="li" style="cursor:pointer"><input type="checkbox" data-cv="${p.id}" ${on?"checked":""} style="width:22px;height:22px;accent-color:var(--gz-green)"><div class="nm"><b>${esc(fullName(p))}</b><span>${p.numero?"N° "+esc(p.numero)+" · ":""}${esc(p.ruolo||"")}</span></div></label>`}).join("")||`<div class="empty">Nessun giocatore in rosa</div>`}</div>
+    <button class="btn p" id="dConv" style="width:100%;margin-top:10px">Conferma ${(d.conv||m.convocati||[]).length} giocatori</button>`:`<button class="btn sm" id="dPick" style="margin-bottom:8px">Cambia i giocatori</button>`}
+    ${!all.length||d.pick?"":`
     <div class="card" style="padding:0;overflow:hidden"><table class="dtab">
     <thead><tr><th>#</th><th>N°</th><th>Giocatore</th><th>Nato il</th><th>Tessera</th></tr></thead><tbody>
     ${hasF?`<tr class="dsec"><td colspan="5">Titolari</td></tr>${tit.map(p=>row(p,++n)).join("")}<tr class="dsec"><td colspan="5">Riserve</td></tr>`:""}${ris.map(p=>row(p,++n)).join("")}
@@ -2623,6 +2625,10 @@ function distintaSheet(id){
     const persist=async()=>{const cur=S.matches.find(x=>x.id===id)||m;const nm={};Object.entries(d.numeri).forEach(([k,v])=>{if(v)nm[k]=v});
       return save("matches",id,{...clean(cur),divisa:d.divisa.trim(),numMode:d.numMode,numeri:nm,staffDist:d.staffDist,cap:d.cap,vice:d.vice})};
     $("#dSave").onclick=async()=>{if(await persist())toast("Distinta salvata")};
+    z.querySelectorAll("[data-cv]").forEach(cb=>cb.onchange=()=>{const L=new Set(d.conv||m.convocati||[]);cb.checked?L.add(cb.dataset.cv):L.delete(cb.dataset.cv);d.conv=[...L];const b=$("#dConv");if(b)b.textContent=`Conferma ${d.conv.length} giocatori`});
+    const pk=$("#dPick");if(pk)pk.onclick=()=>{d.pick=true;draw()};
+    const cv=$("#dConv");if(cv)cv.onclick=async()=>{const L=d.conv||m.convocati||[];if(!L.length){toast("Scegli almeno un giocatore");return}const prima=m.convocati||[];
+      if(await save("matches",id,{...clean(m),convocati:L})){m.convocati=L;d.pick=false;d.conv=null;draw();toastAz(L.length+" giocatori in distinta","Annulla",async()=>{await save("matches",id,{...clean(m),convocati:prima});m.convocati=prima;draw()})}};
     $("#dPdf").onclick=async()=>{if(!all.length){toast("Prima scegli i convocati");return}await persist();distintaPDF(S.matches.find(x=>x.id===id)||m,d)};
   };
   draw();
@@ -3049,7 +3055,7 @@ function playerActions(id){
 }
 
 // ================= RISULTATO LIVE =================
-const LST={"":"Da iniziare","1T":"1° tempo","INT":"Intervallo","2T":"2° tempo","FIN":"Finale"};
+const LST={"":"Da iniziare","1T":"1° tempo","INT":"Intervallo","2T":"2° tempo","FIN":"Finita"};
 function liveMin(L){if(!L)return"";const now=Date.now();
   if(L.stato==="1T"&&L.t1){const m=Math.floor((now-L.t1)/6e4)+1;return m>60?"1° tempo":m>45?"45+"+(m-45)+"'":m+"'"}
   if(L.stato==="2T"&&L.t2){const m=45+Math.floor((now-L.t2)/6e4)+1;return m>105?"2° tempo":m>90?"90+"+(m-90)+"'":m+"'"}
@@ -3091,7 +3097,7 @@ function girLiveSheet(g,c,o){
   openSheet(`<h2>Risultato provvisorio</h2><p class="muted small" style="margin:2px 0 12px">Giornata ${g} · lo vedono tutti. Quando esce il Comunicato Ufficiale viene sostituito da quello ufficiale.</p>
    <div class="lvbox"><div class="lvt">${badge(c,48)}<span>${esc(c)}</span><div class="lvs"><button class="stp" data-k="gc" data-d="-1">−</button><b>${v.gc}</b><button class="stp p" data-k="gc" data-d="1">+</button></div></div>
    <div class="lvt">${badge(o,48)}<span>${esc(o)}</span><div class="lvs"><button class="stp" data-k="go" data-d="-1">−</button><b>${v.go}</b><button class="stp p" data-k="go" data-d="1">+</button></div></div></div>
-   <h3>Stato</h3><div class="seg"><button class="${v.stato==="LIVE"?"on":""}" data-st="LIVE">In corso</button><button class="${v.stato==="FIN"?"on":""}" data-st="FIN">Finale</button></div>
+   <h3>Stato</h3><div class="seg"><button class="${v.stato==="LIVE"?"on":""}" data-st="LIVE">In corso</button><button class="${v.stato==="FIN"?"on":""}" data-st="FIN">Finita</button></div>
    <div class="actions"><button class="btn" id="glDel">${all[k]?"Cancella":"Chiudi"}</button><button class="btn p" onclick="closeSheet()">Fatto</button></div>`,()=>girLiveSheet(g,c,o));
   const put=async nv=>{const cur=(S.info.girlive&&S.info.girlive.items)||{};const items={...cur};if(nv===null)delete items[k];else items[k]={...nv,ts:Date.now()};await save("info","girlive",{items});if(nv===null)closeSheet();else girLiveSheet(g,c,o)};
   document.querySelectorAll("#sheet [data-k]").forEach(b=>b.onclick=()=>{const kk=b.dataset.k;put({...v,[kk]:Math.max(0,(+v[kk]||0)+(+b.dataset.d))})});
@@ -4027,7 +4033,15 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub table.gzcl tr.me td{background:var(--gz-green-bg);font-weight:700}#pub table.gzcl tr.me .n{font-weight:700}
 #pub .zb{position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 var(--gz-r-badge) var(--gz-r-badge) 0;display:block}
 #pub .zb.z1{background:var(--gz-z1)}#pub .zb.z2{background:var(--gz-z2)}#pub .zb.z3{background:var(--gz-z3)}#pub .zb.z4{background:var(--gz-z4)}
-#pub .clleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 6px 0;font-size:12px;color:var(--gz-ink2)}#pub .clleg span{display:inline-flex;align-items:center;gap:6px}
+#pub .clleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 6px 0;font-size:12px;color:var(--gz-ink2)}
+#pub .clleg2{margin-top:10px;padding:4px 14px 12px}
+#pub .clz .clzr{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding-left:14px;border-bottom:1px solid var(--gz-line)}
+#pub .clz .clzr .zb{top:12px;bottom:12px;border-radius:var(--gz-r-badge)}
+#pub .clz .clzr span{flex:1;font-size:14px;font-weight:600;color:var(--gz-ink)}
+#pub .clz .clzr small{font-size:12px;color:var(--gz-muted);font-variant-numeric:tabular-nums}
+#pub .clab{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:12px}
+#pub .clab span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gz-muted)}
+#pub .clab b{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:999px;background:var(--gz-fill);color:var(--gz-ink);font-size:12px;font-weight:700}#pub .clleg span{display:inline-flex;align-items:center;gap:6px}
 #pub .clleg .zb{position:static;width:10px;height:10px;border-radius:3px}
 @media (max-width:370px){#pub table.gzcl .sqc .n{max-width:110px}#pub table.gzcl td,#pub table.gzcl th{padding-left:3px;padding-right:3px}}
 /* stati vuoti */
@@ -4042,10 +4056,10 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .phd-t .tlink{padding:0;min-height:32px;margin:2px 0 0;font-size:14px}
 
 /* ---- DS · riga partita v4 (stile FotMob) ---- */
-#pub .mr{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;column-gap:12px}
+#pub .mr{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;column-gap:12px}
 #pub .mr-st{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;min-height:50px;padding-right:10px;border-right:1px solid var(--gz-line);font-size:12px;line-height:1.25;color:var(--gz-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #pub .mr-st b{font-size:14px;font-weight:700;color:var(--gz-ink)}#pub .mr-st b.nd{color:var(--gz-muted);font-weight:500}
-#pub .mr-st .lvm{color:var(--gz-red-tx)}#pub .mr-st .lvm{font-size:16px;font-weight:800}#pub .mr-st .lvx{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gz-red-tx)}#pub .mr-st .lvx i{width:6px;height:6px;border-radius:50%;background:var(--gz-live);animation:hpulse 1.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#pub .mr-st .lvx i{animation:none}}#pub .hrow.in::before,.hv3 .hrow.in::before,.lv3 .hrow.in::before{display:none}
+#pub .mr-st .lvm{color:var(--gz-red-tx)}#pub .mr-st .lvm{font-size:16px;font-weight:800}#pub .mr-st .lvm.lng{font-size:11px;letter-spacing:-.02em;white-space:nowrap}#pub .mr-st{min-width:0;overflow:hidden}#pub .mr-st .lvx{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gz-red-tx)}#pub .mr-st .lvx i{width:6px;height:6px;border-radius:50%;background:var(--gz-live);animation:hpulse 1.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){#pub .mr-st .lvx i{animation:none}}#pub .hrow.in::before,.hv3 .hrow.in::before,.lv3 .hrow.in::before{display:none}
 #pub .mr-st .rv{font-size:12px;color:var(--gz-amber-tx)}
 #pub .mr-tm{display:flex;flex-direction:column;gap:7px;min-width:0}
 #pub .mr-t{display:flex;align-items:center;gap:10px;min-width:0;font-size:16px;line-height:1.25;color:var(--gz-ink)}
@@ -4397,7 +4411,7 @@ function campNome(c){if(!c)return {n:"",s:""};let t=String(c.categoria||"").trim
   const del=/regionale/i.test(c.delegazione||"")?"":d;
   return {n,s:[liv,del,giro].filter(Boolean).join(" · ")}}
 function pubCampSez(){const s=PUB_SEZ.find(x=>x.k===PUB.sez)||PUB_SEZ[1];if(s.k==="tutti")return (PUB.camp||[]).slice().sort(campSort);if(s.lv)return (PUB.camp||[]).filter(c=>s.lv.includes(campLiv(c))).sort(campSort);return (PUB.camp||[]).filter(c=>s.k==="fem"?/femminil|femm\b/i.test(c.categoria):s.k==="c5"?/calcio (a )?5|futsal/i.test(c.categoria):s.re.test(c.categoria)&&!/femminil|femm\b|calcio (a )?5|futsal/i.test(c.categoria)).sort(campSort)}
-function espnHeadLive(m,c){const S1=m.eid&&c.dati&&c.dati.lega?PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`]:null;if(!S1||S1.errore||!S1.header)return null;const cp=(S1.header.competitions||[])[0]||{};const st=cp.status||{},t=st.type||{};const h=(cp.competitors||[]).find(x=>x.homeAway==="home")||{},a=(cp.competitors||[]).find(x=>x.homeAway==="away")||{};if(t.state==="pre"||!t.state)return null;return {st:t.state,gc:h.score!=null?+h.score:null,go:a.score!=null?+a.score:null,min:t.state==="in"?(/halftime/i.test((t.description||"")+(t.name||""))?"Intervallo":st.displayClock||""):"Finale"}}
+function espnHeadLive(m,c){const S1=m.eid&&c.dati&&c.dati.lega?PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`]:null;if(!S1||S1.errore||!S1.header)return null;const cp=(S1.header.competitions||[])[0]||{};const st=cp.status||{},t=st.type||{};const h=(cp.competitors||[]).find(x=>x.homeAway==="home")||{},a=(cp.competitors||[]).find(x=>x.homeAway==="away")||{};if(t.state==="pre"||!t.state)return null;return {st:t.state,gc:h.score!=null?+h.score:null,go:a.score!=null?+a.score:null,min:t.state==="in"?(/halftime/i.test((t.description||"")+(t.name||""))?"Intervallo":st.displayClock||""):"Finita"}}
 function pubMatchView(x){const m=x.m,c=x.c||{};const lvB=m.gc==null?(espnHeadLive(m,c)||liveDi(m)):null;const fatto=m.gc!=null||!!(lvB&&lvB.gc!=null);const mi=0;PUB.blCur=x;
   const pitchHalf=(nome,mine)=>{const sl=slotsFor((mine&&mine.modulo)||"4-4-2");
     return `<div class="fteam"><div class="fth" role="button" tabindex="0" onclick="PUB.match=null;PUB.id='${esc(c.id||"")}';PUB.sq=${esc(JSON.stringify(nome))};pubRender()" style="cursor:pointer">${sqBadge(nome,28)}<b>${esc(nome)} <span style="color:var(--muted);font-weight:600">›</span></b>${mine&&mine.modulo?`<span class="tag">${esc(mine.modulo)}</span>`:""}</div>
@@ -4410,7 +4424,7 @@ function pubMatchView(x){const m=x.m,c=x.c||{};const lvB=m.gc==null?(espnHeadLiv
   const g=m.giornata?(m.giornata>100?(m.giornata-100)+"ª giornata · ritorno":m.giornata+"ª giornata"):"";
   const cn=campNome(c);const lvIn=!!(lvB&&lvB.st==="in");const oggi=isoAdd(0);
   const vai=n=>`PUB.match=null;PUB.id='${esc(c.id||"")}';PUB.sq=${esc(JSON.stringify(n))};PUB.tt='pan';pubRender()`;
-  const centro=fatto?`<span class="msc${lvIn?" live":""}">${m.gc!=null?esc(m.gc):esc(lvB.gc)}<i>–</i>${m.gc!=null?esc(m.go):esc(lvB.go)}</span><small class="mst${lvIn?" live":""}">${m.gc!=null?"Finale":lvIn?"LIVE · "+esc(lvB.min||""):esc(lvB.min||"Finale")}</small>`
+  const centro=fatto?`<span class="msc${lvIn?" live":""}">${m.gc!=null?esc(m.gc):esc(lvB.gc)}<i>–</i>${m.gc!=null?esc(m.go):esc(lvB.go)}</span><small class="mst${lvIn?" live":""}">${m.gc!=null?"Finita":lvIn?"LIVE · "+esc(lvB.min||""):esc(lvB.min||"Finita")}</small>`
     :m.rinviata?`<span class="mtime nd">–</span><small class="mst rv">Partita rinviata</small>`
     :m.ora?`<span class="mtime">${esc(m.ora)}</span><small class="mst">${m.data===oggi?"Oggi":m.data===isoAdd(1)?"Domani":m.data<oggi?"Risultato in arrivo":"Calcio d'inizio"}</small>`
     :`<span class="mtime nd">–</span><small class="mst">${m.data&&m.data<oggi?"Risultato in arrivo":"Orario da definire"}</small>`;
@@ -4439,11 +4453,11 @@ function pubMatchView(x){const m=x.m,c=x.c||{};const lvB=m.gc==null?(espnHeadLiv
       :espnCronaca(m,c,S1e).replace(/<h2>Cronaca([^<]*)<\/h2>/,"<h2>Eventi chiave$1</h2>")+(fatto||lvIn?"":mPron(m,S1e))+foHTML+info2;
     return pubTop("Partita","",true)+hero+bar+`<div class="mtb">${body}</div>`+`<p class="muted" style="font-size:14px;margin:16px 6px 0">Dati della partita: ESPN.</p>`}
   if(PUB._mtFor2!==mi+"|"+m.casa){PUB._mtFor2=mi+"|"+m.casa;PUB.mTab2="det"}
-  const tabs2=[["det","Info partita"],...(foHTML?[["cf","Confronto"]]:[]),...(clHTML?[["cl","Classifica"]]:[])];if(!tabs2.some(t=>t[0]===PUB.mTab2))PUB.mTab2="det";const T2=PUB.mTab2;
+  const tabs2=[["det","Info partita"],["fo","Formazioni"],...(foHTML?[["cf","Confronto"]]:[]),...(clHTML?[["cl","Classifica"]]:[])];if(!tabs2.some(t=>t[0]===PUB.mTab2))PUB.mTab2="det";const T2=PUB.mTab2;
   const bar2=tabs2.length>1?`<div class="hdt mtabs" role="tablist">${tabs2.map(([k,l])=>`<button role="tab" aria-selected="${k===T2}" class="${k===T2?"on":""}" onclick="PUB.mTab2='${k}';pubRender()">${l}</button>`).join("")}</div>`:"";
   return pubTop("Partita","",true)+hero+bar2+
-    (T2==="cf"?foHTML:T2==="cl"?clHTML:(m.eid&&(c.dati||{}).lega?(()=>{const S1=PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`];return S1&&!S1.errore?espnCronaca(m,c,S1):""})():"")+
-    bordoSezione(m,c,mi)+formHTML+infoHTML)+
+    (T2==="cf"?foHTML:T2==="cl"?clHTML:T2==="fo"?formHTML:(m.eid&&(c.dati||{}).lega?(()=>{const S1=PUB.espn[`${c.dati.lega}/summary?event=${m.eid}`];return S1&&!S1.errore?espnCronaca(m,c,S1):""})():"")+
+    bordoSezione(m,c,mi)+infoHTML)+
     `<p class="muted" style="font-size:14px;margin:16px 6px 0">Risultato e calendario: ${esc((c.dati&&c.dati.fonte)||"Comunicati Ufficiali LND")}.</p>`}
 function fScroll(i){const c=$("#fcar");if(c)c.scrollTo({left:i*c.clientWidth,behavior:"smooth"})}
 function fSeg(){const c=$("#fcar");if(!c)return;const i=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll(".fseg button").forEach(b=>b.classList.toggle("on",+b.dataset.fi===i))}
@@ -5083,11 +5097,10 @@ function espnMatchSection(m,c){const lega=(c.dati||{}).lega;if(!m.eid||!lega)ret
   const uff=!prev,quando=st.type&&st.type.state;
   const testa=prev?`<p class="fnote">Formazione non ufficiale: è l'ultima schierata. Appena sarà online quella ufficiale verrà aggiornata.</p>`
     :`<p class="fok"><span>✓</span>${quando==="pre"?"Comunicate dalle squadre prima della partita":"Formazioni scese in campo"} · fonte ESPN</p>`;
-  const fbtn=`<button class="fopen${PUB.fOpen?" on":""}" aria-expanded="${!!PUB.fOpen}" onclick="PUB.fOpen=!PUB.fOpen;pubRender()"><span class="fo-ic">${maglia(teams[0]?teams[0].col:"#0c1f45","",26)}</span><span class="fo-t"><b>Formazioni</b><small>${prev?"Probabili · ultima schierata":teams.map(t=>t.form?t.n+" "+t.form:t.n).join(" · ")}</small></span><span class="fo-ch" aria-hidden="true">›</span></button>`;
-  if(!PUB.fOpen)return liveHTML+fbtn;
-  return liveHTML+fbtn+testa+`
-    <div class="fseg" role="tablist">${teams.map((t,i)=>`<button class="${i?"":"on"}" data-fi="${i}" onclick="fScroll(${i})">${sqBadge(t.n,20)}<span>${esc(t.n)}</span></button>`).join("")}</div>
-    <div class="fcar" id="fcar" onscroll="fSeg()">${teams.map(t=>{const da=t._da;return `<div class="fteam${prev?" fprov":""}"><div class="fth" role="button" tabindex="0" onclick="PUB.match=null;PUB.id='${esc(c.id)}';PUB.sq=${esc(JSON.stringify(t.n))};PUB.tt='pan';pubRender()" style="cursor:pointer">${sqBadge(t.n,28)}<b>${esc(t.n)} <span style="color:var(--muted);font-weight:600">›</span></b>${t.ok?`<span class="tag">${esc(t.form)}</span>`:""}</div>
+  const fk=String(m.eid||m.casa);if(PUB.fSelFor!==fk){PUB.fSelFor=fk;PUB.fSel=0}const fi=Math.min(PUB.fSel||0,teams.length-1);
+  return liveHTML+testa+`
+    <div class="fseg" role="tablist">${teams.map((t,i)=>`<button role="tab" aria-selected="${i===fi}" class="${i===fi?"on":""}" onclick="PUB.fSel=${i};pubRender()">${sqBadge(t.n,20)}<span>${i?"Ospite":"Casa"} · ${esc(t.n)}</span></button>`).join("")}</div>
+    <div class="fcar fsolo" id="fcar">${teams.filter((t,i)=>i===fi).map(t=>{const da=t._da;return `<div class="fteam${prev?" fprov":""}"><div class="fth" role="button" tabindex="0" onclick="PUB.match=null;PUB.id='${esc(c.id)}';PUB.sq=${esc(JSON.stringify(t.n))};PUB.tt='pan';pubRender()" style="cursor:pointer">${sqBadge(t.n,28)}<b>${esc(t.n)} <span style="color:var(--muted);font-weight:600">›</span></b>${t.ok?`<span class="tag">${esc(t.form)}</span>`:""}</div>
       ${prev&&da?`<p class="fda">Da ${esc(da.casa)} ${da.gc??""}-${da.go??""} ${esc(da.ospite)} · ${esc(fmtD(da.data))}</p>`:""}
       ${t.ok?(prev?`<div class="fpwrap"><span class="fstamp">Non ufficiale</span>${t.html}</div>`:t.html):`<div class="fwarn" style="margin:0 0 6px"><b>Modulo non confermato</b><p>La fonte non indica un modulo completo per questa squadra: mostriamo solo l'elenco dei giocatori.</p></div>`}
       <div class="flist"><div><h4>Titolari</h4><ol>${t.ord.map(p=>fRiga(p,uff,t,evm)).join("")}</ol></div><div><h4>${prev?"Panchina":"In panchina"}</h4>${t.bench.length?`<ol>${t.bench.map(p=>fRiga(p,uff,t,evm)).join("")}</ol>`:`<p class="muted" style="font-size:14px;margin:4px 0">Non disponibile</p>`}</div></div></div>`}).join("")}</div>`+evHTML}
