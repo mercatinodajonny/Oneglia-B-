@@ -765,7 +765,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-12-01";
+const BUILD="2026-12-12-02";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -3383,7 +3383,19 @@ function keyOf(n){return tkey((PUB.alias||{})[n]||n)}
 const LOGO_ALIAS=[[/^entella$/,"virtusentella"],[/^genoacricket/,"genoa"],[/^vadoacademy/,"vado"],[/^atleticoceparana/,"atleticoceparana2025"]];
 // squadre di calcio a 5 con il nome di un grande club ma che non sono quel club: niente stemma sbagliato
 const LOGO_NO=/^(roma1927|roma1927futsal)$/;
-function pubLogo(n){const k=tkey(n);if(!k)return"";if(LOGO_NO.test(k)&&!(PUB.loghi||{})[k])return"";const L=PUB.loghi||{};const al=LOGO_ALIAS.find(a=>a[0].test(k));if(al&&L[al[1]])return L[al[1]];const ka=keyOf(n);if(L[ka])return L[ka];if(L[k])return L[k];const hit=Object.keys(L).find(x=>x.length>5&&k.startsWith(x)&&/^(sqb|sqc|u\d\d|nextgen|b|primavera)?$/.test(k.slice(x.length)));return hit?L[hit]:logoFor(n)}
+// stemma della SOCIETÀ: vale per tutte le sue squadre (Sq. B, Under, Juniores, femminile…). Nome base senza categorie e sigle giuridiche.
+function socKey(n){let s=String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/'/g," ");
+  s=s.replace(/\b(sq\.?\s*[a-c]|squadra\s*[a-c]|under\s*\d{2}|u\.?\s*\d{2}|juniores|allievi|giovanissimi|esordienti|pulcini|primi\s+calci|primavera|berretti|femminile|calcio\s+femminile)\b/g," ")
+   .replace(/\b(a\.?\s?s\.?\s?d\.?|s\.?\s?s\.?\s?d\.?\s?(a\s?r\.?\s?l\.?|arl|rl)?|a\.?\s?c\.?\s?d\.?|s\.?\s?r\.?\s?l\.?|s\.?\s?p\.?\s?a\.?|a\.?\s?r\.?\s?l\.?|ssdarl|ssdrl|scarl|srl|spa)(?=\s|$|\.)/g," ");
+  return tkey(s)||tkey(n)}
+// stemmi trovati (data/loghi_locali.json): uno per società, esteso a tutti i suoi nomi. Quelli caricati da admin o società (tabella loghi) vincono sempre.
+function locEsp(LL,L0){const sb={};L0.forEach(x=>sb[x.chiave]=x.img);PUB.loghiSB=sb;const out=[];PUB.loghiSoc={};PUB.stemmiLoc=LL;let css="";
+  LL.forEach(e=>{const img=sb[e.chiave]??e.img;out.push({chiave:e.chiave,img});(e.nomi||[]).forEach(n=>{const k=tkey(n);if(k&&!(k in sb))out.push({chiave:k,img})});
+    const sk=e.societa?socKey(e.societa):null;if(sk&&!e.chiave.startsWith("c5")&&!PUB.loghiSoc[sk])PUB.loghiSoc[sk]=img;
+    if(e.bianco&&img===e.img)css+=`img[src="${e.img}"]{background:#1F2730!important;border-radius:50%!important;padding:14%!important;box-sizing:border-box}`});
+  let st=document.getElementById("gzBianchi");if(!st){st=document.createElement("style");st.id="gzBianchi";document.head.appendChild(st)}st.textContent=css;return out}
+function pubLogo(n){const r=pubLogo0(n);if(r==="none")return"";if(r)return r;const sk=socKey(n);const s=(PUB.loghi||{})[sk]||(PUB.loghiSoc||{})[sk];return s&&s!=="none"?s:""}
+function pubLogo0(n){const k=tkey(n);if(!k)return"";if(LOGO_NO.test(k)&&!(PUB.loghi||{})[k])return"";const L=PUB.loghi||{};const al=LOGO_ALIAS.find(a=>a[0].test(k));if(al&&L[al[1]])return L[al[1]];const ka=keyOf(n);if(L[ka])return L[ka];if(L[k])return L[k];const hit=Object.keys(L).find(x=>x.length>5&&k.startsWith(x)&&/^(sqb|sqc|u\d\d|nextgen|b|primavera)?$/.test(k.slice(x.length)));return hit?L[hit]:logoFor(n)}
 function sqBadge(n,sz){sz=sz||34;if(/^(Vinc\.|Vincente |Da definire)|\//.test(n||""))return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:${Math.round(sz*.42)}px;color:#6c6c70;background:#e5e5ea">?</span>`;const lg=pubLogo(n);if(lg)return `<img src="${lg}" alt="" decoding="async"${sz<40?' loading="lazy"':""} width="${sz}" height="${sz}" style="flex:none;width:${sz}px;height:${sz}px;object-fit:contain">`;const h=sqColor(n);return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(sz*.38)}px;letter-spacing:-.02em;color:#fff;background:hsl(${h} 50% 30%);box-shadow:inset 0 0 0 2px hsl(${h} 50% 44%)">${esc(sqIniz(n))}</span>`}
 function campBadge(c,sz){sz=sz||40;const lg=c.delegazione==="Estero"&&/^(laliga|premier-league|bundesliga|ligue-1|champions-league|europa-league)$/.test(c.id)?c.id:/^coppa italia$/i.test(c.categoria)?"coppa-italia":/^serie a$/i.test(c.categoria)?"serie-a":/^serie b$/i.test(c.categoria)?"serie-b":/^serie c$/i.test(c.categoria)?"serie-c":/^serie d/i.test(c.categoria)?"serie-d":/^eccellenza$/i.test(c.categoria)?"eccellenza":/^promozione$/i.test(c.categoria)?"promozione":/^prima categoria/i.test(c.categoria)?"prima":/^seconda categoria/i.test(c.categoria)?"seconda":/^terza categoria/i.test(c.categoria)?"terza":"";if(lg)return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line,#e5e5ea)"><img src="assets/leghe/${lg}.png" alt="" style="width:72%;height:72%;object-fit:contain"></span>`;const ti=campTile(c);if(ti)return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line,#e5e5ea)"><span style="width:72%;height:72%;border-radius:${Math.round(sz*.18)}px;background:${ti.c};color:#fff;display:grid;place-items:center;font-weight:900;font-size:${Math.round(sz*(ti.t.length>2?.24:.3))}px;letter-spacing:-.02em;transform:skewX(-8deg)">${esc(ti.t)}</span></span>`;
   const t=/seconda/i.test(c.categoria)?"2ª":/prima/i.test(c.categoria)?"1ª":/terza/i.test(c.categoria)?"3ª":(c.categoria.match(/U\d\d/i)||[c.categoria.slice(0,2)])[0].toUpperCase();return `<span aria-hidden="true" style="flex:none;width:${sz}px;height:${sz}px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:${Math.round(sz*.34)}px;background:#fff;color:#157A3A;box-shadow:inset 0 0 0 3px #157A3A">${esc(t)}</span>`}
@@ -4035,6 +4047,10 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .zb.z1{background:var(--gz-z1)}#pub .zb.z2{background:var(--gz-z2)}#pub .zb.z3{background:var(--gz-z3)}#pub .zb.z4{background:var(--gz-z4)}
 #pub .clleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 6px 0;font-size:12px;color:var(--gz-ink2)}
 #pub .clleg2{margin-top:10px;padding:4px 14px 12px}
+#pub .stc{padding:12px 14px;margin-bottom:10px}#pub .sth{display:flex;gap:12px;align-items:flex-start}#pub .sth img,#pub .stno{width:56px;height:56px;object-fit:contain;flex:none;border-radius:12px}#pub .sth img.stb{background:#1F2730;border-radius:50%;padding:8px}
+#pub .stno{display:grid;place-items:center;background:var(--gz-fill);font-weight:800;color:var(--muted)}#pub .sth>div{display:flex;flex-direction:column;gap:3px;min-width:0}#pub .sth small{color:var(--muted);font-size:12px}#pub .sth .tag{align-self:flex-start}
+#pub .stn{font-size:12px;color:var(--muted);margin:8px 0 0;word-break:break-word}#pub .sta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+#pub .gzpill{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:0;border-radius:999px;background:var(--gz-fill);color:var(--gz-ink);font:600 14px/1.2 inherit;cursor:pointer;text-align:center}#pub .gzpill.r{color:var(--gz-red)}#pub .gzpill.sm{min-height:34px;font-size:12px;margin-left:auto;flex:none}
 #pub .clz .clzr{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding-left:14px;border-bottom:1px solid var(--gz-line)}
 #pub .clz .clzr .zb{top:12px;bottom:12px;border-radius:var(--gz-r-badge)}
 #pub .clz .clzr span{flex:1;font-size:14px;font-weight:600;color:var(--gz-ink)}
@@ -4195,7 +4211,7 @@ function campCostruisci(J,N,K,L){let camp=(J&&J.campionati&&J.campionati.length)
 function loghiRete(){try{const c=JSON.parse(localStorage.getItem("gz_loghi")||"null");if(c&&Date.now()-c.t<86400000&&Array.isArray(c.L))return Promise.resolve(c.L)}catch(e){}
   return SB.from("loghi").select("chiave,img").then(r=>{const L=r.data||null;if(L)try{localStorage.setItem("gz_loghi",JSON.stringify({t:Date.now(),L}))}catch(e){}return L}).catch(()=>null)}
 async function campRete(){const j=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);const v5=Math.floor(Date.now()/300000);
-  const [J,N,K,L0,LL]=await Promise.all([j("data/campionati.json?v="+v5),j("data/nazionali.json?v="+v5),j("data/calendari.json?v="+BUILD),loghiRete(),j("data/loghi_locali.json?v="+BUILD)]);const L=[...(L0||[]),...(Array.isArray(LL)?LL:[])];
+  const [J,N,K,L0,LL]=await Promise.all([j("data/campionati.json?v="+v5),j("data/nazionali.json?v="+v5),j("data/calendari.json?v="+BUILD),loghiRete(),j("data/loghi_locali.json?v="+BUILD)]);const L=[...locEsp(Array.isArray(LL)?LL:[],L0||[]),...(L0||[])];
   return {J,N,K,L}}
 async function pubLoad(){if(PUB.camp)return PUB.camp;try{if(!SB)SB=window.supabase.createClient(CONFIG.url,CONFIG.key);
   if(!PUB.news)fetch("data/notizie.json?v="+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():null).then(j=>{if(j){PUB.news=j;if(PUB.vista==="partite"&&!PUB.id)pubRenderSoft()}}).catch(()=>{});
@@ -4673,6 +4689,26 @@ function admRuoli(){if(PUB.adR===undefined){PUB.adR=null;setTimeout(async()=>{co
   <p class="muted" style="font-size:14px">Arbitri: approva solo dopo la conferma della sezione AIA indicata.</p>`}
 async function admRuolo(id,stato){let nota=null;if(stato==="rifiutato"){nota=prompt("Motivo (lo vede l'utente):","")||null}
   const {error}=await SB.from("ruoli_richiesti").update({stato,nota_admin:nota,aggiornato:new Date().toISOString()}).eq("id",id);if(error){toast("Non salvato");return}PUB.adR=undefined;pubRender()}
+// ---- Stemmi (solo amministratore): verifica, cambio e rimozione degli stemmi trovati
+function stStato(e){const v=(PUB.loghiSB||{})[e.chiave];return v==="none"?["Tolto","r"]:v&&v===e.img?["Verificato","g"]:v?["Cambiato da te","g"]:e.stato==="verificato"?["Trovato dagli agenti","n"]:["Da ricontrollare","y"]}
+function admStemmiView(){if(!PUB.admin)return pubTop("Stemmi","",true)+`<p class="sub">Solo per l'amministratore.</p>`;
+  const f=PUB.stF||"rev",E=PUB.stemmiLoc||[];
+  const chip=(k,l)=>`<button class="chip ${f===k?"on":""}" onclick="PUB.stF='${k}';pubRender()">${l}</button>`;
+  let body="";
+  if(f==="senza"){const viste=new Set(),L=[];(PUB.camp||[]).forEach(c=>{const d=c.dati||{};[...(((d.classifica||{}).righe)||[]).map(r=>r.squadra),...(d.risultati||[]).flatMap(r=>[r.casa,r.ospite])].forEach(n=>{if(!n)return;const k=socKey(n);if(viste.has(k))return;viste.add(k);if(!pubLogo(n))L.push(n)})});
+    PUB.stSenza=L.length;body=`<p class="sub">${L.length} società senza stemma. Caricane uno: vale per tutte le squadre della società.</p><div class="card" style="padding:4px 12px">${L.sort().slice(0,PUB.stAll?2000:150).map(n=>`<div class="arow" style="cursor:default">${sqBadge(n,32)}<span>${esc(n)}</span><label class="gzpill sm">Carica stemma<input type="file" accept="image/*" hidden onchange="stCarica(${esc(JSON.stringify(socKey(n)))},${esc(JSON.stringify(n))},this.files[0])"></label></div>`).join("")}</div>${!PUB.stAll&&L.length>150?`<button class="gzlink" onclick="PUB.stAll=1;pubRender()">Mostra tutte</button>`:""}`}
+  else{const L=E.filter(e=>f==="tutti"||stStato(e)[0]==="Da ricontrollare");
+    body=`<p class="sub">${L.length} stemmi${f==="rev"?" da ricontrollare":""}.</p>${L.map(e=>{const [st,cl]=stStato(e),v=(PUB.loghiSB||{})[e.chiave],img=v&&v!=="none"?v:e.img;
+      return `<div class="card stc"><div class="sth">${v==="none"?`<span class="stno">${esc((e.societa||e.chiave).slice(0,2).toUpperCase())}</span>`:`<img src="${esc(img)}" alt="" class="${e.bianco&&img===e.img?"stb":""}">`}<div><b>${esc(e.societa||e.chiave)}</b><small>${esc((e.nomi||[]).join(" · "))}</small><span class="tag ${cl==="g"?"g":cl==="r"?"r":cl==="y"?"a":""}">${st}</span></div></div>
+      ${e.nota?`<p class="stn">${esc(e.nota)}</p>`:""}<p class="stn">Fonte: ${/^https?:/.test(e.fonte||"")?`<a href="${esc(e.fonte)}" target="_blank" rel="noopener">${esc(e.fonte.replace(/^https?:\/\/(www\.)?/,"").slice(0,60))}</a>`:esc(e.fonte||"")}</p>
+      <div class="sta"><button class="gzpill" onclick="stOk('${esc(e.chiave)}')">Va bene</button><label class="gzpill">Cambia stemma<input type="file" accept="image/*" hidden onchange="stCarica('${esc(e.chiave)}',${esc(JSON.stringify(e.societa||e.chiave))},this.files[0])"></label><button class="gzpill r" onclick="stTogli('${esc(e.chiave)}')">Togli stemma</button></div></div>`}).join("")||`<div class="card gzvuoto"><b>Niente da ricontrollare</b></div>`}`}
+  return pubTop("Stemmi","Uno stemma per società, valido per tutte le sue squadre",true)+`<div class="chips" style="margin-bottom:10px">${chip("rev","Da ricontrollare")}${chip("tutti","Tutti")}${chip("senza","Senza stemma")}</div>`+body}
+async function stSalva(k,nome,img){const {error}=await SB.from("loghi").upsert({chiave:k,nome,img,updated_at:new Date().toISOString()});if(error){toast("Non salvato");return false}
+  PUB.loghiSB[k]=img;try{localStorage.removeItem("gz_loghi")}catch(e){}const LL=PUB.stemmiLoc||[];const L0=Object.entries(PUB.loghiSB).map(([chiave,img])=>({chiave,img}));locEsp(LL,L0).concat(L0).forEach(x=>PUB.loghi[x.chiave]=x.img);if(!LL.some(e=>e.chiave===k))PUB.loghi[k]=img;return true}
+async function stOk(k){const e=(PUB.stemmiLoc||[]).find(x=>x.chiave===k);if(!e)return;const prima=(PUB.loghiSB||{})[k];if(await stSalva(k,e.societa||k,e.img)){toastAz("Stemma confermato","Annulla",async()=>{if(prima)await stSalva(k,e.societa||k,prima);else{await SB.from("loghi").delete().eq("chiave",k);delete PUB.loghiSB[k];PUB.loghi[k]=e.img;try{localStorage.removeItem("gz_loghi")}catch(x){}}pubRender()});pubRender()}}
+async function stTogli(k){if(!confirm("Togliere questo stemma? La società tornerà con le iniziali, in tutte le sue squadre."))return;const e=(PUB.stemmiLoc||[]).find(x=>x.chiave===k)||{};const prima=(PUB.loghiSB||{})[k];
+  if(await stSalva(k,e.societa||k,"none")){toastAz("Stemma tolto","Annulla",async()=>{if(prima)await stSalva(k,e.societa||k,prima);else{await SB.from("loghi").delete().eq("chiave",k);delete PUB.loghiSB[k];try{localStorage.removeItem("gz_loghi")}catch(x){}location.reload()}pubRender()});pubRender()}}
+async function stCarica(k,nome,f){if(!f)return;toast("Preparo lo stemma…");try{const img=await logoPrep(f);if(img.length>390000){toast("Immagine troppo grande");return}if(await stSalva(k,nome,img)){toast("Stemma salvato");pubRender()}}catch(e){toast("Immagine non valida")}}
 function admView(){
   if(!PUB.admin){PUB.vista="account";return pubRender()}
   if(!PUB.ad){setTimeout(async()=>{await admLoad();pubRender()},0);return pubTop("Admin Pro","",true)+`<p class="sub">Caricamento…</p>`}
@@ -4686,7 +4722,8 @@ function admView(){
   T.sort((a,b)=>(b.x&&b.x.piano!=="gratis"?1:0)-(a.x&&a.x.piano!=="gratis"?1:0)||a.n.localeCompare(b.n));
   const st=(v,l,c)=>`<div class="astat"><b style="${c?"color:"+c:""}">${v}</b><small>${l}</small></div>`;
   return pubTop("Admin Pro","Società, piani, rose e pagamenti",true)+
-   `<div class="agrid">${st(nV,"Vetrina")}${st(nC,"Gestione completa")}${st(inc.toLocaleString("it-IT",{style:"currency",currency:"EUR"}),"Incassato "+anno,"var(--tint)")}${st(nD,"Da pagare o scadute",nD?"#d70015":"")}</div>
+   `<button class="arow" style="margin:0 0 12px;border-radius:16px;background:var(--gz-card);width:100%" onclick="PUB.vista='adminStemmi';PUB.stF='rev';pubRender()"><span class="gzic" aria-hidden="true">🛡️</span><span><b>Stemmi</b><small style="display:block;color:var(--muted)">${(PUB.stemmiLoc||[]).filter(e=>e.stato==="da_ricontrollare"&&!(PUB.loghiSB||{})[e.chiave]).length} da ricontrollare</small></span></button>
+   <div class="agrid">${st(nV,"Vetrina")}${st(nC,"Gestione completa")}${st(inc.toLocaleString("it-IT",{style:"currency",currency:"EUR"}),"Incassato "+anno,"var(--tint)")}${st(nD,"Da pagare o scadute",nD?"#d70015":"")}</div>
    ${(()=>{if(!PUB.rich){setTimeout(async()=>{const r=await SB.from("richieste_societa").select("*").order("creato",{ascending:false});PUB.rich=r.data||[];pubRender()},0);return ""}return `<h2>Richieste delle società</h2>${PUB.rich.length?`<div class="card" style="padding:4px 14px">${PUB.rich.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(r.societa)}</b>${r.citta?` · ${esc(r.citta)}`:""}<br><small class="muted">${esc([r.referente,r.ruolo].filter(Boolean).join(", "))}</small><br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.telefono?` · <a href="tel:${esc(r.telefono)}">${esc(r.telefono)}</a>`:""}</div>`).join("")}</div>`:`<div class="card muted" style="padding:14px 16px">Nessuna richiesta per ora.</div>`}`})()}
    ${prossime.length?`<h2>Scadenze nei prossimi 30 giorni</h2><div class="card" style="padding:4px 12px">${prossime.map(x=>`<button class="arow" onclick="PUB.ak='${esc(x.chiave)}';PUB.an=${esc(JSON.stringify(x.nome))};PUB.vista='adminSoc';pubRender()">${sqBadge(x.nome,32)}<span>${esc(x.nome)}</span><small>${esc(fmtD(x.scadenza))}</small></button>`).join("")}</div>`:""}
    <h2>Società</h2><div class="f" style="margin-bottom:8px"><input id="adQ" type="search" placeholder="Cerca una squadra" value="${esc(PUB.adQ||"")}" oninput="PUB.adQ=this.value;pubRender();const i=$('#adQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>
@@ -5213,6 +5250,7 @@ function _pubRender(){
     }
   } else if(PUB.vista==="admin"){body=admView();
   } else if(PUB.vista==="adminSoc"){body=admSocView();
+  } else if(PUB.vista==="adminStemmi"){body=admStemmiView();
   } else if(PUB.vista==="impostazioni"){
     if(!S.session&&!PUB.loggato){PUB.vista="entra";return pubRender()}body=accView();
   } else if(PUB.vista==="account"){

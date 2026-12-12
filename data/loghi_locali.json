@@ -2,66 +2,1848 @@
  {
   "chiave": "activenetwork",
   "img": "assets/stemmi/activenetwork.webp",
-  "fonte": "Sito ufficiale activenetworkfutsal.it"
+  "fonte": "Sito ufficiale activenetworkfutsal.it",
+  "nomi": [
+   "Active Network"
+  ],
+  "societa": "Active Network",
+  "stato": "verificato"
  },
  {
   "chiave": "cametreviso",
   "img": "assets/stemmi/cametreviso.webp",
-  "fonte": "Wikipedia (File:Logo_CAME_Dosson_C5.jpg)"
+  "fonte": "Wikipedia (File:Logo_CAME_Dosson_C5.jpg)",
+  "nomi": [
+   "Came Treviso"
+  ],
+  "societa": "Came Treviso",
+  "stato": "verificato"
  },
  {
   "chiave": "coveimetacataniabricocity",
   "img": "assets/stemmi/coveimetacataniabricocity.webp",
-  "fonte": "Wikipedia (File:STEMMA_META_CATANIA.jpg)"
+  "fonte": "Wikipedia (File:STEMMA_META_CATANIA.jpg)",
+  "nomi": [
+   "Covei Meta Catania Bricocity"
+  ],
+  "societa": "Covei Meta Catania Bricocity",
+  "stato": "verificato"
  },
  {
   "chiave": "defendergiovinazzo",
   "img": "assets/stemmi/defendergiovinazzo.webp",
-  "fonte": "Sito ufficiale gsgiovinazzoc5.it"
+  "fonte": "Sito ufficiale gsgiovinazzoc5.it",
+  "nomi": [
+   "Defender Giovinazzo"
+  ],
+  "societa": "Defender Giovinazzo",
+  "stato": "verificato"
  },
  {
   "chiave": "feldieboli",
   "img": "assets/stemmi/feldieboli.webp",
-  "fonte": "Sito ufficiale feldieboli.it"
+  "fonte": "Sito ufficiale feldieboli.it",
+  "nomi": [
+   "Feldi Eboli"
+  ],
+  "societa": "Feldi Eboli",
+  "stato": "verificato"
  },
  {
   "chiave": "fortitudopomezia",
   "img": "assets/stemmi/fortitudopomezia.webp",
-  "fonte": "Sito ufficiale fortitudopomezia1957.it"
+  "fonte": "Sito ufficiale fortitudopomezia1957.it",
+  "nomi": [
+   "Fortitudo Pomezia"
+  ],
+  "societa": "Fortitudo Pomezia",
+  "stato": "verificato"
  },
  {
   "chiave": "ggteamwearbenevento5",
   "img": "assets/stemmi/ggteamwearbenevento5.webp",
-  "fonte": "Sito ufficiale ssdbenevento5.it"
+  "fonte": "Sito ufficiale ssdbenevento5.it",
+  "nomi": [
+   "GG Team Wear Benevento 5"
+  ],
+  "societa": "GG Team Wear Benevento 5",
+  "stato": "verificato"
  },
  {
   "chiave": "l84torino",
   "img": "assets/stemmi/l84torino.webp",
-  "fonte": "Sito ufficiale l84.it"
+  "fonte": "Sito ufficiale l84.it",
+  "nomi": [
+   "L84 Torino"
+  ],
+  "societa": "L84 Torino",
+  "stato": "verificato"
  },
  {
   "chiave": "napolifutsal",
   "img": "assets/stemmi/napolifutsal.webp",
-  "fonte": "Sito ufficiale napolifutsal.net"
+  "fonte": "Sito ufficiale napolifutsal.net",
+  "nomi": [
+   "Napoli Futsal"
+  ],
+  "societa": "Napoli Futsal",
+  "stato": "verificato"
  },
  {
   "chiave": "roma1927",
   "img": "assets/stemmi/roma1927.webp",
-  "fonte": "Sito ufficiale roma1927futsal.it"
+  "fonte": "Sito ufficiale roma1927futsal.it",
+  "nomi": [
+   "Roma 1927"
+  ],
+  "societa": "Roma 1927",
+  "stato": "verificato"
  },
  {
   "chiave": "sandroabate",
   "img": "assets/stemmi/sandroabate.webp",
-  "fonte": "Sito ufficiale sandroabatefivesoccer.it"
+  "fonte": "Sito ufficiale sandroabatefivesoccer.it",
+  "nomi": [
+   "Sandro Abate"
+  ],
+  "societa": "Sandro Abate",
+  "stato": "verificato"
  },
  {
   "chiave": "sportingsalaconsilina",
   "img": "assets/stemmi/sportingsalaconsilina.webp",
-  "fonte": "Wikipedia (File:Logo_Sporting_Sala_Consilina.jpg)"
+  "fonte": "Wikipedia (File:Logo_Sporting_Sala_Consilina.jpg)",
+  "nomi": [
+   "Sporting Sala Consilina"
+  ],
+  "societa": "Sporting Sala Consilina",
+  "stato": "verificato"
  },
  {
   "chiave": "vinumitalypetrarca",
   "img": "assets/stemmi/vinumitalypetrarca.webp",
-  "fonte": "Wikipedia (File:Logo_Petrarca_C5.png)"
+  "fonte": "Wikipedia (File:Logo_Petrarca_C5.png)",
+  "nomi": [
+   "Vinumitaly Petrarca"
+  ],
+  "societa": "Vinumitaly Petrarca",
+  "stato": "verificato"
+ },
+ {
+  "chiave": "juniorsoccer",
+  "img": "assets/stemmi/juniorsoccer.webp",
+  "fonte": "https://juniorsoccer.it",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Junior Soccer"
+  ],
+  "societa": "Junior Soccer",
+  "bianco": true,
+  "nota": "Logo 'JS' del sito ASD Junior Soccer Sanremo: è un monogramma tutto BIANCO su trasparente (invisibile su sfondo chiaro); non certo che la..."
+ },
+ {
+  "chiave": "genoacricketandfc",
+  "img": "assets/stemmi/genoacricketandfc.webp",
+  "fonte": "https://it.wikipedia.org/wiki/Genoa_Cricket_and_Football_Club",
+  "stato": "verificato",
+  "nomi": [
+   "Genoa Cricket And F.c Sq. B",
+   "Genoa Cricket And F.c.spa"
+  ],
+  "societa": "Genoa Cricket And F.c.spa",
+  "nota": "Stemma Genoa CFC da Wikipedia"
+ },
+ {
+  "chiave": "sampierdarenese",
+  "img": "assets/stemmi/sampierdarenese.webp",
+  "fonte": "https://www.sampierdarenese.it",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Sampierdarenese",
+   "Sampierdarenese Sq. B"
+  ],
+  "societa": "Sampierdarenese",
+  "nota": "File 'logo sampi.png' dal sito sampierdarenese.it (footer fermo al 2024, nessun indirizzo/matricola: identità non verificata al 100%)"
+ },
+ {
+  "chiave": "superbacalcio2017",
+  "img": "assets/stemmi/superbacalcio2017.webp",
+  "fonte": "https://www.superbacalcio.it",
+  "stato": "verificato",
+  "nomi": [
+   "Superba Calcio 2017",
+   "Superba Calcio 2017 Sq. B"
+  ],
+  "societa": "Superba Calcio 2017",
+  "nota": "Sito ufficiale A.S.D. Superba Calcio 2017, Genova"
+ },
+ {
+  "chiave": "accrema1908",
+  "img": "assets/stemmi/accrema1908.webp",
+  "fonte": "https://it.wikipedia.org/wiki/Associazione_Calcio_Crema_1908",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "A.c. Crema 1908 Ssdrl"
+  ],
+  "societa": "A.c. Crema 1908 Ssdrl",
+  "nota": "Da Wikipedia, da controllare a vista"
+ },
+ {
+  "chiave": "acmilan",
+  "img": "assets/stemmi/acmilan.webp",
+  "fonte": "https://it.wikipedia.org/wiki/Associazione_Calcio_Milan",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "A.c. Milan S.p.a.",
+   "AC Milan"
+  ],
+  "societa": "A.c. Milan S.p.a.",
+  "nota": "Da Wikipedia, da controllare a vista"
+ },
+ {
+  "chiave": "acprato",
+  "img": "assets/stemmi/acprato.webp",
+  "fonte": "https://it.wikipedia.org/wiki/Associazione_Calcio_Prato",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "A.c. Prato Ssdarl"
+  ],
+  "societa": "A.c. Prato Ssdarl",
+  "nota": "Da Wikipedia, da controllare a vista"
+ },
+ {
+  "chiave": "asreggina1914",
+  "img": "assets/stemmi/asreggina1914.webp",
+  "fonte": "https://it.wikipedia.org/wiki/Associazione_Sportiva_Reggina_1914",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "A.s. Reggina 1914 SSD A R.l."
+  ],
+  "societa": "A.s. Reggina 1914 SSD A R.l.",
+  "nota": "Da Wikipedia, da controllare a vista"
+ },
+ {
+  "chiave": "cittadipontedera",
+  "img": "assets/stemmi/cittadipontedera.webp",
+  "fonte": "https://it.wikipedia.org/wiki/Unione_Sportiva_Città_di_Pontedera",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Citta Di Pontedera S.r.l."
+  ],
+  "societa": "Citta Di Pontedera S.r.l.",
+  "nota": "Da Wikipedia, da controllare a vista"
+ },
+ {
+  "chiave": "c51983roma3zhistory",
+  "img": "assets/stemmi/c51983roma3zhistory.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "1983 Roma 3Z History"
+  ],
+  "societa": "1983 Roma 3Z History",
+  "nota": "Divisione C5 (2024/25) come 'History Roma 3Z'"
+ },
+ {
+  "chiave": "c5ambfrosinone",
+  "img": "assets/stemmi/c5ambfrosinone.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "A.M.B. Frosinone"
+  ],
+  "societa": "A.M.B. Frosinone",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5academypescara",
+  "img": "assets/stemmi/c5academypescara.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-elite-girone-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Academy Pescara"
+  ],
+  "societa": "Academy Pescara",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5adrano",
+  "img": "assets/stemmi/c5adrano.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-h/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Adrano"
+  ],
+  "societa": "Adrano",
+  "nota": "Divisione C5 la chiama 'Città di Adrano' (2024/25): verificare che sia la stessa società"
+ },
+ {
+  "chiave": "c5altafutsal",
+  "img": "assets/stemmi/c5altafutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-g/",
+  "stato": "verificato",
+  "nomi": [
+   "Alta Futsal"
+  ],
+  "societa": "Alta Futsal",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5altovicentinofutsal",
+  "img": "assets/stemmi/c5altovicentinofutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2-girone-a/?tcpg=2",
+  "stato": "verificato",
+  "nomi": [
+   "Altovicentino Futsal"
+  ],
+  "societa": "Altovicentino Futsal",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5antenoresportpadova",
+  "img": "assets/stemmi/c5antenoresportpadova.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2-girone-a/?tcpg=2",
+  "stato": "verificato",
+  "nomi": [
+   "Antenore Sport Padova"
+  ],
+  "societa": "Antenore Sport Padova",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5aostacalcio511",
+  "img": "assets/stemmi/c5aostacalcio511.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2-girone-a/?tcpg=2",
+  "stato": "verificato",
+  "nomi": [
+   "Aosta Calcio 511"
+  ],
+  "societa": "Aosta Calcio 511",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5arpinova",
+  "img": "assets/stemmi/c5arpinova.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "Arpi Nova"
+  ],
+  "societa": "Arpi Nova",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5atleticosestu",
+  "img": "assets/stemmi/c5atleticosestu.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Atletico Sestu"
+  ],
+  "societa": "Atletico Sestu",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5audacemonopoli",
+  "img": "assets/stemmi/c5audacemonopoli.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Audace Monopoli"
+  ],
+  "societa": "Audace Monopoli",
+  "nota": "Divisione C5 come 'Kredias Audace Monopoli'"
+ },
+ {
+  "chiave": "c5avisisola",
+  "img": "assets/stemmi/c5avisisola.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2-girone-a/?tcpg=2",
+  "stato": "verificato",
+  "nomi": [
+   "Avis Isola"
+  ],
+  "societa": "Avis Isola",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5bagnolo",
+  "img": "assets/stemmi/c5bagnolo.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "Bagnolo"
+  ],
+  "societa": "Bagnolo",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5balcapoggese",
+  "img": "assets/stemmi/c5balcapoggese.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "Balca Poggese"
+  ],
+  "societa": "Balca Poggese",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5bernaldafutsal",
+  "img": "assets/stemmi/c5bernaldafutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-g/",
+  "stato": "verificato",
+  "nomi": [
+   "Bernalda Futsal"
+  ],
+  "societa": "Bernalda Futsal",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5bitontofutsalclub",
+  "img": "assets/stemmi/c5bitontofutsalclub.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Bitonto Futsal Club"
+  ],
+  "societa": "Bitonto Futsal Club",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5blinginksoverato",
+  "img": "assets/stemmi/c5blinginksoverato.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-g/",
+  "stato": "verificato",
+  "nomi": [
+   "Blingink Soverato"
+  ],
+  "societa": "Blingink Soverato",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5buldogtntlucrezia",
+  "img": "assets/stemmi/c5buldogtntlucrezia.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Buldog T.N.T. Lucrezia"
+  ],
+  "societa": "Buldog T.N.T. Lucrezia",
+  "nota": "Divisione C5 come 'Buldog Lucrezia'"
+ },
+ {
+  "chiave": "c5cusancona",
+  "img": "assets/stemmi/c5cusancona.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-c/?tcpg=3",
+  "stato": "verificato",
+  "nomi": [
+   "C.U.S. Ancona"
+  ],
+  "societa": "C.U.S. Ancona",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5cusmacerata",
+  "img": "assets/stemmi/c5cusmacerata.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-c/?tcpg=3",
+  "stato": "verificato",
+  "nomi": [
+   "C.U.S. Macerata"
+  ],
+  "societa": "C.U.S. Macerata",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5cuspalermo",
+  "img": "assets/stemmi/c5cuspalermo.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-h/",
+  "stato": "verificato",
+  "nomi": [
+   "C.U.S. Palermo"
+  ],
+  "societa": "C.U.S. Palermo",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5custrento",
+  "img": "assets/stemmi/c5custrento.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "CUS Trento"
+  ],
+  "societa": "CUS Trento",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5cadiantincendifutura",
+  "img": "assets/stemmi/c5cadiantincendifutura.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-elite-girone-b/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Cadi Antincendi Futura"
+  ],
+  "societa": "Cadi Antincendi Futura",
+  "nota": "Probabile 'Polisportiva Futura' (sponsor diverso): non confermato"
+ },
+ {
+  "chiave": "c5canosaa5",
+  "img": "assets/stemmi/c5canosaa5.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Canosa A 5"
+  ],
+  "societa": "Canosa A 5",
+  "nota": "Divisione C5 la chiama 'AGF Energy Canosa': probabile stessa società"
+ },
+ {
+  "chiave": "c5canottieribelluno",
+  "img": "assets/stemmi/c5canottieribelluno.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Canottieri Belluno"
+  ],
+  "societa": "Canottieri Belluno",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5cardano91",
+  "img": "assets/stemmi/c5cardano91.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-a/",
+  "stato": "verificato",
+  "nomi": [
+   "Cardano '91"
+  ],
+  "societa": "Cardano '91",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5castellana",
+  "img": "assets/stemmi/c5castellana.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Castellana"
+  ],
+  "societa": "Castellana",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5chemibacerretodesi",
+  "img": "assets/stemmi/c5chemibacerretodesi.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-c/?tcpg=3",
+  "stato": "verificato",
+  "nomi": [
+   "Chemiba Cerreto d'Esi"
+  ],
+  "societa": "Chemiba Cerreto d'Esi",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5cioliariccia",
+  "img": "assets/stemmi/c5cioliariccia.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "Cioli Ariccia"
+  ],
+  "societa": "Cioli Ariccia",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5cittadiacri",
+  "img": "assets/stemmi/c5cittadiacri.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Città di Acri"
+  ],
+  "societa": "Città di Acri",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5cittadichieti",
+  "img": "assets/stemmi/c5cittadichieti.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Città di Chieti"
+  ],
+  "societa": "Città di Chieti",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5cittadimelilli",
+  "img": "assets/stemmi/c5cittadimelilli.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-elite-girone-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Città di Melilli"
+  ],
+  "societa": "Città di Melilli",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5cittadipotenza",
+  "img": "assets/stemmi/c5cittadipotenza.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-f/",
+  "stato": "verificato",
+  "nomi": [
+   "Città di Potenza"
+  ],
+  "societa": "Città di Potenza",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5corinaldo",
+  "img": "assets/stemmi/c5corinaldo.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Corinaldo"
+  ],
+  "societa": "Corinaldo",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5cures",
+  "img": "assets/stemmi/c5cures.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-e/",
+  "stato": "verificato",
+  "nomi": [
+   "Cures"
+  ],
+  "societa": "Cures",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5diaz",
+  "img": "assets/stemmi/c5diaz.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-g/",
+  "stato": "verificato",
+  "nomi": [
+   "Diaz"
+  ],
+  "societa": "Diaz",
+  "nota": "Divisione C5 (Diaz Bisceglie)"
+ },
+ {
+  "chiave": "c5dolomitienergiarovereto",
+  "img": "assets/stemmi/c5dolomitienergiarovereto.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-elite-girone-a/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Dolomiti Energia Rovereto"
+  ],
+  "societa": "Dolomiti Energia Rovereto",
+  "nota": "Ipotesi: 'Olympia Rovereto' con sponsor Dolomiti Energia, non confermata"
+ },
+ {
+  "chiave": "c5domusbresso",
+  "img": "assets/stemmi/c5domusbresso.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-a/",
+  "stato": "verificato",
+  "nomi": [
+   "Domus Bresso"
+  ],
+  "societa": "Domus Bresso",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5dragoacireale",
+  "img": "assets/stemmi/c5dragoacireale.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-h/",
+  "stato": "verificato",
+  "nomi": [
+   "Drago Acireale"
+  ],
+  "societa": "Drago Acireale",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5eaglesfutsal",
+  "img": "assets/stemmi/c5eaglesfutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Eagles Futsal"
+  ],
+  "societa": "Eagles Futsal",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5elledifc",
+  "img": "assets/stemmi/c5elledifc.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2-girone-a/?tcpg=2",
+  "stato": "verificato",
+  "nomi": [
+   "Elledì FC"
+  ],
+  "societa": "Elledì FC",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5elmas",
+  "img": "assets/stemmi/c5elmas.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Elmas"
+  ],
+  "societa": "Elmas",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5energysavingfutsal",
+  "img": "assets/stemmi/c5energysavingfutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2-girone-a/?tcpg=2",
+  "stato": "verificato",
+  "nomi": [
+   "Energy Saving Futsal"
+  ],
+  "societa": "Energy Saving Futsal",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5etabetafootball",
+  "img": "assets/stemmi/c5etabetafootball.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-c/?tcpg=3",
+  "stato": "verificato",
+  "nomi": [
+   "Eta Beta Football"
+  ],
+  "societa": "Eta Beta Football",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5eur",
+  "img": "assets/stemmi/c5eur.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "Eur"
+  ],
+  "societa": "Eur",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5ferrandinasportacademy",
+  "img": "assets/stemmi/c5ferrandinasportacademy.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-g/",
+  "stato": "verificato",
+  "nomi": [
+   "Ferrandina Sport Academy"
+  ],
+  "societa": "Ferrandina Sport Academy",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5folignofutsalgrifoni",
+  "img": "assets/stemmi/c5folignofutsalgrifoni.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-b/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Foligno Futsal Grifoni"
+  ],
+  "societa": "Foligno Futsal Grifoni",
+  "nota": "Divisione C5 la chiama solo 'Grifoni': città non confermata"
+ },
+ {
+  "chiave": "c5formiafutsal",
+  "img": "assets/stemmi/c5formiafutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-f/",
+  "stato": "verificato",
+  "nomi": [
+   "Formia Futsal"
+  ],
+  "societa": "Formia Futsal",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5futsalacademy",
+  "img": "assets/stemmi/c5futsalacademy.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-e/?tcpg=5",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Academy"
+  ],
+  "societa": "Futsal Academy",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5futsalatesina",
+  "img": "assets/stemmi/c5futsalatesina.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Atesina"
+  ],
+  "societa": "Futsal Atesina",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5futsalcesena",
+  "img": "assets/stemmi/c5futsalcesena.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-elite-girone-a/",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Cesena"
+  ],
+  "societa": "Futsal Cesena",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5futsalconeglianomontello",
+  "img": "assets/stemmi/c5futsalconeglianomontello.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Conegliano Montello"
+  ],
+  "societa": "Futsal Conegliano Montello",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5futsalcornedo",
+  "img": "assets/stemmi/c5futsalcornedo.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-a/",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Cornedo"
+  ],
+  "societa": "Futsal Cornedo",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5futsaljesolo",
+  "img": "assets/stemmi/c5futsaljesolo.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-b",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Jesolo"
+  ],
+  "societa": "Futsal Jesolo",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5futsalmarcopolo",
+  "img": "assets/stemmi/c5futsalmarcopolo.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b-girone-c/?tcpg=3",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Marco Polo"
+  ],
+  "societa": "Futsal Marco Polo",
+  "nota": "Divisione C5 classifica 2026/27"
+ },
+ {
+  "chiave": "c5futsalmazara2020",
+  "img": "assets/stemmi/c5futsalmazara2020.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Mazara 2020"
+  ],
+  "societa": "Futsal Mazara 2020",
+  "nota": "Divisione C5 come 'Futsal Mazara'"
+ },
+ {
+  "chiave": "c5futsaltorrita",
+  "img": "assets/stemmi/c5futsaltorrita.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-b-girone-c/",
+  "stato": "verificato",
+  "nomi": [
+   "Futsal Torrita"
+  ],
+  "societa": "Futsal Torrita",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5gearpiazzaarmerina",
+  "img": "assets/stemmi/c5gearpiazzaarmerina.webp",
+  "fonte": "https://divisionecalcioa5.it/calendar/serie-a2-girone-d/",
+  "stato": "verificato",
+  "nomi": [
+   "GEAR Piazza Armerina"
+  ],
+  "societa": "GEAR Piazza Armerina",
+  "nota": "Divisione C5"
+ },
+ {
+  "chiave": "c5gtsglobalworkcapurso",
+  "img": "assets/stemmi/c5gtsglobalworkcapurso.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a/",
+  "stato": "verificato",
+  "nomi": [
+   "GTS Global Work Capurso"
+  ],
+  "societa": "GTS Global Work Capurso",
+  "nota": "Divisione C5 classifica Serie A 2026/27"
+ },
+ {
+  "chiave": "c5holimpiasiracusa",
+  "img": "assets/stemmi/c5holimpiasiracusa.webp",
+  "fonte": "https://divisionecalcioa5.it/team/holimpia-siracusa/",
+  "stato": "verificato",
+  "nomi": [
+   "Holimpia Siracusa"
+  ],
+  "societa": "Holimpia Siracusa",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5ibslecrete",
+  "img": "assets/stemmi/c5ibslecrete.webp",
+  "fonte": "https://divisionecalcioa5.it/team/ibs-le-crete/",
+  "stato": "verificato",
+  "nomi": [
+   "IBS Le Crete"
+  ],
+  "societa": "IBS Le Crete",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5ichnoscalcettosassari",
+  "img": "assets/stemmi/c5ichnoscalcettosassari.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Ichnos Calcetto Sassari"
+  ],
+  "societa": "Ichnos Calcetto Sassari",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5icierrelamezia",
+  "img": "assets/stemmi/c5icierrelamezia.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Icierre Lamezia"
+  ],
+  "societa": "Icierre Lamezia",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5imolese1919futsal",
+  "img": "assets/stemmi/c5imolese1919futsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/imolese-1919-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Imolese 1919 Futsal"
+  ],
+  "societa": "Imolese 1919 Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5italgrondafutsalprato",
+  "img": "assets/stemmi/c5italgrondafutsalprato.webp",
+  "fonte": "https://divisionecalcioa5.it/team/italgronda-futsal-prato/",
+  "stato": "verificato",
+  "nomi": [
+   "Italgronda Futsal Prato"
+  ],
+  "societa": "Italgronda Futsal Prato",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5italpolcalcio",
+  "img": "assets/stemmi/c5italpolcalcio.webp",
+  "fonte": "https://divisionecalcioa5.it/team/italpol/",
+  "stato": "verificato",
+  "nomi": [
+   "Italpol Calcio"
+  ],
+  "societa": "Italpol Calcio",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5italservicepesaro",
+  "img": "assets/stemmi/c5italservicepesaro.webp",
+  "fonte": "https://divisionecalcioa5.it/team/italservice-pesaro/",
+  "stato": "verificato",
+  "nomi": [
+   "Italservice Pesaro"
+  ],
+  "societa": "Italservice Pesaro",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5itarfutsal",
+  "img": "assets/stemmi/c5itarfutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/itar-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Itar Futsal"
+  ],
+  "societa": "Itar Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5itriafootballclub",
+  "img": "assets/stemmi/c5itriafootballclub.webp",
+  "fonte": "https://divisionecalcioa5.it/team/itria-football-club/",
+  "stato": "verificato",
+  "nomi": [
+   "Itria Football Club"
+  ],
+  "societa": "Itria Football Club",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5jesi",
+  "img": "assets/stemmi/c5jesi.webp",
+  "fonte": "https://divisionecalcioa5.it/team/jesi/",
+  "stato": "verificato",
+  "nomi": [
+   "Jesi"
+  ],
+  "societa": "Jesi",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5justmola",
+  "img": "assets/stemmi/c5justmola.webp",
+  "fonte": "https://divisionecalcioa5.it/team/just-mola/",
+  "stato": "verificato",
+  "nomi": [
+   "Just Mola"
+  ],
+  "societa": "Just Mola",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5lapisana",
+  "img": "assets/stemmi/c5lapisana.webp",
+  "fonte": "https://divisionecalcioa5.it/team/la-pisana-calcio-a-5/",
+  "stato": "verificato",
+  "nomi": [
+   "La Pisana"
+  ],
+  "societa": "La Pisana",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5laborvetroclncusmolise",
+  "img": "assets/stemmi/c5laborvetroclncusmolise.webp",
+  "fonte": "https://divisionecalcioa5.it/team/cus-molise/",
+  "stato": "verificato",
+  "nomi": [
+   "Laborvetro CLN CUS Molise"
+  ],
+  "societa": "Laborvetro CLN CUS Molise",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5lazio",
+  "img": "assets/stemmi/c5lazio.webp",
+  "fonte": "https://divisionecalcioa5.it/team/yougo-lazio/",
+  "stato": "da_ricontrollare",
+  "nomi": [],
+  "societa": "Lazio",
+  "nota": "Due \"Lazio\" in Divisione: A2 Elite maschile (lazio-global, logo 1009544) e Serie A femminile (yougo-lazio, logo 1022194, usato qui). Veri..."
+ },
+ {
+  "chiave": "c5laziosudacademy",
+  "img": "assets/stemmi/c5laziosudacademy.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Lazio Sud Academy"
+  ],
+  "societa": "Lazio Sud Academy",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5leonessafutsalrsa",
+  "img": "assets/stemmi/c5leonessafutsalrsa.webp",
+  "fonte": "https://divisionecalcioa5.it/team/leonessa-futsal-rsa/",
+  "stato": "verificato",
+  "nomi": [
+   "Leonessa Futsal RSA"
+  ],
+  "societa": "Leonessa Futsal RSA",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5levantecaprarica",
+  "img": "assets/stemmi/c5levantecaprarica.webp",
+  "fonte": "https://divisionecalcioa5.it/team/levante-caprarica/",
+  "stato": "verificato",
+  "nomi": [
+   "Levante Caprarica"
+  ],
+  "societa": "Levante Caprarica",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5livorno9boca",
+  "img": "assets/stemmi/c5livorno9boca.webp",
+  "fonte": "https://divisionecalcioa5.it/team/livorno-9-boca/",
+  "stato": "verificato",
+  "nomi": [
+   "Livorno 9 Boca"
+  ],
+  "societa": "Livorno 9 Boca",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5mgm2000",
+  "img": "assets/stemmi/c5mgm2000.webp",
+  "fonte": "https://divisionecalcioa5.it/team/mgm-2000/",
+  "stato": "verificato",
+  "nomi": [
+   "MGM 2000"
+  ],
+  "societa": "MGM 2000",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5maccanprata",
+  "img": "assets/stemmi/c5maccanprata.webp",
+  "fonte": "https://divisionecalcioa5.it/team/maccan-prata/",
+  "stato": "verificato",
+  "nomi": [
+   "Maccan Prata"
+  ],
+  "societa": "Maccan Prata",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5mamafutsalsanmarzano",
+  "img": "assets/stemmi/c5mamafutsalsanmarzano.webp",
+  "fonte": "https://divisionecalcioa5.it/team/mama-san-marzano/",
+  "stato": "verificato",
+  "nomi": [
+   "Mama Futsal San Marzano"
+  ],
+  "societa": "Mama Futsal San Marzano",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5manzanobrn1988",
+  "img": "assets/stemmi/c5manzanobrn1988.webp",
+  "fonte": "https://divisionecalcioa5.it/team/c5-manzano-brn-1988/",
+  "stato": "verificato",
+  "nomi": [
+   "Manzano BRN 1988"
+  ],
+  "societa": "Manzano BRN 1988",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5marsalafutsal2012",
+  "img": "assets/stemmi/c5marsalafutsal2012.webp",
+  "fonte": "https://divisionecalcioa5.it/team/marsala-futsal-2012/",
+  "stato": "verificato",
+  "nomi": [
+   "Marsala Futsal 2012"
+  ],
+  "societa": "Marsala Futsal 2012",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5mascalucia",
+  "img": "assets/stemmi/c5mascalucia.webp",
+  "fonte": "https://divisionecalcioa5.it/team/mascalucia/",
+  "stato": "verificato",
+  "nomi": [
+   "Mascalucia"
+  ],
+  "societa": "Mascalucia",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5messinafutsal1900",
+  "img": "assets/stemmi/c5messinafutsal1900.webp",
+  "fonte": "https://divisionecalcioa5.it/team/messina-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Messina Futsal 1900"
+  ],
+  "societa": "Messina Futsal 1900",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5mestrefenice",
+  "img": "assets/stemmi/c5mestrefenice.webp",
+  "fonte": "https://divisionecalcioa5.it/team/fenice-veneziamestre/",
+  "stato": "verificato",
+  "nomi": [
+   "MestreFenice"
+  ],
+  "societa": "MestreFenice",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5mirafin",
+  "img": "assets/stemmi/c5mirafin.webp",
+  "fonte": "https://divisionecalcioa5.it/team/mirafin/",
+  "stato": "verificato",
+  "nomi": [
+   "Mirafin"
+  ],
+  "societa": "Mirafin",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5mistralpalermo",
+  "img": "assets/stemmi/c5mistralpalermo.webp",
+  "fonte": "https://divisionecalcioa5.it/team/mistral-meeting-club/",
+  "stato": "verificato",
+  "nomi": [
+   "Mistral Palermo"
+  ],
+  "societa": "Mistral Palermo",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5modenacavezzofutsal",
+  "img": "assets/stemmi/c5modenacavezzofutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/modena-cavezzo/",
+  "stato": "verificato",
+  "nomi": [
+   "Modena Cavezzo Futsal"
+  ],
+  "societa": "Modena Cavezzo Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5monastir1983",
+  "img": "assets/stemmi/c5monastir1983.webp",
+  "fonte": "https://divisionecalcioa5.it/team/monastir-1983/",
+  "stato": "verificato",
+  "nomi": [],
+  "societa": "Monastir 1983",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5montebiancoprato",
+  "img": "assets/stemmi/c5montebiancoprato.webp",
+  "fonte": "https://divisionecalcioa5.it/team/prato/",
+  "stato": "verificato",
+  "nomi": [
+   "Montebianco Prato"
+  ],
+  "societa": "Montebianco Prato",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5montegrappa",
+  "img": "assets/stemmi/c5montegrappa.webp",
+  "fonte": "https://divisionecalcioa5.it/team/montegrappa/",
+  "stato": "verificato",
+  "nomi": [
+   "Montegrappa"
+  ],
+  "societa": "Montegrappa",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5monteleone",
+  "img": "assets/stemmi/c5monteleone.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Monteleone"
+  ],
+  "societa": "Monteleone",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5motorscarbrindisi",
+  "img": "assets/stemmi/c5motorscarbrindisi.webp",
+  "fonte": "https://divisionecalcioa5.it/team/motorscar-brindisi-c5/",
+  "stato": "verificato",
+  "nomi": [
+   "Motorscar Brindisi"
+  ],
+  "societa": "Motorscar Brindisi",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5newrealrieti",
+  "img": "assets/stemmi/c5newrealrieti.webp",
+  "fonte": "https://divisionecalcioa5.it/team/new-real-rieti/",
+  "stato": "verificato",
+  "nomi": [
+   "New Real Rieti"
+  ],
+  "societa": "New Real Rieti",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5newtaranto",
+  "img": "assets/stemmi/c5newtaranto.webp",
+  "fonte": "https://divisionecalcioa5.it/team/new-taranto/",
+  "stato": "verificato",
+  "nomi": [
+   "New Taranto"
+  ],
+  "societa": "New Taranto",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5nuovaternana1925",
+  "img": "assets/stemmi/c5nuovaternana1925.webp",
+  "fonte": "https://divisionecalcioa5.it/team/generali-futsal-ternana/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Nuova Ternana 1925"
+  ],
+  "societa": "Nuova Ternana 1925",
+  "nota": "Stemma \"Ternana 1925\" molto simile a quello della Ternana calcio a 11; pagina Divisione ha slug generali-futsal-ternana."
+ },
+ {
+  "chiave": "c5orreggioemilia",
+  "img": "assets/stemmi/c5orreggioemilia.webp",
+  "fonte": "https://divisionecalcioa5.it/team/olimpia-regium/",
+  "stato": "verificato",
+  "nomi": [
+   "OR Reggio Emilia"
+  ],
+  "societa": "OR Reggio Emilia",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5olimpiaverona",
+  "img": "assets/stemmi/c5olimpiaverona.webp",
+  "fonte": "https://divisionecalcioa5.it/team/olimpia-verona/",
+  "stato": "verificato",
+  "nomi": [
+   "Olimpia Verona"
+  ],
+  "societa": "Olimpia Verona",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5pastadicamerinogagliole",
+  "img": "assets/stemmi/c5pastadicamerinogagliole.webp",
+  "fonte": "https://divisionecalcioa5.it/team/pastadicamerino-gagliole/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Pastadicamerino Gagliole"
+  ],
+  "societa": "Pastadicamerino Gagliole",
+  "nota": "Logo astratto senza nome: potrebbe essere dello sponsor Pastadicamerino."
+ },
+ {
+  "chiave": "c5pirossigenocosenza",
+  "img": "assets/stemmi/c5pirossigenocosenza.webp",
+  "fonte": "https://divisionecalcioa5.it/team/pirossigeno-cosenza/",
+  "stato": "verificato",
+  "nomi": [
+   "Pirossigeno Cosenza"
+  ],
+  "societa": "Pirossigeno Cosenza",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5polisportivachignolese",
+  "img": "assets/stemmi/c5polisportivachignolese.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Polisportiva Chignolese"
+  ],
+  "societa": "Polisportiva Chignolese",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5pordenone",
+  "img": "assets/stemmi/c5pordenone.webp",
+  "fonte": "https://divisionecalcioa5.it/team/pordenone/",
+  "stato": "verificato",
+  "nomi": [
+   "Pordenone"
+  ],
+  "societa": "Pordenone",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5pregiofutsal",
+  "img": "assets/stemmi/c5pregiofutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/levante-pregio-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Pregio Futsal"
+  ],
+  "societa": "Pregio Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5procalciocecchina",
+  "img": "assets/stemmi/c5procalciocecchina.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Pro Calcio Cecchina"
+  ],
+  "societa": "Pro Calcio Cecchina",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5promostandregalbuto",
+  "img": "assets/stemmi/c5promostandregalbuto.webp",
+  "fonte": "https://divisionecalcioa5.it/team/promostand-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Promostand Regalbuto"
+  ],
+  "societa": "Promostand Regalbuto",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5quartu",
+  "img": "assets/stemmi/c5quartu.webp",
+  "fonte": "https://divisionecalcioa5.it/team/quartu/",
+  "stato": "verificato",
+  "nomi": [
+   "Quartu"
+  ],
+  "societa": "Quartu",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realbubimerano",
+  "img": "assets/stemmi/c5realbubimerano.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-bubi-merano/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Bubi Merano"
+  ],
+  "societa": "Real Bubi Merano",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realcastelfontana",
+  "img": "assets/stemmi/c5realcastelfontana.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-castel-fontana/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Real Castel Fontana"
+  ],
+  "societa": "Real Castel Fontana",
+  "nota": "Logo fornito dalla Divisione ma identico allo stemma del Flamengo (CRF): possibile immagine non ufficiale."
+ },
+ {
+  "chiave": "c5realciampinoacademy",
+  "img": "assets/stemmi/c5realciampinoacademy.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-ciampino-academy/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Ciampino Academy"
+  ],
+  "societa": "Real Ciampino Academy",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realfabrica",
+  "img": "assets/stemmi/c5realfabrica.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-fabrica-di-roma/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Fabrica"
+  ],
+  "societa": "Real Fabrica",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realfivecarovigno",
+  "img": "assets/stemmi/c5realfivecarovigno.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-five-carovigno/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Five Carovigno"
+  ],
+  "societa": "Real Five Carovigno",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realfiverho",
+  "img": "assets/stemmi/c5realfiverho.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-five-rho/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Five Rho"
+  ],
+  "societa": "Real Five Rho",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realmolfetta",
+  "img": "assets/stemmi/c5realmolfetta.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Molfetta"
+  ],
+  "societa": "Real Molfetta",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5realsesto",
+  "img": "assets/stemmi/c5realsesto.webp",
+  "fonte": "https://divisionecalcioa5.it/team/real-sesto/",
+  "stato": "verificato",
+  "nomi": [
+   "Real Sesto"
+  ],
+  "societa": "Real Sesto",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5recanati",
+  "img": "assets/stemmi/c5recanati.webp",
+  "fonte": "https://divisionecalcioa5.it/team/recanati/",
+  "stato": "verificato",
+  "nomi": [
+   "Recanati"
+  ],
+  "societa": "Recanati",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5reggiocalabria",
+  "img": "assets/stemmi/c5reggiocalabria.webp",
+  "fonte": "https://divisionecalcioa5.it/team/cormar-reggio-calabria/",
+  "stato": "verificato",
+  "nomi": [
+   "Reggio Calabria"
+  ],
+  "societa": "Reggio Calabria",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5reggiofutsal",
+  "img": "assets/stemmi/c5reggiofutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/soverato-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Reggio Futsal"
+  ],
+  "societa": "Reggio Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5russi",
+  "img": "assets/stemmi/c5russi.webp",
+  "fonte": "https://divisionecalcioa5.it/team/russi/",
+  "stato": "verificato",
+  "nomi": [
+   "Russi"
+  ],
+  "societa": "Russi",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5saintspagnano",
+  "img": "assets/stemmi/c5saintspagnano.webp",
+  "fonte": "https://divisionecalcioa5.it/team/saints-pagnano/",
+  "stato": "verificato",
+  "nomi": [
+   "Saints Pagnano"
+  ],
+  "societa": "Saints Pagnano",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5sammichele1992",
+  "img": "assets/stemmi/c5sammichele1992.webp",
+  "fonte": "https://divisionecalcioa5.it/team/sammichele-1992/",
+  "stato": "verificato",
+  "nomi": [
+   "Sammichele 1992"
+  ],
+  "societa": "Sammichele 1992",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5sansebastianoussana",
+  "img": "assets/stemmi/c5sansebastianoussana.webp",
+  "fonte": "https://divisionecalcioa5.it/team/san-sebastiano-ussana/",
+  "stato": "verificato",
+  "nomi": [
+   "San Sebastiano Ussana"
+  ],
+  "societa": "San Sebastiano Ussana",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5santagostinofutsal",
+  "img": "assets/stemmi/c5santagostinofutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Sant'Agostino Futsal"
+  ],
+  "societa": "Sant'Agostino Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5saviatestamantova",
+  "img": "assets/stemmi/c5saviatestamantova.webp",
+  "fonte": "https://divisionecalcioa5.it/team/saviatesta-mantova/",
+  "stato": "verificato",
+  "nomi": [
+   "Saviatesta Mantova"
+  ],
+  "societa": "Saviatesta Mantova",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5sermig",
+  "img": "assets/stemmi/c5sermig.webp",
+  "fonte": "https://divisionecalcioa5.it/team/sermig/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Sermig"
+  ],
+  "societa": "Sermig",
+  "nota": "Immagine \"PACE\" (logo Sermig/Arsenale della Pace), non uno stemma sportivo."
+ },
+ {
+  "chiave": "c5simecgiorgione",
+  "img": "assets/stemmi/c5simecgiorgione.webp",
+  "fonte": "https://divisionecalcioa5.it/team/simec-giorgione/",
+  "stato": "verificato",
+  "nomi": [
+   "Simec Giorgione"
+  ],
+  "societa": "Simec Giorgione",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5socceraltamura",
+  "img": "assets/stemmi/c5socceraltamura.webp",
+  "fonte": "https://divisionecalcioa5.it/team/soccer-altamura/",
+  "stato": "verificato",
+  "nomi": [
+   "Soccer Altamura"
+  ],
+  "societa": "Soccer Altamura",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5sorrentofutsal",
+  "img": "assets/stemmi/c5sorrentofutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/sorrento-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Sorrento Futsal"
+  ],
+  "societa": "Sorrento Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5sportcentercelano",
+  "img": "assets/stemmi/c5sportcentercelano.webp",
+  "fonte": "https://divisionecalcioa5.it/team/sport-center-celano-c5/",
+  "stato": "verificato",
+  "nomi": [
+   "Sport Center Celano"
+  ],
+  "societa": "Sport Center Celano",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5sulmonafutsal",
+  "img": "assets/stemmi/c5sulmonafutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/sulmona-futsal/",
+  "stato": "verificato",
+  "nomi": [
+   "Sulmona Futsal"
+  ],
+  "societa": "Sulmona Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5superaequum",
+  "img": "assets/stemmi/c5superaequum.webp",
+  "fonte": "https://divisionecalcioa5.it/team/superaequum-popoli-terme/",
+  "stato": "verificato",
+  "nomi": [
+   "Superaequum"
+  ],
+  "societa": "Superaequum",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5teamgiorgione",
+  "img": "assets/stemmi/c5teamgiorgione.webp",
+  "fonte": "https://divisionecalcioa5.it/team/team-giorgione/",
+  "stato": "verificato",
+  "nomi": [
+   "Team Giorgione"
+  ],
+  "societa": "Team Giorgione",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5tikitakaadriaticafutsal",
+  "img": "assets/stemmi/c5tikitakaadriaticafutsal.webp",
+  "fonte": "https://divisionecalcioa5.it/team/tikitaka-planet/",
+  "stato": "verificato",
+  "nomi": [
+   "TikiTaka Adriatica Futsal"
+  ],
+  "societa": "TikiTaka Adriatica Futsal",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5trento1921",
+  "img": "assets/stemmi/c5trento1921.webp",
+  "fonte": "https://divisionecalcioa5.it/team/trento-1921/",
+  "stato": "verificato",
+  "nomi": [
+   "Trento 1921"
+  ],
+  "societa": "Trento 1921",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5varese",
+  "img": "assets/stemmi/c5varese.webp",
+  "fonte": "https://divisionecalcioa5.it/team/varese/",
+  "stato": "verificato",
+  "nomi": [
+   "Varese"
+  ],
+  "societa": "Varese",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5velletritechnology",
+  "img": "assets/stemmi/c5velletritechnology.webp",
+  "fonte": "https://divisionecalcioa5.it/team/velletri-tecnology-c5/",
+  "stato": "verificato",
+  "nomi": [
+   "Velletri Technology"
+  ],
+  "societa": "Velletri Technology",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5versilia",
+  "img": "assets/stemmi/c5versilia.webp",
+  "fonte": "https://divisionecalcioa5.it/team/versilia/",
+  "stato": "verificato",
+  "nomi": [
+   "Versilia"
+  ],
+  "societa": "Versilia",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5viagrande",
+  "img": "assets/stemmi/c5viagrande.webp",
+  "fonte": "https://divisionecalcioa5.it/team/viagrande/",
+  "stato": "verificato",
+  "nomi": [
+   "Viagrande"
+  ],
+  "societa": "Viagrande",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5victoriasolofra",
+  "img": "assets/stemmi/c5victoriasolofra.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Victoria Solofra"
+  ],
+  "societa": "Victoria Solofra",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5videotoncrema",
+  "img": "assets/stemmi/c5videotoncrema.webp",
+  "fonte": "https://divisionecalcioa5.it/team/videoton-crema/",
+  "stato": "verificato",
+  "nomi": [
+   "Videoton Crema"
+  ],
+  "societa": "Videoton Crema",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5villaspeciosa",
+  "img": "assets/stemmi/c5villaspeciosa.webp",
+  "fonte": "https://divisionecalcioa5.it/team/villaspeciosa/",
+  "stato": "verificato",
+  "nomi": [
+   "Villaspeciosa"
+  ],
+  "societa": "Villaspeciosa",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5virtusliberaisoladischia",
+  "img": "assets/stemmi/c5virtusliberaisoladischia.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-a2/",
+  "stato": "verificato",
+  "nomi": [
+   "Virtus Libera Isola d'Ischia"
+  ],
+  "societa": "Virtus Libera Isola d'Ischia",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5virtusterzigno",
+  "img": "assets/stemmi/c5virtusterzigno.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Virtus Terzigno"
+  ],
+  "societa": "Virtus Terzigno",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5womannapoli",
+  "img": "assets/stemmi/c5womannapoli.webp",
+  "fonte": "https://divisionecalcioa5.it/team/woman-napoli/",
+  "stato": "verificato",
+  "nomi": [
+   "Woman Napoli"
+  ],
+  "societa": "Woman Napoli",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5womenroma",
+  "img": "assets/stemmi/c5womenroma.webp",
+  "fonte": "https://divisionecalcioa5.it/team/c5-roma/",
+  "stato": "da_ricontrollare",
+  "nomi": [
+   "Women Roma"
+  ],
+  "societa": "Women Roma",
+  "nota": "Stemma con lupa stile AS Roma + \"5\": dalla Divisione, ma troppo simile allo stemma AS Roma."
+ },
+ {
+  "chiave": "c5xmartiri",
+  "img": "assets/stemmi/c5xmartiri.webp",
+  "fonte": "https://divisionecalcioa5.it/team/x-martiri/",
+  "stato": "verificato",
+  "nomi": [
+   "X Martiri"
+  ],
+  "societa": "X Martiri",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
+ },
+ {
+  "chiave": "c5zssamiaarzignano",
+  "img": "assets/stemmi/c5zssamiaarzignano.webp",
+  "fonte": "https://divisionecalcioa5.it/serie-b/",
+  "stato": "verificato",
+  "nomi": [
+   "Z&S Samia Arzignano"
+  ],
+  "societa": "Z&S Samia Arzignano",
+  "nota": "Stemma mostrato dal sito ufficiale Divisione Calcio a 5 (classifica 2026-27), con nome della società visibile o coerente."
  }
 ]
