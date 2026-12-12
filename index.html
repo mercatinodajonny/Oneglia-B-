@@ -683,7 +683,7 @@ nav.bar a{font-size:12px!important}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="societa.css?v=2026-12-11-25">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-12-06">
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -734,7 +734,6 @@ nav.bar a{font-size:12px!important}
   <a href="#rosa" data-v="rosa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.2.3 3.6 2 4 4.5"/></svg>Rosa</a>
   <a href="#allenamenti" data-v="allenamenti" class="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg>Allenamenti</a>
   <a href="#partite" data-v="partite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg>Partite</a>
-  <a href="#segreteria" data-v="segreteria" class="adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Segreteria</a>
 </nav>
 
 <button class="fab" id="fab" hidden></button>
@@ -765,7 +764,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-12-05";
+const BUILD="2026-12-12-06";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -826,10 +825,10 @@ const upcoming=(arr)=>arr.filter(x=>x.data&&daysTo(x.data)>=0).sort((a,b)=>(a.da
 const past=(arr)=>arr.filter(x=>x.data&&daysTo(x.data)<0).sort((a,b)=>(b.data+(b.ora||"")).localeCompare(a.data+(a.ora||"")));
 
 // ---------- views
-const TITLES={quote:"Quote",certificati:"Certificati medici",calendario:"Calendario",segreteria:"Segreteria",admin:"Gestione squadra",home:"Home",rosa:"Rosa",allenamenti:"Allenamenti",partite:"Partite",staff:"Staff",squadra:"La squadra",profilo:"Il mio profilo"};
+const TITLES={quote:"Quote",certificati:"Certificati medici",calendario:"Calendario",admin:"Gestione squadra",home:"Home",rosa:"Rosa",allenamenti:"Allenamenti",partite:"Partite",staff:"Staff",squadra:"La squadra",profilo:"Il mio profilo"};
 function heroHTML(){const cl=(S.info.classifica&&S.info.classifica.righe)||[];const me=cl.find(r=>r.me)||null;
   return `<div class="hero home" onclick="S.matchTab='cla';go('partite')" style="cursor:pointer"><img src="${clubStemma()||CREST}" alt="Stemma ${esc(clubNome())}">
-    <div class="sp"><div class="lbl">Oneglia Sq. B${me?" · Classifica":""}</div>
+    <div class="sp"><div class="lbl">${esc(gzTeamName())}${me?" · Classifica":""}</div>
     <div class="big">${me?me.pos+"° posto":esc(TEAM)}</div>
     <div class="row">${me?`<div><b>${me.pt}</b><span>punti</span></div><div><b>${me.v}-${me.n}-${me.p}</b><span>V-N-P</span></div><div><b>${me.dr>0?"+":""}${me.dr}</b><span>diff. reti</span></div>`:`<div><b>${S.players.length}</b><span>giocatori</span></div>`}</div></div>
   </div>`}
@@ -1411,7 +1410,7 @@ function mioSub(v,{team,pid,quando,vs}){
     return `<div class="ph"><button class="rbtn" onclick="pubBack()" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Quote e certificato</h1></div>
     <h2>Certificato medico</h2><div class="mcard"><span class="mqr">${gzDot(s.k)}<span><b>${p.certScad?"Scadenza "+esc(fmtD(p.certScad)):"Data non inserita"}</b><small class="${s.c}">${esc(s.k==="n"?"Chiedi alla segreteria di inserirla":s.k==="g"?"In regola":s.t+": porta il nuovo certificato in segreteria")}</small></span></span></div>
     <h2>${tuo("Le mie quote","Quote",1)}</h2>${L.length?`<div class="mcard mlist">${L.map(c=>`<div class="mlr"><span class="mrn"><b>${esc(c.desc||(c.tipo==="multa"?"Multa":"Quota"))}</b><small>${c.pagato?"Pagata"+(c.pagatoIl?" il "+esc(fmtD(c.pagatoIl)):""):c.scad?"Da pagare entro il "+esc(fmtD(c.scad)):"Da pagare"}</small></span><span class="mtag${c.pagato?"":" a"}">${euro(+c.importo||0)}</span></div>`).join("")}</div>`:`<div class="mcard"><p class="sub" style="margin:0">Nessuna quota o multa registrata dalla società.</p></div>`}
-    <p class="mnote">Paghi in segreteria: quando la società segna il pagamento lo vedi qui.</p>`}
+    <p class="mnote">Paghi alla società: quando la società segna il pagamento lo vedi qui.</p>`}
   const head=t=>`<div class="ph"><button class="rbtn" onclick="pubBack()" aria-label="Indietro"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${t}</h1></div>`;
   if(v==="cal"){const all=S.matches.filter(m=>m.data).sort((a,b)=>(a.data+(a.ora||"")).localeCompare(b.data+(b.ora||"")));const up=all.filter(m=>!isPlayed(m)&&daysTo(m.data)>=0),pl=all.filter(isPlayed).reverse();
     const row=m=>{const p=isPlayed(m),hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?m.golSubiti:m.golFatti,r=+m.golFatti>+m.golSubiti?"g":+m.golFatti<+m.golSubiti?"r":"a",g=+((m.marcatori||{})[pid]||0);
@@ -1433,7 +1432,7 @@ let NAV_GEST_HTML=null;
 function navFor(){const nav=$("#nav");if(!nav)return;if(NAV_GEST_HTML===null)NAV_GEST_HTML=nav.innerHTML;
   let it;if(S.mode==="gioc")it=[["home","Oggi"],["partite","Partite"],["allenamenti","Allenamenti"],["squadra","Squadra"],["profilo","Profilo"]];
   else if(senzaPermessi())it=[];
-  else{it=[["home","Home"],["rosa","Rosa"]];if(S.isSoc||canQuote()||canSeg()){it.push(["calendario","Calendario"]);if(canQuote())it.push(["quote","Quote"]);if(canSeg())it.push(["segreteria","Segreteria"])}else{it.push(["allenamenti","Allenamenti"]);it.push(["partite","Partite"])}}
+  else{it=[["home","Home"],["rosa","Rosa"]];it.push(["allenamenti","Allenamenti"],["partite","Partite"]);if(canQuote())it.push(["quote","Quote"])}
   nav.style.display=it.length?"":"none";
   const key=S.mode+":"+it.map(x=>x[0]).join();if(nav.dataset.m===key)return;nav.dataset.m=key;
   nav.innerHTML=it.map(([k,l])=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S.mode==="gioc"?NAV_IC[k]:GZI[k]}</svg>${l}</a>`).join("")}
@@ -1519,7 +1518,7 @@ function vAllenamenti(){
   const row=t=>{const n=t.presenze?Object.values(t.presenze).filter(v=>v==="P").length:0;const has=t.presenze&&Object.keys(t.presenze).length;return `<div class="li" onclick="openTraining('${t.id}')"><div class="av STF" style="flex-direction:column;line-height:1;font-size:16px">${Number(t.data.split("-")[2])}<span style="font-size:12px;font-weight:600">${MM[Number(t.data.split("-")[1])-1]}</span></div><div class="nm"><b>${esc(t.tipo||"Allenamento")}</b><span>${GG[new Date(t.data).getDay()]} ${esc(t.ora||"")} ${t.luogo?"· "+esc(t.luogo):""}${t.fasi&&t.fasi.length?" · 📋 "+t.fasi.length+" fasi":""}${daysTo(t.data)>=0?(()=>{const d=Object.values(dispMap("t",t.id));return d.length?" · "+d.filter(v=>v==="si").length+" ci sono":""})():""}</span></div>${has?`<span class="tag g">${n}/${S.players.length}</span>`:`<span class="tag">${daysTo(t.data)<0?"appello":rel(t.data)}</span>`}</div>`};
   return `<div class="view">${header(gzTeamName())}${ultimoAllen()}
   <h3>In programma</h3>${up.length?`<div class="list">${up.map(row).join("")}</div>`:`<div class="card muted small">Nessun allenamento in programma. Tocca “Nuovo” per aggiungerne uno o creare la settimana tipo.</div>`}
-  ${cw("trainings")?`<div class="row" style="margin-top:10px"><button class="btn sm" onclick="weekSheet()">+ Allenamenti fissi della settimana</button></div>`:""}
+  ${cw("trainings")?`<div class="row" style="margin-top:10px"><button class="btn sm" onclick="weekSheet()">+ Allenamenti fissi della settimana</button><button class="btn sm" onclick="misChiediSpostamento()">Chiedi spostamento</button></div>`:""}
   <h3>Svolti</h3>${ps.length?`<div class="list">${ps.map(row).join("")}</div>`:`<div class="card muted small">Ancora nessun allenamento svolto.</div>`}
   </div>`;
 }
@@ -1593,7 +1592,7 @@ function vStaff(){
   const list=[...S.staff].sort((a,b)=>ord(a.ruolo)-ord(b.ruolo)||fullName(a).localeCompare(fullName(b)));
   const TT=staffTabs(),tab=staffTabAtt();
   const segs=TT.length>1?`<div class="seg" style="margin-bottom:12px">${TT.map(([k,l])=>`<button class="${tab===k?"on":""}" onclick="S.staffTab='${k}';render()">${l}</button>`).join("")}</div>`:"";
-  const bk=canSeg()?`<button class="back" onclick="go('segreteria')">‹ Segreteria</button>`:"";
+  const bk="";
   if(tab==="sq"&&can("societa.gestire"))return `<div class="view">${header(S.clubName||"","Squadre e inviti")}${bk}${segs}${vSquadre()}</div>`;
   if(tab==="cassa"&&can("cassa.leggere"))return `<div class="view">${header(gzTeamName(),"Cassa e multe")}${bk}${segs}${vCassa()}</div>`;
   if(tab==="inf"&&canInf())return `<div class="view">${header(gzTeamName(),"Infortuni")}${bk}${segs}${vInfortuni()}</div>`;
@@ -1632,42 +1631,6 @@ function rosaPubSheet(){const cfg=S.info.rosaPub||{};const nomi=(typeof allTeams
   const i=$("#rpN");if(i)i.setAttribute("list","rpL");
   $("#rpGo").onclick=async()=>{const n=val("rpN").trim();if(n.length<2){toast("Scrivi il nome della squadra com'è nel campionato");return}
     await saveInfo("rosaPub",{...clean(cfg),nome:n,auto:$("#rpA").checked});if(await rosaPubblica())closeSheet()}}
-function vSegreteria(){
-  if(loading(["players","cassa","matches"]))return `<div class="view">${header("Segreteria")}<div class="skel"></div><div class="skel"></div></div>`;
-  const s=cassaSummary();const P=id=>S.players.find(p=>p.id===id);
-  const debs=Object.entries(s.deb).filter(([id])=>P(id)).sort((a,b)=>b[1]-a[1]);
-  const noCert=S.players.filter(p=>!p.certScad).length,noTes=S.players.filter(p=>!p.tessera).length;
-  let tab=S.segTab||"home";
-  const certTag=p=>{if(!p.certScad)return `<span class="tag">cert. mancante</span>`;const n=daysTo(p.certScad);return `<span class="tag ${n<0?"r":n<=30?"a":"g"}">${n<0?"scaduto":"cert. "+fmtD(p.certScad)}</span>`};
-  const back=`<button class="back" onclick="S.segTab='home';render()">‹ Segreteria</button>`;
-  if(tab==="tes"){const q=tkey(S.segQ||"");const L=sortedPlayers().filter(p=>!q||tkey(fullName(p)+" "+(p.tessera||"")).includes(q));
-    return `<div class="view">${header(S.players.length+" tesserati")}${back}<input class="search" id="sq" placeholder="Cerca nome o n° tessera" value="${esc(S.segQ||"")}" oninput="S.segQ=this.value;renderKeep('sq')">
-    <div class="list">${L.map(p=>`<div class="li" onclick="openPlayer('${p.id}')">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b><span>${p.tessera?"Tessera "+esc(p.tessera):"Tessera non inserita"}${p.nascita?" · "+esc(fmtD(p.nascita)):""}</span></div>${certTag(p)}${s.deb[p.id]?`<span class="tag a">${euro(s.deb[p.id])}</span>`:""}</div>`).join("")||`<div class="empty">Nessun tesserato trovato.</div>`}</div></div>`}
-  if(tab!=="home"&&tab!=="tes"&&tab!=="piano"){S.segTab="home";tab=S.segTab}
-  if(tab==="piano")return vPiano(back);
-  const cs=S.players.map(certSem);const cr=cs.filter(x=>x.k==="r").length,cy=cs.filter(x=>x.k==="y").length;
-  return `<div class="view">${header(gzTeamName())}
-  <div class="gzkpi"><button onclick="S.segTab='tes';render()"><b>${S.players.length}</b><span>tesserati</span></button>${canQuote()?`<button onclick="go('quote')"><b class="${debs.length?"a":""}">${euro(s.daInc)}</b><span>da incassare</span></button>`:""}<button onclick="go('certificati')"><b class="${cr?"r":""}">${cr+cy}</b><span>certificati da rinnovare</span></button></div>
-  ${distintaCard()}
-  <div class="list gzmenu" style="margin-top:12px">${gzRow("wa","Un promemoria a testa","Quote, certificato e risposte mancanti in un solo WhatsApp","gzPromemoria()")}</div>
-  <h3>Tesseramenti e documenti</h3><div class="list gzmenu">
-   ${gzRow("doc","Tesserati",S.players.length+" giocatori"+(noTes?" · "+noTes+" senza n° tessera":""),"S.segTab='tes';render()")}
-   ${gzRow("cert","Certificati medici",cr?cr+" da rinnovare subito"+(cy?" · "+cy+" entro 30 giorni":""):cy?cy+" in scadenza entro 30 giorni":"Nessuno in scadenza"+(noCert?" · "+noCert+" senza data":""),"go('certificati')",cr?`<span class="tag r">${cr}</span>`:"")}
-   ${cw("info")?gzRow("pub","Rosa pubblica su Golazo",(S.info.rosaPub||{}).nome?"Pubblicata come "+esc(S.info.rosaPub.nome):"Nome, numero e ruolo nella pagina pubblica","rosaPubSheet()"):""}
-  </div>
-  ${canQuote()?`<h3>Soldi</h3><div class="list gzmenu">
-   ${gzRow("quote","Quote e pagamenti",debs.length?debs.length+" devono pagare · "+euro(s.daInc):"Tutti in regola","go('quote')")}
-   ${gzRow("cassa","Cassa e multe","Entrate, uscite e multe","S.staffTab='cassa';go('staff')")}
-  </div>`:""}
-  <h3>Squadre e persone</h3><div class="list gzmenu">
-   ${can("societa.gestire")||S.offline?gzRow("staff","Squadre e inviti","Crea squadre, invita mister e staff","S.staffTab='sq';go('staff')"):""}
-   ${gzRow("rosa","Staff tecnico","Mister, dirigenti, preparatori","S.staffTab='staff';go('staff')")}
-   ${S.isManager?gzRow("inv","Account","Chi entra nell'app e con quale ruolo","S.staffTab='acc';go('staff')"):""}
-   ${canInf()?gzRow("inf","Infortuni",cw("infortuni")?"Registro infortuni e rientri":"Registro infortuni (solo lettura)","S.staffTab='inf';go('staff')"):""}
-   ${cw("matches")?gzRow("partite","Gestione squadra","Disponibilità, cartellini, classifica, sponsor","S.adminTab='home';go('admin')"):""}
-  </div>
-  ${S.isSoc||can("societa.gestire")?`<h3>Golazo</h3><div class="list gzmenu">${gzRow("ok","Il tuo piano",(()=>{const u=gzPianoUso();return u.pro?"Il tuo uso rientra nel piano Pro":"Gratis per una squadra"})(),"S.segTab='piano';render();window.scrollTo(0,0)")}</div>`:""}</div>`;
-}
 // ---------- il tuo piano (solo informativa: nessun pagamento online)
 const GZ_CONTATTI={whatsapp:"",email:""}; // da compilare con i contatti ufficiali di Golazo
 function gzPianoUso(){const T=(S.clubTeams&&S.clubTeams.length?S.clubTeams:S.teams)||[];const nT=Math.max(T.length,S.team?1:0);
@@ -1740,7 +1703,7 @@ function impModello(){const csv="﻿"+["Cognome","Nome","Data di nascita","Ruolo
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="modello-rosa-golazo.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
   toast("Modello scaricato: aprilo con Excel, compila e importalo")}
 // ---------- render & routing
-const VIEWS_GEST={quote:vQuote,certificati:vCert,calendario:vCalendario,segreteria:vSegreteria,admin:vAdmin,home:()=>S.isSoc?vHomeSoc():vHomeMister(),rosa:vRosa,allenamenti:vAllenamenti,partite:vPartite,staff:vStaff};
+const VIEWS_GEST={quote:vQuote,certificati:vCert,calendario:vCalendario,admin:vAdmin,home:vHomeMister,rosa:vRosa,allenamenti:vAllenamenti,partite:vPartite,staff:vStaff};
 const VIEWS_GIOC={home:vHome,partite:vPartite,allenamenti:vGAllen,squadra:vGSquadra,profilo:vGProfilo};
 const VIEWS=new Proxy({},{get:(o,k)=>(S.mode==="gioc"?VIEWS_GIOC:VIEWS_GEST)[k]});
 const FAB={calendario:["Nuovo",()=>S.calTab==="all"?editTraining():editMatch()],rosa:["Giocatore",()=>editPlayer()],allenamenti:["Nuovo",()=>editTraining()],partite:["Partita",()=>editMatch()],staff:["Membro",()=>S.staffTab==="cassa"?multaSheet():S.staffTab==="inf"?injSheet():S.staffTab==="acc"?accSheet():editStaff()]};
@@ -1764,6 +1727,7 @@ function tidyBtns(root){
 let _tidyQ=false;
 new MutationObserver(()=>{if(_tidyQ)return;_tidyQ=true;requestAnimationFrame(()=>{_tidyQ=false;["#app","#sheet","#picker"].forEach(s=>tidyBtns(document.querySelector(s)))})}).observe(document.documentElement,{childList:true,subtree:true});
 function render(){
+  if(window.socAttiva&&socAttiva()){socRender();return}document.body.classList.remove("soc-on");
   _disc=null;navFor();
   $("#app").innerHTML=senzaPermessi()?vSenzaPermessi():VIEWS[S.view]();
   const L=[...document.querySelectorAll("#nav a")];const has=v=>L.some(a=>a.dataset.v===v);const al={staff:"segreteria",certificati:has("segreteria")?"segreteria":"home",admin:has("segreteria")&&S.isSoc?"segreteria":"home",partite:"calendario",allenamenti:"calendario",squadra:"squadra"};
@@ -1776,7 +1740,7 @@ function render(){
 function renderKeep(id){const el=document.getElementById(id);const pos=el?el.selectionStart:0;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
 function setRole(r){S.roleFilter=r;render()}
 function go(v){location.hash=v}
-function route(){let h=location.hash.slice(1);if(S.mode!=="gioc"&&h==="admin"&&!cw("matches"))h="home";if(S.perms&&S.mode!=="gioc"&&((h==="quote"&&!canQuote())||(h==="segreteria"&&!canSeg())))h="home";if(h==="admin"&&location.hash.slice(1)!==h)S.adminTab="home";S.view=VIEWS[h]?h:"home";render();window.scrollTo(0,0)}
+function route(){if(window.socAttiva&&socAttiva()){socRoute();return}let h=location.hash.slice(1);if(S.mode!=="gioc"&&h==="admin"&&!cw("matches"))h="home";if(S.perms&&S.mode!=="gioc"&&((h==="quote"&&!canQuote())||(h==="segreteria"&&!canSeg())))h="home";if(h==="admin"&&location.hash.slice(1)!==h)S.adminTab="home";S.view=VIEWS[h]?h:"home";render();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 // ---------- sheet
@@ -5352,7 +5316,7 @@ function _pubRender(){
     const gio=[card(0,"La tua carta da calciatore","Un profilo tutto tuo, come quello dei professionisti. La società lo tiene aggiornato, tu lo mostri a chi vuoi.",["Foto, ruolo e numero di maglia","Gol e presenze visibili sulla pagina pubblica","Gratis per i giocatori"]),
       card(0,"Ogni gol resta scritto","Gol, assist e minuti finiscono nel tuo storico. A fine stagione sai esattamente quanto hai dato alla squadra.",["Statistiche partita per partita","Il miglior giocatore di ogni gara","Lo storico delle stagioni passate"]),
       card(0,"Sai sempre dove e quando","Prossima partita, ritrovo e allenamento in una sola schermata. Confermi con un tocco e il mister lo sa subito.",["Orari e campo sempre aggiornati","Conferma presenza con un tocco","Niente più messaggi persi"]),
-      card(0,"Tutto dalla tua squadra","Convocazioni, avvisi del mister e della segreteria arrivano qui, senza perderli in mezzo a cento chat.",["Avvisi importanti in evidenza","Scadenze di visite e documenti","Calendario della stagione"])];
+      card(0,"Tutto dalla tua squadra","Convocazioni, avvisi del mister e della società arrivano qui, senza perderli in mezzo a cento chat.",["Avvisi importanti in evidenza","Scadenze di visite e documenti","Calendario della stagione"])];
     const soc=[card(0,"Tutte le squadre in un posto","Dalla prima squadra ai pulcini: rose, staff, allenamenti e convocazioni sotto controllo da un'unica app.",["Rose e staff per ogni categoria","Presenze agli allenamenti","Convocazioni e formazioni da condividere"]),
       card(0,"Segreteria senza carta","Certificati medici con il semaforo delle scadenze e la foto scattata dal telefono. Niente più faldoni e fogli volanti.",["Semaforo dei certificati in scadenza","Foto del certificato dal telefono","Rosa importata da Excel"]),
       card(0,"Quote e cassa in ordine","Sai sempre chi ha pagato e chi no. Entrate, uscite e multe in un posto, esportabili in Excel.",["Quote e multe per ogni tesserato","Ricevute valide per il 730","Solleciti su WhatsApp con un tocco"]),
@@ -5376,7 +5340,7 @@ function _pubRender(){
       gio:{c:"#1C1C1E",c2:"#1C1C1E",g:"#fff",ic:"user",eb:"Area giocatore",h:"Il tuo calcio, tutto in tasca",s:"Profilo, statistiche, convocazioni e allenamenti della tua squadra.",
         f:[["user","La tua carta","Foto, ruolo e numero: il tuo profilo da calciatore."],["chart","Statistiche","Gol, presenze e minuti, partita per partita."],["cal","Calendario","Prossima partita, campo e orario sempre aggiornati."],["check","Presenze","Confermi allenamenti e convocazioni con un tocco."],["bell","Avvisi","Messaggi del mister e della segreteria, senza perderli."],["team","Compagni","La rosa della tua squadra e le loro statistiche pubbliche."]],
         st:["La società ti aggiunge con la tua email","Scegli “Primo accesso” e crea la password","Trovi tutto in La mia area"]},
-      soc:{c:"#1C1C1E",c2:"#1C1C1E",g:"#fff",ic:"shield",eb:"Area società",h:"La società, gestita bene",s:"Dalla prima squadra ai pulcini: squadre, segreteria e cassa in un'unica app.",
+      soc:{c:"#1C1C1E",c2:"#1C1C1E",g:"#fff",ic:"shield",eb:"Area società",h:"La società, gestita bene",s:"Dalla prima squadra ai pulcini: squadre, tesserati, quote e campi in un'unica app.",
         f:[["team","Squadre e staff","Rose, allenatori e dirigenti per ogni categoria."],["check","Allenamenti","Presenze e assenze, con lo storico della stagione."],["list","Convocazioni","Formazioni e convocati inviati ai giocatori."],["doc","Segreteria","Iscrizioni, consensi e certificati con le scadenze."],["euro","Quote e cassa","Chi ha pagato, ricevute ed entrate e uscite."],["globe","Pagina pubblica","Risultati, classifica e rosa visibili a tutti."]],
         st:["Registri la società con i tuoi dati","Ti contattiamo e attiviamo la prova gratuita","Aggiungi squadre, staff e tesserati"]},
       bor:{c:"#1C1C1E",c2:"#1C1C1E",g:"#fff",ic:"cam",eb:"Bordocampo",h:"Il live dei dilettanti lo fai tu",s:"Per appassionati e addetti stampa delle società: risultati in diretta dal campo, cronache, foto e video firmati da te.",
@@ -5868,21 +5832,6 @@ function gzTodo(){const T=S.teams&&S.teams.length?S.teams:[{id:S.team,nome:gzTea
   (S.clubMembers||[]).filter(m=>m.stato==="in_attesa"&&!m.revocato).forEach(m=>{const t=(S.teams||[]).find(x=>x.id===m.team_id);out.push({o:5,k:"n",ic:"inv",t:`Invito in attesa · ${m.nome||m.email}`,s:(RUOLI[m.ruolo]||m.ruolo)+(t?" · "+t.nome:"")+" · deve confermare “Sì, sono io”",on:"S.staffTab='sq';go('staff')"})});
   return out.sort((a,b)=>a.o-b.o)}
 function gzTodoHTML(L,vuoto){return L.length?`<div class="list gztodo">${L.map(x=>`<div class="li" onclick="${x.on}"><span class="gzri ${x.k}">${gzIc(x.ic,20)}</span><div class="nm"><b>${esc(x.t)}</b><span>${x.s}</span></div></div>`).join("")}</div>`:`<div class="gzempty ok">${gzIc("ok",30)}<b>${vuoto}</b><p>Nessun pagamento in sospeso, certificati in regola e convocazioni pronte.</p></div>`}
-function vHomeSoc(){
-  if(loading(["players","matches","trainings"]))return `<div class="view">${header("")}<div class="skel"></div><div class="skel"></div></div>`;
-  if(SB&&S.fcore&&!S.clubDocs)gzClubLoad();if(SB&&S.fcore&&can("societa.gestire")&&!S.clubTeams&&!S._clL){S._clL=1;loadClubAll()}
-  const T=S.teams&&S.teams.length?S.teams:[{id:S.team,nome:gzTeamName()}];
-  let nP=0,daInc=0,cr=0;T.forEach(t=>{const d=gzDati(t.id);nP+=(d.players||[]).length;daInc+=gzDebiti(d.cassa||[],d.players||[]).reduce((a,x)=>a+x.tot,0);cr+=(d.players||[]).filter(p=>{const s=certSem(p);return s.k==="r"||s.k==="y"}).length});
-  const ev=gzEventi(7);const todo=gzTodo();
-  const nm=(S.member&&(S.member.nome||"").split(" ")[0])||"";const h=new Date().getHours();
-  return `<div class="view">${header(gzOggi()+" · "+(T.length>1?T.length+" squadre":gzTeamName()),(h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera")+(nm?", "+nm:""))}
-  ${T.length>1?`<div class="chips gzteams" role="tablist" aria-label="Squadra attiva">${T.map(t=>`<button class="chip ${t.id===S.team?"on":""}" role="tab" aria-selected="${t.id===S.team}" onclick="gzTeam('${esc(t.id)}')">${esc(t.nome)}</button>`).join("")}</div>`:""}
-  ${(()=>{const pm=gzEventi(60).filter(e=>e.k==="m");const una=[];const vis=new Set();pm.forEach(e=>{if(!vis.has(e.t.id)){vis.add(e.t.id);una.push(e)}});
-    return `<h3>Prossime partite</h3>${una.length?`<div class="list">${una.slice(0,6).map(e=>gzEvRow(e,T.length>1)).join("")}</div>`:`<div class="gzempty sm">${gzIc("partite",22)}<b>Nessuna partita in programma</b></div>`}`})()}
-  <div class="gzkpi" style="margin-top:14px">${canQuote()?`<button onclick="go('quote')"><b class="${daInc?"a":""}">${euro(daInc)}</b><span>da incassare</span></button>`:""}<button onclick="go('certificati')"><b class="${cr?"r":""}">${cr}</b><span>certificati da rinnovare</span></button><button onclick="go('rosa')"><b>${nP}</b><span>tesserati${T.length>1?" in "+T.length+" squadre":""}</span></button></div>
-  <h3>Da fare</h3>${gzTodoHTML(todo,"Tutto in regola per oggi")}
-  <h3>Settimana${T.length>1?" · tutte le squadre":""}</h3>${ev.length?`<div class="list">${ev.slice(0,8).map(e=>gzEvRow(e,T.length>1)).join("")}</div>`:`<div class="gzempty">${gzIc("calendario",30)}<b>Nessun impegno nei prossimi 7 giorni</b><p>Aggiungi partite e allenamenti dal Calendario.</p></div>`}
-  </div>`}
 // ---------- Home del mister (solo la sua squadra)
 function vHomeMister(){
   if(loading(["players","matches","trainings","disp"]))return `<div class="view">${header("")}<div class="skel"></div><div class="skel"></div></div>`;
@@ -5919,6 +5868,13 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="societa.js?v=2026-12-11-25"></script>
+<script src="soc/soc-core.js?v=2026-12-12-06"></script>
+<script src="soc/soc-campi.js?v=2026-12-12-06"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-12-06"></script>
+<script src="soc/soc-quote.js?v=2026-12-12-06"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-12-06"></script>
+<script src="soc/soc-staff.js?v=2026-12-12-06"></script>
+<script src="soc/soc-stampe.js?v=2026-12-12-06"></script>
+<script src="soc/soc-societa.js?v=2026-12-12-06"></script>
 </body>
 </html>

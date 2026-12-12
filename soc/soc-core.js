@@ -1,0 +1,127 @@
+/* Golazo · Area Società (rifatta da zero)
+   Stato, dati, router (#soc-…), menu, barra Stagione/Categoria e pezzi comuni.
+   Non usa nessuna schermata del mister (VIEWS_GEST). */
+"use strict";
+const SOC={stagione:null,categoria:"tutte",schermata:"campi",sub:{},sel:new Set(),q:"",filtri:{},db:null,carico:false,err:null};
+try{Object.assign(SOC,JSON.parse(localStorage.getItem("gz_soc")||"{}"),{sel:new Set(),db:null,carico:false})}catch(e){}
+function socSalvaStato(){try{localStorage.setItem("gz_soc",JSON.stringify({stagione:SOC.stagione,categoria:SOC.categoria,schermata:SOC.schermata,sub:SOC.sub}))}catch(e){}}
+const SOC_VOCI=[["campi","Campi","cal"],["tesserati","Tesserati","people"],["quote","Quote","euro"],["messaggi","Messaggi","chat"],["staff","Staff e contratti","badge"],["stampe","Stampe","print"],["societa","Società","building"]];
+const SOC_IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',people:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.2" cy="9" r="2.6"/><path d="M17.6 14c2.2.3 3.6 2 4 4.6"/>',
+  euro:'<circle cx="12" cy="12" r="9"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.6 11h6M7.6 13.4h6"/>',chat:'<path d="M4 5.5h16v10H9l-5 4z"/>',badge:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"/>',
+  print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"/><path d="M7 14h10v6.5H7z"/>',building:'<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M8 10h2M14 10h2"/>',
+  altro:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',dots:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const sIc=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz||20}" height="${sz||20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SOC_IC[k]||""}</svg>`;
+const sEsc=s=>esc(s==null?"":String(s));
+const sEuro=v=>(+v||0).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const sData=d=>d?new Date(d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"}):"";
+const sOggi=()=>todayISO();
+const sTel=()=>window.matchMedia("(max-width:999px)").matches;
+function sFatto(msg,annulla){if(annulla)toastAz(msg||"Fatto","Annulla",annulla);else toast(msg||"Fatto")}
+
+// ---------- chi entra nell'area società
+function socAttiva(){return !!(S.isSoc&&S.mode!=="gioc"&&!senzaPermessi()&&S.club)}
+const socDemo=()=>!SB||S.demo||!S.fcore||S.club==="demo";
+const socPuo=p=>!S.perms||can(p);
+
+// ---------- dati (tabelle vere su Supabase; in demo: dati di esempio dichiarati)
+async function socCarica(force){if(SOC.carico&&!force)return;SOC.carico=true;SOC.err=null;
+  if(socDemo()){SOC.db=socDemoDb();SOC.carico="ok";socRender();return}
+  const c=S.club,q=(t,sel)=>SB.from(t).select(sel||"*").eq("club_id",c);
+  try{const R=await Promise.all([SB.from("seasons").select("*").eq("club_id",c).order("inizio",{ascending:false}),SB.from("teams").select("*").eq("club_id",c),q("categorie"),q("tesserati"),q("tesseramenti"),q("genitori"),q("certificati"),q("documenti"),q("consensi"),
+      q("piani_quota"),q("quote"),q("incassi"),q("campi"),q("regole_campo"),q("eccezioni_campo"),q("chiusure_campo"),q("richieste_spostamento"),q("staff_soc"),q("contratti"),q("compensi"),q("messaggi"),SB.from("clubs").select("*").eq("id",c).maybeSingle(),q("famiglie")]);
+    const k=["stagioni","squadre","categorie","tesserati","tesseramenti","genitori","certificati","documenti","consensi","piani","quote","incassi","campi","regole","eccezioni","chiusure","richieste","staff","contratti","compensi","messaggi","club","famiglie"];
+    const db={};R.forEach((r,i)=>{db[k[i]]=r.error?(k[i]==="club"?null:[]):r.data||(k[i]==="club"?null:[])});db.club=db.club||{id:c,nome:S.clubName};SOC.db=db;
+    if(!SOC.stagione||!db.stagioni.some(s=>s.id===SOC.stagione))SOC.stagione=(db.stagioni.find(s=>s.attiva)||db.stagioni[0]||{}).id||null;
+    await socPartite();SOC.carico="ok"}catch(e){SOC.err="Non riesco a caricare i dati della società";SOC.carico=false}
+  socRender()}
+// partite in casa: dal calendario delle squadre (solo data, ora, avversario: niente convocazioni)
+async function socPartite(){const db=SOC.db;db.partite=[];
+  try{const r=await SB.from("docs").select("team_id,data").eq("club_id",S.club).eq("col","matches");(r.data||[]).forEach(x=>{const m=x.data||{};if(m.casa&&m.data)db.partite.push({team_id:x.team_id,data:m.data,ora:m.ora||"",avversario:m.avversario||"",luogo:m.luogo||""})})}catch(e){}}
+function socDemoDb(){const T=(S.teams&&S.teams.length?S.teams:[{id:S.team||"demo",nome:gzTeamName()||"Squadra"}]);const sid="demo-stagione";
+  const db={demo:true,club:{id:S.club,nome:S.clubName||"Società di esempio",stato:"prova"},stagioni:[{id:sid,nome:"2026/2027",inizio:"2026-07-01",fine:"2027-06-30",attiva:true}],
+    categorie:[],squadre:[],tesserati:[],tesseramenti:[],genitori:[],certificati:[],documenti:[],consensi:[],piani:[],quote:[],incassi:[],campi:[{id:"c1",nome:"Campo A",impianto:"Comunale",tipo:"11",diviso:true},{id:"c2",nome:"Campo B",impianto:"Comunale",tipo:"7",diviso:false}],
+    regole:[],eccezioni:[],chiusure:[],richieste:[],staff:[],contratti:[],compensi:[],messaggi:[],famiglie:[],partite:[]};
+  T.forEach((t,i)=>{const cid="cat"+i;db.categorie.push({id:cid,nome:t.categoria||t.nome,fascia:/under|allievi|giov/i.test(t.categoria||t.nome)?"Giovanili":"Prima squadra",formato:11,ordine:i});db.squadre.push({id:t.id,nome:t.nome,categoria_id:cid,season_id:sid});
+    const d=gzDati(t.id);(d.players||[]).forEach(p=>{const id="t"+p.id;db.tesserati.push({id,nome:p.nome||"",cognome:p.cognome||"",numero:p.numero,ruolo:p.ruolo,nascita:p.nascita||null,telefono:p.telefono||""});db.tesseramenti.push({tesserato_id:id,season_id:sid,team_id:t.id,stato:"bozza"});
+      if(p.certScad)db.certificati.push({id:"ce"+p.id,tesserato_id:id,tipo:"agonistico",scadenza:p.certScad});if(p.telGenitore)db.genitori.push({id:"g"+p.id,tesserato_id:id,relazione:"Genitore",nome:"",telefono:p.telGenitore,riferimento:true})});
+    (d.matches||[]).filter(m=>m.casa).forEach(m=>db.partite.push({team_id:t.id,data:m.data,ora:m.ora,avversario:m.avversario}));
+    db.regole.push({id:"r"+i,team_id:t.id,campo_id:"c1",meta:i%2?"sud":"nord",giorni:[2,4],inizio:i%2?"17:00":"18:30",fine:i%2?"18:30":"20:00",dal:"2026-09-01",al:"2027-05-31"})});
+  SOC.stagione=sid;return db}
+// righe della stagione/categoria scelte
+function socSquadreCat(cat){const db=SOC.db;return db.squadre.filter(t=>(!t.season_id||t.season_id===SOC.stagione)&&(cat==null||cat==="tutte"||t.categoria_id===cat))}
+function socTesseratiCat(cat){const db=SOC.db,teams=new Set(socSquadreCat(cat).map(t=>t.id));
+  const ids=new Set(db.tesseramenti.filter(x=>x.season_id===SOC.stagione&&(cat==="tutte"||teams.has(x.team_id))).map(x=>x.tesserato_id));
+  return db.tesserati.filter(t=>ids.has(t.id)&&!t.archiviato)}
+function socCatDi(tid){const db=SOC.db,ts=db.tesseramenti.find(x=>x.tesserato_id===tid&&x.season_id===SOC.stagione);const sq=ts&&db.squadre.find(t=>t.id===ts.team_id);return sq?db.categorie.find(c=>c.id===sq.categoria_id):null}
+const socNome=t=>[t.cognome,t.nome].filter(Boolean).join(" ")||"Senza nome";
+const socSolaLettura=()=>{const s=SOC.db&&SOC.db.stagioni.find(x=>x.id===SOC.stagione);return !!(s&&!s.attiva)};
+
+// stati scritti a parole
+function socStatoCert(tid){const c=SOC.db.certificati.filter(x=>x.tesserato_id===tid).sort((a,b)=>(b.scadenza||"").localeCompare(a.scadenza||""))[0];
+  if(!c||!c.scadenza)return {k:"r",t:"Mancante",c};const n=Math.round((new Date(c.scadenza)-new Date(sOggi()))/864e5);return n<0?{k:"r",t:"Scaduto",c}:n<=30?{k:"y",t:"Scade il "+sData(c.scadenza),c}:{k:"g",t:"In regola",c}}
+const DOC_RICHIESTI=[["identita","Documento d'identità"],["tesseramento","Modulo di tesseramento"],["privacy","Consenso privacy"],["foto","Consenso foto e video"],["uscite","Consenso uscite e trasporto"]];
+function socStatoDoc(tid){const d=SOC.db.documenti.filter(x=>x.tesserato_id===tid&&x.stato!=="mancante"),c=SOC.db.consensi.filter(x=>x.tesserato_id===tid);
+  const ok=DOC_RICHIESTI.filter(([k])=>d.some(x=>x.tipo===k)||c.some(x=>x.tipo===k)).length,manca=DOC_RICHIESTI.length-ok;
+  return manca?{k:manca===DOC_RICHIESTI.length?"r":"y",t:manca===1?"Manca 1 documento":"Mancano "+manca+" documenti",manca}:{k:"g",t:"Completi",manca:0}}
+function socRate(q){const db=SOC.db,p=db.piani.find(x=>x.id===q.piano_id);if(!p)return [];let R=(p.rate||[]).map((r,i)=>({i,importo:+r.importo||0,scadenza:r.scadenza}));
+  const tot=R.reduce((a,r)=>a+r.importo,0)||+p.importo||0;if(!R.length)R=[{i:0,importo:+p.importo||0,scadenza:null}];
+  const v=+q.variazione||0;if(v&&R.length){R[R.length-1].importo=Math.max(0,R[R.length-1].importo+v)}
+  const inc=db.incassi.filter(x=>x.quota_id===q.id&&!x.stornato);R.forEach(r=>{r.pagato=inc.filter(x=>x.rata===r.i).reduce((a,x)=>a+(+x.importo||0),0);r.resto=Math.max(0,r.importo-r.pagato)});return R}
+function socStatoQuota(tid){const q=SOC.db.quote.find(x=>x.tesserato_id===tid&&SOC.db.piani.some(p=>p.id===x.piano_id&&p.season_id===SOC.stagione));
+  if(!q)return {k:"n",t:"Nessun piano"};const R=socRate(q),oggi=sOggi();const ritardo=R.filter(r=>r.resto>0&&r.scadenza&&r.scadenza<oggi);const resto=R.reduce((a,r)=>a+r.resto,0);
+  return ritardo.length?{k:"r",t:"In ritardo · "+sEuro(ritardo.reduce((a,r)=>a+r.resto,0)),resto}:resto>0?{k:"y",t:"Da pagare · "+sEuro(resto),resto}:{k:"g",t:"Pagata",resto:0}}
+const sTag=s=>`<span class="stag ${s.k}">${sEsc(s.t)}</span>`;
+function socRiferimento(tid){const G=SOC.db.genitori.filter(g=>g.tesserato_id===tid);return G.find(g=>g.riferimento)||G[0]||null}
+
+// ---------- router
+function socRoute(){const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"campi"))}
+  const v=(location.hash.slice(5)||"campi").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"?v:"campi";socSalvaStato();socRender();window.scrollTo(0,0)}
+function socVai(v){location.hash="soc-"+v}
+const SOC_VIEWS={};
+function socRender(){if(!socAttiva())return;document.body.classList.add("soc-on");socMenu();const app=$("#app");
+  if(!SOC.carico){socCarica();app.innerHTML=`<div class="sv"><div class="sskel"></div><div class="sskel"></div></div>`;return}
+  if(SOC.carico!=="ok"){app.innerHTML=`<div class="sv"><div class="sempty"><b>${sEsc(SOC.err||"Caricamento…")}</b><button class="sp p" onclick="SOC.carico=false;socCarica(true)">Riprova</button></div></div>`;return}
+  const f=SOC_VIEWS[SOC.schermata]||SOC_VIEWS.campi;let body="";try{body=f()}catch(e){console.error(e);body=`<div class="sempty"><b>Qualcosa non ha funzionato</b><p>${sEsc(e.message)}</p></div>`}
+  app.innerHTML=`<div class="sv">${socBarra()}${body}</div>${socSelBar()}`;const fab=$("#fab");if(fab)fab.hidden=true}
+function socMenu(){const nav=$("#nav");if(!nav)return;const voci=SOC_VOCI.filter(([k])=>k!=="quote"||socPuo("cassa.leggere"));
+  const k="soc:"+voci.map(x=>x[0])+":"+SOC.schermata+":"+(SOC.db&&SOC.db.club&&SOC.db.club.nome);if(nav.dataset.m===k)return;nav.dataset.m=k;
+  const club=SOC.db&&SOC.db.club||{nome:S.clubName};const mob=["campi","tesserati","quote","messaggi"];
+  nav.innerHTML=`<div class="snclub">${club.stemma?`<img src="${sEsc(club.stemma)}" alt="">`:`<span class="sini">${sEsc((club.nome||"S").slice(0,1))}</span>`}<span><b>${sEsc(club.nome||"La tua società")}</b><small>Area società</small></span></div>`
+   +voci.map(([v,l,i])=>`<a href="#soc-${v}" data-v="${v}" class="${mob.includes(v)?"m":"d"} ${SOC.schermata===v?"on":""}" ${SOC.schermata===v?'aria-current="page"':""}>${sIc(i,22)}<span>${l}</span></a>`).join("")
+   +`<a href="#soc-altro" data-v="altro" class="m x ${["staff","stampe","societa","altro"].includes(SOC.schermata)?"on":""}">${sIc("altro",22)}<span>Altro</span></a>`
+   +`<button class="snout" onclick="toGolazo(true)">Esci dall'area società</button>`}
+// barra fissa: Categoria a sinistra, Stagione a destra
+function socBarra(){const db=SOC.db;const cats=db.categorie.slice().sort((a,b)=>(a.ordine||0)-(b.ordine||0)||a.nome.localeCompare(b.nome));
+  const st=db.stagioni.find(s=>s.id===SOC.stagione);
+  return `<div class="sbar"><label class="ssel"><span>Categoria</span><select onchange="SOC.categoria=this.value;SOC.sel.clear();socSalvaStato();socRender()"><option value="tutte">Tutta la società</option>${cats.map(c=>`<option value="${c.id}" ${SOC.categoria===c.id?"selected":""}>${sEsc(c.nome)}</option>`).join("")}</select></label>
+    <label class="ssel r"><span>Stagione</span><select onchange="SOC.stagione=this.value;socSalvaStato();socRender()">${db.stagioni.map(s=>`<option value="${s.id}" ${SOC.stagione===s.id?"selected":""}>${sEsc(s.nome)}${s.attiva?" (in corso)":""}</option>`).join("")||`<option>Nessuna stagione</option>`}</select></label></div>
+   ${socSolaLettura()?`<div class="swarn">Stai guardando la stagione ${sEsc(st.nome)}: è in sola lettura.</div>`:""}
+   ${db.demo?`<div class="sinfo">Dati di esempio della prova: non sono di una società vera.</div>`:""}`}
+// testata comune
+function socTesta(tit,sotto,prim){return `<div class="shead"><div><h1>${sEsc(tit)}</h1>${sotto?`<p>${sotto}</p>`:""}</div>${prim&&!socSolaLettura()?`<button class="sp p" onclick="${prim[1]}">${prim[0]}</button>`:""}</div>`}
+const socTabs=(k,L)=>`<div class="stabs" role="tablist">${L.map(([v,l])=>`<button role="tab" aria-selected="${(SOC.sub[k]||L[0][0])===v}" class="${(SOC.sub[k]||L[0][0])===v?"on":""}" onclick="SOC.sub['${k}']='${v}';SOC.sel.clear();socSalvaStato();socRender()">${l}</button>`).join("")}</div>`;
+// selezione multipla: barra scura a pillola
+let SOC_AZ=null;
+function socSelBar(){if(!SOC.sel.size||!SOC_AZ)return "";return `<div class="sselbar" role="toolbar"><b>${SOC.sel.size} selezionati</b><button onclick="SOC_AZ.tutti()">Seleziona tutti (${SOC_AZ.n})</button>${SOC_AZ.az.map(([l,f],i)=>`<button onclick="SOC_AZ.az[${i}][1]()">${l}</button>`).join("")}<button aria-label="Togli selezione" onclick="SOC.sel.clear();socRender()">${sIc("x",18)}</button></div>`}
+function socSel(id,on){on?SOC.sel.add(id):SOC.sel.delete(id);socRender()}
+// pannello laterale (computer) o pagina intera (telefono)
+function socPannello(html){let p=$("#spanel");if(!p){p=document.createElement("div");p.id="spanel";document.body.appendChild(p);const sc=document.createElement("div");sc.id="spscrim";sc.onclick=socChiudiPannello;document.body.appendChild(sc)}
+  p.innerHTML=`<button class="spx" aria-label="Chiudi" onclick="socChiudiPannello()">${sIc("x",20)}</button>`+html;p.classList.add("on");$("#spscrim").classList.add("on");p.scrollTop=0}
+function socChiudiPannello(){const p=$("#spanel");if(p)p.classList.remove("on");const s=$("#spscrim");if(s)s.classList.remove("on")}
+// scrittura sul database con avviso "Fatto · Annulla"
+async function socIns(t,row){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return null}const {data,error}=await SB.from(t).insert({club_id:S.club,...row}).select().single();if(error){toast("Non salvato: "+(error.message||"errore"));return null}return data}
+async function socUpd(t,id,row){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return false}const {error}=await SB.from(t).update(row).eq("id",id);if(error){toast("Non salvato: "+(error.message||"errore"));return false}return true}
+async function socDel(t,id){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return false}const {error}=await SB.from(t).delete().eq("id",id);if(error){toast("Non cancellato");return false}return true}
+const socF=(id,l,v,tipo,extra)=>`<label class="sfld"><span>${l}</span><input id="${id}" type="${tipo||"text"}" value="${sEsc(v)}" ${extra||""}></label>`;
+const socV=id=>{const e=document.getElementById(id);return e?(e.type==="checkbox"?e.checked:e.value.trim()):""};
+// file in archivio privato, foto compresse nel browser (circa 150 KB)
+async function socComprimi(f){if(!/^image\//.test(f.type))return f;const img=await createImageBitmap(f);let w=img.width,h=img.height;const m=1600;if(Math.max(w,h)>m){const r=m/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r)}
+  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);let q=.82,b;do{b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));q-=.12}while(b.size>160000&&q>.3);return b}
+async function socCaricaFile(f,cartella){if(socDemo()){toast("Nella prova i file non si caricano");return null}const b=await socComprimi(f);const ext=b.type==="image/jpeg"?"jpg":(f.name.split(".").pop()||"bin");
+  const path=`${S.club}/${cartella}/${Date.now().toString(36)}.${ext}`;const {error}=await SB.storage.from("documenti").upload(path,b,{contentType:b.type||f.type});if(error){toast("File non caricato");return null}return path}
+async function socApriFile(path){if(!path)return;const {data,error}=await SB.storage.from("documenti").createSignedUrl(path,300);if(error||!data){toast("File non disponibile");return}window.open(data.signedUrl,"_blank","noopener")}
+// esportazione CSV (Excel la apre)
+function socCSV(nome,righe){const csv=righe.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=nome+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+// "Altro" sul telefono
+SOC_VIEWS.altro=()=>socTesta("Altro","")+`<div class="slist">${[["staff","Staff e contratti","badge"],["stampe","Stampe","print"],["societa","Società","building"]].map(([v,l,i])=>`<button class="srow" onclick="socVai('${v}')">${sIc(i,22)}<b>${l}</b><span class="sch">›</span></button>`).join("")}</div>`;
