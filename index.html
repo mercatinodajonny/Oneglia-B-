@@ -765,7 +765,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-12-03";
+const BUILD="2026-12-12-04";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -4052,27 +4052,27 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .e2logo{display:block;height:36px;margin:22px auto 26px}
 #pub .e2soc{position:relative;overflow:hidden;width:100%;min-height:200px;border:0;border-radius:24px;padding:24px 22px;display:flex;align-items:center;text-align:left;color:#fff;cursor:pointer;
   background:radial-gradient(120% 140% at 100% 0%,#1A9A54 0%,#0F7B3F 42%,#0A5C2E 100%);box-shadow:0 18px 36px -18px rgba(10,92,46,.7)}
-#pub .e2pitch{position:absolute;inset:0;width:100%;height:100%}
-#pub .e2stx{position:relative;display:flex;flex-direction:column;gap:8px;max-width:62%}
+#pub .e2sph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+#pub .e2soc::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(10,60,32,.96) 0%,rgba(12,92,48,.88) 45%,rgba(15,123,63,.35) 100%);z-index:1}
+#pub .e2stx{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;max-width:64%}
 #pub .e2stx b{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
 #pub .e2stx>span{font-size:15px;line-height:1.35;opacity:.92}
 #pub .e2stx em{font-style:normal;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:11px 16px 11px 18px;border-radius:999px;background:#fff;color:#0A5C2E;font-weight:700;font-size:15px;white-space:nowrap}
-#pub .e2crest{position:absolute;right:16px;top:50%;width:104px;height:122px;transform:translateY(-50%) rotate(6deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
 #pub .e2soc:active{transform:scale(.985)}
 #pub .e2grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-#pub .e2q{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:0;border-radius:20px;background:var(--gz-card);box-shadow:var(--gz-sh1);text-align:left;cursor:pointer;color:var(--gz-ink);min-height:168px}
+#pub .e2q{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 8px 14px;overflow:hidden;border:0;border-radius:20px;background:var(--gz-card);box-shadow:var(--gz-sh1);text-align:left;cursor:pointer;color:var(--gz-ink);min-height:0}
 #pub .e2q:active{transform:scale(.98)}
-#pub .e2ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:6px}
-#pub .e2ic svg{width:40px;height:40px}
-#pub .e2q.gio .e2ic{background:#E7F3EC;color:#0F7B3F}#pub .e2q.mis .e2ic{background:#E8EFF8;color:#2B5FAA}
-#pub .e2q.arb .e2ic{background:#F2F2F5;color:#14181F}#pub .e2q.bor .e2ic{background:#FBEAEC;color:#14181F}
+#pub .e2ph{display:block;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--gz-fill);margin-bottom:6px}#pub .e2ph img{width:100%;height:100%;object-fit:cover;display:block}
+#pub .e2q.mis .e2ph img{object-position:50% 60%}#pub .e2q.arb .e2ph img{object-position:60% 40%}#pub .e2q.bor .e2ph img{object-position:65% 45%}
+#pub .e2qt,#pub .e2q small{padding:0 8px}
+#pub .e2cred{font-size:12px;color:var(--gz-faint);text-align:center;margin:10px 8px 0;line-height:1.4}#pub .e2cred a{color:inherit}
 #pub .e2qt{display:flex;align-items:center;justify-content:space-between;width:100%}#pub .e2qt b{font-size:17px;font-weight:800;letter-spacing:-.01em}#pub .e2qt svg{color:var(--gz-faint)}
 #pub .e2q small{font-size:14px;line-height:1.35;color:var(--gz-muted)}
 #pub .e2gen{display:block;margin:16px auto 0;border:0;background:none;color:var(--gz-muted);font-size:14px;cursor:pointer}#pub .e2gen b{color:var(--gz-green)}
 #pub .e2acc{width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--gz-fill);padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-size:16px;color:var(--gz-ink)}
 #pub .e2acc b{display:inline-flex;align-items:center;gap:4px;color:var(--gz-green)}
 #pub .e2note{text-align:center;font-size:12px;color:var(--gz-muted);margin:14px 8px 0}
-@media (max-width:360px){#pub .e2stx{max-width:70%}#pub .e2crest{width:80px;opacity:.9}}
+@media (max-width:360px){#pub .e2stx{max-width:80%}}
 
 #pub .stc{padding:12px 14px;margin-bottom:10px}#pub .sth{display:flex;gap:12px;align-items:flex-start}#pub .sth img,#pub .stno{width:56px;height:56px;object-fit:contain;flex:none;border-radius:12px}#pub .sth img.stb{background:#1F2730;border-radius:50%;padding:8px}
 #pub .stno{display:grid;place-items:center;background:var(--gz-fill);font-weight:800;color:var(--muted)}#pub .sth>div{display:flex;flex-direction:column;gap:3px;min-width:0}#pub .sth small{color:var(--muted);font-size:12px}#pub .sth .tag{align-self:flex-start}
@@ -5394,26 +5394,19 @@ function _pubRender(){
       const IC=ENT_IC;const ch='<svg class="aclch" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
       const sq=[["gio","Giocatore","Partite, convocazioni e statistiche"],["gen","Genitore","Tutto sulla squadra di tuo figlio"],["mis","Mister","Rosa, allenamenti e convocati"]];
       const al=[["soc","Società","Gestisci il club · prova gratis"],["arb","Arbitro","Profilo AIA e le tue gare"],["bor","Bordocampo","Risultati in diretta dal campo"]];
-      const I2={ // icone disegnate per Golazo: maglia, lavagna tattica, cartellini, diretta
-        gio:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 7l-9 5 3 9 4-2v21h18V19l4 2 3-9-9-5c-1 3-4 5-7 5s-6-2-7-5z" fill="#fff" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><text x="24" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" font-family="system-ui,sans-serif">10</text></svg>',
-        mis:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="33" rx="5" fill="#fff" stroke="currentColor" stroke-width="2.6"/><rect x="18" y="5" width="12" height="7" rx="3" fill="currentColor"/><circle cx="17" cy="21" r="2.6" fill="currentColor"/><path d="M28 18l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M17 33c4-6 8-7 13-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M28 24l3 3-4 1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-        arb:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="17" height="25" rx="3.5" transform="rotate(-12 18 24)" fill="#F2B705"/><rect x="21" y="10" width="17" height="25" rx="3.5" transform="rotate(10 30 22)" fill="#C8102E"/><path d="M14 41h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-        bor:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="5" fill="#fff" stroke="currentColor" stroke-width="2.6"/><circle cx="24" cy="21" r="4.5" fill="#C8102E"/><path d="M8 15a14 14 0 0 0 0 12M40 15a14 14 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 32h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'};
       const quad=[["gio","Giocatore","Partite, convocazioni e statistiche","entraRuolo('gio')"],["mis","Mister","Rosa, allenamenti e convocati","entraRuolo('mis')"],
         ["arb","Arbitro","Profilo AIA e designazioni","PUB.chi='arb';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0"],["bor","Bordocampo","Risultati in diretta dal campo","PUB.chi='bor';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0"]];
       body=`<div class="e2"><button class="e2x" onclick="if((PUB._stk||[]).length)history.back();else{PUB.vista='partite';PUB.id=null;pubRender()}" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <img src="assets/golazo-scritta.svg" alt="Golazo" class="e2logo">
         <button class="e2soc" onclick="PUB.chi='soc';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0">
-          <svg class="e2pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"><rect x="-20" y="14" width="440" height="192" rx="4"/><path d="M200 14v192"/><circle cx="200" cy="110" r="44"/><rect x="330" y="62" width="90" height="96"/><rect x="372" y="88" width="48" height="44"/><path d="M330 82a40 40 0 0 0 0 56" transform="translate(-8 0)"/></g><circle cx="200" cy="110" r="4" fill="rgba(255,255,255,.18)"/></svg>
+          <img class="e2sph" src="assets/entra/soc.webp" alt="" loading="eager">
           <span class="e2stx"><b>Società</b><span>Squadre, tesserati, quote e campi in un unico posto.</span><em>Entra come società ${ch}</em></span>
-          <svg class="e2crest" viewBox="0 0 120 140" aria-hidden="true"><defs><linearGradient id="e2cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DDEFE4"/></linearGradient><clipPath id="e2cc"><path d="M60 8l46 14v40c0 34-20 56-46 70C34 118 14 96 14 62V22z"/></clipPath></defs>
-            <path d="M60 8l46 14v40c0 34-20 56-46 70C34 118 14 96 14 62V22z" fill="url(#e2cg)"/><g clip-path="url(#e2cc)"><rect x="47" y="0" width="26" height="140" fill="#0F7B3F"/><rect x="0" y="0" width="120" height="44" fill="#0A5C2E"/></g>
-            <path d="M60 8l46 14v40c0 34-20 56-46 70C34 118 14 96 14 62V22z" fill="none" stroke="#fff" stroke-width="5"/><path d="M60 16l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L60 34.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z" fill="#F2B705"/></svg>
         </button>
-        <div class="e2grid">${quad.map(([k,l,d,on])=>`<button class="e2q ${k}" onclick="${on}"><span class="e2ic">${I2[k]}</span><span class="e2qt"><b>${l}</b>${ch}</span><small>${d}</small></button>`).join("")}</div>
+        <div class="e2grid">${quad.map(([k,l,d,on])=>`<button class="e2q ${k}" onclick="${on}"><span class="e2ph"><img src="assets/entra/${k}.webp" alt="" loading="lazy"></span><span class="e2qt"><b>${l}</b>${ch}</span><small>${d}</small></button>`).join("")}</div>
         <button class="e2gen" onclick="entraRuolo('gen')">Sei un genitore? <b>Entra da qui</b></button>
         <button class="e2acc" onclick="entraRuolo('acc')"><span>Hai già un account?</span><b>Accedi ${ch}</b></button>
-        <p class="e2note">Un solo account per tutti i ruoli. La tua email la vede solo la tua società.</p></div>`;
+        <p class="e2note">Un solo account per tutti i ruoli. La tua email la vede solo la tua società.</p>
+        <p class="e2cred">Foto da Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Home_changing_room_-_panoramio.jpg" target="_blank" rel="noopener">Tim Tregenza</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Block_(5867623259).jpg" target="_blank" rel="noopener">WomEOS</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Football_Gloves_Cone1.jpg" target="_blank" rel="noopener">Walter Mains</a> (pubblico dominio), <a href="https://commons.wikimedia.org/wiki/File:M_IMG_9649_(41534955641).jpg" target="_blank" rel="noopener">Mark Lee</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Photographer_with_telephoto_lens_on_football_game.jpg" target="_blank" rel="noopener">Ximeg</a> (CC BY-SA 3.0).</p></div>`;
     } else
     body=`<button class="pback" onclick="pubBack()">‹ Indietro</button>`+`
       <div class="ent" style="--rc:${X.c};--rc2:${X.c2};--rcf:#fff">${hero}${grid}${k==="soc"?`<h2 class="eht">Su computer e telefono</h2>${mock}`:""}${steps}${k==="soc"?piani:""}<div class="ecta">${cta}</div></div>
