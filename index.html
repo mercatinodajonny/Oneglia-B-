@@ -694,10 +694,10 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-10">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-13-10">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-10">
-<script src="gzacct.js?v=2026-12-13-10"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-11">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-13-11">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-11">
+<script src="gzacct.js?v=2026-12-13-11"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -778,7 +778,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-10";
+const BUILD="2026-12-13-11";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1077,7 +1077,7 @@ function rigaHTML(m,c,o){o=o||{};PUB.mm=PUB.mm||[];const mi=PUB.mm.push({m,c})-1
   const gc=fatto?m.gc:lv&&lv.gc!=null?lv.gc:null,go=fatto?m.go:lv&&lv.go!=null?lv.go:null;const fin=!inC&&gc!=null&&go!=null&&(fatto||!!(lv&&lv.st==="post"));
   const oggi=isoAdd(0);const iniziata=!fin&&!inC&&!m.rinviata&&(m.data<oggi||(m.data===oggi&&!!m.ora&&new Date().toTimeString().slice(0,5)>m.ora&&!lv&&fonteDi(c)!=="espn"));
   const dt=esc(fmtD(m.data||"").replace(/ \d{4}$/,""));const mie=o.mie||new Set();
-  const st=m.rinviata&&!fatto?`<b class="rv">Rinviata</b>${o.data?`<span>${dt}</span>`:""}`:inC?`<b class="lvm${String(lv.min||"").length>6?" lng":""}">${esc(lv.min||"Live")}</b><span class="lvx"><i aria-hidden="true"></i>LIVE</span>`:fin?(o.data?`<span>${dt}</span><span>Finita</span>`:`<span>Finita</span>`):iniziata?(o.data?`<span>${dt}</span><span>In arrivo</span>`:`<b class="nd">–</b><span>In arrivo</span>`):m.ora?`<b>${esc(m.ora)}</b>${o.data?`<span>${dt}</span>`:""}`:`<b class="nd" title="Orario da definire">–</b>${o.data?`<span>${dt}</span>`:""}`;
+  const st=m.rinviata&&!fatto?`<b class="rv">Rinviata</b>${o.data?`<span>${dt}</span>`:""}`:inC?`<b class="lvm${String(lv.min||"").length>6?" lng":""}">${esc(lv.min||"Live")}</b><span class="lvx"><i aria-hidden="true"></i>LIVE</span>`:fin?(o.data?`<span>${dt}</span><span>Finita</span>`:`<span>Finita</span>`):iniziata?(m.ora?`<b>${esc(m.ora)}</b><span>In arrivo</span>`:o.data?`<span>${dt}</span><span>In arrivo</span>`:`<b class="nd">–</b><span>In arrivo</span>`):m.ora?`<b>${esc(m.ora)}</b>${o.data?`<span>${dt}</span>`:""}`:`<b class="nd" title="Orario da definire">–</b>${o.data?`<span>${dt}</span>`:""}`;
   const win=n=>fin&&+gc!==+go&&((n===m.casa&&+gc>+go)||(n===m.ospite&&+go>+gc)),lose=n=>fin&&+gc!==+go&&!win(n);
   const tm=(n,g)=>`<div class="mr-t${mie.has(n)?" my":""}${o.evid===n?" ev":""}${win(n)?" win":""}${lose(n)?" lose":""}">${sqBadge(n,22)}<span class="n">${esc(n)}</span>${fin||inC?`<b class="g">${esc(g??0)}</b>`:""}</div>`;
   const my=mie.has(m.casa)||mie.has(m.ospite);const cn=o.cat?campNome(c):null;
@@ -5828,16 +5828,16 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-13-10"></script>
-<script src="gio/gio.js?v=2026-12-13-10"></script>
-<script src="soc/soc-core.js?v=2026-12-13-10"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-10"></script>
-<script src="soc/soc-orari.js?v=2026-12-13-10"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-10"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-10"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-10"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-10"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-10"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-10"></script>
+<script src="gzsel.js?v=2026-12-13-11"></script>
+<script src="gio/gio.js?v=2026-12-13-11"></script>
+<script src="soc/soc-core.js?v=2026-12-13-11"></script>
+<script src="soc/soc-campi.js?v=2026-12-13-11"></script>
+<script src="soc/soc-orari.js?v=2026-12-13-11"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-13-11"></script>
+<script src="soc/soc-quote.js?v=2026-12-13-11"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-13-11"></script>
+<script src="soc/soc-staff.js?v=2026-12-13-11"></script>
+<script src="soc/soc-stampe.js?v=2026-12-13-11"></script>
+<script src="soc/soc-societa.js?v=2026-12-13-11"></script>
 </body>
 </html>
