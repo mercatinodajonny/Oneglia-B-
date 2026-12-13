@@ -96,8 +96,8 @@ function socEsci(){document.body.classList.remove("soc-on");toGolazo()}
 // barra fissa: Categoria a sinistra, Stagione a destra
 function socBarra(){const db=SOC.db;const cats=db.categorie.slice().sort((a,b)=>(a.ordine||0)-(b.ordine||0)||a.nome.localeCompare(b.nome));
   const st=db.stagioni.find(s=>s.id===SOC.stagione);
-  return `<div class="sbar"><button class="sgohome" onclick="socEsci()" aria-label="Torna alla home di Golazo">${sIc("home",18)}<span>Golazo</span></button><label class="ssel"><span>Categoria</span><select onchange="SOC.categoria=this.value;SOC.sel.clear();socSalvaStato();socRender()"><option value="tutte">Tutta la società</option>${cats.map(c=>`<option value="${c.id}" ${SOC.categoria===c.id?"selected":""}>${sEsc(c.nome)}</option>`).join("")}</select></label>
-    <label class="ssel r"><span>Stagione</span><select onchange="SOC.stagione=this.value;socSalvaStato();socRender()">${db.stagioni.map(s=>`<option value="${s.id}" ${SOC.stagione===s.id?"selected":""}>${sEsc(s.nome)}${s.attiva?" (in corso)":""}</option>`).join("")||`<option>Nessuna stagione</option>`}</select></label></div>
+  return `<div class="sbar"><button class="sgohome" onclick="socEsci()" aria-label="Torna alla home di Golazo">${sIc("home",18)}<span>Golazo</span></button><label class="ssel"><select aria-label="Categoria" onchange="SOC.categoria=this.value;SOC.sel.clear();socSalvaStato();socRender()"><option value="tutte">Tutta la società</option>${cats.map(c=>`<option value="${c.id}" ${SOC.categoria===c.id?"selected":""}>${sEsc(c.nome)}</option>`).join("")}</select></label>
+    <label class="ssel r"><select aria-label="Stagione" onchange="SOC.stagione=this.value;socSalvaStato();socRender()">${db.stagioni.map(s=>`<option value="${s.id}" ${SOC.stagione===s.id?"selected":""}>${sEsc(s.nome)}${s.attiva?" (in corso)":""}</option>`).join("")||`<option>Nessuna stagione</option>`}</select></label></div>
    ${socSolaLettura()?`<div class="swarn">Stai guardando la stagione ${sEsc(st.nome)}: è in sola lettura.</div>`:""}
    ${db.demo?`<div class="sinfo">Dati di esempio della prova: non sono di una società vera.</div>`:""}`}
 // testata comune
