@@ -1,624 +1,651 @@
 {
-"aggiornato": "2026-12-13T07:31+00:00",
+"aggiornato": "2026-12-13T23:44+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
-"t": "Lazio, il \"mese di lazialità\" continua nel derby: tifosi allo stadio, ma la protesta non è finita",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/articolo/lazio-il-mese-di-lazialita-continua-nel-derby-tifosi-allo-stadio-ma-la-protesta-non-e-finita.html",
-"d": "2026-12-13T06:13:54+00:00",
-"sq": [
-"Lazio"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-223d5996e0dc-c2d1bb26a194-1000_format_medium_tifosi_lazio_ipa_fgg.jpeg.jpeg"
-},
-{
-"t": "In Argentina il River Plate vince il Torneo de clausura",
+"t": "Allegri: \"Nulla da rimproverare ai ragazzi, è stata una buona partita\"",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/in-argentina-il-river-plate-vince-il-torneo-de-clausura_fd3df020-45a1-47f9-9548-bfd62dd71afc.html",
-"d": "2026-12-13T01:36:35+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/allegri-nulla-da-rimproverare-ai-ragazzi-e-stata-una-buona-partita_64c39b13-b16b-4f3d-ac72-0abe488a62ca.html",
+"d": "2026-12-13T22:52:12+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/a68f7507ea1d0e58ea59ef3120e3082f.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/a0acdc4c6009aba4727d0291bdaa2f12.jpg"
 },
 {
-"t": "Ramon e Valle, il Como degli spagnoli fa 2-1 e ribalta il Bologna",
+"t": "Amorim: \"Buon punto in gara equilibrata, non siamo da scudetto\"",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/ramon-e-valle-il-como-degli-spagnoli-fa-2-1-e-ribalta-il-bologna_e2f0b957-ecf3-4955-926e-bbdfc7a33536.html",
-"d": "2026-12-12T22:27:23+00:00",
-"sq": [
-"Bologna",
-"Como"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/056e63ff7ee5fe7ba17405f21c2dad92.jpg"
-},
-{
-"t": "Sampdoria, D’Angelo: “Non credevo di avere un impatto simile, dopo il pari la squadra ha reagito bene”",
-"f": "Genova24",
-"z": "Genova",
-"u": "https://www.genova24.it/2026/12/sampdoria-vicenza-dangelo-conferenza-stampa-post-gara-483683/",
-"d": "2026-12-12T21:42:52+00:00",
-"sq": [
-"Sampdoria"
-],
-"img": ""
-},
-{
-"t": "Serie A: Ramon e Valle, il Como a trazione spagnola ribalta il Bologna 2-1",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-ramon-e-valle-il-como-a-trazione-spagnola-ribalta-il-bologna-2-1_0efef432-e57d-4c51-acf1-150fec7785a4.html",
-"d": "2026-12-12T21:39:48+00:00",
-"sq": [
-"Bologna",
-"Como"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/11858399c04bab1f74d6845564926259.jpg"
-},
-{
-"t": "Serie A: Lecce ko in casa e fischiato, per D'Aversa prima vittoria col Sassuolo",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-lecce-ko-in-casa-e-fischiato-per-daversa-prima-vittoria-col-sassuolo_3dcdf169-786e-4ecd-8f38-0acf9d2576e6.html",
-"d": "2026-12-12T21:07:53+00:00",
-"sq": [
-"Sassuolo",
-"Lecce"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/856b10f601e4ff5962ff760ac47eebad.jpg"
-},
-{
-"t": "Serie A: Tra Cagliari e Venezia vince la paura, 0-0 tra i fischi",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-tra-cagliari-e-venezia-vince-la-paura-0-0-tra-i-fischi_82fa8c69-30bd-4e19-a84f-384533fc0bda.html",
-"d": "2026-12-12T21:07:35+00:00",
-"sq": [
-"Cagliari",
-"Venezia"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/1884d31de65e9d9c8cc50b02bf1ab80f.jpg"
-},
-{
-"t": "Serie A: Thorstvedt la decide, il Sassuolo espugna Lecce nello scontro salvezza",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-thorstvedt-la-decide-il-sassuolo-espugna-lecce-nello-scontro-salvezza_845c2d01-e6e6-4013-b1c0-c48b9326d1c8.html",
-"d": "2026-12-12T18:57:32+00:00",
-"sq": [
-"Sassuolo",
-"Lecce"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/951d280ca762c7e73f1ab7b7076be129.jpg"
-},
-{
-"t": "Seconda Categoria. Sabato ok per tutte le ingaune, cinque gol per la giovane Carcarese",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-seconda-categoria-sabato-ok-per-tutte-le-ingaune-cinque-gol-per-la-giovane-carcarese.html",
-"d": "2026-12-12T18:49:10+00:00",
-"sq": [
-"Carcarese"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_bova_san_michele_albenga.jpg"
-},
-{
-"t": "Juniores Provinciali. I risultati e la classifica dopo la decima giornata: Baia Alassio in vetta",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-juniores-provinciali-i-risultati-e-la-classifica-dopo-la-decima-giornata-baia-alassio-in.html",
-"d": "2026-12-12T18:34:00+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/amorim-buon-punto-in-gara-equilibrata-non-siamo-da-scudetto_06f2a822-b94b-4486-bd6b-d57b2d3a55cc.html",
+"d": "2026-12-13T22:29:54+00:00",
 "sq": [],
-"img": ""
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/39b3b891f4d2c8bf132cf31216f9edac.jpg"
 },
 {
-"t": "Serie C, il Vado deve riprendere a correre. Riolfo: “Vietato piangersi addosso e trovare alibi”",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/12/serie-c-il-vado-deve-riprendere-a-correre-riolfo-vietato-piangersi-addosso-e-trovare-alibi/",
-"d": "2026-12-12T18:25:01+00:00",
-"sq": [
-"Vado"
-],
-"img": ""
-},
-{
-"t": "Juniores di Eccellenza. I risultati e la classifica al termine del girone di andata, Ceriale campione d'inverno",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-juniores-di-eccellenza-i-risultati-e-la-classifica-al-termine-del-girone-di-andata-cerial.html",
-"d": "2026-12-12T17:58:00+00:00",
-"sq": [],
-"img": ""
-},
-{
-"t": "Serie A: domenica in campo alle 12,30 Lazio-Roma DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-domenica-in-campo-alle-1230-lazio-roma-diretta_3f9d8680-b893-492f-8446-e3c88000071c.html",
-"d": "2026-12-12T17:34:28+00:00",
-"sq": [
-"Lazio",
-"Roma"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/4/b1e441b0f99e0b307b4bd7de570becdf.jpg"
-},
-{
-"t": "Serie A: domenica alle 20,45 in campo Napoli-Milan DIRETTA",
+"t": "Il Napoli frena la rincorsa del Milan dopo cinque vittorie consecutive",
 "f": "ANSA",
 "z": "Italia",
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-domenica-alle-2045-in-campo-napoli-milan-diretta_756b86a8-6d81-446c-b14c-3c49e3073cb6.html",
-"d": "2026-12-12T17:30:36+00:00",
+"d": "2026-12-13T22:26:05+00:00",
 "sq": [
 "Napoli"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/4/713494a93dab8baab736656d2b2dc537.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/bac8e94498be6717b62af6434ccaff33.jpg"
 },
 {
-"t": "Juniores Nazionali. I risultati e la classifica al termine del girone di andata, vincono Millesimo e Celle Varazze",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-juniores-nazionali-i-risultati-e-la-classifica-al-termine-del-girone-di-andata-vincono-mi.html",
-"d": "2026-12-12T17:20:00+00:00",
-"sq": [
-"Celle Varazze F.b.c.",
-"Millesimo Calcio"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_juniores_nazionali_svsport.jpg"
-},
-{
-"t": "Serie A: Pisacane, 'la reazione c'è stata, abbiamo fatto una grande partita'",
+"t": "Napoli-Milan 1-1, un pari che scontenta tutti",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-pisacane-la-reazione-ce-stata-abbiamo-fatto-una-grande-partita_7ac3c193-378a-4a41-9da9-bff626efc6db.html",
-"d": "2026-12-12T16:59:29+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/napoli-milan-1-1-un-pari-che-scontenta-tutti_892dcd57-e33d-4bad-bdde-f4d3a319a326.html",
+"d": "2026-12-13T21:58:05+00:00",
+"sq": [
+"Napoli"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/e42593b552e5fddeea4cf4d1620343b0.jpg"
+},
+{
+"t": "Pulisic e McTominay in gol al Maradona, Napoli-Milan finisce 1-1",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/articolo/pulisic-e-mctominay-in-gol-al-maradona-napoli-milan-finisce-1-1.html",
+"d": "2026-12-13T21:56:53+00:00",
+"sq": [
+"Napoli"
+],
+"img": "https://www.sanremonews.it/"
+},
+{
+"t": "Mondiali U17: Ranieri, 'Troppi stranieri nei club di Serie A, il governo ci aiuti'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/mondiali-u17-ranieri-troppi-stranieri-nei-club-di-serie-a-il-governo-ci-aiuti_739b2c6b-2884-412a-878d-7777c9141ec6.html",
+"d": "2026-12-13T20:44:30+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/002b64535afa4361777b0561d4e94baf.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/9/24/13b23947196b01103d34868b65d045b2.jpg"
 },
 {
-"t": "Serie A: Nicola, 'partita bloccata tatticamente, il Venezia c'è'",
+"t": "L’Ospedaletti cala il pokerissimo contro il Cisano: Angeli, Brizio, Santarsiero e Calvini firmano la quarta vittoria consecutiva per gli orange",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/argomenti/sport/articolo/lospedaletti-cala-il-pokerissimo-contro-il-cisano-angeli-brizio-santarsiero-e-calvini-firmano.html",
+"d": "2026-12-13T20:44:00+00:00",
+"sq": [
+"Ospedaletti Calcio",
+"Cisano"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/sanremonews/Campo_Ospedaletti_calcio.jpg"
+},
+{
+"t": "Calcio: il futuro azzurro è già qui, l'Under 17 campione del mondo per la prima volta",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-nicola-partita-bloccata-tatticamente-il-venezia-ce_093f981f-9450-4df1-b6d2-2d05207d0a65.html",
-"d": "2026-12-12T16:51:07+00:00",
-"sq": [
-"Venezia"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/6828d6d43b242dc953d41b19969891c9.jpg"
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/mondiale-under-17-litalia-batte-la-spagna-3-1-per-la-prima-volta-e-campione-del_47c3a679-ecc2-4d0f-8726-88c511d952e9.html",
+"d": "2026-12-13T20:25:12+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/3bf518b7e9a9df8060a68e796d41417f.jpg"
 },
 {
-"t": "Prima Categoria B. Prima vittoria in campionato per il Sassello, i valligiani soffrono ma battono 2-1 il Voltri",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-b-prima-vittoria-in-campionato-per-il-sassello-i-valligiani-soffrono-ma-b.html",
-"d": "2026-12-12T16:39:56+00:00",
-"sq": [
-"Sassello"
-],
-"img": ""
+"t": "Mondiale U17: Cannavaro, 'grande vittoria, ora dobbiamo tutelare questi ragazzi'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/mondiale-u17-cannavaro-grande-vittoria-ora-dobbiamo-tutelare-questi-ragazzi_148fd197-1247-4f9f-aa5a-4c3cc39d4318.html",
+"d": "2026-12-13T19:58:39+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2025/12/5/4b5ac04e98d867b2c924a09d2fbb216d.jpg"
 },
 {
-"t": "Anticipi del Girone B: Pianese sconfitta a Bergamo, pari fra Forlì e Perugia",
+"t": "Doppietta azzurra a Beaver Creek, Goggia vince superG, Bassino seconda",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/articolo/doppietta-azzurra-a-beaver-creek-goggia-vince-superg-bassino-seconda.html",
+"d": "2026-12-13T19:56:18+00:00",
+"sq": [],
+"img": "https://www.sanremonews.it/"
+},
+{
+"t": "L’amarezza di Ginestra: “Il pareggio forse sarebbe stato più giusto, ma lo Spezia ha qualcosa in più”",
 "f": "Città della Spezia",
 "z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/12/anticipi-del-girone-b-pianese-sconfitta-a-bergamo-pari-fra-forli-e-perugia-685710/",
-"d": "2026-12-12T16:21:36+00:00",
+"u": "https://www.cittadellaspezia.com/2026/12/13/lamarezza-di-ginestra-il-pareggio-forse-sarebbe-stato-piu-giusto-ma-lo-spezia-ha-qualcosa-in-piu-685862/",
+"d": "2026-12-13T19:52:00+00:00",
 "sq": [
-"Perugia",
-"Pianese",
-"Forlì"
+"Spezia"
 ],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/serie-c-26-27-forli-spezia-1-0-05-12-2026-497755.jpg"
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/ciro-ginestra-498060.jpg"
 },
 {
-"t": "Serie A: pari senza reti in Sardegna, un punto a testa per Cagliari e Venezia",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-pari-senza-reti-in-sardegna-un-punto-a-testa-per-cagliari-e-venezia_233c0078-703e-4879-92a3-797a51faf350.html",
-"d": "2026-12-12T15:51:27+00:00",
-"sq": [
-"Cagliari",
-"Venezia"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/1884d31de65e9d9c8cc50b02bf1ab80f.jpg"
-},
-{
-"t": "Serie D. I club approvano la riforma, otto gironi e playoff validi per la C più vicini",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-serie-d-i-club-approvano-la-riforma-otto-gironi-e-playoff-validi-per-la-c-piu-vicini.html",
-"d": "2026-12-12T15:13:47+00:00",
-"sq": [],
-"img": ""
-},
-{
-"t": "Torino: Abate, 'Inter? Il passato non mi tocca, vogliamo punti'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/torino-abate-inter-il-passato-non-mi-tocca-vogliamo-punti_4fd35d9f-cde2-4296-b0c5-333dfd55b3a2.html",
-"d": "2026-12-12T14:27:26+00:00",
-"sq": [
-"Torino"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/36c8753e075fb430b37b4a6b058ea8ea.jpg"
-},
-{
-"t": "Turati alla vigilia del Guidonia: “Dobbiamo ritrovare lucidità, i momenti così in un campionato ci stanno”",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/12/turati-alla-vigilia-del-guidonia-dobbiamo-ritrovare-lucidita-i-momenti-cosi-in-un-campionato-ci-stanno-685698/",
-"d": "2026-12-12T14:08:12+00:00",
-"sq": [
-"Guidonia 1937"
-],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/generico-novembre-2026-495679.jpg"
-},
-{
-"t": "Vado. Il match contro la Vis Pesaro vale tanto per i rossoblu, Riolfo: \"Voglia e atteggiamento giusto per invertire il trend\"",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-vado-il-match-contro-la-vis-pesaro-vale-tanto-per-i-rossoblu-riolfo-voglia-e-atteggiame.html",
-"d": "2026-12-12T13:46:50+00:00",
-"sq": [
-"Vis Pesaro",
-"Vado"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_riolfo_foto_inverno_2026.jpg"
-},
-{
-"t": "Seconda Categoria, manita della Carcarese U21 che mette ko il Borghetto B",
+"t": "Il Vado torna a fare punti, Riolfo: “Non è il calcio che mi piace fare, ma oggi servivano solidità e contenimento”",
 "f": "IVG",
 "z": "Savona",
-"u": "https://www.ivg.it/2026/12/seconda-categoria-il-live-di-carcarese-u21-borghetto-b/",
-"d": "2026-12-12T13:36:13+00:00",
+"u": "https://www.ivg.it/2026/12/il-vado-torna-a-fare-punti-riolfo-non-e-il-calcio-che-mi-piace-fare-ma-oggi-servivano-solidita-e-contenimento/",
+"d": "2026-12-13T19:49:11+00:00",
 "sq": [
-"Borghetto 1968",
-"Carcarese"
+"Vado"
 ],
 "img": ""
 },
 {
-"t": "Imperia. Altri quattro giocatori in uscita, il sindaco Scajola sulla crisi nerazzurra: \"La città deve stare vicino al club\"",
-"f": "SvSport",
+"t": "Turati stremato: “Vittoria meritata ma con troppa sofferenza. Grande partita con idee e qualità”",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/13/turati-stremato-vittoria-meritata-ma-con-troppa-sofferenza-grande-partita-con-idee-e-qualita-685860/",
+"d": "2026-12-13T19:47:15+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498071.jpg"
+},
+{
+"t": "Abodi 'giovane Italia conquista il mondo, facciamola crescere bene anche in Serie A'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/abodi-giovane-italia-conquista-il-mondo-facciamola-crescere-bene-anche-in-serie_bcbc6f48-7269-4f45-a266-40b655af433b.html",
+"d": "2026-12-13T19:46:39+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/1d06a1ad12e702509949f83b83ce8d0a.jpg"
+},
+{
+"t": "Serie D, colpo del Millesimo al Sivori: i giallorossi battono 3-1 il Sestri Levante",
+"f": "IVG",
 "z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-altri-quattro-giocatori-in-uscita-il-sindaco-scajola-sulla-crisi-nerazzurra-la.html",
-"d": "2026-12-12T13:12:00+00:00",
+"u": "https://www.ivg.it/2026/12/serie-d-colpo-del-millesimo-al-sivori-i-giallorossi-battono-3-1-il-sestri-levante/",
+"d": "2026-12-13T19:30:19+00:00",
 "sq": [
-"Imperia Calcio Srl"
+"Sestri Levante 1919 S.r.l",
+"Millesimo Calcio"
 ],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_imperia_murales_ciccione.jpg"
+"img": ""
 },
 {
-"t": "Gasperini, 'derby non determinante per classifica ma resta speciale'",
+"t": "Al Parma la sfida salvezza con la Fiorentina",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/gasperini-derby-non-determinante-per-classifica-ma-resta-speciale_23edb72f-8eed-4447-8002-f8ea53649b6a.html",
-"d": "2026-12-12T12:47:52+00:00",
-"sq": [],
-"img": "https://www.ansa.it"
-},
-{
-"t": "Milan: fastidio al ginocchio per Estupinan, convocato Gila",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/milan-fastidio-al-ginocchio-per-estupinan-convocato-gila_b9608a5d-7d4b-4d51-ad0a-d77d29048dee.html",
-"d": "2026-12-12T12:45:34+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/0c02842bb62e7941ee9e9741d5b59885.jpg"
-},
-{
-"t": "Calcio: Commissione verifica equilibrio, 'accertamenti sui club tuttora in corso'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/calcio-commissione-verifica-equilibrio-accertamenti-sui-club-tuttora-in-corso_20ed3eea-63a3-4dca-84a7-ccde8cf93fa8.html",
-"d": "2026-12-12T12:28:02+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2023/12/30/d327f29d9a7ef2a8ba7df09099dedf57.jpg"
-},
-{
-"t": "Mondiale donne: l'Italia debutterà il 26 giugno a Fortaleza",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/mondiale-donne-litalia-debuttera-il-26-giugno-a-fortaleza_4db5ee4a-7143-4523-b9c3-7d53abfb98d5.html",
-"d": "2026-12-12T11:27:47+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/4/18/21718db9eede79ad84acbce300f75bfa.jpg"
-},
-{
-"t": "Roma-Lazio: Zaccagni, 'che emozione i nostri tifosi al derby'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/roma-lazio-zaccagni-che-emozione-i-nostri-tifosi-al-derby_3d71a0e6-4b70-4a02-9581-604738b966ee.html",
-"d": "2026-12-12T11:24:12+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/al-parma-la-sfida-salvezza-con-la-fiorentina_24f03ec6-aad6-4aea-ba71-f8d632976f9b.html",
+"d": "2026-12-13T19:29:04+00:00",
 "sq": [
-"Lazio",
-"Roma"
+"Fiorentina",
+"Parma"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/6/62675a406d8659d173a9aaee6bf0d0e7.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/95ac75d4b3a6b8b2e04eb944539b20b3.jpg"
 },
 {
-"t": "Prima Categoria B. Sabato in campo per il Sassello, domani tocca alla Priamar",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-b-sabato-in-campo-per-il-sassello-domani-tocca-alla-priamar.html",
-"d": "2026-12-12T11:08:04+00:00",
-"sq": [
-"Sassello"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_priamar_-_serra_ricco_113.jpg"
-},
-{
-"t": "Presidenza FIGC, i dilettanti si schierano con Galliani: decisivo il voto di lunedì 14 dicembre",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/12/leggi-notizia/argomenti/calcio-1/articolo/calcio-presidenza-figc-i-dilettanti-si-schierano-con-galliani-decisivo-il-voto-di-lunedi-14-dic.html",
-"d": "2026-12-12T10:38:48+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/08/calcio_abete_foto_lnd.jpg"
-},
-{
-"t": "Il Frosinone dà spettacolo, passa a Udine e insidia le grandi",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/serie-a-il-frosinone-espugna-il-friuli-e-batte-3-2-ludinese-decide-monterisi-al-904-cronaca_3727f9f6-7555-4b89-93ec-d011ef56fa69.html",
-"d": "2026-12-12T06:46:10+00:00",
-"sq": [
-"Frosinone"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/11/bcfc452f4cc409c83aa33f3b9e569a72.jpg"
-},
-{
-"t": "Calcio, Panini prepara l'album dei Mondiali femminili 2027 in Brasile",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/calcio-panini-prepara-lalbum-dei-mondiali-femminili-2027-in-brasile_e4961dcb-98c8-4f24-b903-4fd7088e0438.html",
-"d": "2026-12-12T00:24:41+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2018/6/8/eb3df020965f701ca250b62523b8d2c0.jpg"
-},
-{
-"t": "Zanetti: condannati da errori stupidi, ci auto sabotiamo",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/zanetti-condannati-da-errori-stupidi-ci-auto-sabotiamo_87ec3e55-e797-4e0a-a511-a1cb353a2281.html",
-"d": "2026-12-11T23:05:40+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/11/a1b3c7052e8a3aaf4beb80c2c81f1a83.jpg"
-},
-{
-"t": "Alvini, anche con un pari sarei stato felicissimo",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/alvini-anche-con-un-pari-sarei-stato-felicissimo_6fbf272f-0047-4e53-ae17-77ad439e9267.html",
-"d": "2026-12-11T22:57:00+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/11/55022da52d417fd21d1ec6b376700d67.jpg"
-},
-{
-"t": "Il Frosinone espugna Udine, la rete del 2-3 arriva al 47'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/il-frosinone-espugna-udine-la-rete-del-2-3-arriva-al-47_d282270d-e572-4868-8b05-4750723191d1.html",
-"d": "2026-12-11T22:00:14+00:00",
-"sq": [
-"Frosinone"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/11/258e94c436a27c3cc39a423e2f6717ee.jpg"
-},
-{
-"t": "Elezione Figc: Abodi 'partita chiusa? Sfida si deciderà all'ultimo'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/elezione-figc-abodi-partita-chiusa-sfida-si-decidera-allultimo_f8d2a3b8-b82d-40dc-a975-050e6fec1cab.html",
-"d": "2026-12-11T20:04:01+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/10/7/e3d5b0d939f6b7ad7d0f9853351e4b75.jpg"
-},
-{
-"t": "Mondiali U17: Malagò 'questa nazionale la strada maestra del nostro calcio'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/mondiali-u17-malago-questa-nazionale-la-strada-maestra-del-nostro-calcio_28f33213-38b5-4e35-b688-25caab86ce97.html",
-"d": "2026-12-11T19:59:02+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/10/6/1f9d5c7d609c40cba1b6e96cc5f283b7.jpg"
-},
-{
-"t": "Mondiale donne: il ct azzurro Soncin, esserci un desiderio costruito da tempo",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/mondiale-donne-il-ct-azzurro-soncin-esserci-un-desiderio-costruito-da-tempo_7f6d7a9a-4d89-4e01-97cc-740ce1ed6893.html",
-"d": "2026-12-11T19:15:33+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/7/16/61b45835e1426a33474e111a936a9e38.jpg"
-},
-{
-"t": "Sammargheritese: pari contro il Savona per Giacobbe: \"Se avessimo vinto non avremmo rubato nulla\" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/11/leggi-notizia/argomenti/calcio-1/articolo/calcio-sammargheritese-pari-contro-il-savona-per-giacobbe-se-avessimo-vinto-non-avremmo-rubato.html",
-"d": "2026-12-11T18:52:33+00:00",
-"sq": [
-"Sammargheritese 1903",
-"Savona Fbc 1907 ASD"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_sammargheritese_giacobbe_dicembre_2026.jpg"
-},
-{
-"t": "Calcio: Sla, 'il rischio raddoppia tra i giocatori professionisti'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/calcio-sla-studio-il-rischio-raddoppia-tra-i-giocatori-professionisti_3f2849f5-1e43-49fb-94f4-2903ec20f943.html",
-"d": "2026-12-11T18:51:08+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/6/3c83cd47502edb94d4000ddc16983bdb.jpg"
-},
-{
-"t": "'Netflix si aggiudica i diritti tv Usa per i Mondiali 2030 e 2034'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/netflix-si-aggiudica-i-diritti-tv-usa-per-i-mondiali-2030-e-2034_a1b99540-aebf-4706-83ce-9742ef65abd7.html",
-"d": "2026-12-11T18:50:34+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/2/9/2bf2adef7082f879fa69520b0a1f38a6.jpg"
-},
-{
-"t": "Si ritira Lloris, capitano della Francia campione del mondo nel 2018",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/si-ritira-lloris-capitano-della-francia-campione-del-mondo-nel-2018_fdf21f87-8d74-48b2-be29-5e3e70501788.html",
-"d": "2026-12-11T18:45:38+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/8/9/371043eec4451db31678ecbb18633a9e.jpg"
-},
-{
-"t": "Cagliari: Pisacane, 'abbiamo bisogno di fare punti'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/cagliari-pisacane-abbiamo-bisogno-di-fare-punti_d8af46db-e850-4ba9-ac56-320ac2b32614.html",
-"d": "2026-12-11T18:22:38+00:00",
-"sq": [
-"Cagliari"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/9/15/9e370e352734075d4dca57b824c359aa.jpg"
-},
-{
-"t": "Ceriale. Riccardo Insolito nuovo talento biancoblu: \"Siamo un gruppo giovane, ma stiamo dando tutto per fare esperienza\" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/11/leggi-notizia/argomenti/calcio-1/articolo/calcio-ceriale-riccardo-insolito-nuovo-talento-biancoblu-siamo-un-gruppo-giovane-ma-stiamo-dan.html",
-"d": "2026-12-11T18:21:05+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_ceriale_riccardo_insolito_intervista_dicembre_2026.jpg"
-},
-{
-"t": "Calcio: Fabregas \"dobbiamo essere bravi, solo due giorni di recupero\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/calcio-fabregas-dobbiamo-essere-bravi-solo-due-giorni-di-recupero_ae425884-bc17-4b84-9f70-14154467ed8d.html",
-"d": "2026-12-11T18:19:04+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/9/220cdf34942a33d6639d592a28258872.jpg"
-},
-{
-"t": "Calciomercato, Luca Gambacorta è della Carlin’s Boys",
+"t": "Prima Categoria A, Dego-Argentina Taggia Levà 1-1: Greco subito a segno, ora il big match con lo Speranza",
 "f": "Calcio Flash Ponente",
 "z": "Imperia",
-"u": "https://calcioflashponente.it/calciomercato-luca-gambacorta-e-della-carlins-boys/",
-"d": "2026-12-11T18:11:41+00:00",
-"sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000a33882108e46f5193650d90f.png"
-},
-{
-"t": "Mondiale donne: Italia nel girone D con Canada e Cina",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/mondiale-donne-italia-nel-girone-d-con-canada-e-cina_d44105ca-2d5b-49fa-94d0-e95e7d77940c.html",
-"d": "2026-12-11T17:59:31+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/4/18/21718db9eede79ad84acbce300f75bfa.jpg"
-},
-{
-"t": "Prima Categoria: le designazioni per le gare del fine settimana",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/11/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-le-designazioni-per-le-gare-del-fine-settimana.html",
-"d": "2026-12-11T17:36:00+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_arbitro_dinapoli.jpeg"
-},
-{
-"t": "Serie A: il Como alla riscossa, con il Bologna cerca vittoria e gol",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/2026/12/11/serie-a-il-como-alla-riscossa-con-il-bologna-cerca-vittoria-e-gol_f91b494f-dce5-4880-872b-f0ebe41919c5.html",
-"d": "2026-12-11T16:54:36+00:00",
+"u": "https://calcioflashponente.it/prima-categoria-a-dego-argentina-taggia-leva-1-1-greco-subito-a-segno-ora-il-big-match-con-lo-speranza/",
+"d": "2026-12-13T19:18:42+00:00",
 "sq": [
-"Bologna",
-"Como"
+"Speranza 1912 F.c.",
+"Dego Calcio"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/4/f997f305de57b8c0f12f278a4fdd38ea.jpg"
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_5227-scaled.jpeg"
 },
 {
-"t": "Serie A: ora è il Milan di Amorim, dopo l'Europa focus sul Napoli",
+"t": "Serie A: Elphege affonda la Fiorentina, il Parma torna a vincere",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/serie-a-ora-e-il-milan-di-amorim-dopo-leuropa-focus-sul-napoli_7d566dac-a000-4e7a-bca4-2b6f4380d14c.html",
-"d": "2026-12-11T16:54:24+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/serie-a-elphege-affonda-la-fiorentina-il-parma-torna-a-vincere_f005d8a2-e4f4-42b0-b821-072880d802c1.html",
+"d": "2026-12-13T19:18:31+00:00",
 "sq": [
-"Napoli"
+"Fiorentina",
+"Parma"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/6/7e3de97de77946078459c01b10a7dcde.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/c11403d70cb9625d89da2a647bcf6cf8.jpg"
 },
 {
-"t": "Malagò, \"resta la fiducia nei delegati Lnd, loro programma conferma mio ottimismo\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/malago-resta-la-fiducia-nei-delegati-lnd-loro-programma-conferma-mio_a7c12a55-e941-4638-b035-6394a2a675a7.html",
-"d": "2026-12-11T16:45:30+00:00",
+"t": "Mazzocchi e un gol pesantissimo: “Ho ancora lo stomaco sotto sopra. Se non vinci una partita come la spieghi?”",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/13/mazzocchi-e-un-gol-pesantissimo-ho-ancora-lo-stomaco-sotto-sopra-se-non-vinci-una-partita-come-la-spieghi-685858/",
+"d": "2026-12-13T19:18:09+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/10/6/2ba128e194abf07a77db928a5cd15a1b.jpg"
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498070.jpg"
 },
 {
-"t": "Elezioni Figc: Lega Dilettanti, '14 comitati per Galliani, 5 per Malagò'",
+"t": "Serie A: lunedì alle 18,30 in campo Atalanta-Genoa DIRETTA",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/elezioni-figc-lega-dilettanti-14-comitati-per-galliani-5-per-malago_c74ad1e5-4f65-4235-bcd5-bd8bf0eb14d8.html",
-"d": "2026-12-11T16:16:46+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/27/2057c38daa15b18b672f56a9ff5fe231.jpg"
-},
-{
-"t": "Calcio: Juve; Cabal operato a Londra, rientrerà tra tre mesi",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/calcio-juve-cabal-operato-a-londra-rientrera-tra-tre-mesi_f1431eb3-0f3d-4457-8cb4-57b135ee68ce.html",
-"d": "2026-12-11T16:07:08+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/2/17/ab0a8b678dd50cb25644d2340243b14e.jpg"
-},
-{
-"t": "La Virtus Entella esonera Chiappella, il nuovo allenatore è Marcolini",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/virtus-entella-esonera-chiappella-nuovo-allenatore-e-marcolini_c8f67f0e-efa0-4360-a0cb-9b324e7bbbfd.html",
-"d": "2026-12-11T16:00:45+00:00",
-"sq": [
-"Virtus Entella"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/4/13/96df9adf0ca8ab474a966d8b9b58ba6e.jpg"
-},
-{
-"t": "Calcio: Atalanta; Kessie torna in gruppo ed è disponibile per il Genoa",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/calcio-atalanta-kessie-torna-in-gruppo-ed-e-disponibile-per-il-genoa_214e1139-fe67-4f37-a2ec-0655949f4541.html",
-"d": "2026-12-11T15:59:44+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-lunedi-alle-1830-in-campo-atalanta-genoa-diretta_7ed2c08c-ab35-4f32-be36-c7e424ae573f.html",
+"d": "2026-12-13T19:14:36+00:00",
 "sq": [
 "Atalanta",
 "Genoa"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/6/c39f7dc2bcf9a75a89123a9be002d30c.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/8/e420f7e3725ab681a27479642d2b7ffc.jpg"
 },
 {
-"t": "Elezioni Figc: Dilettanti, maggioranza direttivo per Galliani",
+"t": "Serie A: lunedì alle 20,45 in campo Juventus-Monza DIRETTA",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/elezioni-figc-dilettanti-maggioranza-direttivo-per-galliani_d5f3ff17-6380-4540-8acb-f92a5e846a47.html",
-"d": "2026-12-11T15:46:44+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/9/25/4ab9ebebe0e662e99b4722890481f55d.jpg"
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/12/serie-a-lunedi-alle-2045-in-campo-juventus-monza-diretta_9ca52bd4-cb5c-421c-8149-b3cf0bdcd550.html",
+"d": "2026-12-13T19:07:30+00:00",
+"sq": [
+"Juventus",
+"Monza"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/4/d61ec8147e927be0c96c417b5207d41d.jpg"
 },
 {
-"t": "Zaccagni 'derby sfida che tutti vogliamo vincere'",
+"t": "Albissole battuto in casa dal Molassana, Cattardico: \"Non una gran gara. Basso? L'interesse delle altre squadre dev'essere motivo di orgoglio\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-albissole-battuto-in-casa-dal-molassana-cattardico-non-una-gran-gara-basso-linteresse.html",
+"d": "2026-12-13T19:05:41+00:00",
+"sq": [
+"Albissole 1909 Sq. B"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_albissole_cattardico_intervista_13_dicembre_2026.jpg"
+},
+{
+"t": "Mattarella a Malagò, 'complimenti all'U17, appuntamento al Quirinale",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/11/zaccagni-derby-sfida-che-tutti-vogliamo-vincere_5ccbed16-f05d-48b2-b0e0-32b520857b0c.html",
-"d": "2026-12-11T14:11:26+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/mattarella-a-malago-complimenti-allu17-appuntamento-al-quirinale_8d169467-74cb-4eec-99e2-3446472e1b45.html",
+"d": "2026-12-13T18:59:54+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/6/057fb612bc4369f03d2bbfe7868063b8.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/11/eaa31d3dd115cafd65097f0df33579bd.jpg"
+},
+{
+"t": "E’ la rimonta di un grande gruppo, un gol al 94° e lo Spezia vince con il gioco e con il cuore",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/13/e-la-rimonta-di-un-grande-gruppo-un-gol-al-94-e-lo-spezia-vince-con-il-gioco-e-con-il-cuore-685852/",
+"d": "2026-12-13T18:56:31+00:00",
+"sq": [
+"Spezia"
+],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/spezia-guidonia-3-2-498058.jpg"
+},
+{
+"t": "Serie A, oggi Napoli-Milan 0-0 - Diretta",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/articolo/serie-a-oggi-napoli-milan-0-0-diretta.html",
+"d": "2026-12-13T18:52:52+00:00",
+"sq": [
+"Napoli"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-224c73e5646c-73ebe9ed1bd0-1000_format_medium_amorim_allegri_ipa.jpeg.jpeg"
+},
+{
+"t": "Serie A, Napoli-Milan 1-1. McTominay risponde a Pulisic",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/articolo/serie-a-napoli-milan-1-1-mctominay-risponde-a-pulisic.html",
+"d": "2026-12-13T18:52:00+00:00",
+"sq": [
+"Napoli"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-224cb1684121-6f6a5204c57d-1000_format_medium_pulisic_mctominay_ipa.jpeg.jpeg"
+},
+{
+"t": "Prima Categoria A, Il Golfo Dianese vince 3-2 in casa del Camporosso: Dedja, Zanchi e Mrahi tengono i giallorossoblu in scia alla vetta",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/prima-categoria-a-il-golfo-dianese-vince-3-2-in-casa-del-camporosso-dedja-zanchi-e-mrahi-tengono-i-giallorossoblu-in-scia-alla-vetta/",
+"d": "2026-12-13T18:48:04+00:00",
+"sq": [
+"Golfo Dianese 1923",
+"Camporosso"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-13-at-16.38.22.jpeg"
+},
+{
+"t": "Prima Categoria A, Ospedaletti-Cisano 5-1: Angeli, Brizio, Santarsiero e doppio Calvini, orange da applausi",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/prima-categoria-a-ospedaletti-cisano-5-1-angeli-brizio-santarsiero-e-doppio-calvini-orange-da-applausi/",
+"d": "2026-12-13T18:40:49+00:00",
+"sq": [
+"Ospedaletti Calcio",
+"Cisano"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_1964-scaled.jpeg"
+},
+{
+"t": "Mondiale U.17: Malagò, un segnale importante per il futuro del movimento",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/mondiale-u.17-malago-un-segnale-importante-per-il-futuro-del-movimento_fa329e7d-159f-4cd4-b07d-e8debb8bc1fc.html",
+"d": "2026-12-13T18:39:43+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/10/6/2ba128e194abf07a77db928a5cd15a1b.jpg"
+},
+{
+"t": "Monaco, l’Ucraina si aggiudica la vittoria del 31° Torneo Internazionale di Judo – Trofeo Gérard Bertrand",
+"f": "Riviera24",
+"z": "Imperia",
+"u": "https://www.riviera24.it/2026/12/monaco-lucraina-si-aggiudica-la-vittoria-del-31-torneo-internazionale-di-judo-trofeo-gerard-bertrand-986860/",
+"d": "2026-12-13T18:34:30+00:00",
+"sq": [
+"Internazionale"
+],
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/torneo-internazionale-di-judo-monaco-736501.jpg"
+},
+{
+"t": "Rugby/ Pro Recco: gli Squali battono la capolista sul fischio finale",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/13/rugby-pro-recco-gli-squali-battono-la-capolista-sul-fischio-finale/",
+"d": "2026-12-13T18:34:10+00:00",
+"sq": [
+"Recco 2019"
+],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/12/generico-dicembre-2026-98875.jpg"
+},
+{
+"t": "Savona. Segno X a Lavagna, il piazzato di Fabbri riprende i bianconeri",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-savona-segno-x-a-lavagna-il-piazzato-di-fabbri-riprende-i-bianconeri.html",
+"d": "2026-12-13T18:34:04+00:00",
+"sq": [
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_esultanza_fabbri_ottobre_2026_savona.jpg"
+},
+{
+"t": "Italia campione del mondo Under 17: 3-1 alla Spagna e storico trionfo",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/13/leggi-notizia/articolo/italia-campione-del-mondo-under-17-3-1-alla-spagna-e-storico-trionfo.html",
+"d": "2026-12-13T18:31:39+00:00",
+"sq": [],
+"img": "https://www.sanremonews.it/"
+},
+{
+"t": "Serie A: la Lazio si riprende il derby dopo 3 anni e vola a +6 sulla Roma",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/serie-a-lazio-roma-2-1-diretta_3f9d8680-b893-492f-8446-e3c88000071c.html",
+"d": "2026-12-13T18:22:15+00:00",
+"sq": [
+"Lazio",
+"Roma"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/c1384ecc488a41e2fafedf4e38943709.jpg"
+},
+{
+"t": "Mondiale U.17: Franceschini, 'Ragazzi eccezionali per maturità e sacrificio'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/mondiale-u.17-franceschini-ragazzi-eccezionali-per-maturita-e-sacrificio_8502edcd-f1f5-4b6f-b54f-97b2764ddfe0.html",
+"d": "2026-12-13T18:16:03+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/6a1319103de4a1a24adc77b7dc4a5cb4.jpg"
+},
+{
+"t": "Carcarese. Poker al Vallescrivia, Valmati: \"Gara approcciata benissimo, arriviamo nella condizione ideale per sfidare la Cairese\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-carcarese-poker-al-vallescrivia-valmati-gara-approcciata-benissimo-arriviamo-nella-con.html",
+"d": "2026-12-13T18:15:30+00:00",
+"sq": [
+"Vallescrivia 2018",
+"Carcarese Sq. B",
+"Cairese"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_carcarese_intervista_valmati_dicembre_2026.jpg"
+},
+{
+"t": "Promozione A, Virtus Sanremese-Borgo Incrociati 2-0: Alvarez e Camerino consolidano il primato",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/promozione-a-virtus-sanremese-borgo-incrociati-2-0-alvarez-e-camerino-consolidano-il-primato/",
+"d": "2026-12-13T18:14:47+00:00",
+"sq": [
+"Borgo Incrociati",
+"Virtus Sanremese Calcio"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-13-at-19.08.21.jpeg"
+},
+{
+"t": "Pietra Ligure, Moraglia non nasconde la rabbia: “Quel gol al 94’ è assolutamente inaccettabile”",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/pietra-ligure-moraglia-non-nasconde-la-rabbia-quel-gol-al-94-e-assolutamente-inaccettabile/",
+"d": "2026-12-13T18:06:19+00:00",
+"sq": [
+"Pietra Ligure 1956"
+],
+"img": ""
+},
+{
+"t": "Serie D, un’Imperia dal cuore immenso espugna il campo della Valenzano Mado con la doppietta di Lorenzo Del Pino: dalla società un silenzio assordante",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/serie-d-unimperia-dal-cuore-immenso-espugna-il-campo-della-valenzano-mado-con-la-doppietta-di-lorenzo-del-pino-dalla-societa-un-silenzio-assordante/",
+"d": "2026-12-13T18:03:00+00:00",
+"sq": [
+"Imperia Calcio"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-13-at-19.02.25.jpeg"
+},
+{
+"t": "Pontelungo corsaro a Finale, Zanardini: \"Gran prova difensiva, contro Gargiulo e Roascio è dura per tutti\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-pontelungo-corsaro-a-finale-zanardini-gran-prova-difensiva-contro-gargiulo-e-roascio-e.html",
+"d": "2026-12-13T18:00:55+00:00",
+"sq": [
+"Pontelungo 1949"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_zanardini_dicembre_2026.jpg"
+},
+{
+"t": "Serie D, la Sanremese batte il Derthona 1-0: Ganz porta i biancazzurri a -1 dalla zona playoff",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/serie-d-la-sanremese-batte-il-derthona-1-0-ganz-porta-i-biancazzurri-a-1-dalla-zona-playoff/",
+"d": "2026-12-13T17:49:44+00:00",
+"sq": [
+"Sanremese Calcio",
+"Derthona Fbc 1908"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-13-at-18.48.17.jpeg"
+},
+{
+"t": "Promozione, la Virtus Sanremese non si ferma: batte 2-0 il Borgo Incrociati e resta in vetta alla classifica",
+"f": "Riviera24",
+"z": "Imperia",
+"u": "https://www.riviera24.it/2026/12/promozione-la-virtus-sanremese-non-si-ferma-batte-2-0-il-borgo-incrociati-e-resta-in-vetta-alla-classifica-986858/",
+"d": "2026-12-13T17:49:38+00:00",
+"sq": [
+"Borgo Incrociati",
+"Virtus Sanremese Calcio"
+],
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/virtus-sanremese-736496.jpg"
+},
+{
+"t": "Pontelungo, Gargiulo stoppa l’attacco del Finale: “In pochi fanno punti al Borel. L’importante è non prendere gol perché poi noi lo segniamo”",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/pontelungo-gargiulo-stoppa-lattacco-del-finale-in-pochi-fanno-punti-al-borel-limportante-e-non-prendere-gol-perche-poi-noi-lo-segniamo/",
+"d": "2026-12-13T17:42:38+00:00",
+"sq": [
+"Pontelungo 1949"
+],
+"img": ""
+},
+{
+"t": "Promozione A, il Ventimiglia ritrova la vittoria: doppietta di Sparma, Olimpic battuto 2-1",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/promozione-a-il-ventimiglia-ritrova-la-vittoria-doppietta-di-sparma-olimpic-battuto-2-1/",
+"d": "2026-12-13T17:41:30+00:00",
+"sq": [
+"Olimpic 1971"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-13-at-17.16.28.jpeg"
+},
+{
+"t": "Entella, la prima di Marcolini inizia con una sconfitta",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/13/entella-la-prima-di-marcolini-inizia-con-una-sconfitta/",
+"d": "2026-12-13T17:40:34+00:00",
+"sq": [
+"Entella"
+],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2025/02/calcio-67494.jpg"
+},
+{
+"t": "Celle Varazze alla pari contro la Biellese: \"Avanti senza timore, la società monitora un paio di profili per il mercato\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-celle-varazze-alla-pari-contro-la-biellese-avanti-senza-timore-la-societa-monitora-un-p.html",
+"d": "2026-12-13T17:33:10+00:00",
+"sq": [
+"Celle Varazze F.b.c.",
+"Biellese 1902"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_celle_varazze_gardini_intervista_dicembre_2026.jpg"
+},
+{
+"t": "L’Imperia Calcio torna a vincere, a Valenza Po finisce 2-1 per i nerazzurri. DS Pitino: “Oggi era fondamentale giocare col cuore”",
+"f": "ImperiaPost",
+"z": "Imperia",
+"u": "https://imperiapost.it/839906/limperia-calcio-torna-a-vincere-a-valenza-po-finisce-2-1-per-i-nerazzurri-ds-pitino-oggi-era-fondamentale-giocare-col-cuore",
+"d": "2026-12-13T17:24:52+00:00",
+"sq": [
+"Imperia Calcio"
+],
+"img": "https://imperiapost.it/wp-content/uploads/2026/12/934182286_122168225673352344_1530779359505218004_n.jpg"
+},
+{
+"t": "Serie D, domenica da tre punti per Sanremese e Imperia: Ganz piega il Derthona, Del Pino trascina i nerazzurri",
+"f": "Riviera24",
+"z": "Imperia",
+"u": "https://www.riviera24.it/2026/12/serie-d-domenica-da-tre-punti-per-sanremese-e-imperia-ganz-piega-il-derthona-del-pino-trascina-i-nerazzurri-986836/",
+"d": "2026-12-13T17:06:20+00:00",
+"sq": [
+"Sanremese Calcio",
+"Derthona Fbc 1908",
+"Imperia Calcio"
+],
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/generico-dicembre-2026-736493.jpg"
+},
+{
+"t": "Pietra Ligure campione d'inverno, Moraglia: \"Gara con la Genova Calcio interpretata nel modo giusto, il ko di Cairo non ci ha destabilizzato\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-pietra-ligure-campione-dinverno-moraglia-gara-con-la-genova-calcio-interpretata-nel-mod.html",
+"d": "2026-12-13T16:57:20+00:00",
+"sq": [
+"Pietra Ligure 1956"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/calcio_pietra_ligure_intervista_moraglia_25_ottobre_2026.jpg"
+},
+{
+"t": "Calcio: Abate, 'buonissima gara del Torino ma sono due punti persi'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/calcio-abate-buonissima-gara-del-torino-ma-sono-due-punti-persi_07562771-170e-43f8-9849-6f88803f0f1a.html",
+"d": "2026-12-13T16:56:05+00:00",
+"sq": [
+"Torino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/954151b124a0894b8b3191622ae6235d.jpg"
+},
+{
+"t": "Chiavari: concerto allievi scuola di musica; ospiti d’onore Bianca e Agnese",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/13/chiavari-concerto-allievi-scuola-di-musica-ospiti-donore-bianca-e-agnese/",
+"d": "2026-12-13T16:53:34+00:00",
+"sq": [],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/12/generico-dicembre-2026-98867.jpg"
+},
+{
+"t": "Serie A: questa volta è il Torino a fermare l'Inter, 3-3 a San Siro",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/13/serie-a-questa-volta-e-il-torino-a-fermare-inter-3-3-a-san-siro_91b43728-7933-4913-aa19-9881800a8795.html",
+"d": "2026-12-13T16:29:07+00:00",
+"sq": [
+"Torino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/f6774085dedb6bb012525c1399f6f6f4.jpg"
+},
+{
+"t": "Calcio, Serie D. I risultati e la classifica dopo la 16° giornata; Millesimo forza tre, buon pari per il Celle Varazze",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-serie-d-i-risultati-e-la-classifica-dopo-la-16-giornata-1.html",
+"d": "2026-12-13T16:16:00+00:00",
+"sq": [
+"Celle Varazze F.b.c.",
+"Millesimo Calcio"
+],
+"img": ""
+},
+{
+"t": "Calcio, Eccellenza. I risultati e la classifica dopo la 14°giornata. Il Pietra batte la Genova Calcio e riallunga, pari per Savona e Cairese",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-eccellenza-i-risultati-e-la-classifica-dopo-la-14giornata.html",
+"d": "2026-12-13T16:16:00+00:00",
+"sq": [
+"Cairese",
+"Savona Fbc 1907 ASD"
+],
+"img": ""
+},
+{
+"t": "Doppietta Porto Venere alla 24ma edizione del “Trofeo di Natale”",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/13/doppietta-porto-venere-alla-24ma-edizione-del-trofeo-di-natale-685827/",
+"d": "2026-12-13T16:15:58+00:00",
+"sq": [
+"FC Porto"
+],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2021/12/passeggiata-morin-per-il-trofeo-di-natale-2021-410155.jpg"
+},
+{
+"t": "Risultati e classifiche di Serie D, Eccellenza, Promozione, Prima e Seconda Categoria",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/risultati-e-classifiche-di-serie-d-eccellenza-promozione-prima-e-seconda-categoria-2/",
+"d": "2026-12-13T16:14:18+00:00",
+"sq": [],
+"img": ""
+},
+{
+"t": "Calcio, Promozione. I risultati e la classifica dopo la 13° giornata",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-promozione-i-risultati-e-la-classifica-dopo-la-13-giornata-2.html",
+"d": "2026-12-13T16:10:00+00:00",
+"sq": [],
+"img": ""
+},
+{
+"t": "Calcio, Prima Categoria A e B. I risultati e le classifiche dopo l'12° giornata",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-a-e-b-i-risultati-e-le-classifiche-dopo-l12-giornata.html",
+"d": "2026-12-13T16:08:00+00:00",
+"sq": [],
+"img": ""
+},
+{
+"t": "Calcio, Seconda Categoria A e B. I risultati e le classifiche dopo la 10° giornata",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/13/leggi-notizia/argomenti/calcio-1/articolo/calcio-seconda-categoria-a-e-b-i-risultati-e-le-classifiche-dopo-la-10-giornata.html",
+"d": "2026-12-13T16:06:00+00:00",
+"sq": [],
+"img": ""
+},
+{
+"t": "Il Vado evita la sesta sconfitta e riprende la Vis Pesaro nel finale: finisce 1-1, decisivo il gol di Lischetti",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/serie-c-vis-pesaro-vado-live-rossoblu-contro-lultima-in-classifica-per-fermare-la-striscia-negativa/",
+"d": "2026-12-13T15:59:28+00:00",
+"sq": [
+"Vis Pesaro",
+"Vado"
+],
+"img": ""
 }
 ]
 }
