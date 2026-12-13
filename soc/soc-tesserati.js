@@ -7,7 +7,7 @@ SOC_VIEWS.tesserati=function(){const sub=SOC.sub.tesserati||"elenco";
   if(sub==="cert")return socTesta("Tesserati","Certificati medici",["Carica certificato","socNuovoCert()"])+tabs+socCertTab();
   if(sub==="doc")return socTesta("Tesserati","Cosa manca per ogni ragazzo")+tabs+socDocTab();
   if(sub==="iscr")return socTesta("Tesserati","Iscrizioni dal link pubblico")+tabs+`<div class="sempty"><b>Nessuna iscrizione arrivata</b><p>Il link pubblico per le iscrizioni online non è ancora attivo: arriva nella prossima fase. Le richieste compariranno qui divise in Da approvare, Incomplete e In attesa.</p></div>`;
-  if(SOC.categoria==="tutte")return socTesta("Tesserati",socTesseratiCat("tutte").length+" tesserati nella stagione",["+ Nuovo tesserato","socScheda()"])+tabs+cerca.replace(socFiltriHTML(),"")+socGrigliaCat();
+  if(SOC.categoria==="tutte")return socTesta("Tesserati",socTesseratiCat("tutte").length+" tesserati nella stagione",["+ Nuovo tesserato","socScheda()"])+tabs+`<div class="sacts2"><button class="sp" onclick="socAvvisaFamiglie()">Avvisa le famiglie</button></div>`+cerca.replace(socFiltriHTML(),"")+socGrigliaCat();
   const T=socFiltra(socTesseratiCat(SOC.categoria));const cat=SOC.db.categorie.find(c=>c.id===SOC.categoria)||{nome:""};
   return socTesta(cat.nome,T.length+" tesserati",["+ Nuovo tesserato","socScheda()"])+tabs+cerca+`<div class="sacts2"><button class="sp" onclick="socImporta()">Importa da Excel</button><button class="sp" onclick="socEsportaTes()">Esporta</button><button class="sp" onclick="socColonne()">Colonne</button></div>`+socTabella(T)}
 // riquadri: uno per categoria, con numero e avvisi scritti (mai un elenco di nomi misti)
@@ -121,3 +121,6 @@ async function socImportaLeggi(f){if(!f)return;try{if(!window.XLSX)await new Pro
   $("#imA").innerHTML=`<p><b>${L.length} righe</b> · ${L.filter(x=>x.doppio).length} già presenti (stesso codice fiscale, verranno saltate)</p><div class="slist">${L.slice(0,40).map(x=>`<div class="srow"><b>${sEsc(x.cognome+" "+x.nome)}</b><span>${sEsc(x.nascita||"")} ${sEsc(x.cf||"")}</span>${x.doppio?'<span class="stag y">Già presente</span>':""}</div>`).join("")}</div><div class="sacts"><button class="sp p wide" onclick="socImportaOk()">Importa ${L.filter(x=>!x.doppio).length} tesserati</button></div>`}
 async function socImportaOk(){const team=socV("imT"),L=(SOC._imp||[]).filter(x=>!x.doppio);let n=0;for(const x of L){const {doppio,...row}=x;const t=await socIns("tesserati",row);if(!t)continue;SOC.db.tesserati.push(t);const ts=await socIns("tesseramenti",{tesserato_id:t.id,season_id:SOC.stagione,team_id:team});if(ts)SOC.db.tesseramenti.push(ts);n++}
   socChiudiPannello();toast(`Fatto: ${n} tesserati importati`);socRender()}
+
+// a inizio stagione: un messaggio WhatsApp per ogni famiglia con il link a Golazo e "Primo accesso con la tua email"
+function socAvvisaFamiglie(){SOC.msgModello="invito";SOC.msgTesto=null;SOC.msgChi="tutti";SOC.msgSel=null;socVai("messaggi")}

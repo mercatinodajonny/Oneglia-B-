@@ -24,7 +24,7 @@ function gzArea(x){if(x.k==="arb")return {ic:"arb",l:"Area arbitro",sub:"Le tue 
   if(!a.team_id)return {ic:"soc",l:"Area società",sub:[a.club,rn].filter(Boolean).join(" · ")};
   return {ic:"mis",l:r==="allenatore"||r==="vice_allenatore"?"Area mister":"Area "+rn.toLowerCase(),sub:[a.team,a.club].filter(Boolean).join(" · ")}}
 function gzAttuale(){const pub=gzInPub();let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}
-  if(!pub)return S.accKey||last;if(PUB.vista==="arbitro")return "arb";if(PUB.vista==="bordo")return "bor";if(PUB.vista==="account"&&PUB._gAcc)return accKey(PUB._gAcc);return null}
+  if(!pub)return S.accKey||last;if(PUB.vista==="arbitro")return "arb";if(PUB.vista==="bordo")return "bor";return null}
 function gzVai(x){window.gzMenuChiudi&&gzMenuChiudi();const acc=PUB.acc;if(x.k==="soc"){const a=acc&&acc[x.i];if(a&&!GIOC_RUOLI.includes(a.ruolo)){toast("Apro "+gzArea(x).l.toLowerCase()+"…");return entraCome(x.i)}}
   gzApriPub();PUB.acc=acc;ambEntra(x)}
 function gzEntraArea(){const acc=PUB.acc,A=ambientiDi();if(!A.length){gzApriPub();PUB.acc=acc;PUB.vista="account";PUB.scegli=true;return pubRender()}let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}gzVai(A.find(x=>x.key===last)||A[0])}

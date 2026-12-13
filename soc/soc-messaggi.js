@@ -1,6 +1,6 @@
 /* Messaggi: destinatari per categoria o selezione, modelli pronti, WhatsApp per ogni persona (padre e madre separati), email, storico. */
 "use strict";
-const MODELLI={generale:["Comunicazione generale",""],quota:["Quota in scadenza","Ciao {nome}, ti ricordiamo la quota di {ragazzo} ancora da pagare. Grazie! {societa}"],
+const MODELLI={invito:["Invito a Golazo","Ciao {nome}, {societa} usa Golazo per convocazioni, allenamenti, documenti e quote. Apri {link} e tocca «Primo accesso» con la tua email {email}: ti arriva un codice per confermare, poi scegli la password."],generale:["Comunicazione generale",""],quota:["Quota in scadenza","Ciao {nome}, ti ricordiamo la quota di {ragazzo} ancora da pagare. Grazie! {societa}"],
   cert:["Certificato in scadenza","Ciao {nome}, il certificato medico di {ragazzo} è scaduto o sta per scadere: senza certificato non può giocare. Grazie! {societa}"],
   doc:["Documenti mancanti","Ciao {nome}, mancano alcuni documenti di {ragazzo} (documento d'identità, moduli o consensi). Puoi portarli o caricarli? Grazie! {societa}"]};
 SOC_VIEWS.messaggi=function(){const sub=SOC.sub.messaggi||"nuovo";const tabs=socTabs("messaggi",[["nuovo","Nuovo messaggio"],["storico","Storico"]]);
@@ -19,7 +19,7 @@ function socDestinatari(chi,sel){const db=SOC.db,T=sel?db.tesserati.filter(t=>se
   if(chi==="staff"){db.staff.forEach(s=>out.push({nome:s.nome,rel:s.ruolo||"Staff",tel:s.telefono,email:s.email}));return out}
   T.forEach(t=>{if(chi!=="giocatori")db.genitori.filter(g=>g.tesserato_id===t.id).forEach(g=>out.push({nome:g.nome,rel:g.relazione||"Genitore",ragazzo:socNome(t),tel:g.telefono,email:g.email}));
     if(chi==="giocatori"||chi==="tutti")out.push({nome:socNome(t),rel:"Giocatore",tel:t.telefono,email:t.email})});SOC._dest=out;return out}
-function socTestoPer(d){const t=(document.getElementById("msT")||{}).value||SOC.msgTesto||"";return t.replace(/\{nome\}/g,(d.nome||"").split(" ")[0]).replace(/\{ragazzo\}/g,d.ragazzo||"").replace(/\{societa\}/g,(SOC.db.club||{}).nome||"")}
+function socTestoPer(d){const t=(document.getElementById("msT")||{}).value||SOC.msgTesto||"";return t.replace(/\{email\}/g,d.email||"(la tua email)").replace(/\{link\}/g,location.origin+location.pathname).replace(/\{nome\}/g,(d.nome||"").split(" ")[0]).replace(/\{ragazzo\}/g,d.ragazzo||"").replace(/\{societa\}/g,(SOC.db.club||{}).nome||"")}
 function socWa(i){const d=SOC._dest[i];return waHref(d.tel,socTestoPer(d))}
 function socMsgEmail(){const E=(SOC._dest||[]).filter(d=>d.email);if(!E.length){toast("Nessuna email inserita");return}const t=(document.getElementById("msT")||{}).value||"";
   location.href=`mailto:?bcc=${encodeURIComponent(E.map(d=>d.email).join(","))}&subject=${encodeURIComponent((SOC.db.club||{}).nome||"Comunicazione")}&body=${encodeURIComponent(t.replace(/\{nome\}|\{ragazzo\}/g,"").replace(/\{societa\}/g,(SOC.db.club||{}).nome||""))}`;socMsgSalva("email",true)}

@@ -1,0 +1,61 @@
+/* Golazo · area giocatore e genitore: stessa ossatura dell'area Società (font di sistema, pillole, verde #0F7B3F, card bianche raggio 16 su #F5F6F8) */
+body.gio-on{background:#F5F6F8;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#14181F}
+body.gio-on #app{max-width:none;padding:0}
+.gv{max-width:680px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 130px}
+.gh{display:flex;align-items:center;gap:12px;min-height:56px;margin-bottom:8px}.gstem{width:36px;height:36px;object-fit:contain;flex:none}
+.gh h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.ggrow{flex:1}
+.gcard{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.gsub{color:#5F6773;font-size:14px;margin:6px 0 0;line-height:1.4}
+.gk{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5F6773;margin-bottom:4px}
+.gnext{position:relative;cursor:pointer;border-left:4px solid #0F7B3F}.gnext.m{border-left-color:#C8102E}.gnext h2{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
+.grow{display:flex;align-items:center;gap:8px;margin:6px 0;color:#3A414B;font-size:15px}.grow svg{flex:none;color:#5F6773}.grow span{flex:1}
+.glink{border:0;background:none;color:#0F7B3F;font:600 15px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;cursor:pointer;padding:6px 2px;text-decoration:none;white-space:nowrap}
+.grisp{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.grisp.sm{margin-top:8px}.grisp.ok{align-items:center;justify-content:space-between;background:#E7F3EC;border-radius:999px;padding:6px 8px 6px 16px;color:#0A5C2E;font-weight:600}.grisp.ok span{display:inline-flex;align-items:center;gap:6px}
+.gh3{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:700;margin:22px 2px 10px}.gh3 small{font-size:13px;font-weight:500;color:#5F6773}
+.glist{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grig{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border-top:1px solid #EEEEF0}.grig:first-child{border-top:0}.grig>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.grig b{font-size:15px;font-weight:600}.grig small{font-size:13px;color:#5F6773}.grig strong{font-size:18px}
+.grig.col{flex-wrap:wrap}.grig.col .grisp{flex-basis:100%;margin:2px 0 0 20px}
+.gdot{width:8px;height:8px;border-radius:50%;flex:none;background:#F2B705}.gdot.r{background:#C8102E}.gdot.g{background:#0F7B3F}
+.gpill{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:#E7F3EC;color:#0A5C2E;font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;cursor:pointer}.gpill.wide{width:100%;min-height:48px;margin-top:8px}
+.gfatto{color:#0F7B3F;flex:none}
+.gok{display:flex;align-items:center;gap:8px;background:#E7F3EC;color:#0A5C2E;border-radius:16px;padding:14px 16px;font-weight:600;margin:12px 0}.gok.big{justify-content:center;padding:20px;font-size:17px}
+.gnews.urg b{color:#C8102E}
+.grisul{display:flex;align-items:center;gap:12px}.grisul>div{flex:1;display:flex;flex-direction:column;gap:2px}.grisul small{color:#5F6773}.gpos{display:flex;flex-direction:column;align-items:center;background:#F5F6F8;border-radius:14px;padding:8px 12px}.gpos b{font-size:20px}.gpos small{font-size:11px}
+.gfig{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}.gfig button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid #E4E7EC;background:#fff;font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#14181F;cursor:pointer}.gfig button.on{background:#0F7B3F;border-color:#0F7B3F;color:#fff}
+.gskel{height:120px;border-radius:16px;background:linear-gradient(90deg,#EEF0F3,#F7F8FA,#EEF0F3);background-size:200% 100%;animation:gsk 1.2s infinite;margin:12px 0}@keyframes gsk{to{background-position:-200% 0}}
+/* calendario */
+.gcalbar{display:flex;align-items:center;gap:6px;margin-bottom:10px}.gar{width:40px;height:40px;border-radius:50%;border:0;background:none;font-size:26px;color:#0F7B3F;cursor:pointer}
+.gqs{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid #E4E7EC;background:#fff;font:600 15px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#14181F;cursor:pointer}.gqs.on{border-color:#0F7B3F;color:#0F7B3F}
+.gsm{display:flex;background:#EEEEF0;border-radius:999px;padding:2px}.gsm button{width:40px;height:36px;border:0;border-radius:999px;background:none;font:700 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#5F6773;cursor:pointer}.gsm button.on{background:#fff;color:#14181F;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.gweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#fff;border-radius:16px;padding:8px 4px}
+.gweek button,.gmg button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;border-radius:14px;padding:6px 0;cursor:pointer;font-family:inherit;color:#14181F}
+.gweek span{font-size:12px;color:#5F6773}.gweek b{font-size:18px;font-weight:500}.gweek .sel,.gmg .sel{background:#E7F3EC}.gweek .oggi b,.gmg .oggi b{color:#0F7B3F;font-weight:700}
+.gdots{display:flex;gap:3px;height:6px}.gdots b{width:6px;height:6px;border-radius:50%;background:#0F7B3F}.gdots b.m{background:#C8102E}
+.gmese{font-weight:700;margin:0 4px 8px;text-transform:capitalize}.gmg{display:grid;grid-template-columns:repeat(7,1fr);background:#fff;border-radius:16px;padding:8px 4px}.gmg>span{text-align:center;font-size:12px;color:#5F6773;padding:4px 0}.gmg .fuori{opacity:.35}.gmg b{font-size:15px;font-weight:500}
+.gday{font-size:16px;color:#5F6773;margin:18px 2px 10px}.gday b{color:#14181F}
+.gev{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:#fff;border:0;border-left:4px solid #0F7B3F;border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font-family:inherit;color:#14181F;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.gev.m{border-left-color:#C8102E}.gev.y{border-left-color:#F2B705}.gev.x{border-left-color:#5F6773}
+.gev b{font-size:17px}.gev span{display:flex;align-items:center;gap:6px;color:#5F6773;font-size:14px}.gev em{position:absolute;top:12px;right:12px;font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#FDF4D8;color:#6B4E00}.gev em.ok{background:#E7F3EC;color:#0A5C2E}.gev em.no{background:#FBEAEC;color:#C8102E}
+.gvuoto{background:#fff;border-radius:16px;padding:20px;text-align:center;color:#5F6773}
+.gleg{display:flex;gap:16px;justify-content:center;font-size:13px;color:#5F6773;margin-top:8px}.gleg span{display:inline-flex;align-items:center;gap:6px}.gleg b{width:8px;height:8px;border-radius:50%;background:#0F7B3F}.gleg b.m{background:#C8102E}
+/* da fare */
+.gpaga b{font-size:16px}.giban{display:flex;align-items:center;gap:8px;background:#F5F6F8;border-radius:999px;padding:6px 6px 6px 16px;margin:10px 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}.giban span{flex:1;overflow:hidden;text-overflow:ellipsis}
+/* io */
+.gio-top{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 16px}.gfoto .av{width:110px!important;height:110px!important;font-size:36px!important;border-radius:50%}.gfoto img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.gio-top h2{margin:6px 0 0;font-size:24px;letter-spacing:.02em;text-align:center}.gio-top small{color:#5F6773}
+.gtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#EEEEF0;border-radius:999px;padding:2px;margin-bottom:12px}.gtabs button{min-height:36px;border:0;border-radius:999px;background:none;font:600 13px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#14181F;cursor:pointer}.gtabs button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.gs-per{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#fff;font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#14181F;cursor:pointer;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.g3 div{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:2px}.g3 b{font-size:28px;letter-spacing:-.02em}.g3 span{font-size:12px;color:#5F6773}
+.gsi{width:28px;display:grid;place-items:center;color:#5F6773;flex:none}.gcart{width:14px;height:18px;border-radius:3px;background:#F2B705}.gcart.r{background:#C8102E}
+.gdon{display:flex;align-items:center;gap:12px}.gleg2{flex:1;display:flex;flex-direction:column;gap:10px}.gleg2>div{display:flex;gap:8px}.gleg2 i{width:4px;border-radius:2px;flex:none}.gleg2 span{display:flex;flex-direction:column}.gleg2 b{font-size:15px}.gleg2 small{color:#5F6773;font-size:13px}
+.gmesel{font-weight:700;color:#5F6773;margin:16px 2px 8px}
+.gprof{padding:0 16px}.gpr{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid #EEEEF0}.gpr:first-child{border-top:0}.gpr small{font-size:13px;color:#5F6773}.gpr b{font-size:16px;font-weight:500}
+/* barra in basso: pillola sospesa, 5 voci */
+body.gio-on nav.bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;max-width:560px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.12);border:0;padding:6px;display:flex}
+body.gio-on nav.bar a{position:relative;flex:1;max-width:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:999px;color:#5F6773;font-size:12px;font-weight:600;text-decoration:none}
+body.gio-on nav.bar a span{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.gio-on nav.bar a.on{background:#E7F3EC;color:#0F7B3F}body.gio-on nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
+.gbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#C8102E;color:#fff;font:700 11px/18px -apple-system,system-ui,sans-serif;font-style:normal;text-align:center}
+@media (min-width:1000px){.gv{padding-top:24px}}
+@media (prefers-reduced-motion:reduce){.gskel{animation:none}}
+body.gio-on .gqs{white-space:nowrap}
