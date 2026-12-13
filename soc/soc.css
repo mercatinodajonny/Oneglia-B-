@@ -223,3 +223,24 @@ body.soc-on{overflow-x:hidden}
 .aev{border-radius:6px;padding:3px 6px 3px 8px}
 .aev b{font-size:12.5px}.aev small{font-size:11.5px}
 @media (max-width:999px){.acal{border-top:0;margin-top:0}.acal-data{display:none}.astrip{margin-bottom:4px}}
+/* ---------- orari fissi, un giorno solo, orari liberi ---------- */
+.fxper{flex-wrap:wrap}
+.fsweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.fsday{background:#fff;border:1px solid var(--sl);border-radius:16px;padding:10px 8px;min-width:0}.fsday>b{display:block;font-size:13px;margin:0 2px 8px;color:var(--st2)}
+.fsday>div{display:flex;flex-direction:column;gap:6px}
+.fschip{--c:#34C759;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;border-radius:10px;padding:6px 8px 6px 10px;cursor:pointer;font-family:inherit;background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 60%,#000);box-shadow:inset 3px 0 0 var(--c);min-width:0;width:100%}
+.fschip.f1{--c:#FF9500}.fschip.f2{--c:#007AFF}.fschip.f3{--c:#AF52DE}.fschip.f4{--c:#34C759}
+.fschip b{font-size:12px}.fschip span{font-size:13px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fschip small{font-size:11px;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsvuoto{font-size:12px;color:#AEAEB2;padding:2px}
+.fssq .fsh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.fssq .fsh b{font-size:16px}.fssq .fsh small{color:var(--st2);font-size:13px}
+.scf2{width:10px;height:10px;border-radius:50%;background:#34C759;flex:none}.scf2.f1{background:#FF9500}.scf2.f2{background:#007AFF}.scf2.f3{background:#AF52DE}
+.fsr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0F2F5}.fsr>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.fsr b{font-size:15px}.fsr span{font-size:14px}.fsr small{font-size:12px;color:var(--st2)}
+.fsadd{border:0;background:none;color:var(--sv);font:600 14px Inter,-apple-system,system-ui,sans-serif;padding:10px 0 2px;cursor:pointer}
+.fsda{background:#FDF4D8;border-radius:12px;padding:10px 12px 4px;margin:0 0 12px}.fsda small{display:block;font-size:12px;color:#6B4E00;margin:-8px 0 8px}
+.slink2{border:0;background:none;padding:0;color:var(--sv);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.ugb{margin:0 0 14px}.ugb>span{display:block;font-size:14px;font-weight:600;color:#3A414B;margin-bottom:6px}
+.ugb>div,.cbr>div{display:flex;flex-wrap:wrap;gap:6px}.ugb button,.cbr button{border:0;background:#E7F3EC;color:#0A5C2E;border-radius:999px;padding:7px 12px;font:600 13px Inter,-apple-system,system-ui,sans-serif;cursor:pointer}
+.ugb small{color:#C8102E;font-size:13px}
+.cbd{border-top:1px solid var(--sl);padding:10px 0}.cbd>b{display:block;font-size:15px;margin-bottom:6px;text-transform:capitalize}.cbr{display:flex;flex-direction:column;gap:4px;margin:0 0 8px}.cbr>span{font-size:13px;color:var(--st2)}
+.mcampi{padding:4px 14px}.mcr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(0,0,0,.06)}.mcr:first-child{border-top:0}.mcr>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.mcr span{font-size:14px}.mcr small{font-size:12px;opacity:.7}
+@media (max-width:999px){.fsweek{grid-template-columns:1fr;gap:6px}.fsday{display:flex;gap:10px;align-items:flex-start;padding:10px}.fsday>b{width:76px;flex:none;margin:6px 0 0;font-size:14px}.fsday>div{flex:1}}

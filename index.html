@@ -683,7 +683,7 @@ nav.bar a{font-size:12px!important}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-03">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-04">
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -764,7 +764,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-03";
+const BUILD="2026-12-13-04";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1518,7 +1518,7 @@ function vAllenamenti(){
   const row=t=>{const n=t.presenze?Object.values(t.presenze).filter(v=>v==="P").length:0;const has=t.presenze&&Object.keys(t.presenze).length;return `<div class="li" onclick="openTraining('${t.id}')"><div class="av STF" style="flex-direction:column;line-height:1;font-size:16px">${Number(t.data.split("-")[2])}<span style="font-size:12px;font-weight:600">${MM[Number(t.data.split("-")[1])-1]}</span></div><div class="nm"><b>${esc(t.tipo||"Allenamento")}</b><span>${GG[new Date(t.data).getDay()]} ${esc(t.ora||"")} ${t.luogo?"· "+esc(t.luogo):""}${t.fasi&&t.fasi.length?" · 📋 "+t.fasi.length+" fasi":""}${daysTo(t.data)>=0?(()=>{const d=Object.values(dispMap("t",t.id));return d.length?" · "+d.filter(v=>v==="si").length+" ci sono":""})():""}</span></div>${has?`<span class="tag g">${n}/${S.players.length}</span>`:`<span class="tag">${daysTo(t.data)<0?"appello":rel(t.data)}</span>`}</div>`};
   return `<div class="view">${header(gzTeamName())}${ultimoAllen()}
   <h3>In programma</h3>${up.length?`<div class="list">${up.map(row).join("")}</div>`:`<div class="card muted small">Nessun allenamento in programma. Tocca “Nuovo” per aggiungerne uno o creare la settimana tipo.</div>`}
-  ${cw("trainings")?`<div class="row" style="margin-top:10px"><button class="btn sm" onclick="weekSheet()">+ Allenamenti fissi della settimana</button><button class="btn sm" onclick="misChiediSpostamento()">Chiedi spostamento</button></div>`:""}
+  ${S.club&&window.misCampi?misCampi():(cw("trainings")?`<div class="row" style="margin-top:10px"><button class="btn sm" onclick="weekSheet()">+ Allenamenti fissi della settimana</button></div>`:"")}
   <h3>Svolti</h3>${ps.length?`<div class="list">${ps.map(row).join("")}</div>`:`<div class="card muted small">Ancora nessun allenamento svolto.</div>`}
   </div>`;
 }
@@ -5868,13 +5868,14 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="soc/soc-core.js?v=2026-12-13-03"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-03"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-03"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-03"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-03"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-03"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-03"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-03"></script>
+<script src="soc/soc-core.js?v=2026-12-13-04"></script>
+<script src="soc/soc-campi.js?v=2026-12-13-04"></script>
+<script src="soc/soc-orari.js?v=2026-12-13-04"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-13-04"></script>
+<script src="soc/soc-quote.js?v=2026-12-13-04"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-13-04"></script>
+<script src="soc/soc-staff.js?v=2026-12-13-04"></script>
+<script src="soc/soc-stampe.js?v=2026-12-13-04"></script>
+<script src="soc/soc-societa.js?v=2026-12-13-04"></script>
 </body>
 </html>
