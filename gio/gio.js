@@ -19,7 +19,7 @@ function gioFigli(){if(!gioGen())return [];return (S.access||[]).filter(a=>a.ruo
 function gioFiglio(k){const a=(S.access||[]).find(x=>accKey(x)===k);if(!a||k===S.accKey)return;try{localStorage.setItem("og_acc",k);localStorage.setItem("og_club",a.club_id);if(a.team_id)localStorage.setItem("og_team",a.team_id);sessionStorage.setItem("fc_app","1")}catch(e){}toast("Apro l'area di "+(a.nome||"tuo figlio")+"…");location.reload()}
 function gioPillFigli(){const F=gioFigli();if(F.length<2)return "";return `<div class="gfig">${F.map(f=>`<button class="${f.on?"on":""}" onclick="gioFiglio('${gE(accKey(f.a))}')">${gE(f.nome)}</button>`).join("")}</div>`}
 // impegni: partite e allenamenti della squadra (allenamenti anche dagli orari fissi dei campi)
-function gioEventi(){const out=[];S.matches.forEach(m=>{if(m.data)out.push({k:"m",id:m.id,data:m.data,ora:m.ora||"",titolo:"vs "+(m.avversario||"")+(m.casa===false?" (trasferta)":m.casa?" (casa)":""),luogo:m.luogo||m.campo||"",ritrovo:[m.ritrovoOra,m.ritrovo].filter(Boolean).join(" · "),note:m.note||m.noteConv||"",x:m})});
+function gioEventi(){const out=[];S.matches.forEach(m=>{if(m.data)out.push({k:"m",id:m.id,avv:m.avversario||"",data:m.data,ora:m.ora||"",titolo:"vs "+(m.avversario||"")+(m.casa===false?" (trasferta)":m.casa?" (casa)":""),luogo:m.luogo||m.campo||"",ritrovo:[m.ritrovoOra,m.ritrovo].filter(Boolean).join(" · "),note:m.note||m.noteConv||"",x:m})});
   S.trainings.forEach(t=>{if(t.data)out.push({k:"t",id:t.id,data:t.data,ora:t.ora||"",fine:t.fine||"",titolo:"Allenamento",luogo:t.luogo||"",note:t.note||"",x:t})});
   const db=typeof SOC!=="undefined"&&SOC.carico==="ok"&&SOC.db;if(db&&db.regole){const giaT=new Set(out.filter(e=>e.k==="t").map(e=>e.data)),oggi=gOggi();
     for(let i=-30;i<120;i++){const d=gAdd(oggi,i);if(giaT.has(d))continue;socOccupazioni(d).filter(o=>(o.k==="r"||o.k==="e")&&o.team_id===S.team).forEach(o=>out.push({k:"r",id:o.id+d,data:d,ora:sHHMM(o.ini),fine:sHHMM(o.fin),titolo:o.r&&o.r.tipo==="amichevole"?"Amichevole":"Allenamento",luogo:((db.campi.find(c=>c.id===o.campo_id)||{}).nome||"")+(o.meta?" · metà "+o.meta:""),spostato:o.spostato,note:""}))}}
@@ -30,6 +30,8 @@ function gioBtnRisp(e){const pid=getMe(),v=gioRisp(e);if(!gioPuoRisp(e))return "
   if(v&&!GIO.cambia)return `<div class="grisp ok ${v==="no"?"no":""}"><span>${v==="si"?gIc(G_IC.ok,18)+(nome?nome+" c'è":"Hai risposto: ci sei"):"✕ "+(nome?nome+" non c'è":"Hai risposto: non ci sei")}</span><button class="glink" onclick="GIO.cambia=1;gioRender()">Cambia</button></div>`;
   return `<div class="grisp">${dvBtn("si",v==="si",`${e.k}|${e.id}|${pid}|si`,"Ci sono")}${dvBtn("no",v==="no",`${e.k}|${e.id}|${pid}|no`,"Non ci sono")}</div>`}
 const gioMaps=l=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l)}`;
+// stemma dell'avversario, se lo abbiamo (loghi del gestionale o della parte pubblica)
+function gioLogo(n,px){if(!n)return"";let l="";try{l=logoFor(n)||(window.pubLogo?pubLogo(n):"")}catch(e){}return l?`<img class="glogo" src="${l}" alt="" width="${px}" height="${px}" style="width:${px}px;height:${px}px">`:""}
 function gioBreve(d){const n=daysTo(d);return n===0?"Oggi":n===1?"Domani":G_GL[gDow(d)].slice(0,3)+" "+fmtD(d).replace(/ \d{4}$/,"")}
 function gioQuando(d){const n=daysTo(d);return n===0?"Oggi":n===1?"Domani":G_GL[gDow(d)][0].toUpperCase()+G_GL[gDow(d)].slice(1)+" "+fmtD(d)}
 // ---------- dati della società (documenti, consensi, ricevute, IBAN) del solo proprio figlio
@@ -54,7 +56,7 @@ function gioMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const
   nav.innerHTML=b("oggi","Oggi",G_IC.oggi)+b("cal","Calendario",G_IC.cal)+b("fare","Da fare",G_IC.fare,n)+b("io",io,G_IC.io)+`<a href="#" class="gzgo" onclick="event.preventDefault();toGolazo()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24"><span>Golazo</span></a>`}
 function gioVai(v){GIO.vista=v;GIO.cambia=0;location.replace("#gio-"+v)}
 function gioRoute(){const h=location.hash.slice(1);if(!h.startsWith("gio-")){history.replaceState(null,"","#gio-"+(GIO.vista||"oggi"))}const v=(location.hash.slice(5)||"oggi");GIO.vista=["oggi","cal","fare","io"].includes(v)?v:"oggi";gioRender();window.scrollTo(0,0)}
-function gioRender(){if(!gioAttiva())return;document.body.classList.add("gio-on");document.body.classList.remove("soc-on");
+function gioRender(){if(!gioAttiva())return;document.body.classList.add("gio-on");if(!PUB.loghi&&!GIO._lg&&window.pubLoad){GIO._lg=1;pubLoad().then(()=>{if(gioAttiva())gioRender()}).catch(()=>{})}document.body.classList.remove("soc-on");
   if(typeof SOC!=="undefined"&&!SOC.carico&&S.club&&S.club!=="demo"){SOC.carico=true;(async()=>{SOC.carico=false;try{await socCarica(true)}catch(e){}if(gioAttiva())gioRender()})()}
   gioDati();gioMenu();const app=$("#app"),fab=$("#fab");if(fab)fab.hidden=true;
   if(!S.loaded.players||!S.loaded.matches){app.innerHTML=`<div class="gv">${gioTesta("Oggi")}<div class="gskel"></div><div class="gskel"></div></div>`;return}
@@ -65,7 +67,7 @@ function gioRender(){if(!gioAttiva())return;document.body.classList.add("gio-on"
 // ---------- Oggi
 function gioOggi(){const p=gioMe(),oggi=gOggi(),E=gioEventi().filter(e=>e.data>=oggi),e=E[0],F=gioDaFare(),news=(S.news||[]).filter(n=>!n.fino||daysTo(n.fino)>=0).sort((a,b)=>String(b.creato||"").localeCompare(String(a.creato||"")));
   const lp=lastPlayed(),cl=((S.info.classifica||{}).righe||[]).find(r=>r.me);
-  const prox=e?`<div class="gcard gnext ${e.k==="m"?"m":"t"}" onclick="gioDettaglio('${gE(e.k)}','${gE(e.id)}')"><span class="gk">${e.k==="m"?"Prossima partita":"Prossimo impegno"}</span><h2>${gE(e.titolo)}</h2>
+  const prox=e?`<div class="gcard gnext ${e.k==="m"?"m":"t"}" onclick="gioDettaglio('${gE(e.k)}','${gE(e.id)}')"><span class="gk">${e.k==="m"?"Prossima partita":"Prossimo impegno"}</span>${e.k==="m"&&gioLogo(e.avv,48)?`<div class="gvs">${gioLogo(e.avv,48)}<h2>${gE(e.titolo)}</h2></div>`:`<h2>${gE(e.titolo)}</h2>`}
     <p class="grow">${gIc(G_IC.ora,18)}<span>${gE(gioQuando(e.data))}${e.ora?" · "+gE(e.ora)+(e.fine?"–"+gE(e.fine):""):""}</span></p>${e.luogo?`<p class="grow">${gIc(G_IC.luogo,18)}<span>${gE(e.luogo)}</span><a class="glink" href="${gioMaps(e.luogo)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Portami lì</a></p>`:""}
     ${e.ritrovo?`<p class="grow">${gIc(G_IC.ok,18)}<span>Ritrovo: ${gE(e.ritrovo)}</span></p>`:""}<div onclick="event.stopPropagation()">${gioBtnRisp(e)}</div></div>`:`<div class="gcard"><b>Nessun impegno in programma</b><p class="gsub">Quando il mister fissa una partita o un allenamento lo vedi qui.</p></div>`;
   const F2=e?F.filter(x=>!(x.t==="risp"&&x.e&&x.e.k===e.k&&x.e.id===e.id)):F;
@@ -80,7 +82,7 @@ function gioRigaFare(x){const az=x.t==="risp"?`<div class="gtondi">${dvBtn("si",
    :x.t==="cert"?`<label class="gpill">Carica<input type="file" accept="image/*,application/pdf" capture="environment" hidden onchange="gioCarica('certificato',this.files[0])"></label>`
    :`<button class="gpill" onclick="gioVai('fare')">Come pagare</button>`;
   const t=x.t==="risp"?x.tit:x.txt;
-  return `<div class="grig"><span class="gdot ${x.k||"y"}"></span><div><b>${gE(t)}</b>${x.t==="risp"?`<small>${gE(x.sub)} · ${gioGen()?gE(gioNomeBreve())+" c'è?":"ci sei?"}</small>`:""}</div>${az}</div>`}
+  return `<div class="grig"><span class="gdot ${x.k||"y"}"></span><div><b class="gbl">${x.t==="risp"&&x.e.k==="m"?gioLogo(x.e.avv,22):""}${gE(t)}</b>${x.t==="risp"?`<small>${gE(x.sub)} · ${gioGen()?gE(gioNomeBreve())+" c'è?":"ci sei?"}</small>`:""}</div>${az}</div>`}
 // ---------- dettaglio impegno
 function gioDettaglio(k,id){const e=gioEventi().find(x=>x.k===k&&x.id===id);if(!e)return;
   openSheet(`<h2>${gE(e.titolo)}</h2><p class="muted">${gE(gioQuando(e.data))}${e.ora?" · "+gE(e.ora)+(e.fine?"–"+gE(e.fine):""):""}</p>${e.spostato?`<p class="tag a">Spostato</p>`:""}
@@ -97,7 +99,7 @@ function gioCal(){const oggi=gOggi(),d=GIO.calD||oggi,lun=gAdd(d,1-gDow(d)),E=gi
   const qs=gAdd(oggi,1-gDow(oggi))===lun,L=giorno(d);
   return gioTesta("Calendario")+`<div class="gcalbar"><button class="gar" aria-label="Indietro" onclick="GIO.calD=gAdd('${d}',${M==="m"?-28:-7});gioRender()">‹</button><button class="gqs ${qs?"on":""}" onclick="GIO.calD=null;gioRender()">${M==="m"?"Questo mese":"Questa settimana"}</button><button class="gar" aria-label="Avanti" onclick="GIO.calD=gAdd('${d}',${M==="m"?28:7});gioRender()">›</button><span class="ggrow"></span><div class="gsm"><button class="${M==="s"?"on":""}" onclick="GIO.calM='s';gioRender()" aria-label="Settimana">S</button><button class="${M==="m"?"on":""}" onclick="GIO.calM='m';gioRender()" aria-label="Mese">M</button></div></div>
    ${griglia}<p class="gday"><b>${d===oggi?"Oggi, ":""}</b>${gE(G_GL[gDow(d)])} ${gE(fmtD(d))}</p>
-   ${L.length?`<div class="glist">${L.map(e=>{const r=gioRisp(e);return `<button class="gev ${e.k==="m"?"m":"t"}" onclick="gioDettaglio('${gE(e.k)}','${gE(e.id)}')"><span class="gt"><b>${gE(e.ora||"–")}</b>${e.fine?`<small>${gE(e.fine)}</small>`:""}</span><span class="gx"><b>${gE(e.titolo)}</b><small>${gE([e.k==="m"?"Partita":"Allenamento",e.luogo].filter(Boolean).join(" · "))}${e.spostato?" · spostato":""}</small></span>${r?`<em class="${r==="si"?"ok":"no"}">${r==="si"?"Ci sei":"Non ci sei"}</em>`:gioPuoRisp(e)?`<em>Rispondi</em>`:""}</button>`}).join("")}</div>`:`<div class="gvuoto">Nessun impegno in questo giorno.</div>`}
+   ${L.length?`<div class="glist">${L.map(e=>{const r=gioRisp(e);return `<button class="gev ${e.k==="m"?"m":"t"}" onclick="gioDettaglio('${gE(e.k)}','${gE(e.id)}')"><span class="gt"><b>${gE(e.ora||"–")}</b>${e.fine?`<small>${gE(e.fine)}</small>`:""}</span><span class="gx"><b>${e.k==="m"?gioLogo(e.avv,20):""}${gE(e.titolo)}</b><small>${gE([e.k==="m"?"Partita":"Allenamento",e.luogo].filter(Boolean).join(" · "))}${e.spostato?" · spostato":""}</small></span>${r?`<em class="${r==="si"?"ok":"no"}">${r==="si"?"Ci sei":"Non ci sei"}</em>`:gioPuoRisp(e)?`<em>Rispondi</em>`:""}</button>`}).join("")}</div>`:`<div class="gvuoto">Nessun impegno in questo giorno.</div>`}
    <div class="gleg"><span><b class="t"></b>Allenamento</span><span><b class="m"></b>Partita</span></div>`}
 // ---------- Da fare
 function gioFare(){const L=gioDaFare(),m=GIO.mt,club=(m&&m.club)||{},p=gioMe(),pid=getMe();

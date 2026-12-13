@@ -91,3 +91,5 @@ body.gio-on nav.bar a.on{background:var(--gz-fill);color:var(--gz-green)}body.gi
 .gbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gz-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;font-style:normal;text-align:center}
 @media (min-width:1000px){.gv{padding-top:24px}}
 @media (prefers-reduced-motion:reduce){.gskel{animation:none}}
+.gvs{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gvs h2{margin:0!important}.glogo{object-fit:contain;flex:none}.gev .gx b{display:flex;align-items:center;gap:6px}
+.grig b.gbl{display:flex;align-items:center;gap:6px}

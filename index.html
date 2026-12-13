@@ -694,10 +694,10 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-11">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-13-11">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-11">
-<script src="gzacct.js?v=2026-12-13-11"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-14-01">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-14-01">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-14-01">
+<script src="gzacct.js?v=2026-12-14-01"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -778,7 +778,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-11";
+const BUILD="2026-12-14-01";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -5828,16 +5828,16 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-13-11"></script>
-<script src="gio/gio.js?v=2026-12-13-11"></script>
-<script src="soc/soc-core.js?v=2026-12-13-11"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-11"></script>
-<script src="soc/soc-orari.js?v=2026-12-13-11"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-11"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-11"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-11"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-11"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-11"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-11"></script>
+<script src="gzsel.js?v=2026-12-14-01"></script>
+<script src="gio/gio.js?v=2026-12-14-01"></script>
+<script src="soc/soc-core.js?v=2026-12-14-01"></script>
+<script src="soc/soc-campi.js?v=2026-12-14-01"></script>
+<script src="soc/soc-orari.js?v=2026-12-14-01"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-14-01"></script>
+<script src="soc/soc-quote.js?v=2026-12-14-01"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-14-01"></script>
+<script src="soc/soc-staff.js?v=2026-12-14-01"></script>
+<script src="soc/soc-stampe.js?v=2026-12-14-01"></script>
+<script src="soc/soc-societa.js?v=2026-12-14-01"></script>
 </body>
 </html>
