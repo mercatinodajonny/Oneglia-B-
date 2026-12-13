@@ -683,7 +683,7 @@ nav.bar a{font-size:12px!important}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-02">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-03">
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -764,7 +764,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "Oneglia Sq. B";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-02";
+const BUILD="2026-12-13-03";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -4319,7 +4319,7 @@ function pubBar(){const on=k=>PUB.vista===k&&!PUB.id;const b=(k,l,ico)=>`<button
   return `<nav class="pbar">${b("partite","Home",on("partite")?f('<path d="M11.3 3.3a1.1 1.1 0 0 1 1.4 0l8.3 7a.9.9 0 0 1-.6 1.6H19.2V20a1 1 0 0 1-1 1H14.5v-5.5h-5V21H5.8a1 1 0 0 1-1-1v-8.1H3.6a.9.9 0 0 1-.6-1.6z"/>'):s('<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>'))}${(()=>{const o=isoAdd(0);let nl=0;(PUB.camp||[]).forEach(c=>[...((c.dati||{}).risultati||[]),...((c.dati||{}).programma||[])].forEach(m=>{if(m.data===o){const x=liveDi(m);if(x&&x.st==="in")nl++}}));return `<button class="${PUB.vista==="live"&&!PUB.id?"on":""}" onclick="pubGo('live')"><span class="plive">${s(PUB.vista==="live"&&!PUB.id?'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>':'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',PUB.vista==="live"&&!PUB.id?2.3:1.7)}${nl?`<em>${nl>9?"9+":nl}</em>`:""}</span>Live</button>`})()}${b("notizie","Notizie",on("notizie")?f('<path d="M5 3.5h10a2 2 0 0 1 2 2V8h2a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 18V5.5a2 2 0 0 1 2-2zm12 6.5v8a1 1 0 0 0 2 0v-8zM6.5 7.5v1.6h7V7.5zm0 4v1.6h7v-1.6zm0 4v1.6h4.5v-1.6z" fill-rule="evenodd"/>'):s('<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2H5M7 8h6M7 12h6M7 16h4"/>'))}${b("cerca","Cerca",s('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',on("cerca")?2.6:1.7))}</nav>`}
 // tasto account in alto: da Home/Live/... porta nella propria area; se sei già in un'area (giocatore, arbitro, bordocampo) apre "La mia area" con account e ruoli
 function pubAcctGo(){if(!(S.session||PUB.loggato))return pubGo("entra");const inArea=["arbitro","bordo","account","impostazioni","ruolo"].includes(PUB.vista);if(inArea&&PUB.vista==="account"&&PUB.scegli){pubEl().scrollTo({top:0,behavior:"smooth"});return}
-  PUB.addMode=false;PUB.vista="account";PUB.id=null;PUB.sq=null;PUB.match=null;PUB.pl=null;PUB.mioV=null;PUB.scegli=inArea;pubRender()}
+  PUB.addMode=false;PUB.vista="account";PUB.id=null;PUB.sq=null;PUB.match=null;PUB.pl=null;PUB.mioV=null;PUB.scegli=inArea||(PUB.acc?ambientiDi().some(x=>x.k==="soc"):false);pubRender()}
 function pubAcct(){const io=S.session||PUB.loggato;const a=(PUB.acc||[])[0];if(io&&a)return `<button class="acct" onclick="pubAcctGo()" aria-label="La mia area">${sqBadge(a.team||a.club,30)}</button>`;const ini=(S.session||PUB.loggato)&&PUB.acc&&PUB.acc[0]&&PUB.acc[0].nome?sqIniz(PUB.acc[0].nome):"";return `<button class="acct" onclick="pubAcctGo()" aria-label="Account">${S.session||PUB.loggato?(ini?`<b>${esc(ini)}</b>`:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`):`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`}</button>`}
 function pubBrand(){const n=notifNuove();return `<div class="ph"><h1 style="margin:0;line-height:0"><img src="assets/golazo-scritta.svg" alt="Golazo" style="height:38px;width:auto;display:block"></h1><button class="nbell" onclick="pubGo('notifiche')" aria-label="Notifiche${n?", "+n+" nuove":""}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>${n?`<em>${n>9?"9+":n}</em>`:""}</button>${pubAcct()}</div>`}
 // ================= CENTRO NOTIFICHE (v1) =================
@@ -5868,13 +5868,13 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="soc/soc-core.js?v=2026-12-13-02"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-02"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-02"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-02"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-02"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-02"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-02"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-02"></script>
+<script src="soc/soc-core.js?v=2026-12-13-03"></script>
+<script src="soc/soc-campi.js?v=2026-12-13-03"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-13-03"></script>
+<script src="soc/soc-quote.js?v=2026-12-13-03"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-13-03"></script>
+<script src="soc/soc-staff.js?v=2026-12-13-03"></script>
+<script src="soc/soc-stampe.js?v=2026-12-13-03"></script>
+<script src="soc/soc-societa.js?v=2026-12-13-03"></script>
 </body>
 </html>

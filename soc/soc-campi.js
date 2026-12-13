@@ -34,14 +34,15 @@ function socAzioni(){const db=SOC.db,L=[],oggi=sOggi();
   if(cs)L.push([`${cs} ${cs===1?"certificato scade":"certificati scadono"} entro 30 giorni`,"SOC.sub.tesserati='cert';socVai('tesserati')"]);
   const rs=db.quote.reduce((a,q)=>a+socRate(q).filter(r=>r.resto>0&&r.scadenza&&r.scadenza<oggi).length,0);if(rs)L.push([`${rs} ${rs===1?"rata scaduta":"rate scadute"}`,"socVai('quote')"]);
   if(!L.length)return `<div class="sazioni ok">${sIc("ok",18)}<span>Tutto in regola</span></div>`;
-  return `<p class="sh4">Da sistemare</p><div class="sazioni">${L.slice(0,3).map(([t,on])=>`<button onclick="${on}"><span>${sEsc(t)}</span><span class="sch">›</span></button>`).join("")}</div>`}
+  return `<div class="sazioni">${L.slice(0,3).map(([t,on])=>`<button onclick="socChiudiPannello();${on}"><span>${sEsc(t)}</span><span class="sch">›</span></button>`).join("")}</div>`}
 
 SOC_VIEWS.campi=function(){const sub=SOC.sub.campi||"griglia";
   const tabs=socTabs("campi",[["griglia","Calendario"],["richieste","Richieste"+(SOC.db.richieste.filter(q=>q.stato==="attesa").length?" ("+SOC.db.richieste.filter(q=>q.stato==="attesa").length+")":"")],["orari","Campi e orari"]]);
   if(sub==="richieste")return socTesta("Campi","Richieste di spostamento dei mister")+tabs+socRichieste();
   if(sub==="orari")return socTesta("Campi","Impianti, campi, regole fisse e chiusure",["+ Aggiungi campo","socCampoForm()"])+tabs+socOrari();
-  return socAzioni()+socTesta("Campi",SOC.db.campi.length+(SOC.db.campi.length===1?" campo":" campi"),["+ Prenota campo","socPrenota()"])+tabs+(SOC.db.campi.length?socGriglia():
-    `<div class="sempty"><b>Non hai ancora inserito i campi</b><p>Aggiungi i campi dell'impianto (interi o divisi in due metà): poi prenoti gli orari delle squadre.</p><button class="sp p" onclick="socCampoForm()">+ Aggiungi campo</button></div>`)};
+  return tabs+socAzioniMini()+(SOC.db.campi.length?"":`<div class="snocampi"><span>Non hai ancora inserito i campi dell'impianto.</span><button class="sp sm p" onclick="socCampoForm()">+ Aggiungi campo</button></div>`)+socGriglia()};
+function socAzioniMini(){const h=socAzioni();if(h.includes("sazioni ok"))return "";const n=(h.match(/<button/g)||[]).length;
+  return `<button class="sdasis" onclick="socPannello('<h2>Da sistemare</h2>'+socAzioni().replace('<p class=\\'sh4\\'>Da sistemare</p>',''))">${sIc("x",16)}<span>${n} ${n===1?"cosa da sistemare":"cose da sistemare"}</span><span class="sch">›</span></button>`}
 
 // ---------- Calendario stile Apple: Giorno / Settimana / Mese, striscia dei giorni, scorrimento con il dito, tocco sul vuoto = prenota
 const CAL_H=60,CAL_DA=14,CAL_A=23,MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],LETT=["","L","M","M","G","V","S","D"];
