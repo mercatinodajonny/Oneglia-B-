@@ -42,15 +42,15 @@ async function socFxSalva(rid){const g=[...document.querySelectorAll(".fxG:check
   if(!g.length){toast("Scegli almeno un giorno");return}if(sMin(row.fine)<=sMin(row.inizio)){toast("L'ora di fine deve venire dopo l'inizio");return}if(!row.dal||!row.al||row.al<=row.dal){toast("Controlla le date: \"al\" deve venire dopo \"dal\"");return}
   const db=SOC.db,old=rid&&db.regole.find(x=>x.id===rid),da=socV("fxV");if(old&&da)row.dal=da>row.dal?da:row.dal;
   let conf=0;for(let d=row.dal,i=0;d<=row.al&&i<63;d=sAdd(d,1),i++)if(g.includes(sDow(d))&&!socLibero(d,row.campo_id,row.meta,sMin(row.inizio),sMin(row.fine),rid))conf++;
-  if(conf&&!confirm(`In ${conf} ${conf===1?"data":"date"} il campo è già occupato da un'altra squadra (verrà segnato "Doppio"). Salvare lo stesso?`))return;
+  if(conf&&!await sConferma(`In ${conf} ${conf===1?"data":"date"} il campo è già occupato da un'altra squadra (verrà segnato "Doppio"). Salvare lo stesso?`))return;
   if(old&&da&&old.dal<da){// il vecchio orario finisce il giorno prima, il nuovo parte dalla data scelta
     const fine=sAdd(da,-1);if(!await socUpd("regole_campo",rid,{al:fine}))return;old.al=fine;const n=await socIns("regole_campo",row);if(!n)return;db.regole.push(n)}
   else if(old){if(!await socUpd("regole_campo",rid,row))return;Object.assign(old,row)}
   else{const n=await socIns("regole_campo",row);if(!n)return;db.regole.push(n)}
   socChiudiPannello();toast("Fatto: orario fisso salvato, il calendario è aggiornato");socAggiorna()}
-async function socFxStop(rid){const r=SOC.db.regole.find(x=>x.id===rid);const d=prompt("Da che giorno non vale più? (scrivi la data, es. "+sData(sOggi())+")",sData(sOggi()));if(!d)return;
+async function socFxStop(rid){const r=SOC.db.regole.find(x=>x.id===rid);const d=await sDomanda("Da che giorno non vale più? (scrivi la data, es. "+sData(sOggi())+")",sData(sOggi()));if(!d)return;
   const m=d.trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(!m){toast("Scrivi la data come 13/12/2026");return}const iso=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
-  if(iso<=r.dal){if(!confirm("L'orario non è ancora iniziato: lo elimino del tutto?"))return;if(!await socDel("regole_campo",rid))return;SOC.db.regole=SOC.db.regole.filter(x=>x.id!==rid)}
+  if(iso<=r.dal){if(!await sConferma("L'orario non è ancora iniziato: lo elimino del tutto?"))return;if(!await socDel("regole_campo",rid))return;SOC.db.regole=SOC.db.regole.filter(x=>x.id!==rid)}
   else{const al=sAdd(iso,-1);if(!await socUpd("regole_campo",rid,{al}))return;r.al=al}socChiudiPannello();toast("Fatto: orario tolto dal "+sData(iso));socAggiorna()}
 function socAggiorna(){if(socAttiva())socRender();else if(typeof render==="function")render()}
 
@@ -81,10 +81,10 @@ function socUgBuchi(){const el=$("#ugB");if(!el)return;const B=socBuchi(socV("ug
   el.innerHTML=B.length?B.map(([a,b])=>`<button onclick="$('#ugI').value='${sHHMM(a)}';$('#ugF').value='${sHHMM(Math.min(b,a+90))}'">${sHHMM(a)}–${sHHMM(b)}</button>`).join(""):`<small>Il campo è pieno quel giorno.</small>`}
 async function socUgSalva(rid){const d=socV("ugD"),row={tipo:socV("ugK"),team_id:socV("ugT"),giorni:[sDow(d)],inizio:socV("ugI"),fine:socV("ugF"),campo_id:socV("ugC"),meta:socV("ugM")||null,dal:d,al:d,periodo:"tutto"};
   if(!d){toast("Scegli il giorno");return}if(sMin(row.fine)<=sMin(row.inizio)){toast("L'ora di fine deve venire dopo l'inizio");return}
-  if(!socLibero(d,row.campo_id,row.meta,sMin(row.inizio),sMin(row.fine),rid)&&!confirm("In quell'orario il campo è già occupato. Prenotare lo stesso (sarà segnato \"Doppio\")?"))return;
+  if(!socLibero(d,row.campo_id,row.meta,sMin(row.inizio),sMin(row.fine),rid)&&!await sConferma("In quell'orario il campo è già occupato. Prenotare lo stesso (sarà segnato \"Doppio\")?"))return;
   const db=SOC.db;if(rid){if(!await socUpd("regole_campo",rid,row))return;Object.assign(db.regole.find(x=>x.id===rid),row)}else{const n=await socIns("regole_campo",row);if(!n)return;db.regole.push(n)}
   socChiudiPannello();toast("Fatto: prenotato il "+sData(d));socAggiorna()}
-async function socUgTogli(rid){if(!confirm("Eliminare questa prenotazione?"))return;if(!await socDel("regole_campo",rid))return;SOC.db.regole=SOC.db.regole.filter(x=>x.id!==rid);socChiudiPannello();toast("Prenotazione eliminata");socAggiorna()}
+async function socUgTogli(rid){if(!await sConferma("Eliminare questa prenotazione?"))return;if(!await socDel("regole_campo",rid))return;SOC.db.regole=SOC.db.regole.filter(x=>x.id!==rid);socChiudiPannello();toast("Prenotazione eliminata");socAggiorna()}
 // il "+" del calendario: due strade chiare
 function socNuovo(d){socPannello(`<h2>Cosa vuoi prenotare?</h2><div class="slist">
   <button class="srow" onclick="socFisso(null)">${sIc("cal",22)}<span class="srt2"><b>Orario fisso</b><small>Gli allenamenti di ogni settimana, per tutta la stagione (es. martedì, giovedì e venerdì 9–11)</small></span><span class="sch">›</span></button>
@@ -101,7 +101,7 @@ function misCampi(){if(!S.club||S.mode==="gioc")return "";
    ${cw("trainings")?`<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button class="btn sm" onclick="socFisso(null)">+ Orario fisso</button><button class="btn sm" onclick="misChiedi()">Chiedi un campo</button></div>`:""}</div>
    ${prossimi.length?`<h3>Prossimi allenamenti sul campo</h3><div class="card mcampi">${prossimi.map(({d,o})=>`<div class="mcr"><div><b>${sEsc(GIORNI_L[sDow(d)])} ${sEsc(sData(d))}</b><span>${sHHMM(o.ini)}–${sHHMM(o.fin)} · ${sEsc(sCampoNome(o.campo_id,o.meta))}${o.r&&sTipo(o.r.tipo)?" · "+sEsc(sTipo(o.r.tipo)):""}${o.spostato?" · spostato":""}</span></div>${cw("trainings")&&o.k==="r"&&sFisso(o.r)?`<button class="btn sm" onclick="misAnnulla('${d}','${o.r.id}')">Annulla</button>`:""}</div>`).join("")}</div>`:""}
    ${pend.length?`<h3>Le tue richieste</h3><div class="card mcampi">${pend.map(q=>`<div class="mcr"><div><b>${sEsc(sGiorno(q.a_data))} ${q.a_inizio.slice(0,5)}–${q.a_fine.slice(0,5)}</b><span>${sEsc(q.motivo||"")}</span><small>${q.stato==="attesa"?"In attesa della società":q.stato==="rifiutata"?"Rifiutata"+(q.risposta?": "+sEsc(q.risposta):""):"La società propone: "+sEsc(q.risposta||"")}</small></div></div>`).join("")}</div>`:""}`}
-async function misAnnulla(d,rid){if(!confirm("Annullare l'allenamento di "+sData(d)+"? Le altre settimane restano."))return;const e=await socIns("eccezioni_campo",{regola_id:rid,data:d,tipo:"annullato"});if(!e)return;SOC.db.eccezioni.push(e);toast("Fatto: allenamento annullato");render()}
+async function misAnnulla(d,rid){if(!await sConferma("Annullare l'allenamento di "+sData(d)+"? Le altre settimane restano."))return;const e=await socIns("eccezioni_campo",{regola_id:rid,data:d,tipo:"annullato"});if(!e)return;SOC.db.eccezioni.push(e);toast("Fatto: allenamento annullato");render()}
 function misChiedi(){const db=SOC.db;if(!db.campi.length){toast("La società non ha ancora inserito i campi");return}const mie=db.regole.filter(r=>r.team_id===S.team&&sFisso(r)&&r.al>=sOggi());
   socPannello(`<h2>Chiedi un campo</h2><p class="snote">La richiesta arriva alla società, che la approva o ti propone un altro orario. Sotto vedi quando il campo è libero.</p>
    <label class="sfld"><span>Cosa ti serve</span><select id="mqK" onchange="$('#mqDa').hidden=this.value!=='sposta'">${[["sposta","Spostare un allenamento"],["piu","Un allenamento in più"],["amichevole","Un campo per un'amichevole"],["evento","Un campo per un torneo o evento"]].map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></label>

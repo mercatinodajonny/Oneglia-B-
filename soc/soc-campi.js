@@ -43,7 +43,7 @@ SOC_VIEWS.campi=function(){const sub=SOC.sub.campi||"griglia";
   if(sub==="orari")return socTesta("Campi","Impianti, campi e chiusure",["+ Aggiungi campo","socCampoForm()"])+tabs+socOrari();
   return tabs+socAzioniMini()+(SOC.db.campi.length?"":`<div class="snocampi"><span>Non hai ancora inserito i campi dell'impianto.</span><button class="sp sm p" onclick="socCampoForm()">+ Aggiungi campo</button></div>`)+socGriglia()};
 function socAzioniMini(){const h=socAzioni();if(h.includes("sazioni ok"))return "";const n=(h.match(/<button/g)||[]).length;
-  return `<button class="sdasis" onclick="socPannello('<h2>Da sistemare</h2>'+socAzioni().replace('<p class=\\'sh4\\'>Da sistemare</p>',''))">${sIc("x",16)}<span>${n} ${n===1?"cosa da sistemare":"cose da sistemare"}</span><span class="sch">›</span></button>`}
+  return `<button class="sdasis" onclick="socPannello('<h2>Da sistemare</h2>'+socAzioni())">${sIc("avviso",18)}<span>${n} ${n===1?"cosa da sistemare":"cose da sistemare"}</span><span class="sch">›</span></button>`}
 
 // ---------- Calendario stile Apple: Giorno / Settimana / Mese, striscia dei giorni, scorrimento con il dito, tocco sul vuoto = prenota
 const CAL_H=60,CAL_DA=14,CAL_A=23,MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],LETT=["","L","M","M","G","V","S","D"];
@@ -53,7 +53,8 @@ function calSwipe(e,fase){if(fase===0){SOC._sx=e.touches[0].clientX;SOC._sy=e.to
 function calPack(L){L=L.slice().sort((a,b)=>a.ini-b.ini||b.fin-a.fin);let cl=[],end=-1;
   const chiudi=c=>{const col=[];c.forEach(o=>{let i=col.findIndex(f=>f<=o.ini);if(i<0){i=col.length;col.push(0)}col[i]=o.fin;o._c=i});c.forEach(o=>o._n=col.length)};
   L.forEach(o=>{if(cl.length&&o.ini>=end){chiudi(cl);cl=[];end=-1}cl.push(o);end=Math.max(end,o.fin)});if(cl.length)chiudi(cl);return L}
-function calOcc(d){const f=SOC.campoF||"tutti";return socOccupazioni(d).filter(o=>f==="tutti"||o.campo_id===f)}
+function calOcc(d,cid,meta){const f=cid||SOC.campoF||"tutti";return socOccupazioni(d).filter(o=>(f==="tutti"||o.campo_id===f)&&(!meta||!o.meta||o.meta===meta))}
+function calCampoSett(){const C=SOC.db.campi;return C.find(c=>c.id===SOC.campoF)?SOC.campoF:(C[0]||{}).id}
 function calCampo(id){return (SOC.db.campi.find(c=>c.id===id)||{nome:""}).nome}
 function calEv(o,d,mini){const t0=CAL_DA*60,t1=CAL_A*60,a=Math.max(o.ini,t0),b=Math.min(o.fin,t1);if(b<=a)return "";
   const sq=o.team_id?sSquadra(o.team_id):null,vis=SOC.categoria==="tutte"||(sq&&sq.categoria_id===SOC.categoria);
@@ -65,24 +66,26 @@ function calEv(o,d,mini){const t0=CAL_DA*60,t1=CAL_A*60,a=Math.max(o.ini,t0),b=M
   return `<button class="aev ${cls} ${vis?"":"grigio"} ${o.doppio?"doppio":""} ${o.spostato?"sposta":""}" style="${st}" onclick="event.stopPropagation();socBloccoInfo('${d}','${o.id}')" aria-label="${sEsc(tit)}, ${sHHMM(o.ini)}–${sHHMM(o.fin)}"><b>${sEsc(tit)}</b>${mini?"":`<small>${sEsc(sub)}</small>`}${o.doppio?`<em>Doppio</em>`:""}</button>`}
 function calChiuso(o){const t0=CAL_DA*60,t1=CAL_A*60,a=Math.max(o.ini,t0),b=Math.min(o.fin,t1);if(b<=a)return "";return `<div class="achiuso" style="top:${(a-t0)/60*CAL_H}px;height:${(b-a)/60*CAL_H}px"><span>Chiuso${(SOC.campoF||"tutti")==="tutti"?" · "+sEsc(calCampo(o.campo_id)):""}${o.c.motivo?" · "+sEsc(o.c.motivo):""}</span></div>`}
 function calOra(d){if(d!==sOggi())return "";const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m<CAL_DA*60||m>CAL_A*60)return "";return `<div class="anow" style="top:${(m-CAL_DA*60)/60*CAL_H}px"><i></i></div>`}
-function calTocco(e,d){const r=e.currentTarget.getBoundingClientRect(),m=CAL_DA*60+Math.floor((e.clientY-r.top)/CAL_H*2)*30;socUnGiorno(null,{d,ini:sHHMM(m),fin:sHHMM(m+90),campo:SOC.campoF&&SOC.campoF!=="tutti"?SOC.campoF:null})}
-function calColonna(d,mini){const O=calOcc(d);const ev=calPack(O.filter(o=>o.k!=="c"));
-  return `<div class="acol" onclick="calTocco(event,'${d}')" style="height:${(CAL_A-CAL_DA)*CAL_H}px">${O.filter(o=>o.k==="c").map(calChiuso).join("")}${ev.map(o=>calEv(o,d,mini)).join("")}${calOra(d)}</div>`}
+function calTocco(e,d,cid,meta){const r=e.currentTarget.getBoundingClientRect(),m=CAL_DA*60+Math.floor((e.clientY-r.top)/CAL_H*2)*30;socUnGiorno(null,{d,ini:sHHMM(m),fin:sHHMM(m+90),campo:cid||(SOC.campoF&&SOC.campoF!=="tutti"?SOC.campoF:null),meta:meta||null})}
+function calColonna(d,mini,cid,meta){const O=calOcc(d,cid,meta);const ev=calPack(O.filter(o=>o.k!=="c"));
+  return `<div class="acol" onclick="calTocco(event,'${d}'${cid?`,'${cid}','${meta||""}'`:""})" style="height:${(CAL_A-CAL_DA)*CAL_H}px">${O.filter(o=>o.k==="c").map(calChiuso).join("")}${ev.map(o=>calEv(o,d,mini)).join("")}${calOra(d)}</div>`}
 function calOre(){return `<div class="aore">${Array.from({length:CAL_A-CAL_DA},(_,i)=>`<div style="height:${CAL_H}px"><span>${CAL_DA+i}:00</span></div>`).join("")}</div>`}
 function socGriglia(){const d=SOC.giorno||sOggi(),v=SOC.vista||"giorno",oggi=sOggi(),x=new Date(d+"T12:00"),db=SOC.db;const lun=sAdd(d,1-sDow(d));
   const mese=MESI[x.getMonth()],anno=x.getFullYear(),vi=["giorno","sett","mese"].indexOf(v);
   const head=`<div class="acal-h"><h2><b>${mese[0].toUpperCase()+mese.slice(1)}</b> ${anno}</h2><div class="acal-nav"><button class="acal-add" onclick="socNuovo('${d}')" aria-label="Prenota">+</button><button class="acal-ar" onclick="calVai(-1)" aria-label="Indietro">${'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'}</button><button class="acal-oggi" onclick="SOC.giorno=sOggi();socRender()">Oggi</button><button class="acal-ar" onclick="calVai(1)" aria-label="Avanti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
    <div class="acal-bar"><div class="acal-seg" role="tablist" style="--i:${vi}"><i></i>${[["giorno","Giorno"],["sett","Settimana"],["mese","Mese"]].map(([k,l])=>`<button role="tab" aria-selected="${v===k}" class="${v===k?"on":""}" onclick="SOC.vista='${k}';socRender()">${l}</button>`).join("")}</div>
    </div>
-   ${db.campi.length>1?`<div class="acal-campi">${[["tutti","Tutti i campi"],...db.campi.map(c=>[c.id,c.nome])].map(([k,l])=>`<button class="${(SOC.campoF||"tutti")===k?"on":""}" onclick="SOC.campoF='${k}';socRender()">${sEsc(l)}</button>`).join("")}</div>`:""}`;
+   ${db.campi.length>1?`<div class="acal-campi">${[...(v==="sett"?[]:[["tutti","Tutti i campi"]]),...db.campi.map(c=>[c.id,c.nome])].map(([k,l])=>`<button class="${(v==="sett"?calCampoSett():SOC.campoF||"tutti")===k?"on":""}" onclick="SOC.campoF='${k}';socRender()">${sEsc(l)}</button>`).join("")}</div>`:""}`;
   const dop=(v==="giorno"?[d]:[0,1,2,3,4,5,6].map(i=>sAdd(lun,i))).some(g=>calOcc(g).some(o=>o.doppio));
   const avviso=dop&&v!=="mese"?`<p class="acal-dop">${sIc("x",14)} Ci sono orari sovrapposti, segnati "Doppio"</p>`:"";
   let body="";
   if(v==="giorno"){body=`<div class="astrip">${[0,1,2,3,4,5,6].map(i=>{const g=sAdd(lun,i),n=new Date(g+"T12:00").getDate(),has=calOcc(g).some(o=>o.k!=="c");return `<button class="${g===d?"sel":""} ${g===oggi?"oggi":""}" onclick="SOC.giorno='${g}';socRender()"><span>${LETT[i+1]}</span><b>${n}</b><i class="${has?"on":""}"></i></button>`}).join("")}</div>
      <p class="acal-data">${sEsc(GIORNI_L[sDow(d)][0].toUpperCase()+GIORNI_L[sDow(d)].slice(1))} ${x.getDate()} ${mese} ${anno}</p>
-     <div class="atl">${calOre()}${calColonna(d)}</div>`}
+     ${(()=>{const cols=[];db.campi.filter(c=>(SOC.campoF||"tutti")==="tutti"||c.id===SOC.campoF).sort((a,b)=>(a.ordine||0)-(b.ordine||0)).forEach(c=>{if(c.diviso){cols.push([c,"nord"]);cols.push([c,"sud"])}else cols.push([c,null])});if(!cols.length)cols.push([{id:null,nome:""},null]);
+       const gt=`grid-template-columns:52px repeat(${cols.length},minmax(${cols.length>2?110:0}px,1fr))`;
+       return `<div class="atl-wrap"><div class="atl-h" style="${gt}"><span></span>${cols.map(([c,m])=>`<b>${sEsc(c.nome)}${m?`<small>metà ${m}</small>`:""}</b>`).join("")}</div><div class="atl multi" style="${gt}">${calOre()}${cols.map(([c,m])=>c.id?calColonna(d,cols.length>2&&sTel(),c.id,m):calColonna(d)).join("")}</div></div>`})()}`}
   else if(v==="sett"){body=`<div class="awk"><div class="awk-h"><span></span>${[0,1,2,3,4,5,6].map(i=>{const g=sAdd(lun,i);return `<button class="${g===oggi?"oggi":""} ${g===d?"sel":""}" onclick="SOC.giorno='${g}';SOC.vista='giorno';socRender()"><span>${LETT[i+1]}</span><b>${new Date(g+"T12:00").getDate()}</b></button>`}).join("")}</div>
-     <div class="atl wk">${calOre()}${[0,1,2,3,4,5,6].map(i=>calColonna(sAdd(lun,i),sTel())).join("")}</div></div>`}
+     <div class="atl wk">${calOre()}${[0,1,2,3,4,5,6].map(i=>calColonna(sAdd(lun,i),sTel(),calCampoSett())).join("")}</div></div>`}
   else{const p1=new Date(x.getFullYear(),x.getMonth(),1,12),pr=sAdd(p1.toISOString().slice(0,10),1-(p1.getDay()||7));
     body=`<div class="amese"><div class="amese-h">${[1,2,3,4,5,6,7].map(i=>`<span>${GIORNI[i]}</span>`).join("")}</div><div class="amese-g">${Array.from({length:42},(_,i)=>{const g=sAdd(pr,i),gd=new Date(g+"T12:00"),fuori=gd.getMonth()!==x.getMonth();
       const L=calOcc(g).filter(o=>o.k!=="c").sort((a,b)=>a.ini-b.ini),ch=calOcc(g).some(o=>o.k==="c");
@@ -95,7 +98,7 @@ function socBloccoInfo(d,id){const o=socOccupazioni(d).find(x=>x.id===id);if(!o)
   const r=o.r;if(r&&!sFisso(r)&&o.k==="r"){socUnGiorno(r.id);return}socPannello(`<h2>${sEsc(sq.nome)}</h2><p class="sinfo2">${sq.mister?"Mister: "+sEsc(sq.mister)+"<br>":""}${sEsc(GIORNI_L[sDow(d)])} ${sEsc(sData(d))} · ${sHHMM(o.ini)}–${sHHMM(o.fin)}<br>${sEsc(c.nome)}${o.meta?" · metà "+o.meta:""}${o.spostato?"<br>Spostato solo per questa data":""}</p>
    ${o.doppio?`<div class="swarn">Doppio: su questo campo c'è un'altra squadra nello stesso orario.</div>`:""}
    ${socSolaLettura()?"":`<div class="sacts"><button class="sp" onclick="socSpostaData('${d}','${r.id}')">Sposta</button><button class="sp" onclick="socAnnullaData('${d}','${r.id}')">Annulla questa data</button><button class="sp p wide" onclick="socFisso('${r.id}')">Cambia orario fisso</button></div>`}`)}
-async function socAnnullaData(d,rid){if(!confirm("Annullare l'allenamento di "+sData(d)+"? Le altre date restano."))return;const e=await socIns("eccezioni_campo",{regola_id:rid,data:d,tipo:"annullato"});if(!e)return;SOC.db.eccezioni.push(e);socChiudiPannello();
+async function socAnnullaData(d,rid){if(!await sConferma("Annullare l'allenamento di "+sData(d)+"? Le altre date restano."))return;const e=await socIns("eccezioni_campo",{regola_id:rid,data:d,tipo:"annullato"});if(!e)return;SOC.db.eccezioni.push(e);socChiudiPannello();
   sFatto("Fatto: annullato il "+sData(d),async()=>{if(await socDel("eccezioni_campo",e.id)){SOC.db.eccezioni=SOC.db.eccezioni.filter(x=>x.id!==e.id);socRender()}});socRender()}
 function socSpostaData(d,rid){const r=SOC.db.regole.find(x=>x.id===rid);const db=SOC.db;
   socPannello(`<h2>Sposta solo questa data</h2><p class="snote">Le altre date della regola non cambiano.</p>${socF("sdN","Nuovo giorno",d,"date")}<div class="s2">${socF("sdI","Dalle",r.inizio.slice(0,5),"time")}${socF("sdF","Alle",r.fine.slice(0,5),"time")}</div>
@@ -103,7 +106,7 @@ function socSpostaData(d,rid){const r=SOC.db.regole.find(x=>x.id===rid);const db
    <label class="sfld"><span>Metà</span><select id="sdM"><option value="">Campo intero</option><option value="nord" ${r.meta==="nord"?"selected":""}>Metà nord</option><option value="sud" ${r.meta==="sud"?"selected":""}>Metà sud</option></select></label>
    <div class="sacts"><button class="sp p wide" onclick="socSpostaSalva('${d}','${rid}')">Sposta</button></div>`)}
 async function socSpostaSalva(d,rid){const n=socV("sdN"),i=socV("sdI"),f=socV("sdF"),c=socV("sdC"),m=socV("sdM")||null;if(!n||!i||!f||sMin(f)<=sMin(i)){toast("Controlla giorno e orario");return}
-  if(!socLibero(n,c,m,sMin(i),sMin(f),rid)&&!confirm("In quell'orario il campo è già occupato: verrà segnato come Doppio. Spostare lo stesso?"))return;
+  if(!socLibero(n,c,m,sMin(i),sMin(f),rid)&&!await sConferma("In quell'orario il campo è già occupato: verrà segnato come Doppio. Spostare lo stesso?"))return;
   const e=await socIns("eccezioni_campo",{regola_id:rid,data:d,tipo:"spostato",nuova_data:n,inizio:i,fine:f,campo_id:c,meta:m});if(!e)return;SOC.db.eccezioni.push(e);socChiudiPannello();
   sFatto("Fatto: spostato al "+sData(n),async()=>{if(await socDel("eccezioni_campo",e.id)){SOC.db.eccezioni=SOC.db.eccezioni.filter(x=>x.id!==e.id);socRender()}});socRender()}
 // prenotazione ricorrente (regola fissa per la stagione)
@@ -122,11 +125,11 @@ async function socPrenotaSalva(rid){const g=[...document.querySelectorAll(".spG:
   if(!g.length){toast("Scegli almeno un giorno");return}if(sMin(row.fine)<=sMin(row.inizio)){toast("L'orario di fine deve venire dopo l'inizio");return}if(!row.dal||!row.al||row.al<row.dal){toast("Controlla le date dal / al");return}
   // controllo dei conflitti sulle prossime 8 settimane della regola
   let conf=0;for(let d=row.dal,i=0;d<=row.al&&i<56;d=sAdd(d,1),i++)if(g.includes(sDow(d))&&!socLibero(d,row.campo_id,row.meta,sMin(row.inizio),sMin(row.fine),rid))conf++;
-  if(conf&&!confirm(`In ${conf} ${conf===1?"data":"date"} il campo è già occupato: verranno segnate come Doppio. Salvare lo stesso?`))return;
+  if(conf&&!await sConferma(`In ${conf} ${conf===1?"data":"date"} il campo è già occupato: verranno segnate come Doppio. Salvare lo stesso?`))return;
   if(rid){const prima={...SOC.db.regole.find(x=>x.id===rid)};if(!await socUpd("regole_campo",rid,row))return;Object.assign(SOC.db.regole.find(x=>x.id===rid),row);socChiudiPannello();
     sFatto("Fatto: regola aggiornata",async()=>{const {id,club_id,created_at,creato_da,...old}=prima;if(await socUpd("regole_campo",rid,old)){Object.assign(SOC.db.regole.find(x=>x.id===rid),old);socRender()}});socRender();return}
   const r=await socIns("regole_campo",row);if(!r)return;SOC.db.regole.push(r);socChiudiPannello();sFatto("Fatto: campo prenotato",async()=>{if(await socDel("regole_campo",r.id)){SOC.db.regole=SOC.db.regole.filter(x=>x.id!==r.id);socRender()}});socRender()}
-async function socRegolaElimina(id){if(!confirm("Eliminare questa regola? Spariscono tutte le sue date dal calendario."))return;if(!await socDel("regole_campo",id))return;SOC.db.regole=SOC.db.regole.filter(x=>x.id!==id);socChiudiPannello();toast("Regola eliminata");socRender()}
+async function socRegolaElimina(id){if(!await sConferma("Eliminare questa regola? Spariscono tutte le sue date dal calendario."))return;if(!await socDel("regole_campo",id))return;SOC.db.regole=SOC.db.regole.filter(x=>x.id!==id);socChiudiPannello();toast("Regola eliminata");socRender()}
 function socChiudiCampo(){const db=SOC.db;socPannello(`<h2>Chiudi campo</h2><label class="sfld"><span>Campo</span><select id="scC"><option value="">Tutti i campi</option>${db.campi.map(c=>`<option value="${c.id}">${sEsc(c.nome)}</option>`).join("")}</select></label>
   <div class="s2">${socF("scD","Dal",SOC.giorno||sOggi(),"date")}${socF("scA","Al",SOC.giorno||sOggi(),"date")}</div><div class="s2">${socF("scI","Dalle (facoltativo)","","time")}${socF("scF","Alle (facoltativo)","","time")}</div>${socF("scM","Motivo","","text",'placeholder="Es. manutenzione, neve, vacanze di Natale"')}
   <div class="sacts"><button class="sp p wide" onclick="socChiudiSalva()">Chiudi campo</button></div>`)}
@@ -146,8 +149,8 @@ function socRichieste(){const db=SOC.db,A=db.richieste.filter(q=>q.stato==="atte
 function socMiniGriglia(q){const O=socOccupazioni(q.a_data).filter(o=>o.campo_id===q.a_campo_id&&o.k!=="q"),a=sMin(q.a_inizio),b=sMin(q.a_fine),t0=Math.max(0,a-120),t1=b+120,W=t1-t0;
   return `<div class="smini" aria-hidden="true">${O.map(o=>`<i style="left:${Math.max(0,(o.ini-t0)/W*100)}%;width:${Math.max(2,(Math.min(o.fin,t1)-Math.max(o.ini,t0))/W*100)}%"></i>`).join("")}<b style="left:${(a-t0)/W*100}%;width:${(b-a)/W*100}%"></b><span style="left:0">${sHHMM(t0)}</span><span style="right:0">${sHHMM(t1)}</span></div>`}
 async function socRichDecidi(id,stato){const db=SOC.db,q=db.richieste.find(x=>x.id===id);if(!q)return;let risposta=null;
-  if(stato==="rifiutata"){risposta=prompt("Perché la rifiuti? Il mister lo leggerà.");if(!risposta)return}
-  if(stato==="proposta"){risposta=prompt("Quale orario proponi? (es. giovedì 18:30 campo B)");if(!risposta)return}
+  if(stato==="rifiutata"){risposta=await sDomanda("Perché la rifiuti? Il mister lo leggerà.");if(!risposta)return}
+  if(stato==="proposta"){risposta=await sDomanda("Quale orario proponi? (es. giovedì 18:30 campo B)");if(!risposta)return}
   if(stato==="approvata"){// ricontrollo: il campo deve essere ancora libero
     if(!socLibero(q.a_data,q.a_campo_id,q.a_meta,sMin(q.a_inizio),sMin(q.a_fine),q.regola_id)){toast("Il campo non è più libero in quell'orario: proponi un altro orario");return}
     if(q.regola_id&&q.da_data){const e=await socIns("eccezioni_campo",{regola_id:q.regola_id,data:q.da_data,tipo:"spostato",nuova_data:q.a_data,inizio:q.a_inizio,fine:q.a_fine,campo_id:q.a_campo_id,meta:q.a_meta});if(!e)return;db.eccezioni.push(e)}
@@ -167,11 +170,11 @@ function socCampoForm(id){const c=id?SOC.db.campi.find(x=>x.id===id):{};socPanne
   <div class="sacts">${id?`<button class="sp r" onclick="socCampoTogli('${id}')">Elimina campo</button>`:""}<button class="sp p wide" onclick="socCampoSalva(${id?`'${id}'`:"null"})">Salva</button></div>`)}
 async function socCampoSalva(id){const row={nome:socV("cfN"),impianto:socV("cfI"),tipo:socV("cfT"),diviso:socV("cfD"),illuminazione:socV("cfL")};if(!row.nome){toast("Scrivi il nome del campo");return}
   if(id){if(!await socUpd("campi",id,row))return;Object.assign(SOC.db.campi.find(x=>x.id===id),row)}else{const c=await socIns("campi",{...row,ordine:SOC.db.campi.length});if(!c)return;SOC.db.campi.push(c)}socChiudiPannello();toast("Fatto: campo salvato");socRender()}
-async function socCampoTogli(id){if(!confirm("Eliminare questo campo e tutte le sue prenotazioni?"))return;if(!await socDel("campi",id))return;SOC.db.campi=SOC.db.campi.filter(x=>x.id!==id);SOC.db.regole=SOC.db.regole.filter(x=>x.campo_id!==id);socChiudiPannello();toast("Campo eliminato");socRender()}
-async function socChiusuraTogli(id){if(!confirm("Togliere questa chiusura?"))return;if(!await socDel("chiusure_campo",id))return;SOC.db.chiusure=SOC.db.chiusure.filter(x=>x.id!==id);toast("Chiusura tolta");socRender()}
+async function socCampoTogli(id){if(!await sConferma("Eliminare questo campo e tutte le sue prenotazioni?"))return;if(!await socDel("campi",id))return;SOC.db.campi=SOC.db.campi.filter(x=>x.id!==id);SOC.db.regole=SOC.db.regole.filter(x=>x.campo_id!==id);socChiudiPannello();toast("Campo eliminato");socRender()}
+async function socChiusuraTogli(id){if(!await sConferma("Togliere questa chiusura?"))return;if(!await socDel("chiusure_campo",id))return;SOC.db.chiusure=SOC.db.chiusure.filter(x=>x.id!==id);toast("Chiusura tolta");socRender()}
 async function socCopiaStagione(){const db=SOC.db,st=db.stagioni.find(s=>s.id===SOC.stagione);if(!st){toast("Nessuna stagione");return}
   const R=db.regole.filter(r=>r.dal>=st.inizio&&r.al<=st.fine);if(!R.length){toast("Nessuna regola da copiare in questa stagione");return}
-  if(!confirm(`Copiare ${R.length} regole sulla stagione successiva (stessi giorni e orari, un anno dopo)?`))return;const piu=d=>{const x=new Date(d+"T12:00");x.setFullYear(x.getFullYear()+1);return x.toISOString().slice(0,10)};
+  if(!await sConferma(`Copiare ${R.length} regole sulla stagione successiva (stessi giorni e orari, un anno dopo)?`))return;const piu=d=>{const x=new Date(d+"T12:00");x.setFullYear(x.getFullYear()+1);return x.toISOString().slice(0,10)};
   let n=0;for(const r of R){const {id,club_id,created_at,creato_da,...row}=r;const x=await socIns("regole_campo",{...row,dal:piu(r.dal),al:piu(r.al)});if(x){db.regole.push(x);n++}}toast(`Fatto: ${n} regole copiate`);socRender()}
 function socStampaSett(){const db=SOC.db,d=SOC.giorno||sOggi(),lun=sAdd(d,1-sDow(d)),club=db.club||{};
   const pag=db.campi.map(c=>`<section><header>${club.stemma?`<img src="${sEsc(club.stemma)}" alt="">`:""}<div><b>${sEsc(club.nome||"")}</b><span>${sEsc(c.nome)} · settimana dal ${sEsc(sData(lun))} al ${sEsc(sData(sAdd(lun,6)))}</span></div></header>

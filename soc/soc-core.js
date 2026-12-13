@@ -6,7 +6,7 @@ const SOC={stagione:null,categoria:"tutte",schermata:"campi",sub:{},sel:new Set(
 try{Object.assign(SOC,JSON.parse(localStorage.getItem("gz_soc")||"{}"),{sel:new Set(),db:null,carico:false})}catch(e){}
 function socSalvaStato(){try{localStorage.setItem("gz_soc",JSON.stringify({stagione:SOC.stagione,categoria:SOC.categoria,schermata:SOC.schermata,sub:SOC.sub}))}catch(e){}}
 const SOC_VOCI=[["campi","Campi","cal"],["tesserati","Tesserati","people"],["quote","Quote","euro"],["messaggi","Messaggi","chat"],["staff","Staff e contratti","badge"],["stampe","Stampe","print"],["societa","Società","building"]];
-const SOC_IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',people:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.2" cy="9" r="2.6"/><path d="M17.6 14c2.2.3 3.6 2 4 4.6"/>',
+const SOC_IC={avviso:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/>',home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',people:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.2" cy="9" r="2.6"/><path d="M17.6 14c2.2.3 3.6 2 4 4.6"/>',
   euro:'<circle cx="12" cy="12" r="9"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.6 11h6M7.6 13.4h6"/>',chat:'<path d="M4 5.5h16v10H9l-5 4z"/>',badge:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"/>',
   print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"/><path d="M7 14h10v6.5H7z"/>',building:'<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M8 10h2M14 10h2"/>',
   altro:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
@@ -75,29 +75,28 @@ const sTag=s=>`<span class="stag ${s.k}">${sEsc(s.t)}</span>`;
 function socRiferimento(tid){const G=SOC.db.genitori.filter(g=>g.tesserato_id===tid);return G.find(g=>g.riferimento)||G[0]||null}
 
 // ---------- router
-function socRoute(){const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"campi"))}
+function socRoute(){if(SOC.sel)SOC.sel.clear();SOC_AZ=null;const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"campi"))}
   const v=(location.hash.slice(5)||"campi").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"?v:"campi";socSalvaStato();socRender();window.scrollTo(0,0)}
-function socVai(v){location.hash="soc-"+v}
+function socVai(v){location.replace("#soc-"+v)}
 const SOC_VIEWS={};
 function socRender(){if(!socAttiva())return;document.body.classList.add("soc-on");socMenu();const app=$("#app");
   if(!SOC.carico){socCarica();app.innerHTML=`<div class="sv"><div class="sskel"></div><div class="sskel"></div></div>`;return}
   if(SOC.carico!=="ok"){app.innerHTML=`<div class="sv"><div class="sempty"><b>${sEsc(SOC.err||"Caricamento…")}</b><button class="sp p" onclick="SOC.carico=false;socCarica(true)">Riprova</button></div></div>`;return}
   const f=SOC_VIEWS[SOC.schermata]||SOC_VIEWS.campi;let body="";try{body=f()}catch(e){console.error(e);body=`<div class="sempty"><b>Qualcosa non ha funzionato</b><p>${sEsc(e.message)}</p></div>`}
   app.innerHTML=`<div class="sv">${socBarra()}${body}</div>${socSelBar()}`;const fab=$("#fab");if(fab)fab.hidden=true}
-function socMenu(){const nav=$("#nav");if(!nav)return;const voci=SOC_VOCI.filter(([k])=>k!=="quote"||socPuo("cassa.leggere"));
+function socMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const voci=SOC_VOCI.filter(([k])=>k!=="quote"||socPuo("cassa.leggere"));
   const k="soc:"+voci.map(x=>x[0])+":"+SOC.schermata+":"+(SOC.db&&SOC.db.club&&SOC.db.club.nome);if(nav.dataset.m===k)return;nav.dataset.m=k;
-  const club=SOC.db&&SOC.db.club||{nome:S.clubName};const mob=["campi","tesserati","quote","messaggi"];
+  const club=SOC.db&&SOC.db.club||{nome:S.clubName};const mob=["campi","tesserati","quote"];
   nav.innerHTML=`<div class="snclub">${club.stemma?`<img src="${sEsc(club.stemma)}" alt="">`:`<span class="sini">${sEsc((club.nome||"S").slice(0,1))}</span>`}<span><b>${sEsc(club.nome||"La tua società")}</b><small>Area società</small></span></div>`
-   +voci.map(([v,l,i])=>`<a href="#soc-${v}" data-v="${v}" class="${mob.includes(v)?"m":"d"} ${SOC.schermata===v?"on":""}" ${SOC.schermata===v?'aria-current="page"':""}>${sIc(i,22)}<span>${l}</span></a>`).join("")
-   +`<a href="#soc-altro" data-v="altro" class="m x ${["staff","stampe","societa","altro"].includes(SOC.schermata)?"on":""}">${sIc("altro",22)}<span>Altro</span></a>`
-   +`<button class="snout" onclick="socCambiaRuolo()">${sIc("people",20)}<span>Cambia ruolo</span></button><button class="snout" onclick="socEsci()">${sIc("home",20)}<span>Torna a Golazo</span></button>`}
-function socCambiaRuolo(){document.body.classList.remove("soc-on");toGolazo(true)}
+   +voci.map(([v,l,i])=>`<a href="#soc-${v}" data-v="${v}" onclick="event.preventDefault();location.replace('#soc-${v}')" class="${mob.includes(v)?"m":"d"} ${SOC.schermata===v?"on":""}" ${SOC.schermata===v?'aria-current="page"':""}>${sIc(i,22)}<span>${l}</span></a>`).join("")
+   +`<a href="#soc-altro" data-v="altro" onclick="event.preventDefault();location.replace('#soc-altro')" class="m x ${["staff","stampe","societa","altro","messaggi"].includes(SOC.schermata)?"on":""}">${sIc("altro",22)}<span>Altro</span></a><a href="#" class="m x gzgo" onclick="event.preventDefault();socEsci()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24"><span>Golazo</span></a>`
+   +`<button class="snout" onclick="socEsci()">${sIc("home",20)}<span>Torna a Golazo</span></button>`}
 function socEsci(){document.body.classList.remove("soc-on");toGolazo()}
 // barra fissa: Categoria a sinistra, Stagione a destra
 function socBarra(){const db=SOC.db;const cats=db.categorie.slice().sort((a,b)=>(a.ordine||0)-(b.ordine||0)||a.nome.localeCompare(b.nome));
   const st=db.stagioni.find(s=>s.id===SOC.stagione);
-  return `<div class="sbar"><button class="sgohome" onclick="socEsci()" aria-label="Torna alla home di Golazo">${sIc("home",18)}<span>Golazo</span></button><label class="ssel"><select aria-label="Categoria" onchange="SOC.categoria=this.value;SOC.sel.clear();socSalvaStato();socRender()"><option value="tutte">Tutta la società</option>${cats.map(c=>`<option value="${c.id}" ${SOC.categoria===c.id?"selected":""}>${sEsc(c.nome)}</option>`).join("")}</select></label>
-    <label class="ssel r"><select aria-label="Stagione" onchange="SOC.stagione=this.value;socSalvaStato();socRender()">${db.stagioni.map(s=>`<option value="${s.id}" ${SOC.stagione===s.id?"selected":""}>${sEsc(s.nome)}${s.attiva?" (in corso)":""}</option>`).join("")||`<option>Nessuna stagione</option>`}</select></label></div>
+  return `<div class="sbar"><label class="ssel"><select aria-label="Categoria" onchange="SOC.categoria=this.value;SOC.sel.clear();socSalvaStato();socRender()"><option value="tutte">Tutta la società</option>${cats.map(c=>`<option value="${c.id}" ${SOC.categoria===c.id?"selected":""}>${sEsc(c.nome)}</option>`).join("")}</select></label>
+    <label class="ssel r"><select aria-label="Stagione" onchange="SOC.stagione=this.value;socSalvaStato();socRender()">${db.stagioni.map(s=>`<option value="${s.id}" ${SOC.stagione===s.id?"selected":""}>${sEsc(String(s.nome).replace(/^(\d{4})\/\d{2}(\d{2})$/,"$1/$2"))}</option>`).join("")||`<option>Nessuna stagione</option>`}</select></label>${gzAvatarBtn("sbav")}</div>
    ${socSolaLettura()?`<div class="swarn">Stai guardando la stagione ${sEsc(st.nome)}: è in sola lettura.</div>`:""}
    ${db.demo?`<div class="sinfo">Dati di esempio della prova: non sono di una società vera.</div>`:""}`}
 // testata comune
@@ -116,12 +115,14 @@ function socSelBar(){if(!SOC.sel.size||!SOC_AZ)return "";return `<div class="sse
 function socSel(id,on){on?SOC.sel.add(id):SOC.sel.delete(id);socRender()}
 // pannello laterale (computer) o pagina intera (telefono)
 function socPannello(html){let p=$("#spanel");if(!p){p=document.createElement("div");p.id="spanel";document.body.appendChild(p);const sc=document.createElement("div");sc.id="spscrim";sc.onclick=socChiudiPannello;document.body.appendChild(sc)}
-  p.innerHTML=`<button class="spx" aria-label="Chiudi" onclick="socChiudiPannello()">${sIc("x",20)}</button>`+html;p.classList.add("on");$("#spscrim").classList.add("on");p.scrollTop=0}
+  p.innerHTML=`<button class="spx" aria-label="Chiudi" onclick="socChiudiPannello()">${sIc("x",20)}</button><div class="spbody">${html}</div><div class="spfoot"></div>`;
+  const b=p.querySelector(".spbody"),f=p.querySelector(".spfoot"),last=b.lastElementChild,piede=b.querySelector(".ssave")||(last&&last.classList.contains("sacts")?last:null);
+  if(piede){f.appendChild(piede);piede.classList.add("inpiede")}else f.remove();p.classList.add("on");$("#spscrim").classList.add("on");b.scrollTop=0}
 function socChiudiPannello(){const p=$("#spanel");if(p)p.classList.remove("on");const s=$("#spscrim");if(s)s.classList.remove("on")}
 // scrittura sul database con avviso "Fatto · Annulla"
 async function socIns(t,row){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return null}const {data,error}=await SB.from(t).insert({club_id:S.club,...row}).select().single();if(error){toast("Non salvato: "+(error.message||"errore"));return null}return data}
-async function socUpd(t,id,row){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return false}const {error}=await SB.from(t).update(row).eq("id",id);if(error){toast("Non salvato: "+(error.message||"errore"));return false}return true}
-async function socDel(t,id){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return false}const {error}=await SB.from(t).delete().eq("id",id);if(error){toast("Non cancellato");return false}return true}
+async function socUpd(t,id,row){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return false}const {data,error}=await SB.from(t).update(row).eq("id",id).select("id");if(error){toast("Non salvato: "+(error.message||"errore"));return false}if(!data||!data.length){toast("Non hai il permesso per farlo");return false}return true}
+async function socDel(t,id){if(socDemo()){toast("Nella prova i dati di esempio non si salvano");return false}const {data,error}=await SB.from(t).delete().eq("id",id).select("id");if(error){toast("Non cancellato");return false}if(!data||!data.length){toast("Non hai il permesso per farlo");return false}return true}
 const socF=(id,l,v,tipo,extra)=>`<label class="sfld"><span>${l}</span><input id="${id}" type="${tipo||"text"}" value="${sEsc(v)}" ${extra||""}></label>`;
 const socV=id=>{const e=document.getElementById(id);return e?(e.type==="checkbox"?e.checked:e.value.trim()):""};
 // file in archivio privato, foto compresse nel browser (circa 150 KB)
@@ -133,4 +134,14 @@ async function socApriFile(path){if(!path)return;const {data,error}=await SB.sto
 // esportazione CSV (Excel la apre)
 function socCSV(nome,righe){const csv=righe.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=nome+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 // "Altro" sul telefono
-SOC_VIEWS.altro=()=>socTesta("Altro","Le altre sezioni della società")+`<div class="slist">${[["staff","Staff e contratti","badge","Mister e dirigenti, contratti, compensi, chi può fare cosa"],["stampe","Stampe","print","Elenchi, schede, ricevute e la settimana dei campi"],["societa","Società","building","Dati della società, stagioni, categorie e squadre"],["ruolo","Cambia ruolo","people","Entra come giocatore, mister, arbitro, bordocampo o con un altro account"]].map(([v,l,i,d])=>`<button class="srow" onclick="${v==='ruolo'?'socCambiaRuolo()':`socVai('${v}')`}">${sIc(i,22)}<span class="srt2"><b>${l}</b><small>${d}</small></span><span class="sch">›</span></button>`).join("")}</div>`;
+SOC_VIEWS.altro=()=>socTesta("Altro","Le altre sezioni della società")+`<div class="slist">${[["messaggi","Messaggi","chat","Scrivi ai genitori, ai ragazzi e allo staff"],["staff","Staff e contratti","badge","Mister e dirigenti, contratti, compensi, chi può fare cosa"],["stampe","Stampe","print","Elenchi, schede, ricevute e la settimana dei campi"],["societa","Società","building","Dati della società, stagioni, categorie e squadre"]].map(([v,l,i,d])=>`<button class="srow" onclick="socVai('${v}')">${sIc(i,22)}<span class="srt2"><b>${l}</b><small>${d}</small></span><span class="sch">›</span></button>`).join("")}</div>`;
+
+// finestre di conferma e di domanda dell'app (niente finestre del browser)
+function sDialogo(html,setup){return new Promise(res=>{let d=document.getElementById("sdlg");if(!d){d=document.createElement("div");d.id="sdlg";document.body.appendChild(d)}
+  d.innerHTML=`<div class="sdlg-s"></div><div class="sdlg-b" role="dialog" aria-modal="true">${html}</div>`;d.classList.add("on");const fine=v=>{d.classList.remove("on");d.innerHTML="";document.removeEventListener("keydown",k,true);res(v)};
+  const k=e=>{if(e.key==="Escape"){e.preventDefault();fine(null)}};document.addEventListener("keydown",k,true);d.querySelector(".sdlg-s").onclick=()=>fine(null);setup(d,fine)})}
+function sConferma(testo,o){o=o||{};const rosso=o.rosso||/^(Elimina|Togli|Archivia|Annulla|Esci)/i.test(testo);
+  return sDialogo(`<p class="sdlg-t">${sEsc(testo)}</p><div class="sdlg-a"><button class="sp" data-x>${sEsc(o.no||"No")}</button><button class="sp p ${rosso?"rr":""}" data-ok>${sEsc(o.ok||"Sì")}</button></div>`,(d,fine)=>{
+    d.querySelector("[data-x]").onclick=()=>fine(false);const b=d.querySelector("[data-ok]");b.onclick=()=>fine(true);b.focus()}).then(v=>!!v)}
+function sDomanda(testo,pred){return sDialogo(`<label class="sfld"><span class="sdlg-t">${sEsc(testo)}</span><input id="sdlgI" value="${sEsc(pred==null?"":pred)}"></label><div class="sdlg-a"><button class="sp" data-x>Annulla</button><button class="sp p" data-ok>Conferma</button></div>`,(d,fine)=>{
+    const i=d.querySelector("#sdlgI");d.querySelector("[data-x]").onclick=()=>fine(null);d.querySelector("[data-ok]").onclick=()=>fine(i.value);i.onkeydown=e=>{if(e.key==="Enter")fine(i.value)};setTimeout(()=>i.focus(),50)})}

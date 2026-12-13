@@ -20,3 +20,10 @@ select.gzs-h{display:none!important}
 .gzm-ok{border:0;background:none;color:#0F7B3F;font:600 17px inherit;font-family:inherit;cursor:pointer;padding:6px 4px}
 .gzm-sheet .gzm-l{overflow:auto;padding:4px 8px}.gzm-sheet .gzm-v{min-height:48px;font-size:17px;border-radius:12px}.gzm-sheet .gzm-g{padding:14px 12px 4px}
 @media (prefers-reduced-motion:reduce){.gzm,.gzm-sheet,.gzm-scrim{animation:none}}
+
+.gzm-v>span{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}.gzm-v small{font-size:13px;color:#5F6773;font-weight:400}
+.gzm-v.rosso{color:#C8102E;font-weight:600}.gzm-v.verde{color:#0F7B3F;font-weight:600}
+.gzm-v>svg{flex:none;color:#5F6773}
+.gzm.gzacc{min-width:290px}.gzm-acc{display:flex;align-items:center;gap:12px;padding:10px 12px 12px;border-bottom:1px solid #EEEEF0;margin-bottom:4px}
+.gzm-acc b{display:block;font-size:16px}.gzm-acc small{display:block;font-size:13px;color:#5F6773;overflow:hidden;text-overflow:ellipsis}.gzm-acc>span:last-child{min-width:0}
+.gzm-acc .accav{border-radius:50%;flex:none;object-fit:cover}

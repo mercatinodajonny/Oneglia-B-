@@ -16,13 +16,13 @@ function tasti(e){if(!aperto)return;const L=[...aperto.el.querySelectorAll("[rol
   else if(e.key==="Home"){e.preventDefault();L[0]&&L[0].focus()}else if(e.key==="End"){e.preventDefault();L[L.length-1]&&L[L.length-1].focus()}else if(e.key==="Tab")chiudi()}
 /* menu generico: gruppi di voci; multi=true resta aperto (voci spuntabili) */
 function gzMenu(btn,o){chiudi();const mob=tel(),multi=!!o.multi;
-  const voci=o.gruppi.map((g,gi)=>`${g.label?`<div class="gzm-g" role="presentation">${esc(g.label)}</div>`:""}${g.voci.map((v,vi)=>`<button type="button" role="${multi?"menuitemcheckbox":"option"}" ${multi?`aria-checked="${!!v.sel}"`:`aria-selected="${!!v.sel}"`} ${v.dis?'aria-disabled="true" disabled':""} class="gzm-v${v.sel?" on":""}" data-g="${gi}" data-v="${vi}"><span>${esc(v.l)}</span><i>${v.sel?CHECK:""}</i></button>`).join("")}`).join("");
+  const voci=o.gruppi.map((g,gi)=>`${g.label?`<div class="gzm-g" role="presentation">${esc(g.label)}</div>`:""}${g.voci.map((v,vi)=>`<button type="button" role="${multi?"menuitemcheckbox":"option"}" ${multi?`aria-checked="${!!v.sel}"`:`aria-selected="${!!v.sel}"`} ${v.dis?'aria-disabled="true" disabled':""} class="gzm-v${v.sel?" on":""}${v.cls?" "+v.cls:""}" data-g="${gi}" data-v="${vi}">${v.ico||""}<span>${esc(v.l)}${v.sub?`<small>${esc(v.sub)}</small>`:""}</span><i>${v.sel?CHECK:""}</i></button>`).join("")}`).join("");
   const el=document.createElement("div");el.className="gzm"+(mob?" gzm-sheet":"");el.setAttribute("role",multi?"menu":"listbox");if(o.titolo)el.setAttribute("aria-label",o.titolo);
-  el.innerHTML=mob?`<div class="gzm-grab"></div><div class="gzm-h"><b>${esc(o.titolo||"Scegli")}</b><button type="button" class="gzm-ok">Fatto</button></div><div class="gzm-l">${voci}</div>`:`<div class="gzm-l">${voci}</div>`;
+  el.innerHTML=mob?`<div class="gzm-grab"></div><div class="gzm-h"><b>${esc(o.titolo||"Scegli")}</b><button type="button" class="gzm-ok">${o.chiudiTesto||"Fatto"}</button></div><div class="gzm-l">${o.testa||""}${voci}</div>`:`<div class="gzm-l">${o.testa||""}${voci}</div>`;if(o.cls)el.classList.add(o.cls);
   let scrim=null;if(mob){scrim=document.createElement("div");scrim.className="gzm-scrim";scrim.onclick=()=>chiudi(true);document.body.appendChild(scrim)}
   document.body.appendChild(el);aperto={el,scrim,btn,o};btn&&btn.setAttribute("aria-expanded","true");
-  if(!mob&&btn){const r=btn.getBoundingClientRect(),h=el.offsetHeight,w=Math.max(r.width,220);el.style.minWidth=w+"px";let top=r.bottom+6;if(top+h>innerHeight-8&&r.top-h-6>8)top=r.top-h-6;
-    el.style.top=Math.max(8,top)+"px";el.style.left=Math.max(8,Math.min(r.left,innerWidth-el.offsetWidth-8))+"px"}
+  if(!mob&&btn){const r=btn.getBoundingClientRect(),h=el.offsetHeight,w=Math.max(r.width,o.larg||220);el.style.minWidth=w+"px";let top=r.bottom+6;if(top+h>innerHeight-8&&r.top-h-6>8)top=r.top-h-6;
+    el.style.top=Math.max(8,top)+"px";el.style.left=Math.max(8,Math.min(o.destra?r.right-el.offsetWidth:r.left,innerWidth-el.offsetWidth-8))+"px"}
   el.addEventListener("click",e=>{const b=e.target.closest(".gzm-v");if(b&&!b.disabled){const v=o.gruppi[+b.dataset.g].voci[+b.dataset.v];
       if(multi){v.sel=!v.sel;b.classList.toggle("on",v.sel);b.setAttribute("aria-checked",v.sel);b.querySelector("i").innerHTML=v.sel?CHECK:"";v.fn&&v.fn(v.sel)}else{chiudi(true);v.fn&&v.fn()}}
     if(e.target.closest(".gzm-ok"))chiudi(true)});
