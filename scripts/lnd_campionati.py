@@ -171,6 +171,62 @@ def leggi_classifiche_seried(txt):
         elif re.match(r"^\s*(PROGRAMMA|Variazioni)", l) and out: dentro = False
     return out
 
+def leggi_variazioni_seried(txt):
+    """Serie D: tabella 'Variazioni gare' delle Comunicazioni alle società.
+    Righe: data, giornata (16 A / 3 R), squadra 1, squadra 2, [data originale], [ora variata], ora originale, [impianto]."""
+    out, gir, dentro = [], None, False
+    for l in txt.splitlines():
+        if re.search(r"Variazioni gare", l): dentro = True; continue
+        if not dentro: continue
+        if re.match(r"^\s*(CLASSIFICA|Classifica|EMITTENTI|Emittenti)", l): dentro = False; continue
+        g = re.match(r"^\s*GIRONE ([A-I])\s*$", l)
+        if g: gir = g.group(1); continue
+        m = re.match(r"^\s*(\d\d)/(\d\d)/(20\d\d)\s+(\d+)\s+([AR])\s+(.+)$", l)
+        if not m or not gir: continue
+        campi = [x.strip() for x in re.split(r"\s{2,}", m.group(6).strip()) if x.strip()]
+        if len(campi) < 3: continue
+        casa, osp, resto = campi[0], campi[1], campi[2:]
+        ore = [x for x in resto if re.fullmatch(r"\d\d:\d\d", x)]
+        if not ore: continue
+        out.append({"girone": gir, "g": int(m.group(4)), "rit": m.group(5) == "R", "data": f"{m.group(3)}-{m.group(2)}-{m.group(1)}",
+                    "casa": casa, "ospite": osp, "ora": ore[0], "orig": ore[-1]})
+    return out
+
+def orari_seried(pdfs, gironi):
+    """Orari ufficiali della prossima giornata di Serie D: ora originale del Dipartimento + variazioni pubblicate.
+    Le partite senza variazione prendono l'ora originale indicata nello stesso comunicato per quella giornata."""
+    var = [u for u in pdfs if re.search(r"variazion", u, re.I)][:3]
+    righe = []
+    for u in reversed(var):  # dal più vecchio: le variazioni più recenti vincono
+        try: righe += leggi_variazioni_seried(pdf_text(get(u, True)))
+        except Exception as e: print("  variazioni Serie D non lette:", u, e)
+    if not righe: return {}
+    try: CAL = json.load(open(os.path.join(os.path.dirname(__file__), "..", "data", "calendari.json")))["calendari"]
+    except Exception: CAL = {}
+    da = datetime.date.today().isoformat()
+    out = {}
+    for gir in gironi:
+        cal = (CAL.get(f"sd-serie-d-{gir.lower()}") or {}).get("giornate") or []
+        N = len(cal)
+        if not N: continue
+        rg = [r for r in righe if r["girone"] == gir]
+        num = lambda r: r["g"] + (N if r["rit"] else 0)
+        # ora originale della giornata: quella scritta dal Dipartimento per le gare del girone (o, se il girone non ha variazioni, la più comune del comunicato per la stessa giornata)
+        giornate = sorted({num(r) for r in rg} or {r["g"] + (N if r["rit"] else 0) for r in righe})
+        prog = []
+        for n in giornate:
+            s = cal[(n - 1) % N]; rit = n > N; dd = s["r"] if rit else s["a"]
+            if not dd or dd < da: continue
+            base = [r["orig"] for r in rg if num(r) == n] or [r["orig"] for r in righe if r["g"] + (N if r["rit"] else 0) == n]
+            if not base: continue
+            orig = max(set(base), key=base.count)
+            for h, a in s["p"]:
+                H, A = (a, h) if rit else (h, a)
+                v = next((r for r in rg if num(r) == n and simile(norm(r["casa"]), norm(H)) and simile(norm(r["ospite"]), norm(A))), None)
+                prog.append({"giornata": n, "data": v["data"] if v else dd, "ora": v["ora"] if v else orig, "casa": H, "ospite": A, "gc": None, "go": None})
+        if prog: out[gir] = prog
+    return out
+
 def leggi_seried(nome_area, pref, gironi=("A",)):
     """Serie D: comunicati del Dipartimento Interregionale (risultati dal Giudice Sportivo, classifica dalle Comunicazioni)."""
     # tutte le pagine dei comunicati della stagione in corso: servono tutti i Giudice Sportivo (risultati dalla 1ª giornata)
@@ -185,6 +241,7 @@ def leggi_seried(nome_area, pref, gironi=("A",)):
         pdfs += [u for u in trov if u not in pdfs and (not stag or f"/{stag}/" in u)]
     gs = [u for u in pdfs if re.search(r"Giudice_Sportivo_Serie_D", u, re.I)]
     cl = [u for u in pdfs if re.search(r"classifica", u, re.I)][:4]
+    ORARI = orari_seried(pdfs, gironi)
     pdfs = gs + cl
     camp = {}
     for u in reversed(pdfs):
@@ -201,7 +258,7 @@ def leggi_seried(nome_area, pref, gironi=("A",)):
     out = []
     for gir, x in camp.items():
         ris = sorted(x["ris"].values(), key=lambda r: (r["giornata"] or 0, r["casa"]))
-        dati = {"classifica": x["cl"], "programma": [], "cu": None,
+        dati = {"classifica": x["cl"], "programma": ORARI.get(gir, []), "cu": None,
                 "risultati": [{k: v for k, v in r.items() if k != "cat"} | {"casa": titolo_squadra(r["casa"]), "ospite": titolo_squadra(r["ospite"])} for r in ris],
                 "fonte": "Comunicati Ufficiali LND – Dipartimento Interregionale"}
         out.append({"id": f"{pref}serie-d-{gir.lower()}", "delegazione": nome_area, "categoria": "Serie D", "girone": gir,

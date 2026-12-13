@@ -694,10 +694,10 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-08">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-13-08">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-08">
-<script src="gzacct.js?v=2026-12-13-08"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-09">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-13-09">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-09">
+<script src="gzacct.js?v=2026-12-13-09"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -778,7 +778,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-08";
+const BUILD="2026-12-13-09";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -5331,7 +5331,7 @@ function _pubRender(){
         ["arb","Arbitro","Profilo AIA e designazioni","PUB.chi='arb';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0"],["bor","Bordocampo","Risultati in diretta dal campo","PUB.chi='bor';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0"]];
       const IS={soc:'<path d="M12 2.8 19.5 5.6v5.6c0 4.7-3.2 8.3-7.5 10-4.3-1.7-7.5-5.3-7.5-10V5.6z"/><path d="M8.6 11.8l2.4 2.4 4.4-4.6"/>',...G2};
       const det=k=>`PUB.chi='${k}';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0`;
-      const righe=[["soc","Società","Gestisci tesserati, quote e campi",det("soc")],["gio","Giocatore o genitore","Convocazioni, partite e quote","entraRuolo('gio')"],["mis","Mister","Allenamenti, convocati e formazione","entraRuolo('mis')"],["arb","Arbitro","Le tue gare",det("arb")],["bor","Bordocampo","Aggiorna i risultati dal campo",det("bor")]];
+      const righe=[["soc","Società","Gestisci tesserati, quote e campi",(PUB.loggato||S.session)?"entraRuolo('soc')":det("soc")],["gio","Giocatore o genitore","Convocazioni, partite e quote","entraRuolo('gio')"],["mis","Mister","Allenamenti, convocati e formazione","entraRuolo('mis')"],["arb","Arbitro","Le tue gare",det("arb")],["bor","Bordocampo","Aggiorna i risultati dal campo",det("bor")]];
       body=`<div class="chi"><button class="e2x" onclick="if((PUB._stk||[]).length)history.back();else{PUB.vista='partite';PUB.id=null;pubRender()}" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <h1 class="chi-t">Chi sei?</h1><p class="chi-s">Scegli come vuoi usare Golazo</p>
         <div class="chi-l">${righe.map(([k,l,d,on])=>`<button class="chi-r" onclick="${on}"><span class="chi-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IS[k]}</svg></span><span class="chi-x"><b>${l}</b><small>${d}</small></span><span class="chi-c" aria-hidden="true">›</span></button>`).join("")}</div>
@@ -5344,7 +5344,8 @@ function _pubRender(){
   } else {
     body=pubBrand()+campionatiHTML(tabs,false);
   }
-  if(!C.length&&["partite","live","cerca"].includes(PUB.vista)&&!PUB.id){const br=pubBrand(),ko=`<div class="card" role="alert" style="padding:14px 16px;margin:10px 0 14px"><b>Partite e classifiche non caricate</b><p class="muted" style="margin:4px 0 10px;font-size:14px">Controlla la connessione a internet e riprova.</p><button class="cta" onclick="location.reload()">Riprova</button></div>`;body=body.startsWith(br)?br+ko+body.slice(br.length):ko+body}
+  if(!PUB.camp&&!PUB._ld&&["partite","live","cerca"].includes(PUB.vista)&&!PUB.id){PUB._ld=1;pubLoad().then(()=>{PUB._ld=0;pubRenderSoft()}).catch(()=>{PUB._ld=0;PUB.camp=PUB.camp||[];pubRenderSoft()})}
+  if(!C.length&&PUB.camp&&!PUB._ld&&["partite","live","cerca"].includes(PUB.vista)&&!PUB.id){const br=pubBrand(),ko=`<div class="card" role="alert" style="padding:14px 16px;margin:10px 0 14px"><b>Partite e classifiche non caricate</b><p class="muted" style="margin:4px 0 10px;font-size:14px">Controlla la connessione a internet e riprova.</p><button class="cta" onclick="location.reload()">Riprova</button></div>`;body=body.startsWith(br)?br+ko+body.slice(br.length):ko+body}
   el.innerHTML=pubCSS+`<div class="lg${["entra","login"].includes(PUB.vista)?" nobar":""}">${body}</div>`+(["entra","login"].includes(PUB.vista)?"":pubBar());PUB.mmLast=PUB.mm;
   if(PUB.vista==="account")bindDisp(()=>pubRender(),el);
 }
@@ -5381,7 +5382,7 @@ function showLogin(mode){
 }
 function hideLogin(){const el=$("#login");if(el)el.classList.remove("on")}
 // dalla schermata Entra: ricorda il ruolo scelto e porta all'accesso (o dritto nell'area se sei già dentro)
-function entraRuolo(k){PUB.chi=k;PUB.chiOra=k;try{localStorage.setItem("og_chi",k)}catch(e){}if(PUB.loggato||S.session){PUB.scegli=false;return pubGo("account")}PUB.lm="in";pubGo("login")}
+async function entraRuolo(k){PUB.chi=k;PUB.chiOra=k;try{localStorage.setItem("og_chi",k)}catch(e){}if(PUB.loggato||S.session){PUB.scegli=false;if(!PUB.acc&&SB){try{const r=await SB.rpc("my_access");PUB.acc=r.data||[]}catch(e){}}const A=ambientiDi(),x=ambPref(A);if(x&&!x.nuovo){return ambEntra(x)}return pubGo("account")}PUB.lm="in";pubGo("login")}
 // l'ambiente da aprire per primo: l'ultimo usato, altrimenti quello del ruolo scelto in Entra
 function ambPref(A){let last=null,chi=null;try{last=localStorage.getItem("og_acc");chi=localStorage.getItem("og_chi")}catch(e){}
   const ac=PUB.acc||[];
@@ -5827,16 +5828,16 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-13-08"></script>
-<script src="gio/gio.js?v=2026-12-13-08"></script>
-<script src="soc/soc-core.js?v=2026-12-13-08"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-08"></script>
-<script src="soc/soc-orari.js?v=2026-12-13-08"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-08"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-08"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-08"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-08"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-08"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-08"></script>
+<script src="gzsel.js?v=2026-12-13-09"></script>
+<script src="gio/gio.js?v=2026-12-13-09"></script>
+<script src="soc/soc-core.js?v=2026-12-13-09"></script>
+<script src="soc/soc-campi.js?v=2026-12-13-09"></script>
+<script src="soc/soc-orari.js?v=2026-12-13-09"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-13-09"></script>
+<script src="soc/soc-quote.js?v=2026-12-13-09"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-13-09"></script>
+<script src="soc/soc-staff.js?v=2026-12-13-09"></script>
+<script src="soc/soc-stampe.js?v=2026-12-13-09"></script>
+<script src="soc/soc-societa.js?v=2026-12-13-09"></script>
 </body>
 </html>
