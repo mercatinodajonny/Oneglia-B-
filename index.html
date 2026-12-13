@@ -438,18 +438,18 @@ html.v2 .dvb.on{animation:pop var(--gz-t2) var(--ease)}
 .gchip{flex:none;border:0;min-width:44px;height:34px;padding:0 10px;border-radius:var(--gz-r-pill);background:var(--fill);color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums;transition:background var(--gz-t2),color var(--gz-t2),transform var(--gz-t1)}.gchip:active{transform:scale(.94)}
 .gchip.on{background:var(--tint);color:#fff}
 .gcar{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -16px 0;padding:4px 16px 10px;scroll-padding:0 16px}.gcar::-webkit-scrollbar{display:none}
-.gcard{flex:0 0 100%;display:flex;flex-direction:column;scroll-snap-align:start;background:var(--card);border-radius:var(--gz-r-card);padding:14px 16px 14px;box-shadow:var(--gz-sh1);border:1px solid var(--line);cursor:pointer;transition:transform var(--gz-t1)}.gcard:active{transform:scale(.985)}
-.gh{display:flex;justify-content:space-between;align-items:baseline}.gh b{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gz-green-tx)}.gh span{font-size:14px;color:var(--muted)}
+body:not(.gio-on) .gcard{flex:0 0 100%;display:flex;flex-direction:column;scroll-snap-align:start;background:var(--card);border-radius:var(--gz-r-card);padding:14px 16px 14px;box-shadow:var(--gz-sh1);border:1px solid var(--line);cursor:pointer;transition:transform var(--gz-t1)}body:not(.gio-on) .gcard:active{transform:scale(.985)}
+body:not(.gio-on) .gh{display:flex;justify-content:space-between;align-items:baseline}body:not(.gio-on) .gh b{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gz-green-tx)}body:not(.gio-on) .gh span{font-size:14px;color:var(--muted)}
 .gm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 12px}
 .gt{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}.gt span{font-size:14px;font-weight:700;line-height:1.2}
 .gt .tlogo{width:56px!important;height:56px!important}
 .gc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px}.gc span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.gs{font-size:36px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}.gs i{font-style:normal;color:var(--muted);margin:0 5px;font-weight:600}
-.gv{font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+body:not(.gio-on) .gs{font-size:36px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}body:not(.gio-on) .gs i{font-style:normal;color:var(--muted);margin:0 5px;font-weight:600}
+body:not(.gio-on) .gv{font-size:20px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
 .gf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}.gf .lk{font-size:14px;font-weight:600;color:var(--gz-green-tx)}
-.glist .grow{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;position:relative}
-.glist .grow+.grow{border-top:1px solid var(--line)}.glist .grow.nochev::after{display:none}.glist .grow:active{background:var(--fill)}
-.glist .grow.cur{background:color-mix(in srgb,var(--tint) 8%,transparent);box-shadow:inset 3px 0 0 var(--gz-green-tx)}
+body:not(.gio-on) .glist .grow{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;position:relative}
+body:not(.gio-on) .glist .grow+.grow{border-top:1px solid var(--line)}body:not(.gio-on) .glist .grow.nochev::after{display:none}body:not(.gio-on) .glist .grow:active{background:var(--fill)}
+body:not(.gio-on) .glist .grow.cur{background:color-mix(in srgb,var(--tint) 8%,transparent);box-shadow:inset 3px 0 0 var(--gz-green-tx)}
 .gn{font-weight:800;font-size:14px;color:var(--text);line-height:1.15}.gn small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
 .tt{display:flex;flex-direction:column;gap:6px;min-width:0}.tl{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;color:var(--muted)}.tl em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl.w{color:var(--text);font-weight:700}.tl .tlogo{flex:none}
 .ss{display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-variant-numeric:tabular-nums;min-width:22px}.ss b{font-size:16px;font-weight:600;color:var(--muted);line-height:20px}.ss b.w{color:var(--text);font-weight:800}.ss.tm{font-size:14px;font-weight:700;color:var(--text)}
@@ -694,10 +694,10 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-09">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-13-09">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-09">
-<script src="gzacct.js?v=2026-12-13-09"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-13-10">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-13-10">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-10">
+<script src="gzacct.js?v=2026-12-13-10"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -778,7 +778,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-09";
+const BUILD="2026-12-13-10";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -5828,16 +5828,16 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-13-09"></script>
-<script src="gio/gio.js?v=2026-12-13-09"></script>
-<script src="soc/soc-core.js?v=2026-12-13-09"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-09"></script>
-<script src="soc/soc-orari.js?v=2026-12-13-09"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-09"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-09"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-09"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-09"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-09"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-09"></script>
+<script src="gzsel.js?v=2026-12-13-10"></script>
+<script src="gio/gio.js?v=2026-12-13-10"></script>
+<script src="soc/soc-core.js?v=2026-12-13-10"></script>
+<script src="soc/soc-campi.js?v=2026-12-13-10"></script>
+<script src="soc/soc-orari.js?v=2026-12-13-10"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-13-10"></script>
+<script src="soc/soc-quote.js?v=2026-12-13-10"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-13-10"></script>
+<script src="soc/soc-staff.js?v=2026-12-13-10"></script>
+<script src="soc/soc-stampe.js?v=2026-12-13-10"></script>
+<script src="soc/soc-societa.js?v=2026-12-13-10"></script>
 </body>
 </html>
