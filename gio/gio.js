@@ -19,7 +19,7 @@ function gioFigli(){if(!gioGen())return [];return (S.access||[]).filter(a=>a.ruo
 function gioFiglio(k){const a=(S.access||[]).find(x=>accKey(x)===k);if(!a||k===S.accKey)return;try{localStorage.setItem("og_acc",k);localStorage.setItem("og_club",a.club_id);if(a.team_id)localStorage.setItem("og_team",a.team_id);sessionStorage.setItem("fc_app","1")}catch(e){}toast("Apro l'area di "+(a.nome||"tuo figlio")+"…");location.reload()}
 function gioPillFigli(){const F=gioFigli();if(F.length<2)return "";return `<div class="gfig">${F.map(f=>`<button class="${f.on?"on":""}" onclick="gioFiglio('${gE(accKey(f.a))}')">${gE(f.nome)}</button>`).join("")}</div>`}
 // impegni: partite e allenamenti della squadra (allenamenti anche dagli orari fissi dei campi)
-function gioEventi(){const out=[];S.matches.forEach(m=>{if(m.data)out.push({k:"m",id:m.id,avv:m.avversario||"",data:m.data,ora:m.ora||"",titolo:"vs "+(m.avversario||"")+(m.casa===false?" (trasferta)":m.casa?" (casa)":""),luogo:m.luogo||m.campo||"",ritrovo:[m.ritrovoOra,m.ritrovo].filter(Boolean).join(" · "),note:m.note||m.noteConv||"",x:m})});
+function gioEventi(){const out=[];S.matches.forEach(m=>{if(m.data)out.push({k:"m",id:m.id,avv:m.avversario||"",casa:m.casa!==false,data:m.data,ora:m.ora||"",titolo:"vs "+(m.avversario||"")+(m.casa===false?" (trasferta)":m.casa?" (casa)":""),luogo:m.luogo||m.campo||"",ritrovo:[m.ritrovoOra,m.ritrovo].filter(Boolean).join(" · "),note:m.note||m.noteConv||"",x:m})});
   S.trainings.forEach(t=>{if(t.data)out.push({k:"t",id:t.id,data:t.data,ora:t.ora||"",fine:t.fine||"",titolo:"Allenamento",luogo:t.luogo||"",note:t.note||"",x:t})});
   const db=typeof SOC!=="undefined"&&SOC.carico==="ok"&&SOC.db;if(db&&db.regole){const giaT=new Set(out.filter(e=>e.k==="t").map(e=>e.data)),oggi=gOggi();
     for(let i=-30;i<120;i++){const d=gAdd(oggi,i);if(giaT.has(d))continue;socOccupazioni(d).filter(o=>(o.k==="r"||o.k==="e")&&o.team_id===S.team).forEach(o=>out.push({k:"r",id:o.id+d,data:d,ora:sHHMM(o.ini),fine:sHHMM(o.fin),titolo:o.r&&o.r.tipo==="amichevole"?"Amichevole":"Allenamento",luogo:((db.campi.find(c=>c.id===o.campo_id)||{}).nome||"")+(o.meta?" · metà "+o.meta:""),spostato:o.spostato,note:""}))}}
@@ -32,6 +32,11 @@ function gioBtnRisp(e){const pid=getMe(),v=gioRisp(e);if(!gioPuoRisp(e))return "
 const gioMaps=l=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l)}`;
 // stemma dell'avversario, se lo abbiamo (loghi del gestionale o della parte pubblica)
 function gioLogo(n,px){if(!n)return"";let l="";try{l=logoFor(n)||(window.pubLogo?pubLogo(n):"")}catch(e){}return l?`<img class="glogo" src="${l}" alt="" width="${px}" height="${px}" style="width:${px}px;height:${px}px">`:""}
+// prossima partita: noi e loro con gli stemmi, VS al centro, sotto giorno e ora (chi gioca in casa sta a sinistra)
+function gioSquadra(n,l){return `<div class="gsq">${l||`<span class="gsqi">${gE(String(n||"?").trim().slice(0,1).toUpperCase())}</span>`}<b>${gE(n||"Avversario")}</b></div>`}
+function gioSfida(e){let nos="";try{nos=gzTeamName()||""}catch(x){}if(!nos||/^(under|allievi|giovanissimi|juniores|esordienti|pulcini|primi calci|prima squadra|femminile)/i.test(nos)){const cn=S.clubName||((S.access||[]).find(x=>x.club)||{}).club||"";if(cn)nos=cn}const lNos=(()=>{try{const u=clubStemma();return u?`<img class="glogo" src="${u}" alt="" width="56" height="56">`:""}catch(x){return""}})();
+  const A=gioSquadra(nos,lNos),B=gioSquadra(e.avv,gioLogo(e.avv,56)),[h,a]=e.casa?[A,B]:[B,A];
+  return `<div class="gsfida">${h}<span class="gvsx">VS</span>${a}</div><p class="gora">${gE(gioQuando(e.data))}${e.ora?" · "+gE(e.ora):""}</p><p class="gcasa">${e.casa?"In casa":"In trasferta"}</p>`}
 function gioBreve(d){const n=daysTo(d);return n===0?"Oggi":n===1?"Domani":G_GL[gDow(d)].slice(0,3)+" "+fmtD(d).replace(/ \d{4}$/,"")}
 function gioQuando(d){const n=daysTo(d);return n===0?"Oggi":n===1?"Domani":G_GL[gDow(d)][0].toUpperCase()+G_GL[gDow(d)].slice(1)+" "+fmtD(d)}
 // ---------- dati della società (documenti, consensi, ricevute, IBAN) del solo proprio figlio
@@ -50,7 +55,7 @@ function gioDaFare(){const pid=getMe(),p=gioMe(),L=[],oggi=gOggi();if(!p)return 
   const m=GIO.mt;if(m&&m.t){G_DOC.forEach(([k,l])=>{if(!m.docs.some(d=>d.tipo===k&&d.stato!=="mancante"))L.push({t:"doc",tipo:k,txt:"Carica: "+l})});G_CONS.forEach(([k,l])=>{if(!m.cons.some(c=>c.tipo===k))L.push({t:"cons",tipo:k,l,txt:"Da firmare: "+l})})}
   return L}
 // ---------- testata e barra
-function gioTesta(t){return `<div class="gh"><img src="${clubStemma()||CREST}" alt="" class="gstem"><h1>${gE(t)}</h1><span class="ggrow"></span>${gzAvatarBtn("gav")}</div>`}
+function gioTesta(t){return `<div class="gh">${clubStemma()?`<img src="${clubStemma()}" alt="" class="gstem">`:""}<h1>${gE(t)}</h1><span class="ggrow"></span>${gzAvatarBtn("gav")}</div>`}
 function gioMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const n=gioDaFare().length,io=gioGen()?gioNomeBreve():"Io";const k=["gio",GIO.vista,n,io].join(":");if(nav.dataset.m===k)return;nav.dataset.m=k;
   const b=(v,l,ic,badge)=>`<a href="#gio-${v}" data-v="${v}" class="${GIO.vista===v?"on":""}" ${GIO.vista===v?'aria-current="page"':""} onclick="event.preventDefault();gioVai('${v}')">${gIc(ic,24)}${badge?`<em class="gbadge">${badge>9?"9+":badge}</em>`:""}<span>${gE(l)}</span></a>`;
   nav.innerHTML=b("oggi","Oggi",G_IC.oggi)+b("cal","Calendario",G_IC.cal)+b("fare","Da fare",G_IC.fare,n)+b("io",io,G_IC.io)+`<a href="#" class="gzgo" onclick="event.preventDefault();toGolazo()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24"><span>Golazo</span></a>`}
@@ -67,8 +72,7 @@ function gioRender(){if(!gioAttiva())return;document.body.classList.add("gio-on"
 // ---------- Oggi
 function gioOggi(){const p=gioMe(),oggi=gOggi(),E=gioEventi().filter(e=>e.data>=oggi),e=E[0],F=gioDaFare(),news=(S.news||[]).filter(n=>!n.fino||daysTo(n.fino)>=0).sort((a,b)=>String(b.creato||"").localeCompare(String(a.creato||"")));
   const lp=lastPlayed(),cl=((S.info.classifica||{}).righe||[]).find(r=>r.me);
-  const prox=e?`<div class="gcard gnext ${e.k==="m"?"m":"t"}" onclick="gioDettaglio('${gE(e.k)}','${gE(e.id)}')"><span class="gk">${e.k==="m"?"Prossima partita":"Prossimo impegno"}</span>${e.k==="m"&&gioLogo(e.avv,48)?`<div class="gvs">${gioLogo(e.avv,48)}<h2>${gE(e.titolo)}</h2></div>`:`<h2>${gE(e.titolo)}</h2>`}
-    <p class="grow">${gIc(G_IC.ora,18)}<span>${gE(gioQuando(e.data))}${e.ora?" · "+gE(e.ora)+(e.fine?"–"+gE(e.fine):""):""}</span></p>${e.luogo?`<p class="grow">${gIc(G_IC.luogo,18)}<span>${gE(e.luogo)}</span><a class="glink" href="${gioMaps(e.luogo)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Portami lì</a></p>`:""}
+  const prox=e?`<div class="gcard gnext ${e.k==="m"?"m":"t"}" onclick="gioDettaglio('${gE(e.k)}','${gE(e.id)}')"><span class="gk">${e.k==="m"?"Prossima partita":"Prossimo impegno"}</span>${e.k==="m"?gioSfida(e):`<h2>${gE(e.titolo)}</h2><p class="grow">${gIc(G_IC.ora,18)}<span>${gE(gioQuando(e.data))}${e.ora?" · "+gE(e.ora)+(e.fine?"–"+gE(e.fine):""):""}</span></p>`}${e.luogo?`<p class="grow">${gIc(G_IC.luogo,18)}<span>${gE(e.luogo)}</span><a class="glink" href="${gioMaps(e.luogo)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Portami lì</a></p>`:""}
     ${e.ritrovo?`<p class="grow">${gIc(G_IC.ok,18)}<span>Ritrovo: ${gE(e.ritrovo)}</span></p>`:""}<div onclick="event.stopPropagation()">${gioBtnRisp(e)}</div></div>`:`<div class="gcard"><b>Nessun impegno in programma</b><p class="gsub">Quando il mister fissa una partita o un allenamento lo vedi qui.</p></div>`;
   const F2=e?F.filter(x=>!(x.t==="risp"&&x.e&&x.e.k===e.k&&x.e.id===e.id)):F;
   const fare=F2.length?`<h3 class="gh3">Cose da fare <button class="glink" onclick="gioVai('fare')">Vedi tutte</button></h3><div class="glist">${F2.slice(0,3).map(gioRigaFare).join("")}</div>`:`<div class="gok">${gIc(G_IC.ok,20)}<span>Tutto in regola</span></div>`;
