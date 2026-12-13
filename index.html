@@ -694,9 +694,9 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-13-06">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-06">
-<script src="gzacct.js?v=2026-12-13-06"></script>
+<link rel="stylesheet" href="gzsel.css?v=2026-12-13-07">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-13-07">
+<script src="gzacct.js?v=2026-12-13-07"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -777,7 +777,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-13-06";
+const BUILD="2026-12-13-07";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1127,7 +1127,7 @@ function prefCand(){const C=PUB.camp||[];if(PUB._pc&&PUB._pcN===C.length)return 
   const ci=C.find(c=>c.id==="coppa-italia");if(ci&&!L.some(x=>x.id===ci.id))L.splice(2,0,{t:"camp",id:ci.id,n:"Coppa Italia",s:"Italia"});
   const TL0=T.filter(x=>x.lg),A1=TL0.filter(x=>x.p<=1),A2=TL0.filter(x=>x.p===2),A3=TL0.filter(x=>x.p>2);const TL=[];while(A1.length||A2.length){if(A1.length)TL.push(A1.shift());if(A2.length)TL.push(A2.shift())}TL.push(...A3);const out=[];let i=0,j=0;while(i<TL.length||j<L.length){for(let k=0;k<2&&i<TL.length;k++)out.push(TL[i++]);if(j<L.length)out.push(L[j++])}
   PUB._pc={top:out,tutte:T,camp:L};PUB._pcN=C.length;return PUB._pc}
-function prefOn(x){return x.t==="sq"?favIsSq(x.n):favIsCamp(x.id)}
+function prefOn(x){return x.t==="sq"?favIsSq(x.n,x.c):favIsCamp(x.id)}
 function prefTile(x,i){const on=prefOn(x);const c=x.t==="camp"?(PUB.camp||[]).find(k=>k.id===x.id):null;
   return `<button class="ptile${on?" on":""}" aria-pressed="${on}" data-i="${i}" onclick="prefTog(this)">${on?`<i class="pchk" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>`:""}<span class="pimg">${x.t==="sq"?sqBadge(x.n,52):campBadge(c,52)}</span><b>${esc(x.t==="sq"?nomeBreve(x.n):x.n)}</b>${x.t==="camp"?`<small>${esc(x.s)}</small>`:""}</button>`}
 function prefLista(){const P=prefCand();const q=(PUB.pq||"").trim().toLowerCase();
@@ -1139,7 +1139,7 @@ function prefGrid(){PUB._pl=prefLista();if(!PUB.camp)return `<div class="pgrid">
   return `<div class="pgrid">${PUB._pl.map(prefTile).join("")}</div>${!PUB.pq&&!PUB.pMore&&prefCand().top.length>45?`<button class="pmore" onclick="PUB.pMore=1;prefRef()">Mostra altre squadre</button>`:""}`}
 function prefRef(){const g=document.getElementById("pgw");if(g)g.innerHTML=prefGrid();const b=document.getElementById("pgo");if(b){const f=favGet(),n=(f.sq||[]).length+(f.camp||[]).length;b.innerHTML=n?`Continua <span>${n}</span>`:"Continua"}}
 function prefTog(el){const x=(PUB._pl||[])[+el.dataset.i];if(!x)return;const f=favGet();
-  if(x.t==="sq"){f.sq=f.sq||[];f.sq=favIsSq(x.n)?f.sq.filter(y=>y.n!==x.n):[...f.sq,{n:x.n,c:x.c}]}else{f.camp=f.camp||[];f.camp=f.camp.includes(x.id)?f.camp.filter(y=>y!==x.id):[...f.camp,x.id]}
+  if(x.t==="sq"){f.sq=f.sq||[];f.sq=favIsSq(x.n,x.c)?f.sq.filter(y=>!(y.n===x.n&&(!y.c||y.c===x.c))):[...f.sq,{n:x.n,c:x.c}]}else{f.camp=f.camp||[];f.camp=f.camp.includes(x.id)?f.camp.filter(y=>y!==x.id):[...f.camp,x.id]}
   favSet(f);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}const i=+el.dataset.i;el.outerHTML=prefTile(x,i);prefRef()}
 function prefFine(){benvVisto();PUB.benvP=null;PUB.pq="";PUB.pMore=0;PUB.hDayMan=false;PUB.vista="partite";PUB.id=null;PUB.onb=false;window.scrollTo(0,0);pubRender()}
 function prefPicker(){const f=favGet(),n=(f.sq||[]).length+(f.camp||[]).length;
@@ -1157,7 +1157,7 @@ function tueTimeline(tutte,mie){const oggi=isoAdd(0);const mieM=tutte.filter(m=>
   const grp=(t,L)=>{if(!L.length)return "";let last="";return L.map(m=>{const h=m.data!==last?`<p class="ztld">${t?t+" · "+fmtD(m.data,1):lab(m.data)}</p>`:"";last=m.data;return h+card(m)}).join("")};
   return `<h2 class="hh">Le tue partite</h2><div class="ztl">${grp("",pas)}${grp("",og)}${grp("",fut)}</div>`}
 function homePreferiti(tutte){
-  const C=PUB.camp||[];const f=favGet();const mie=new Set((f.sq||[]).map(x=>x.c+"|"+x.n));const oggi=isoAdd(0);const mieIn=c=>m=>mie.has(c.id+"|"+m.casa)||mie.has(c.id+"|"+m.ospite);
+  const C=PUB.camp||[];const f=favGet();const mie=new Set((f.sq||[]).map(x=>x.c+"|"+x.n));const oggi=isoAdd(0);const socK=new Set((f.soc||[]).map(x=>x.k));const skc={};const sk=n=>skc[n]??(skc[n]=socKey(n));const mieIn=c=>m=>mie.has(c.id+"|"+m.casa)||mie.has(c.id+"|"+m.ospite)||(socK.size>0&&(socK.has(sk(m.casa))||socK.has(sk(m.ospite))));
   // giorni: ieri → +5, più il giorno scelto se fuori
   const giorniCon=new Set(tutte.map(m=>m.data));
   if(!tutte.length)C.forEach(c=>[...((c.dati||{}).risultati||[]),...((c.dati||{}).programma||[])].forEach(m=>{if(m.data)giorniCon.add(m.data)}));
@@ -3251,12 +3251,15 @@ async function initDb(){
   const {data:{session}}=await SB.auth.getSession();
   SB.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT"){location.reload()}if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")setTimeout(favPull,0)});
   let inApp=false;try{inApp=sessionStorage.getItem("fc_app")==="1"}catch(e){}
+  // all'apertura si entra direttamente nell'ultima area usata (società, mister…); il giocatore nella sua area
+  let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}const lastR=last?last.split("|")[2]:"";
+  if(session&&!inApp&&last&&location.hash!=="#pubblico"){if(last==="arb"||last==="bor"){PUB.vista=last==="arb"?"arbitro":"bordo"}else if(!last.includes("|")){}else if(GIOC_RUOLI.includes(lastR)){PUB.vista="account";PUB.scegli=false}else{inApp=true;try{sessionStorage.setItem("fc_app","1")}catch(e){}}}
   if(location.hash==="#pubblico"||!session||!inApp){showPublic();return}
   await startSession(session);
 }
 async function startSession(session){
   S.session=session;hideLogin();await loadMember();
-  if(!S.member){showLogin("noaccount");return}
+  if(!S.member){try{localStorage.removeItem("og_acc");sessionStorage.removeItem("fc_app")}catch(e){}PUB.vista="account";PUB.scegli=true;showPublic();return}
   if(S.mode==="gioc"){try{sessionStorage.removeItem("fc_app")}catch(e){}PUB.vista="account";await loadAll();showPublic();return}
   await loadAll();
 }
@@ -3490,7 +3493,7 @@ background:var(--bg);color:var(--text);font-family:var(--gz-font)}#pub .lg{max-w
 #pub .car>div>b{font-size:20px;font-weight:800;letter-spacing:-.01em;display:block;margin-bottom:6px}#pub .car>div>p{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
 #pub .pdots{display:flex;justify-content:center;gap:6px;margin:12px 0 6px}#pub .pdots i{width:7px;height:7px;border-radius:var(--gz-r-pill);background:var(--fill2,var(--gz-faint));transition:width var(--gz-t2),background var(--gz-t2)}#pub .pdots i.on{width:20px;background:var(--tint)}
 #pub .mock2{position:relative;display:flex;align-items:flex-end;justify-content:center;margin:8px 0 12px;padding:18px 10px 10px;border-radius:var(--gz-r-sheet);background:linear-gradient(160deg,var(--gz-green-bg),var(--gz-green-bg))}
-#pub .lap2{width:76%;margin-right:auto;margin-left:3%;font-family:-apple-system,system-ui,sans-serif}#pub .lap2 .scr{display:flex;aspect-ratio:16/10.5;background:#F4F7F5;border:6px solid #1d2420;border-radius:10px 10px 0 0;overflow:hidden}
+#pub .lap2{width:76%;margin-right:auto;margin-left:3%;font-family:var(--gz-font)}#pub .lap2 .scr{display:flex;aspect-ratio:16/10.5;background:#F4F7F5;border:6px solid #1d2420;border-radius:10px 10px 0 0;overflow:hidden}
 #pub .lap2 .base{height:9px;margin:0 -7%;background:linear-gradient(#cfd5d1,#9aa29d);border-radius:0 0 10px 10px}
 #pub .lap2 .lsb{width:27%;justify-content:flex-start;align-items:stretch;background:#0f2a1c;padding:6px 5px;display:flex;flex-direction:column;gap:3px}#pub .lap2 .lgo{flex:none;height:auto;display:flex;align-items:center;gap:3px;margin-bottom:4px}#pub .lap2 .lgo b{color:#fff;font-size:7.5px}
 #pub .lap2 .lsb span{font-size:6.5px;color:#a9c2b3;padding:2px 4px;border-radius:4px}#pub .lap2 .lsb span.on{background:#1f4a33;color:#fff;font-weight:700}
@@ -3499,7 +3502,7 @@ background:var(--bg);color:var(--text);font-family:var(--gz-font)}#pub .lg{max-w
 #pub .lap2 .rw{display:grid;grid-template-columns:1.6fr 1fr;gap:4px;flex:1}#pub .lap2 .tb,#pub .lap2 .ch{background:#fff;border-radius:5px;padding:4px}#pub .lap2 .h{font-weight:700;color:#0D1B3D;margin-bottom:2px}
 #pub .lap2 .tb>div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef1ef;padding:2.5px 0}#pub .lap2 .tb span{font-size:6px;color:#0D1B3D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pub .lap2 .br{display:flex;align-items:flex-end;gap:2px;height:calc(100% - 10px)}#pub .lap2 .br i{flex:1;background:#157A3A;border-radius:2px 2px 0 0}
-#pub .ph2{position:relative;width:26%;margin-left:-6%;margin-right:2%;margin-bottom:-2px;aspect-ratio:9/19;background:#1d2420;border-radius:18px;padding:4px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);font-family:-apple-system,system-ui,sans-serif}
+#pub .ph2{position:relative;width:26%;margin-left:-6%;margin-right:2%;margin-bottom:-2px;aspect-ratio:9/19;background:#1d2420;border-radius:18px;padding:4px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);font-family:var(--gz-font)}
 #pub .ph2 .isl{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:28%;height:6px;border-radius:9px;background:#000;z-index:1}
 #pub .ph2 .ps{height:100%;background:#F2F2F7;border-radius:14px;padding:16px 5px 5px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box}
 #pub .ph2 small{display:block;font-size:5.5px;color:#6b7a70;line-height:1.3}#pub .ph2 .h{font-weight:700;color:#0D1B3D}
@@ -4006,7 +4009,7 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .chi-i{width:36px;height:36px;border-radius:50%;background:#0F7B3F;display:grid;place-items:center;flex:none}
 #pub .chi-x{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#pub .chi-x b{font-size:17px;font-weight:600}#pub .chi-x small{font-size:14px;color:#8E8E93}
 #pub .chi-c{color:#C7C7CC;font-size:24px;line-height:1}
-#pub .chi-a{text-align:center;font-size:15px;color:#8E8E93;margin:20px 0}#pub .chi-a button{border:0;background:none;color:#0F7B3F;font:600 15px inherit;font-family:inherit;cursor:pointer;padding:4px}
+#pub .chi-a{text-align:center;font-size:15px;color:#8E8E93;margin:20px 0}#pub .chi-a button{border:0;background:none;color:#0F7B3F;font:600 15px var(--gz-font);cursor:pointer;padding:4px}
 #pub .cta{background:#0F7B3F;color:#fff;border-radius:999px;min-height:52px;width:100%}#pub .cta.sec{background:#fff;color:#0F7B3F;box-shadow:inset 0 0 0 1px #E4E7EC}
 #pub .e2x{position:absolute;top:0;right:0}
 #pub .chi-s,#pub .chi-x small,#pub .chi-a{color:#5F6773}
@@ -4026,6 +4029,10 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .mrisp{flex-wrap:wrap;gap:8px}#pub .mrisp>span:first-child{flex-basis:100%}#pub .mrisp .dvg,#pub .dvg{display:flex!important;gap:8px;flex-wrap:wrap}
 #pub .mtr{flex-wrap:wrap;gap:10px}
 #pub button.mcard.mdoc{display:flex!important;flex-direction:column;align-items:flex-start;padding-right:40px}
+#pub .cfilt{display:flex;gap:8px;overflow-x:auto;margin:12px -2px 4px;padding:2px;scrollbar-width:none}#pub .cfilt::-webkit-scrollbar{display:none}
+#pub .cfilt button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E4E7EC;background:#fff;color:#14181F;font:600 14px var(--gz-font);cursor:pointer}
+#pub .cfilt button.on{background:#14181F;border-color:#14181F;color:#fff}#pub .cfilt button span{opacity:.6;font-weight:500}
+#pub .cnote{font-size:13px;margin:6px 4px 0}
 #pub .e2grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 #pub .e2q{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 8px 16px;overflow:hidden;border:0;border-radius:20px;background:var(--gz-card);box-shadow:var(--gz-sh1);text-align:left;cursor:pointer;color:var(--gz-ink);min-height:0}
 #pub .e2q:active{transform:scale(.98)}
@@ -4247,9 +4254,11 @@ async function favPull(){try{if(!SB)return;const uid=await accUserId();if(!uid)r
   const sq=[...(R.sq||[])];(L.sq||[]).forEach(x=>{if(!sq.some(y=>y.n===x.n&&y.c===x.c))sq.push(x)});const camp=[...new Set([...(R.camp||[]),...(L.camp||[])])];
   const nuovo={...R,...L,sq,camp};const cambiatoQui=JSON.stringify({sq:L.sq||[],camp:L.camp||[]})!==JSON.stringify({sq,camp});const daInviare=JSON.stringify({sq:R.sq||[],camp:R.camp||[]})!==JSON.stringify({sq,camp});
   try{localStorage.setItem("fc_pref",JSON.stringify(nuovo))}catch(e){}if(daInviare)favPush();if(cambiatoQui&&PUB.vista==="partite"&&!PUB.id){PUB.onb=false;pubRender()}}catch(e){}}
-function favIsSq(n){return (favGet().sq||[]).some(x=>x.n===n)}
+function favIsSq(n,c){return (favGet().sq||[]).some(x=>x.n===n&&(!c||!x.c||x.c===c))}
+function favIsSoc(k){return (favGet().soc||[]).some(x=>x.k===k)}
+function favSoc(k,n){const f=favGet();f.soc=f.soc||[];const on=favIsSoc(k);f.soc=on?f.soc.filter(x=>x.k!==k):[...f.soc,{k,n}];favSet(f);toast(on?"Società tolta dai preferiti":"Società nei preferiti: vedi le partite di tutte le sue squadre");pubRender()}
 function favIsCamp(id){return (favGet().camp||[]).includes(id)}
-function favSq(n,cid){const f=favGet();f.sq=f.sq||[];f.sq=favIsSq(n)?f.sq.filter(x=>x.n!==n):[...f.sq,{n,c:cid}];favSet(f);toast(favIsSq(n)?"Aggiunta ai preferiti":"Tolta dai preferiti");pubRender()}
+function favSq(n,cid){const f=favGet();f.sq=f.sq||[];const on=favIsSq(n,cid);f.sq=on?f.sq.filter(x=>!(x.n===n&&(!x.c||x.c===cid))):[...f.sq,{n,c:cid}];favSet(f);toast(on?"Tolta dai preferiti":"Aggiunta ai preferiti");pubRender()}
 function favCamp(id){const f=favGet();f.camp=f.camp||[];f.camp=f.camp.includes(id)?f.camp.filter(x=>x!==id):[...f.camp,id];favSet(f);toast(favIsCamp(id)?"Aggiunto ai preferiti":"Tolto dai preferiti");pubRender()}
 function starBtn(on,click,label){return `<button class="acct" style="margin-left:auto;color:${on?"#ff9f0a":"var(--muted)"}" onclick="${click}" aria-label="${label}" aria-pressed="${on}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>`}
 function favItems(){const f=favGet(),C=PUB.camp||[];return (f.sq||[]).filter(x=>C.some(k=>k.id===x.c)).map(x=>({t:"sq",n:x.n,c:x.c})).concat((f.camp||[]).filter(id=>C.some(k=>k.id===id)).map(id=>({t:"camp",c:id})))}
@@ -4295,7 +4304,7 @@ async function pubDoLogin(){if(PUB._lg)return;const E=$("#plE"),P=$("#plP"),M=(t
   const dopo=PUB.dopo;PUB.dopo=null;
   // chi entra come società va dritto nella schermata della sua società
   if(!dopo&&PUB.acc&&PUB.acc.length){const staff=PUB.acc.map((x,i)=>({x,i})).filter(o=>!GIOC_RUOLI.includes(o.x.ruolo));const soloStaff=staff.length===PUB.acc.length;
-    if(staff.length&&(PUB.chi==="soc"||PUB.chi==="mis"||(soloStaff&&!PUB.admin&&!["arb","bor","gio","gen"].includes(PUB.chi)))){let k=null;try{k=localStorage.getItem("og_acc")}catch(e){}const s=staff.find(o=>accKey(o.x)===k)||staff.find(o=>PUB.chi==="mis"?!!o.x.team_id:PUB.chi==="soc"?!o.x.team_id:false)||staff[0];entraCome(s.i);return}}
+    if(staff.length&&(PUB.chi==="soc"||PUB.chi==="mis"||(soloStaff&&!PUB.admin&&!["arb","bor","gio","gen"].includes(PUB.chi)))){let k=null;try{k=localStorage.getItem("og_acc")}catch(e){}const s=staff.find(o=>PUB.chi==="mis"?!!o.x.team_id:PUB.chi==="soc"?!o.x.team_id:false)||staff.find(o=>accKey(o.x)===k)||staff[0];entraCome(s.i);return}}
   pubGo(dopo||"account")}
 // società registrata: si crea appena c'è una sessione (subito, o al primo accesso dopo la conferma dell'email)
 async function socPendente(M){let p=null;try{p=JSON.parse(localStorage.getItem("gz_soc_pend")||"null")}catch(e){}if(!p||!SB)return false;
@@ -4874,7 +4883,7 @@ function teamView(c){
   else if(tt==="mar"){if(!ros)sez=`<p class="sub">Caricamento…</p>`;else{const L=[...ath].filter(a=>espnStat(a,"totalGoals")>0||espnStat(a,"goalAssists")>0).sort((a,b)=>espnStat(b,"totalGoals")-espnStat(a,"totalGoals")||espnStat(b,"goalAssists")-espnStat(a,"goalAssists"));
     sez=L.length?`<div class="card" style="padding:6px 8px;margin-top:8px"><table class="cl"><tr><th style="text-align:left">Giocatore</th><th>Gol</th><th>Assist</th><th>Pres.</th></tr>${L.map(a=>`<tr><td class="tm">${esc(a.displayName)}</td><td class="pt">${espnStat(a,"totalGoals")}</td><td>${espnStat(a,"goalAssists")}</td><td>${espnStat(a,"appearances")}</td></tr>`).join("")}</table></div>`:`<div class="card muted" style="padding:16px;margin-top:8px">Ancora nessun gol in campionato.</div>`}}
   const cn=campNome(c);const giocate=pos?+pos.g||0:R.filter(m=>mie(m)&&m.gc!=null).length;const fp=formaPills(R,n);
-  return pageHead("PUB.tt='pan';pubBack()",sqBadge(n,56),esc(n),`<button class="tlink" onclick="PUB.sq=null;PUB.tab='cl';PUB.tt='pan';pubRender()">${campBadge(c,20)}<span>${esc(cn.n)}${cn.s?" · "+esc(cn.s):""}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`,starBtn(favIsSq(n),`favSq(${esc(JSON.stringify(n))},'${esc(c.id)}')`,"Squadra preferita"))+`
+  return pageHead("PUB.tt='pan';pubBack()",sqBadge(n,56),esc(n),`<button class="tlink" onclick="PUB.sq=null;PUB.tab='cl';PUB.tt='pan';pubRender()">${campBadge(c,20)}<span>${esc(cn.n)}${cn.s?" · "+esc(cn.s):""}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`,starBtn(favIsSq(n,c.id),`favSq(${esc(JSON.stringify(n))},'${esc(c.id)}')`,"Squadra preferita"))+`
     ${giocate>=3&&(pos||fp)?`<div class="tstat">${pos?`<div class="tst3"><div><b>${pos.pos}°</b><small>Posizione</small></div><div><b>${pos.pt}</b><small>Punti</small></div><div><b>${pos.g}</b><small>Giocate</small></div></div>`:""}${fp?`<div class="tfo"><small>Ultime ${(fp.match(/fpill /g)||[]).length} partite</small><span class="forma">${fp}</span></div>`:""}</div>`:""}
     <div class="tabs ttabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="${tt===k?"on":""}" onclick="PUB.tt='${k}';pubRender()">${l}</button>`).join("")}</div>
     ${sez}
@@ -4891,7 +4900,7 @@ function evIcona(k){return k==="sub"?IC_SUB:/^(gol|pen|og)$/.test(k)?IC_BALL:k==
 function espnColori(S1){const o={};((((S1.header||{}).competitions||[])[0]||{}).competitors||[]).forEach((x,i)=>{const t=x.team||{};o[t.id]={c:"#"+(t.color||"0c1f45"),a:"#"+(t.alternateColor||"ffffff"),home:x.homeAway==="home"}});
   const ids=Object.keys(o);if(ids.length===2){const a=o[ids[0]],b=o[ids[1]];const away=a.home?b:a;if(a.c.toLowerCase()===b.c.toLowerCase())away.c=away.a}return o}
 function testoSu(hex){const n=parseInt(hex.slice(1),16);const r=n>>16,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#111":"#fff"}
-function maglia(col,num,sz){const fg=testoSu(col);return `<svg class="shirt" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><path d="M14 3.5 8 5.8 1.8 12.2 6.3 18.4 9.8 15.6V36.5h20.4V15.6l3.5 2.8 4.5-6.2L32 5.8 26 3.5c-1.2 2.6-3.4 4-6 4s-4.8-1.4-6-4z" fill="${col}" stroke="${fg==="#fff"?"rgba(255,255,255,.85)":"rgba(0,0,0,.25)"}" stroke-width="1.2" stroke-linejoin="round"/><text x="20" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="${fg}" font-family="system-ui,-apple-system,sans-serif">${esc(num||"")}</text></svg>`}
+function maglia(col,num,sz){const fg=testoSu(col);return `<svg class="shirt" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><path d="M14 3.5 8 5.8 1.8 12.2 6.3 18.4 9.8 15.6V36.5h20.4V15.6l3.5 2.8 4.5-6.2L32 5.8 26 3.5c-1.2 2.6-3.4 4-6 4s-4.8-1.4-6-4z" fill="${col}" stroke="${fg==="#fff"?"rgba(255,255,255,.85)":"rgba(0,0,0,.25)"}" stroke-width="1.2" stroke-linejoin="round"/><text x="20" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="${fg}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif">${esc(num||"")}</text></svg>`}
 function espnEventi(S1){const by={};(S1.keyEvents||[]).forEach(e=>{const k=evTipo(e);const P=e.participants||[];const min=(e.clock||{}).displayValue||"";
   const add=(id,x)=>{if(!id)return;(by[id]=by[id]||[]).push(x)};const a0=((P[0]||{}).athlete||{}).id,a1=((P[1]||{}).athlete||{}).id;
   if(k==="sub"){add(a0,{k:"in",min});add(a1,{k:"out",min})}else if(/gol|pen/.test(k)){add(a0,{k:"gol",min});if(a1)add(a1,{k:"assist",min})}else if(k==="og")add(a0,{k:"og",min});else if(k==="giallo"||k==="rosso")add(a0,{k,min})});return by}
@@ -5228,9 +5237,17 @@ function _pubRender(){
     const input=`<label class="srchbox"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pubQ" type="search" aria-label="Cerca squadre e campionati" placeholder="Cerca squadre, campionati…" value="${esc(PUB.q)}" oninput="PUB.q=this.value;pubRender();const i=$('#pubQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)">${PUB.q?`<button type="button" class="srchx" aria-label="Cancella" onclick="PUB.q='';pubRender()">×</button>`:""}</label>`;
     if(q.length>1){
       const cnS=c=>{const x=campNome(c);return x.n+(x.s?" · "+x.s:"")};
-      const sqH=trov.length?`<h2>Squadre</h2>`+trov.slice(0,40).map(x=>`<div class="ccw"><button class="cc" onclick="PUB.id='${esc(x.c.id)}';PUB.sq=${esc(JSON.stringify(x.n))};pubRender()">${sqBadge(x.n,40)}<div><b>${esc(x.n)}</b><small>${esc(cnS(x.c))}</small></div></button>${segStar(favIsSq(x.n),`favSq(${esc(JSON.stringify(x.n))},'${esc(x.c.id)}')`,x.n)}</div>`).join(""):"";
+      const sqH=trov.length?`<h2>Squadre</h2>`+trov.slice(0,40).map(x=>`<div class="ccw"><button class="cc" onclick="PUB.id='${esc(x.c.id)}';PUB.sq=${esc(JSON.stringify(x.n))};pubRender()">${sqBadge(x.n,40)}<div><b>${esc(x.n)}</b><small>${esc(cnS(x.c))}</small></div></button>${segStar(favIsSq(x.n,x.c.id),`favSq(${esc(JSON.stringify(x.n))},'${esc(x.c.id)}')`,x.n)}</div>`).join(""):"";
       const cpH=campTrov.length?`<h2>Campionati</h2>`+campTrov.map(c=>`<div class="ccw"><button class="cc" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()">${campBadge(c)}<div><b>${esc(campNome(c).n)}</b><small>${esc(campNome(c).s||delBreve(c))}</small></div></button>${segStar(favIsCamp(c.id),`favCamp('${esc(c.id)}')`,c.categoria)}</div>`).join(""):"";
-      body=pubTop("Cerca","Squadre, campionati e partite")+addHint()+input+(trov.length||campTrov.length?sqH+cpH:`<div class="card gzvuoto"><b>Nessun risultato per “${esc(PUB.q.trim())}”</b><p>Controlla come è scritto, oppure cerca il nome del paese o della categoria (es. “Sanremo”, “Promozione”).</p><button class="gzlink" onclick="PUB.q='';pubRender()">Cancella la ricerca</button></div>`);
+      const soc={};trov.forEach(x=>{const k=socKey(x.n);if(!k)return;(soc[k]=soc[k]||{k,n:x.n,L:[]}).L.push(x)});const socL=Object.values(soc).sort((a,b)=>b.L.length-a.L.length).slice(0,10);
+      const socH=socL.length?`<h2>Società</h2>`+socL.map(o=>`<div class="ccw"><button class="cc" onclick="PUB.cf='sq';PUB.q=${esc(JSON.stringify(o.n))};pubRender()">${sqBadge(o.n,40)}<div><b>${esc(o.n)}</b><small>Tutta la società · ${o.L.length} ${o.L.length===1?"squadra":"squadre"}</small></div></button>${segStar(favIsSoc(o.k),`favSoc('${esc(o.k)}',${esc(JSON.stringify(o.n))})`,"tutta la società "+o.n)}</div>`).join("")+`<p class="sub cnote">Con la stella sulla società segui le partite di tutte le sue squadre. Con la stella su una squadra segui solo quella categoria.</p>`:"";
+      const parL=[];C.forEach(c=>(c.dati.risultati||[]).concat(c.dati.programma||[]).forEach(m=>{if(((m.casa||"")+" "+(m.ospite||"")).toLowerCase().includes(q))parL.push({...m,cat:c})}));const oggi2=isoAdd(0);
+      const parP=parL.filter(m=>m.gc==null&&(m.data||"")>=oggi2).sort((a,b)=>(a.data+(a.ora||"")).localeCompare(b.data+(b.ora||""))).slice(0,10),parU=parL.filter(m=>m.gc!=null).sort((a,b)=>(b.data||"").localeCompare(a.data||"")).slice(0,10);
+      const parH=parP.length||parU.length?`${parP.length?`<h2>Prossime partite</h2><div class="card" style="padding:4px 12px">${parP.map(m=>mrow(m,undefined,m.cat)).join("")}</div>`:""}${parU.length?`<h2>Ultimi risultati</h2><div class="card" style="padding:4px 12px">${parU.map(m=>mrow(m,undefined,m.cat)).join("")}</div>`:""}`:"";
+      const cf=PUB.cf||"tutto",nn={soc:socL.length,sq:trov.length,camp:campTrov.length,par:parL.length};
+      const pills=`<div class="cfilt" role="tablist">${[["tutto","Tutto"],["soc","Società"],["sq","Squadre"],["camp","Campionati"],["par","Partite"]].map(([k,l])=>`<button role="tab" aria-selected="${cf===k}" class="${cf===k?"on":""}" onclick="PUB.cf='${k}';pubRender()">${l}${k!=="tutto"&&nn[k]?` <span>${nn[k]>99?"99+":nn[k]}</span>`:""}</button>`).join("")}</div>`;
+      const res=cf==="soc"?socH:cf==="sq"?sqH:cf==="camp"?cpH:cf==="par"?parH:socH+sqH+cpH+(parH&&cf==="tutto"?"":"");
+      body=pubTop("Cerca","Società, squadre, campionati e partite")+addHint()+input+pills+(res?res:trov.length||campTrov.length||parL.length?`<div class="card gzvuoto"><b>Niente in questa sezione</b><p>Prova un'altra delle voci qui sopra.</p></div>`:`<div class="card gzvuoto"><b>Nessun risultato per “${esc(PUB.q.trim())}”</b><p>Controlla come è scritto, oppure cerca il nome del paese o della categoria (es. “Sanremo”, “Promozione”).</p><button class="gzlink" onclick="PUB.q='';pubRender()">Cancella la ricerca</button></div>`);
     } else {
       const z=zonaGet();const vic=z?campVicini(z):[];
       const zone=ZONE.map(x=>`<button class="zchip ${z===x.n?"on":""}" onclick="zonaSet('${x.n}')">${x.n}</button>`).join("");
@@ -5298,7 +5315,7 @@ function _pubRender(){
     if(PUB.mr===undefined)mieiRuoli();body=ruoloForm();
   } else if(PUB.vista==="entra"){
     const ico=p=>`<span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></span>`;
-    const F='font-family="-apple-system,system-ui,sans-serif"';
+    const F='font-family="-apple-system,BlinkMacSystemFont,SF Pro Text,Helvetica Neue,system-ui,sans-serif"';
     let _g=0;
     const svg=(inner,c1="#1E8A47",c2="#0E5A2C")=>{const g="ig"+(_g++);return `<svg class="ill" viewBox="0 0 300 190" role="img" aria-hidden="true" ${F}><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><filter id="${g}s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".22"/></filter></defs><rect width="300" height="190" rx="20" fill="url(#${g})"/><circle cx="268" cy="22" r="64" fill="#fff" opacity=".08"/><circle cx="22" cy="176" r="50" fill="#fff" opacity=".06"/><g filter="url(#${g}s)">${inner}</g></svg>`};
     const pill=(x,y,t,bg,fg,w)=>{w=w||t.length*6.6+18;return `<rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="${bg}"/><text x="${x+w/2}" y="${y+15}" text-anchor="middle" font-size="11" font-weight="700" fill="${fg}">${t}</text>`};
@@ -5865,16 +5882,16 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-13-06"></script>
-<script src="gzgioc.js?v=2026-12-13-06"></script>
-<script src="soc/soc-core.js?v=2026-12-13-06"></script>
-<script src="soc/soc-campi.js?v=2026-12-13-06"></script>
-<script src="soc/soc-orari.js?v=2026-12-13-06"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-13-06"></script>
-<script src="soc/soc-quote.js?v=2026-12-13-06"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-13-06"></script>
-<script src="soc/soc-staff.js?v=2026-12-13-06"></script>
-<script src="soc/soc-stampe.js?v=2026-12-13-06"></script>
-<script src="soc/soc-societa.js?v=2026-12-13-06"></script>
+<script src="gzsel.js?v=2026-12-13-07"></script>
+<script src="gzgioc.js?v=2026-12-13-07"></script>
+<script src="soc/soc-core.js?v=2026-12-13-07"></script>
+<script src="soc/soc-campi.js?v=2026-12-13-07"></script>
+<script src="soc/soc-orari.js?v=2026-12-13-07"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-13-07"></script>
+<script src="soc/soc-quote.js?v=2026-12-13-07"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-13-07"></script>
+<script src="soc/soc-staff.js?v=2026-12-13-07"></script>
+<script src="soc/soc-stampe.js?v=2026-12-13-07"></script>
+<script src="soc/soc-societa.js?v=2026-12-13-07"></script>
 </body>
 </html>
