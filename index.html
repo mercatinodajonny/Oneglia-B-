@@ -291,7 +291,7 @@ table.cl td.pt{font-weight:700}
 .mebtn{border:0;background:none;padding:0;cursor:pointer}.mebtn .av{width:36px;height:36px;font-size:14px}
 #login{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;overflow:auto}#login.on{display:block}
 body:has(#pub.on) #scrim{z-index:70}body:has(#pub.on) #sheet{z-index:71}
-#pub{position:fixed;inset:0;z-index:61;background:var(--bg);display:none;overflow:auto}#pub.on{display:block}
+#pub{position:fixed;inset:0;z-index:61;background:var(--bg);display:none;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}#pub.on{display:block}
 #pub .lg{max-width:640px;margin:0 auto;padding:calc(28px + var(--safe-t)) 16px 48px}
 #pub h2{font-size:20px;margin:26px 6px 10px}
 .fcbrand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;letter-spacing:-.03em;font-size:16px;color:var(--text,inherit)}.fcbrand b{color:var(--gz-green-tx);font-weight:800}
@@ -694,10 +694,10 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-14-02">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-14-02">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-14-02">
-<script src="gzacct.js?v=2026-12-14-02"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-14-03">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-14-03">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-14-03">
+<script src="gzacct.js?v=2026-12-14-03"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -778,7 +778,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-14-02";
+const BUILD="2026-12-14-03";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1325,7 +1325,7 @@ function cercaFocus(){if(PUB.vista!=="cerca"){pubGo("cerca")}const i=document.ge
 function sezTabs(){return `<div class="tabs" role="tablist">${PUB_SEZ.filter(s=>{if(s.k==="dil")return true;const o=PUB.sez;PUB.sez=s.k;const n=pubCampSez().length;PUB.sez=o;return n>0}).map(s=>`<button role="tab" class="${PUB.sez===s.k?"on":""}" onclick="PUB.sez='${s.k}';pubRender()">${s.l}</button>`).join("")}</div>`}
 function stella(id){const on=favIsCamp(id);return `<button class="cfav${on?" on":""}" aria-pressed="${on}" aria-label="${on?"Non seguire più":"Segui"}" onclick="event.stopPropagation();favCamp('${esc(id)}')">${on?"★ Segui già":"+ Segui"}</button>`}
 function catCards(){const n=k=>{const o=PUB.sez;PUB.sez=k;const x=pubCampSez().filter(c=>!/nazionale/i.test(c.delegazione||"")&&!(/interregional/i.test(c.delegazione||"")&&c.girone!=="A")).length;PUB.sez=o;return x};
-  const card=([k,l,img])=>{const c=n(k);if(!c)return"";return `<button class="ccat${PUB.sez===k?" on":""}" onclick="PUB.sez='${k}';pubRender();setTimeout(()=>{const e=document.querySelector('#pub .tabs');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)">${img?`<img src="assets/leghe/${img}.png" alt="" width="46" height="46">`:`<span class="ccico2" style="--cc:${({l6:"#0a7d5a",gio:"#1c6fc0",c5:"#c2410c",fem:"#d81b60"})[k]||"#555"}">${({l6:"U19",gio:"U17",c5:"C5",fem:"F"})[k]||l.slice(0,2).toUpperCase()}</span>`}<b>${l}</b><small>${c} ${c===1?"girone":"gironi"}</small></button>`};
+  const card=([k,l,img])=>{const c=n(k);if(!c)return"";return `<button class="ccat${PUB.sez===k?" on":""}" onclick="PUB.sez='${k}';pubRender();setTimeout(()=>{const e=document.querySelector('#pub .tabs'),P=document.getElementById('pub');if(e&&P)P.scrollTop=Math.max(0,e.getBoundingClientRect().top+P.scrollTop-12)},30)">${img?`<img src="assets/leghe/${img}.png" alt="" width="46" height="46">`:`<span class="ccico2" style="--cc:${({l6:"#0a7d5a",gio:"#1c6fc0",c5:"#c2410c",fem:"#d81b60"})[k]||"#555"}">${({l6:"U19",gio:"U17",c5:"C5",fem:"F"})[k]||l.slice(0,2).toUpperCase()}</span>`}<b>${l}</b><small>${c} ${c===1?"girone":"gironi"}</small></button>`};
   const a=[["l0","Serie D","serie-d"],["l1","Eccellenza","eccellenza"],["l2","Promozione","promozione"],["l3","Prima Cat.","prima"],["l4","Seconda Cat.","seconda"],["l5","Terza Cat.","terza"]].map(card).join("");
   const b=[["l6","Juniores",""],["gio","Giovanili",""],["c5","Calcio a 5",""],["fem","Femminile",""]].map(card).join("");
   return `<div class="ccats">${a}</div>${b?`<h2>Altre competizioni</h2><div class="ccats">${b}</div>`:""}<h2 style="margin-top:22px">Tutti i campionati</h2>`}
@@ -5828,16 +5828,16 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-14-02"></script>
-<script src="gio/gio.js?v=2026-12-14-02"></script>
-<script src="soc/soc-core.js?v=2026-12-14-02"></script>
-<script src="soc/soc-campi.js?v=2026-12-14-02"></script>
-<script src="soc/soc-orari.js?v=2026-12-14-02"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-14-02"></script>
-<script src="soc/soc-quote.js?v=2026-12-14-02"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-14-02"></script>
-<script src="soc/soc-staff.js?v=2026-12-14-02"></script>
-<script src="soc/soc-stampe.js?v=2026-12-14-02"></script>
-<script src="soc/soc-societa.js?v=2026-12-14-02"></script>
+<script src="gzsel.js?v=2026-12-14-03"></script>
+<script src="gio/gio.js?v=2026-12-14-03"></script>
+<script src="soc/soc-core.js?v=2026-12-14-03"></script>
+<script src="soc/soc-campi.js?v=2026-12-14-03"></script>
+<script src="soc/soc-orari.js?v=2026-12-14-03"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-14-03"></script>
+<script src="soc/soc-quote.js?v=2026-12-14-03"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-14-03"></script>
+<script src="soc/soc-staff.js?v=2026-12-14-03"></script>
+<script src="soc/soc-stampe.js?v=2026-12-14-03"></script>
+<script src="soc/soc-societa.js?v=2026-12-14-03"></script>
 </body>
 </html>
