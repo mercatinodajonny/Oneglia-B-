@@ -19,13 +19,14 @@ const GZ_QUI='<span class="gza-qui"><svg viewBox="0 0 24 24" width="16" height="
 // nome chiaro di ogni area: "Area società · Oneglia Calcio · Presidente"
 function gzArea(x){if(x.k==="arb")return {ic:"arb",l:"Area arbitro",sub:"Le tue partite da arbitrare"};if(x.k==="bor")return {ic:"bor",l:"Bordocampo",sub:"Scrivi i risultati dal campo"};
   const a=(PUB.acc||[])[x.i]||{},r=a.ruolo||"",rn=GZ_RN[r]||r;
+  if(x.k==="mis"&&x.virt)return {ic:"mis",l:"Area mister",sub:[a.club,"tutte le squadre"].filter(Boolean).join(" · ")};
   if(r==="genitore")return {ic:"gen",l:"Area genitore"+(a.nome?" di "+a.nome.split(" ")[0]:""),sub:[a.team,a.club].filter(Boolean).join(" · ")};
   if(r==="giocatore")return {ic:"gio",l:"Area giocatore",sub:[a.team,a.club].filter(Boolean).join(" · ")};
   if(!a.team_id)return {ic:"soc",l:"Area società",sub:[a.club,rn].filter(Boolean).join(" · ")};
   return {ic:"mis",l:r==="allenatore"||r==="vice_allenatore"?"Area mister":"Area "+rn.toLowerCase(),sub:[a.team,a.club].filter(Boolean).join(" · ")}}
 function gzAttuale(){const pub=gzInPub();let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}
-  if(!pub)return S.accKey||last;if(PUB.vista==="arbitro")return "arb";if(PUB.vista==="bordo")return "bor";return null}
-function gzVai(x){window.gzMenuChiudi&&gzMenuChiudi();const acc=PUB.acc;if(x.k==="soc"){const a=acc&&acc[x.i];if(a&&!GIOC_RUOLI.includes(a.ruolo)){toast("Apro "+gzArea(x).l.toLowerCase()+"…");return entraCome(x.i)}}
+  if(!pub)return S.misVirt&&S.accKey?S.accKey+"|mis":(S.accKey||last);if(PUB.vista==="arbitro")return "arb";if(PUB.vista==="bordo")return "bor";return null}
+function gzVai(x){window.gzMenuChiudi&&gzMenuChiudi();const acc=PUB.acc;if(x.k==="soc"||x.k==="mis"){const a=acc&&acc[x.i];if(a&&!GIOC_RUOLI.includes(a.ruolo)){try{if(x.virt)localStorage.setItem("og_mis","1");else localStorage.removeItem("og_mis")}catch(e){}toast("Apro "+gzArea(x).l.toLowerCase()+"…");return entraCome(x.i)}}
   gzApriPub();PUB.acc=acc;ambEntra(x)}
 function gzEntraArea(){const acc=PUB.acc,A=ambientiDi();if(!A.length){gzApriPub();PUB.acc=acc;PUB.vista="account";PUB.scegli=true;return pubRender()}let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}gzVai(A.find(x=>x.key===last)||A[0])}
 async function gzAcctApri(btn){
