@@ -695,11 +695,11 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-15-01">
-<link rel="stylesheet" href="video/video.css?v=2026-12-15-01">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-15-01">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-15-01">
-<script src="gzacct.js?v=2026-12-15-01"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-15-02">
+<link rel="stylesheet" href="video/video.css?v=2026-12-15-02">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-15-02">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-15-02">
+<script src="gzacct.js?v=2026-12-15-02"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -780,7 +780,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-15-01";
+const BUILD="2026-12-15-02";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -841,7 +841,7 @@ const upcoming=(arr)=>arr.filter(x=>x.data&&daysTo(x.data)>=0).sort((a,b)=>(a.da
 const past=(arr)=>arr.filter(x=>x.data&&daysTo(x.data)<0).sort((a,b)=>(b.data+(b.ora||"")).localeCompare(a.data+(a.ora||"")));
 
 // ---------- views
-const TITLES={quote:"Quote",certificati:"Certificati medici",calendario:"Calendario",admin:"Gestione squadra",home:"Home",rosa:"Rosa",allenamenti:"Calendario",partite:"Calendario",video:"Video",staff:"Staff",squadra:"La squadra",profilo:"Il mio profilo"};
+const TITLES={quote:"Quote",certificati:"Certificati medici",calendario:"Calendario",admin:"Impostazioni squadra",home:"Home",rosa:"Rosa",allenamenti:"Calendario",partite:"Calendario",video:"Video",staff:"Staff",squadra:"La squadra",profilo:"Il mio profilo"};
 function heroHTML(){const cl=(S.info.classifica&&S.info.classifica.righe)||[];const me=cl.find(r=>r.me)||null;
   return `<div class="hero home" onclick="S.matchTab='cla';go('partite')" style="cursor:pointer"><img src="${clubStemma()||CREST}" alt="Stemma ${esc(clubNome())}">
     <div class="sp"><div class="lbl">${esc(gzTeamName())}${me?" · Classifica":""}</div>
@@ -1443,7 +1443,7 @@ function initGiornate(){const car=$("#gcar"),ch=$("#gchips");if(!car||!ch)return
 }
 function vPartite(){
   if(loading(["matches","info"]))return header("Partite")+`<div class="skel"></div><div class="skel"></div>`;
-  const tab=S.matchTab;
+  if(S.matchTab==="sta"||!S.matchTab)S.matchTab="cal";const tab=S.matchTab;
   let body="";
   if(tab==="cal"){
     const all=S.matches.filter(m=>m.data).sort((x,y)=>(x.data+(x.ora||"")).localeCompare(y.data+(y.ora||"")));
@@ -1472,12 +1472,10 @@ function vPartite(){
     body=`<div class="stat3"><div><b>${played.length}</b><span>giocate</span></div><div><b>${gf}</b><span>gol fatti</span></div><div><b>${gs}</b><span>gol subiti</span></div></div><h3>Giocatori</h3><div class="list">${rows.map(x=>`<div class="li" onclick="openPlayer('${x.p.id}')">${avatar(x.p)}<div class="nm"><b>${esc(fullName(x.p))}</b><span>${x.s.media?"voto "+String(x.s.media).replace(".",",")+" · ":""}${discTag(x.p.id)}${x.s.ass?x.s.ass+" assist · ":""}${x.s.min?x.s.min+"' · ":""}${x.s.gia?GZE.gia+x.s.gia+" · ":""}${x.s.ros?GZE.ros+x.s.ros+" · ":""}${x.s.mvp?GZE.mvp+x.s.mvp+" · ":""}${x.s.conv} conv.</span></div><div class="pct">${x.s.gol}<small>gol</small></div></div>`).join("")||`<div class="empty">Nessun dato</div>`}</div>`;
     const mc=mvpClassHTML();body+=`<h3>Migliore in campo · voto dei compagni</h3>${mc||`<div class="card muted small">Dopo ogni partita i convocati votano il migliore (3, 2 e 1 punto). La classifica compare quando si chiude il primo voto.</div>`}`;
   }
-  return `<div class="view">${header(gzTeamName())}${distintaCard()}
-  <div class="seg"><button class="${tab==="cal"?"on":""}" onclick="S.matchTab='cal';render()">Calendario</button><button class="${tab==="cla"?"on":""}" onclick="S.matchTab='cla';render()">Classifica</button><button class="${tab==="sta"?"on":""}" onclick="S.matchTab='sta';render()">Statistiche</button></div>
-  ${tab==="cal"&&S.view==="partite"?icsBoxG():""}${body}</div>`;
+  return `<div class="view">${header(gzTeamName())}${body}${tab==="cal"&&S.view==="partite"?`<div style="margin-top:18px">${icsBoxG()}</div>`:""}</div>`;
 }
 
-function staffTabs(){const T=[["staff","Staff"]];if(can("cassa.leggere"))T.push(["cassa","Cassa"]);if(canInf())T.push(["inf","Infort."]);if(S.isManager)T.push(["acc","Account"]);if(can("societa.gestire"))T.push(["sq","Squadre"]);return T}
+function staffTabs(){const T=[["staff","Staff"]];if(can("cassa.leggere"))T.push(["cassa","Cassa"]);if(canInf())T.push(["inf","Infortuni"]);if(S.isManager)T.push(["acc","Account"]);if(can("societa.gestire"))T.push(["sq","Squadre"]);return T}
 function staffTabAtt(){return staffTabs().some(x=>x[0]===S.staffTab)?S.staffTab:"staff"}
 function vStaff(){
   if(loading(["staff"]))return header("Staff")+`<div class="skel"></div>`;
@@ -1597,7 +1595,8 @@ function impModello(){const csv="﻿"+["Cognome","Nome","Data di nascita","Ruolo
   toast("Modello scaricato: aprilo con Excel, compila e importalo")}
 // ---------- render & routing
 // mister: partite e allenamenti stanno sotto un'unica voce "Calendario"
-function gzCalSeg(v){return `<div class="gz-calseg" role="tablist"><a href="#partite" role="tab" aria-selected="${v==="partite"}" class="${v==="partite"?"on":""}" onclick="event.preventDefault();location.replace('#partite')">Partite</a><a href="#allenamenti" role="tab" aria-selected="${v==="allenamenti"}" class="${v==="allenamenti"?"on":""}" onclick="event.preventDefault();location.replace('#allenamenti')">Allenamenti</a></div>`}
+function gzCalSeg(v){const c=v==="partite"&&S.matchTab==="cla"?"cla":v;const T=[["partite","Partite","S.matchTab='cal'"],["allenamenti","Allenamenti",""],["cla","Classifica","S.matchTab='cla'"]];
+  return `<div class="gz-calseg" role="tablist">${T.map(([k,l,f])=>`<a href="#${k==="cla"?"partite":k}" role="tab" aria-selected="${c===k}" class="${c===k?"on":""}" onclick="event.preventDefault();${f};if(location.hash==='#${k==="cla"?"partite":k}')render();else location.replace('#${k==="cla"?"partite":k}')">${l}</a>`).join("")}</div>`}
 const gzConSeg=(v,f)=>()=>{const h=f();const i=h.indexOf("<!--/hd-->");return i<0?gzCalSeg(v)+h:h.slice(0,i+10)+gzCalSeg(v)+h.slice(i+10)};
 const VIEWS_GEST={quote:vQuote,certificati:vCert,calendario:vCalendario,admin:vAdmin,home:vHomeMister,rosa:vRosa,allenamenti:gzConSeg("allenamenti",vAllenamenti),partite:gzConSeg("partite",vPartite),staff:vStaff,video:(...a)=>window.vVideo?vVideo(...a):""};
 const VIEWS=VIEWS_GEST; // giocatore e genitore hanno la loro area (gio/gio.js)
@@ -5812,20 +5811,23 @@ function vHomeMister(){
     :`<div class="gzempty">${gzIc("allenamenti",30)}<b>Nessun allenamento in programma</b><p>${cw("trainings")?"Crea il prossimo o la settimana tipo.":"Lo inserisce il mister."}</p>${cw("trainings")?`<button class="btn p sm" onclick="editTraining()">+ Nuovo allenamento</button>`:""}</div>`;
   const pa=nm?(()=>{const nc=(nm.convocati||[]).length;return `<div class="card gzcard"><span class="gzk">Prossima partita${nm.giornata?" · "+esc(nm.giornata):""}</span><b class="gzbig">${nm.casa?"vs ":"@ "}${esc(nm.avversario)}</b><span class="muted small">${esc(quandoG(nm.data))}${nm.ora?" · "+esc(nm.ora):""}${nm.luogo?" · "+esc(nm.luogo):""}</span>
       ${nc?(cw("matches")?gzConvBlock(nm).replace('class="card gzconv"','class="gzconv in"'):`<p class="small muted" style="margin:10px 0 0">${nc} convocati</p>`):`<div class="gzwarn y" style="margin-top:12px">${gzDot("y")}<span>Convocati non ancora scelti.</span></div>`}
-      ${cw("matches")?`<div class="gzacts"><button class="btn ${nc?"":"p"}" onclick="convSheet('${nm.id}')">${nc?"Modifica convocati":"Scegli i convocati"}</button><button class="btn" onclick="adminMatch('${nm.id}')">Prepara la partita</button></div>`:`<div class="gzacts"><button class="btn" onclick="openMatch('${nm.id}')">Apri la partita</button></div>`}</div>`})()
+      <div class="gzacts">${cw("matches")&&!nc?`<button class="btn p" onclick="convSheet('${nm.id}')">Scegli i convocati</button>`:""}<button class="btn ${cw("matches")&&!nc?"":"p"}" onclick="openMatch('${nm.id}')">${cw("matches")?"Prepara la partita":"Apri la partita"}</button></div></div>`})()
     :`<div class="gzempty">${gzIc("partite",30)}<b>Nessuna partita in programma</b><p>${cw("matches")?"Aggiungi la prossima partita.":"La inserisce lo staff."}</p>${cw("matches")?`<button class="btn p sm" onclick="editMatch()">+ Nuova partita</button>`:""}</div>`;
   const lt=past(S.trainings).find(x=>x.presenze&&Object.keys(x.presenze).length);const st=lt?(()=>{const v=Object.values(lt.presenze);return {p:v.filter(x=>x==="P").length,t:v.length}})():null;
   const dd=discipline();const inf=S.players.filter(p=>p.stato==="infortunato").length,sq=S.players.filter(p=>p.stato==="squalificato"||(dd[p.id]||{}).squalificato).length,cs=S.players.filter(p=>{const s=certSem(p);return s.k==="r"&&s.n<0}).length;
+  // Oggi: il prossimo impegno in grande, l'altro in una riga, poi solo le cose da fare adesso
+  const prima=nm&&nt&&(nm.data+(nm.ora||""))<(nt.data+(nt.ora||""));const big=nm&&nt?(prima?pa:tr):(nm?pa+tr:tr+pa);
+  const poi=nm&&nt?(prima?gzRow("allenamenti","Poi: allenamento",`${quandoG(nt.data)}${nt.ora?" · "+nt.ora:""}`,`openTraining('${nt.id}')`):gzRow("partite",`Poi: ${nm.casa?"vs ":"@ "}${nm.avversario||""}`,`${quandoG(nm.data)}${nm.ora?" · "+nm.ora:""}`,`openMatch('${nm.id}')`)):"";
+  const app=cw("trainings")?past(S.trainings).find(x=>daysTo(x.data)>=-7&&!(x.presenze&&Object.keys(x.presenze).length)):null;
+  const F=[];
+  if(nm&&cw("matches")&&!(nm.convocati||[]).length&&daysTo(nm.data)<=7)F.push(gzRow("partite","Scegli i convocati",`${quandoG(nm.data)} ${nm.casa?"vs ":"@ "}${nm.avversario||""}`,`convSheet('${nm.id}')`,`<span class="tag a">da fare</span>`));
+  if(app)F.push(gzRow("allenamenti","Segna chi c'era",`Allenamento di ${quandoG(app.data).toLowerCase()}`,`openTraining('${app.id}')`,`<span class="tag a">da fare</span>`));
+  if(cs)F.push(gzRow("cert",cs===1?"1 certificato medico scaduto":`${cs} certificati medici scaduti`,"Chi non può giocare finché non lo rinnova",cw("matches")?"S.adminTab='disp';go('admin')":"go('certificati')",`<span class="tag r">${cs}</span>`));
+  if(inf||sq)F.push(gzRow("rosa",`${inf+sq} fuori`,[inf?`${inf} infortunat${inf===1?"o":"i"}`:"",sq?`${sq} squalificat${sq===1?"o":"i"}`:""].filter(Boolean).join(" · "),"go('rosa')"));
+  if(cw("news"))F.push(gzRow("msg","Scrivi alla squadra","Arriva a giocatori e genitori","newsSheet()"));
   return `<div class="view">${header(gzOggi(),nome?"Ciao, "+nome:"La tua squadra")}
-  ${nm&&nt&&(nm.data+(nm.ora||""))<(nt.data+(nt.ora||""))?pa+tr:tr+pa}
-  <h3>Squadra</h3><div class="list gzmenu">
-   ${gzRow("rosa","Rosa",`${S.players.length} giocatori · ${S.players.filter(isAvailable).length} disponibili`,"go('rosa')",inf||sq?`<span class="tag a">${inf+sq} fuori</span>`:"")}
-   ${gzRow("allenamenti",cw("trainings")?"Presenze":"Allenamenti",st?`Ultimo allenamento: ${st.p} su ${st.t} presenti`:"Nessun appello ancora","go('allenamenti')")}
-   ${gzRow("partite","Partite e classifica","Calendario, risultati, formazioni","go('partite')")}
-   ${gzRow("cert",cw("matches")?"Disponibilità":"Certificati medici",cs?`${cs} con certificato scaduto`:cw("matches")?"Infortuni, squalifiche e certificati":"Scadenze con semaforo",cw("matches")?"S.adminTab='disp';go('admin')":"go('certificati')",cs?`<span class="tag r">${cs}</span>`:"")}
-   ${canInf()?gzRow("inf","Infortuni",cw("infortuni")?"Registra infortuni e rientri":"Chi è in recupero e quando rientra","S.staffTab='inf';go('staff')"):""}
-   ${cw("news")?gzRow("msg","Comunicazione alla squadra","Compare nella Home dei giocatori","newsSheet()"):""}
-  </div></div>`}
+  ${big}${poi?`<div class="list gzmenu">${poi}</div>`:""}
+  ${F.length?`<h3>Da fare</h3><div class="list gzmenu">${F.join("")}</div>`:""}</div>`}
 function vCalendario(){const t=S.calTab||"par";
   const seg=`<div class="seg gzseg"><button class="${t==="par"?"on":""}" onclick="S.calTab='par';render()">Partite</button><button class="${t==="all"?"on":""}" onclick="S.calTab='all';render()">Allenamenti</button></div>`;
   const inner=t==="all"?vAllenamenti():vPartite();return inner.replace("<!--/hd-->",seg+icsBoxG())}
@@ -5836,17 +5838,17 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-15-01"></script>
-<script src="gio/gio.js?v=2026-12-15-01"></script>
-<script src="video/video.js?v=2026-12-15-01"></script>
-<script src="soc/soc-core.js?v=2026-12-15-01"></script>
-<script src="soc/soc-campi.js?v=2026-12-15-01"></script>
-<script src="soc/soc-orari.js?v=2026-12-15-01"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-15-01"></script>
-<script src="soc/soc-quote.js?v=2026-12-15-01"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-15-01"></script>
-<script src="soc/soc-staff.js?v=2026-12-15-01"></script>
-<script src="soc/soc-stampe.js?v=2026-12-15-01"></script>
-<script src="soc/soc-societa.js?v=2026-12-15-01"></script>
+<script src="gzsel.js?v=2026-12-15-02"></script>
+<script src="gio/gio.js?v=2026-12-15-02"></script>
+<script src="video/video.js?v=2026-12-15-02"></script>
+<script src="soc/soc-core.js?v=2026-12-15-02"></script>
+<script src="soc/soc-campi.js?v=2026-12-15-02"></script>
+<script src="soc/soc-orari.js?v=2026-12-15-02"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-15-02"></script>
+<script src="soc/soc-quote.js?v=2026-12-15-02"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-15-02"></script>
+<script src="soc/soc-staff.js?v=2026-12-15-02"></script>
+<script src="soc/soc-stampe.js?v=2026-12-15-02"></script>
+<script src="soc/soc-societa.js?v=2026-12-15-02"></script>
 </body>
 </html>

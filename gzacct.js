@@ -41,6 +41,14 @@ async function gzAcctApri(btn){
   else if(A.length){let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}const x=A.find(y=>y.key===last)||A[0],z=gzArea(x);G.push({voci:[{ico:gzIco(z.ic),l:"Vai alla mia area",sub:z.l+(z.sub?" · "+z.sub:""),cls:"vaipill",dopo:GZ_CH,fn:()=>gzVai(x)}]});const k=altri.indexOf(x);if(k>=0)altri.splice(k,1)}
   if(altri.length)G.push({label:"Passa a un'altra area",voci:altri.map(x=>riga(x))});
   if(gen.length)G.push({label:gen.length>1?"Passa a un altro figlio":"Area genitore",voci:gen.map(x=>riga(x))});
+  // mister: impostazioni e registri della squadra, fuori dalla barra
+  try{if(!gzInPub()&&S.mode!=="gioc"&&!(window.socAttiva&&socAttiva())&&S.session){const V=[];
+    if(cw("matches"))V.push({ico:gzIco("set"),l:"Impostazioni squadra",sub:"Staff, classifica, sponsor, regole cartellini",dopo:GZ_CH,fn:()=>{S.adminTab="home";go("admin")}});
+    if(cw("matches"))V.push({ico:gzIco("set"),l:"Disponibilità",sub:"Infortuni, squalifiche e certificati",dopo:GZ_CH,fn:()=>{S.adminTab="disp";go("admin")}});
+    else V.push({ico:gzIco("set"),l:"Certificati medici",sub:"Scadenze",dopo:GZ_CH,fn:()=>go("certificati")});
+    if(typeof canInf==="function"&&canInf())V.push({ico:gzIco("set"),l:"Infortuni",sub:"Chi è in recupero e quando rientra",dopo:GZ_CH,fn:()=>{S.staffTab="inf";go("staff")}});
+    V.push({ico:gzIco("set"),l:"Staff tecnico",sub:"Allenatori e dirigenti",dopo:GZ_CH,fn:()=>{S.staffTab="staff";go("staff")}});
+    G.push({label:"La squadra",voci:V})}}catch(e){}
   G.push({sep:true,voci:[{ico:gzIco("add"),l:"Aggiungi un'altra area",sub:"Arbitro, bordocampo o un'altra squadra",cls:"grigio",dopo:GZ_CH,fn:()=>{gzApriPub();PUB.chiSel=false;pubGo("entra")}},
     {ico:gzIco("set"),l:"Il mio profilo e la password",sub:"Nome, foto, email e password",cls:"grigio",dopo:GZ_CH,fn:()=>{gzApriPub();PUB.delStep=0;pubGo("impostazioni")}},
     {l:"Esci dall'account",cls:"rosso",dopo:"",fn:gzEsciConferma}]});

@@ -51,3 +51,5 @@ select.gzs-h{display:none!important}
   body:not(.soc-on):not(.gio-on) nav.bar a{border-radius:18px;padding:6px 0;font-weight:600}
   body:not(.soc-on):not(.gio-on) nav.bar a.on{background:#EEF0F3;color:#0F7B3F}
 }
+/* titoletti di sezione come la Home: minuscolo, grigio, 14/600 */
+#app h3{text-transform:none;letter-spacing:.01em}
