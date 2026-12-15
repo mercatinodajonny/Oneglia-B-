@@ -695,10 +695,11 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-14-05">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-14-05">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-14-05">
-<script src="gzacct.js?v=2026-12-14-05"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-15-01">
+<link rel="stylesheet" href="video/video.css?v=2026-12-15-01">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-15-01">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-15-01">
+<script src="gzacct.js?v=2026-12-15-01"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -779,7 +780,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-14-05";
+const BUILD="2026-12-15-01";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -840,7 +841,7 @@ const upcoming=(arr)=>arr.filter(x=>x.data&&daysTo(x.data)>=0).sort((a,b)=>(a.da
 const past=(arr)=>arr.filter(x=>x.data&&daysTo(x.data)<0).sort((a,b)=>(b.data+(b.ora||"")).localeCompare(a.data+(a.ora||"")));
 
 // ---------- views
-const TITLES={quote:"Quote",certificati:"Certificati medici",calendario:"Calendario",admin:"Gestione squadra",home:"Home",rosa:"Rosa",allenamenti:"Allenamenti",partite:"Partite",staff:"Staff",squadra:"La squadra",profilo:"Il mio profilo"};
+const TITLES={quote:"Quote",certificati:"Certificati medici",calendario:"Calendario",admin:"Gestione squadra",home:"Home",rosa:"Rosa",allenamenti:"Calendario",partite:"Calendario",video:"Video",staff:"Staff",squadra:"La squadra",profilo:"Il mio profilo"};
 function heroHTML(){const cl=(S.info.classifica&&S.info.classifica.righe)||[];const me=cl.find(r=>r.me)||null;
   return `<div class="hero home" onclick="S.matchTab='cla';go('partite')" style="cursor:pointer"><img src="${clubStemma()||CREST}" alt="Stemma ${esc(clubNome())}">
     <div class="sp"><div class="lbl">${esc(gzTeamName())}${me?" · Classifica":""}</div>
@@ -1369,10 +1370,10 @@ const NAV_IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1
 let NAV_GEST_HTML=null;
 function navFor(){const nav=$("#nav");if(!nav)return;if(NAV_GEST_HTML===null)NAV_GEST_HTML=nav.innerHTML;
   let it;if(S.mode==="gioc"||senzaPermessi())it=[];
-  else{it=[["home","Oggi"],["allenamenti","Allenamenti"],["partite","Partite"],["rosa","Rosa"]]}
+  else{it=[["home","Oggi"],["partite","Calendario"],["rosa","Rosa"],["video","Video"]]}
   nav.style.display=it.length?"":"none";
   const key=S.mode+":"+it.map(x=>x[0]).join();if(nav.dataset.m===key)return;nav.dataset.m=key;
-  nav.innerHTML=it.map(([k,l])=>`<a href="#${k}" data-v="${k}" onclick="event.preventDefault();location.replace('#${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S.mode==="gioc"?NAV_IC[k]:GZI[k]}</svg>${l}</a>`).join("")+(it.length?`<a href="#" class="gzgo" onclick="event.preventDefault();toGolazo()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24">Golazo</a>`:"")}
+  nav.innerHTML=it.map(([k,l])=>`<a href="#${k}" data-v="${k}" onclick="event.preventDefault();location.replace('#${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S.mode==="gioc"?NAV_IC[k]:k==="partite"?GZI.calendario:k==="video"?'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>':GZI[k]}</svg>${l}</a>`).join("")+(it.length?`<a href="#" class="gzgo" onclick="event.preventDefault();toGolazo()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24">Golazo</a>`:"")}
 function toGolazo(sc,area){try{sessionStorage.removeItem("fc_app")}catch(e){}closeSheet();PUB.vista=sc||area?"account":"partite";PUB.scegli=!!sc;PUB.acc=null;PUB.id=null;PUB.sq=null;PUB.match=null;PUB.pl=null;PUB.mioV=null;
   // dal gestionale: il tasto indietro del telefono riporta al gestionale
   PUB._stk=[];PUB._nk=null;PUB._daGest=location.hash||"#home";try{history.pushState({pubOpen:1},"");S._onDead=false}catch(e){}showPublic()}
@@ -1595,7 +1596,10 @@ function impModello(){const csv="﻿"+["Cognome","Nome","Data di nascita","Ruolo
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="modello-rosa-golazo.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
   toast("Modello scaricato: aprilo con Excel, compila e importalo")}
 // ---------- render & routing
-const VIEWS_GEST={quote:vQuote,certificati:vCert,calendario:vCalendario,admin:vAdmin,home:vHomeMister,rosa:vRosa,allenamenti:vAllenamenti,partite:vPartite,staff:vStaff};
+// mister: partite e allenamenti stanno sotto un'unica voce "Calendario"
+function gzCalSeg(v){return `<div class="gz-calseg" role="tablist"><a href="#partite" role="tab" aria-selected="${v==="partite"}" class="${v==="partite"?"on":""}" onclick="event.preventDefault();location.replace('#partite')">Partite</a><a href="#allenamenti" role="tab" aria-selected="${v==="allenamenti"}" class="${v==="allenamenti"?"on":""}" onclick="event.preventDefault();location.replace('#allenamenti')">Allenamenti</a></div>`}
+const gzConSeg=(v,f)=>()=>{const h=f();const i=h.indexOf("<!--/hd-->");return i<0?gzCalSeg(v)+h:h.slice(0,i+10)+gzCalSeg(v)+h.slice(i+10)};
+const VIEWS_GEST={quote:vQuote,certificati:vCert,calendario:vCalendario,admin:vAdmin,home:vHomeMister,rosa:vRosa,allenamenti:gzConSeg("allenamenti",vAllenamenti),partite:gzConSeg("partite",vPartite),staff:vStaff,video:(...a)=>window.vVideo?vVideo(...a):""};
 const VIEWS=VIEWS_GEST; // giocatore e genitore hanno la loro area (gio/gio.js)
 const FAB={calendario:["Nuovo",()=>S.calTab==="all"?editTraining():editMatch()],rosa:["Giocatore",()=>editPlayer()],allenamenti:["Nuovo",()=>editTraining()],partite:["Partita",()=>editMatch()],staff:["Membro",()=>S.staffTab==="cassa"?multaSheet():S.staffTab==="inf"?injSheet():S.staffTab==="acc"?accSheet():editStaff()]};
 // ---------- pulsanti ordinati: due per riga, il verde sotto a tutta larghezza
@@ -1622,7 +1626,7 @@ function render(){
   if(window.gioAttiva&&gioAttiva()){gioRender();return}document.body.classList.remove("gio-on");
   _disc=null;navFor();
   $("#app").innerHTML=senzaPermessi()?vSenzaPermessi():VIEWS[S.view]();
-  const L=[...document.querySelectorAll("#nav a")];const has=v=>L.some(a=>a.dataset.v===v);const al={staff:"home",certificati:"home",admin:"home",partite:"calendario",allenamenti:"calendario",squadra:"squadra"};
+  const L=[...document.querySelectorAll("#nav a")];const has=v=>L.some(a=>a.dataset.v===v);const al={staff:"home",certificati:"home",admin:"home",partite:"calendario",allenamenti:"partite",squadra:"squadra"};
   L.forEach(a=>{const on=a.dataset.v===S.view||(!has(S.view)&&al[S.view]===a.dataset.v);a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const f=fabFor(),fab=$("#fab");
   if(f){fab.hidden=false;fab.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>${f[0]}`;fab.onclick=f[1]}else fab.hidden=true;
@@ -3075,7 +3079,7 @@ function fasiHTML(f){if(!f||!f.length)return"";const tot=f.reduce((a,x)=>a+(+x.m
 
 // ================= SUPABASE: accesso e dati =================
 const CONFIG={url:"https://xgsmvirezubvgpqcfxjp.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhnc212aXJlenVidmdwcWNmeGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjQwODgsImV4cCI6MjExMTAwMDA4OH0.uddXqojTP58uTXqIphTGod938wvNF06_Aiz565mss-g"};
-const COLS=["players","staff","trainings","matches","info","news","disp","cassa","infortuni"];
+const COLS=["players","staff","trainings","matches","info","news","disp","cassa","infortuni","video","clip","pres"];
 const RUOLI={giocatore:"Giocatore",staff:"Staff",dirigente:"Dirigente",mister:"Mister",admin:"Amministratore",
   proprietario:"Proprietario account",presidente:"Presidente",amministratore:"Amministratore",segretario:"Segretario",direttore_sportivo:"Direttore sportivo",resp_giovanile:"Resp. settore giovanile",allenatore:"Allenatore",vice_allenatore:"Vice allenatore",preparatore_atletico:"Preparatore atletico",preparatore_portieri:"Preparatore portieri",medico:"Medico / sanitario",genitore:"Genitore / tutore",tesoriere:"Tesoriere",team_manager:"Team manager",preparatore:"Preparatore"};
 // ruoli FCORE in ordine di importanza
@@ -3085,7 +3089,7 @@ const RUOLI2=["proprietario","presidente","amministratore","segretario","diretto
 const CLUBWIDE=new Set(["proprietario","presidente","amministratore","segretario","direttore_sportivo","resp_giovanile"]);
 const can=p=>!!(S.perms&&S.perms.has(p));
 // permessi di scrittura identici al database (funzione write_perm + policy della tabella docs)
-const WRITE_PERM={players:"rosa.modificare",staff:"rosa.modificare",trainings:"allenamenti.gestire",matches:"partite.gestire",news:"comunicazioni.inviare",cassa:"cassa.gestire",infortuni:"salute.scrivere",info:"partite.gestire",disp:"societa.gestire"};
+const WRITE_PERM={players:"rosa.modificare",staff:"rosa.modificare",trainings:"allenamenti.gestire",matches:"partite.gestire",news:"comunicazioni.inviare",cassa:"cassa.gestire",infortuni:"salute.scrivere",info:"partite.gestire",disp:"societa.gestire",video:"partite.gestire",clip:"partite.gestire",pres:"partite.gestire"};
 const cw=col=>S.mode!=="gioc"&&(S.perms?can(WRITE_PERM[col]||"societa.gestire"):!!S.canWrite);
 const COL_NOME={players:"la rosa",staff:"lo staff",trainings:"gli allenamenti",matches:"le partite",news:"le comunicazioni",cassa:"la cassa",infortuni:"gli infortuni",info:"classifica e impostazioni",disp:"le risposte dei giocatori"};
 function noPerm(col){toast("Il tuo ruolo non può modificare "+(COL_NOME[col]||"questi dati"));return false}
@@ -5832,16 +5836,17 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-14-05"></script>
-<script src="gio/gio.js?v=2026-12-14-05"></script>
-<script src="soc/soc-core.js?v=2026-12-14-05"></script>
-<script src="soc/soc-campi.js?v=2026-12-14-05"></script>
-<script src="soc/soc-orari.js?v=2026-12-14-05"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-14-05"></script>
-<script src="soc/soc-quote.js?v=2026-12-14-05"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-14-05"></script>
-<script src="soc/soc-staff.js?v=2026-12-14-05"></script>
-<script src="soc/soc-stampe.js?v=2026-12-14-05"></script>
-<script src="soc/soc-societa.js?v=2026-12-14-05"></script>
+<script src="gzsel.js?v=2026-12-15-01"></script>
+<script src="gio/gio.js?v=2026-12-15-01"></script>
+<script src="video/video.js?v=2026-12-15-01"></script>
+<script src="soc/soc-core.js?v=2026-12-15-01"></script>
+<script src="soc/soc-campi.js?v=2026-12-15-01"></script>
+<script src="soc/soc-orari.js?v=2026-12-15-01"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-15-01"></script>
+<script src="soc/soc-quote.js?v=2026-12-15-01"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-15-01"></script>
+<script src="soc/soc-staff.js?v=2026-12-15-01"></script>
+<script src="soc/soc-stampe.js?v=2026-12-15-01"></script>
+<script src="soc/soc-societa.js?v=2026-12-15-01"></script>
 </body>
 </html>

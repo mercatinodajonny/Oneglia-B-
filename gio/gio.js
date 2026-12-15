@@ -135,9 +135,9 @@ function gioIo(){const p=gioMe(),pid=p.id,t=GIO.ioTab,per=GIO.per;const inP=d=>p
   const mesi=[...new Set([...S.matches,...S.trainings].map(x=>(x.data||"").slice(0,7)).filter(Boolean))].sort().reverse();
   const perL=per==="tutta"?"Tutta la stagione":G_MESI[+per.slice(5)-1]+" "+per.slice(0,4);
   const testa=`<div class="gio-top">${(()=>{const a=avatar(p);return `<div class="gfoto">${a}</div>`})()}<h2>${gE(fullName(p).toUpperCase())}</h2><small>${gE([p.numero?"n° "+p.numero:"",ROLE[p.ruolo]?ROLE[p.ruolo].l:""].filter(Boolean).join(" · "))}</small></div>`;
-  const tabs=`<div class="gtabs">${[["stat","Statistiche"],["all","Allenamenti"],["par","Partite"],["pro","Profilo"]].map(([k,l])=>`<button class="${t===k?"on":""}" onclick="GIO.ioTab='${k}';gioRender()">${l}</button>`).join("")}</div>`;
-  const perB=t!=="pro"?`<button class="gs-per" onclick="gioPeriodo(this)">${gE(perL)} ${gIc('<path d="M6 9l6 6 6-6"/>',16)}</button>`:"";GIO._mesi=mesi;
-  let c="";
+  const tabs=`<div class="gtabs">${[["stat","Statistiche"],["all","Allenamenti"],["par","Partite"],["vid","Video"],["pro","Profilo"]].map(([k,l])=>`<button class="${t===k?"on":""}" onclick="GIO.ioTab='${k}';gioRender()">${l}</button>`).join("")}</div>`;
+  const perB=t!=="pro"&&t!=="vid"?`<button class="gs-per" onclick="gioPeriodo(this)">${gE(perL)} ${gIc('<path d="M6 9l6 6 6-6"/>',16)}</button>`:"";GIO._mesi=mesi;
+  let c="";if(t==="vid")c=window.vaPerGiocatore?vaPerGiocatore(pid):"";else 
   if(t==="stat"){const gioc=M.filter(m=>Number((m.minuti||{})[pid])>0||(m.formazione&&(m.formazione.slots||[]).includes(pid))),tit=M.filter(m=>m.formazione&&(m.formazione.slots||[]).includes(pid)),min=M.reduce((a,m)=>a+Number((m.minuti||{})[pid]||0),0);
     const sum=k=>M.reduce((a,m)=>a+Number((m[k]||{})[pid]||0),0),inf=(S.infortuni||[]).filter(i=>i.pid===pid&&inP(i.inizio)).length,lp=M.filter(m=>gioc.includes(m)).sort((a,b)=>b.data.localeCompare(a.data))[0];
     c=`<div class="g3">${[[gioc.length,"Partite giocate"],[tit.length,"Da titolare"],[min,"Minuti giocati"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>

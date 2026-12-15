@@ -76,7 +76,7 @@ body.gio-on #app p.gday{font-size:14px;font-weight:600;color:var(--gz-muted);mar
 /* io */
 .gio-top{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0 16px}.gfoto .av{width:96px!important;height:96px!important;font-size:32px!important;border-radius:50%}.gfoto img{width:96px;height:96px;border-radius:50%;object-fit:cover}
 .gio-top h2{margin:8px 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-align:center}.gio-top small{color:var(--gz-muted);font-size:15px}
-.gtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:12px}.gtabs button{padding:0 4px;font-size:14px}
+.gtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:12px}.gtabs button{padding:0 2px;font-size:13px}
 .gs-per{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--gz-line);background:var(--gz-card);font-size:15px;font-weight:600;color:var(--gz-ink);cursor:pointer;margin-bottom:12px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.g3 div{padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:2px}.g3 b{font-size:28px;font-weight:700;letter-spacing:-.02em}.g3 span{font-size:13px;color:var(--gz-muted)}
 .gsi{width:28px;display:grid;place-items:center;color:var(--gz-muted);flex:none}.gcart{width:14px;height:18px;border-radius:3px;background:var(--gz-amber)}.gcart.r{background:var(--gz-red)}
