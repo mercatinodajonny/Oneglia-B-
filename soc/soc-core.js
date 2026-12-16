@@ -2,11 +2,11 @@
    Stato, dati, router (#soc-…), menu, barra Stagione/Categoria e pezzi comuni.
    Non usa nessuna schermata del mister (VIEWS_GEST). */
 "use strict";
-const SOC={stagione:null,categoria:"tutte",schermata:"campi",sub:{},sel:new Set(),q:"",filtri:{},db:null,carico:false,err:null};
+const SOC={stagione:null,categoria:"tutte",schermata:"panoramica",sub:{},sel:new Set(),q:"",filtri:{},db:null,carico:false,err:null};
 try{Object.assign(SOC,JSON.parse(localStorage.getItem("gz_soc")||"{}"),{sel:new Set(),db:null,carico:false})}catch(e){}
 function socSalvaStato(){try{localStorage.setItem("gz_soc",JSON.stringify({stagione:SOC.stagione,categoria:SOC.categoria,schermata:SOC.schermata,sub:SOC.sub}))}catch(e){}}
-const SOC_VOCI=[["campi","Campi","cal"],["tesserati","Tesserati","people"],["quote","Quote","euro"],["messaggi","Messaggi","chat"],["staff","Staff e contratti","badge"],["stampe","Stampe","print"],["societa","Società","building"]];
-const SOC_IC={avviso:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/>',home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',people:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.2" cy="9" r="2.6"/><path d="M17.6 14c2.2.3 3.6 2 4 4.6"/>',
+const SOC_VOCI=[["panoramica","Panoramica","home"],["campi","Campi","cal"],["tesserati","Tesserati","people"],["quote","Quote","euro"],["messaggi","Messaggi","chat"],["staff","Staff e contratti","badge"],["stampe","Stampe","print"],["societa","Società","building"]];
+const SOC_IC={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11h2l1-2 1.5 4 1-2H16"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',avviso:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/>',home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5V14h4v5.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',people:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.2" cy="9" r="2.6"/><path d="M17.6 14c2.2.3 3.6 2 4 4.6"/>',
   euro:'<circle cx="12" cy="12" r="9"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.6 11h6M7.6 13.4h6"/>',chat:'<path d="M4 5.5h16v10H9l-5 4z"/>',badge:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"/>',
   print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"/><path d="M7 14h10v6.5H7z"/>',building:'<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M8 10h2M14 10h2"/>',
   altro:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
@@ -40,8 +40,8 @@ async function socCarica(force){if(SOC.carico&&!force)return;SOC.carico=true;SOC
     await socPartite();SOC.carico="ok"}catch(e){SOC.err="Non riesco a caricare i dati della società";SOC.carico=false}
   socRender()}
 // partite in casa: dal calendario delle squadre (solo data, ora, avversario: niente convocazioni)
-async function socPartite(){const db=SOC.db;db.partite=[];
-  try{const r=await SB.from("docs").select("team_id,data").eq("club_id",S.club).eq("col","matches");(r.data||[]).forEach(x=>{const m=x.data||{};if(m.casa&&m.data)db.partite.push({team_id:x.team_id,data:m.data,ora:m.ora||"",avversario:m.avversario||"",luogo:m.luogo||""})})}catch(e){}}
+async function socPartite(){const db=SOC.db;db.partite=[];db.tutte=[];
+  try{const r=await SB.from("docs").select("team_id,data").eq("club_id",S.club).eq("col","matches");(r.data||[]).forEach(x=>{const m=x.data||{};if(m.data)db.tutte.push({team_id:x.team_id,data:m.data,ora:m.ora||"",avversario:m.avversario||"",casa:!!m.casa,gf:m.golFatti,gs:m.golSubiti});if(m.casa&&m.data)db.partite.push({team_id:x.team_id,data:m.data,ora:m.ora||"",avversario:m.avversario||"",luogo:m.luogo||""})})}catch(e){}}
 function socDemoDb(){const T=(S.teams&&S.teams.length?S.teams:[{id:S.team||"demo",nome:gzTeamName()||"Squadra"}]);const sid="demo-stagione";
   const db={demo:true,club:{id:S.club,nome:S.clubName||"Società di esempio",stato:"prova"},stagioni:[{id:sid,nome:"2026/2027",inizio:"2026-07-01",fine:"2027-06-30",attiva:true}],
     categorie:[],squadre:[],tesserati:[],tesseramenti:[],genitori:[],certificati:[],documenti:[],consensi:[],piani:[],quote:[],incassi:[],campi:[{id:"c1",nome:"Campo A",impianto:"Comunale",tipo:"11",diviso:true},{id:"c2",nome:"Campo B",impianto:"Comunale",tipo:"7",diviso:false}],
@@ -79,21 +79,21 @@ const sTag=s=>`<span class="stag ${s.k}">${sEsc(s.t)}</span>`;
 function socRiferimento(tid){const G=SOC.db.genitori.filter(g=>g.tesserato_id===tid);return G.find(g=>g.riferimento)||G[0]||null}
 
 // ---------- router
-function socRoute(){if(SOC.sel)SOC.sel.clear();SOC_AZ=null;const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"campi"))}
-  const v=(location.hash.slice(5)||"campi").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"?v:"campi";socSalvaStato();socRender();window.scrollTo(0,0)}
+function socRoute(){if(SOC.sel)SOC.sel.clear();SOC_AZ=null;const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"panoramica"))}
+  const v=(location.hash.slice(5)||"panoramica").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"?v:"panoramica";socSalvaStato();socRender();window.scrollTo(0,0)}
 function socVai(v){location.replace("#soc-"+v)}
 const SOC_VIEWS={};
 function socRender(){if(!socAttiva())return;document.body.classList.add("soc-on");socMenu();const app=$("#app");
-  if(!SOC.carico){socCarica();app.innerHTML=`<div class="sv"><div class="sskel"></div><div class="sskel"></div></div>`;return}
+  if(!SOC.carico){app.innerHTML=`<div class="sv"><div class="sskel"></div><div class="sskel"></div></div>`;socCarica();return}
   if(SOC.carico!=="ok"){app.innerHTML=`<div class="sv"><div class="sempty"><b>${sEsc(SOC.err||"Caricamento…")}</b><button class="sp p" onclick="SOC.carico=false;socCarica(true)">Riprova</button></div></div>`;return}
   const f=SOC_VIEWS[SOC.schermata]||SOC_VIEWS.campi;let body="";try{body=f()}catch(e){console.error(e);body=`<div class="sempty"><b>Qualcosa non ha funzionato</b><p>${sEsc(e.message)}</p></div>`}
   app.innerHTML=`<div class="sv">${socBarra()}${body}</div>${socSelBar()}`;const fab=$("#fab");if(fab)fab.hidden=true}
 function socMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const voci=SOC_VOCI.filter(([k])=>k!=="quote"||socPuo("cassa.leggere"));
   const k="soc:"+voci.map(x=>x[0])+":"+SOC.schermata+":"+(SOC.db&&SOC.db.club&&SOC.db.club.nome);if(nav.dataset.m===k)return;nav.dataset.m=k;
-  const club=SOC.db&&SOC.db.club||{nome:S.clubName};const mob=["campi","tesserati","quote"];
+  const club=SOC.db&&SOC.db.club||{nome:S.clubName};const mob=["panoramica","tesserati","campi","quote"];
   nav.innerHTML=`<div class="snclub">${club.stemma?`<img src="${sEsc(club.stemma)}" alt="">`:`<span class="sini">${sEsc((club.nome||"S").slice(0,1))}</span>`}<span><b>${sEsc(club.nome||"La tua società")}</b><small>Area società</small></span></div>`
    +voci.map(([v,l,i])=>`<a href="#soc-${v}" data-v="${v}" onclick="event.preventDefault();location.replace('#soc-${v}')" class="${mob.includes(v)?"m":"d"} ${SOC.schermata===v?"on":""}" ${SOC.schermata===v?'aria-current="page"':""}>${sIc(i,22)}<span>${l}</span></a>`).join("")
-   +`<a href="#soc-altro" data-v="altro" onclick="event.preventDefault();location.replace('#soc-altro')" class="m x ${["staff","stampe","societa","altro","messaggi"].includes(SOC.schermata)?"on":""}">${sIc("altro",22)}<span>Altro</span></a><a href="#" class="m x gzgo" onclick="event.preventDefault();socEsci()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24"><span>Golazo</span></a>`
+   +`<a href="#soc-altro" data-v="altro" onclick="event.preventDefault();location.replace('#soc-altro')" class="m x ${["staff","stampe","societa","altro","messaggi"].includes(SOC.schermata)?"on":""}">${sIc("altro",22)}<span>Altro</span></a>`
    +`<button class="snout" onclick="socEsci()">${sIc("home",20)}<span>Torna a Golazo</span></button>`}
 function socEsci(){document.body.classList.remove("soc-on");toGolazo()}
 // barra fissa: Categoria a sinistra, Stagione a destra
@@ -138,7 +138,7 @@ async function socApriFile(path){if(!path)return;const {data,error}=await SB.sto
 // esportazione CSV (Excel la apre)
 function socCSV(nome,righe){const csv=righe.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=nome+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 // "Altro" sul telefono
-SOC_VIEWS.altro=()=>socTesta("Altro","Le altre sezioni della società")+`<div class="slist">${[["messaggi","Messaggi","chat","Scrivi ai genitori, ai ragazzi e allo staff"],["staff","Staff e contratti","badge","Mister e dirigenti, contratti, compensi, chi può fare cosa"],["stampe","Stampe","print","Elenchi, schede, ricevute e la settimana dei campi"],["societa","Società","building","Dati della società, stagioni, categorie e squadre"]].map(([v,l,i,d])=>`<button class="srow" onclick="socVai('${v}')">${sIc(i,22)}<span class="srt2"><b>${l}</b><small>${d}</small></span><span class="sch">›</span></button>`).join("")}</div>`;
+SOC_VIEWS.altro=()=>socTesta("Altro","Le altre sezioni della società")+`<div class="slist">${[["messaggi","Messaggi","chat","Scrivi ai genitori, ai ragazzi e allo staff"],["staff","Staff e contratti","badge","Mister e dirigenti, contratti, compensi, chi può fare cosa"],["stampe","Stampe","print","Elenchi, schede, ricevute e la settimana dei campi"],["societa","Società","building","Dati della società, stagioni, categorie e squadre"]].map(([v,l,i,d])=>`<button class="srow" onclick="socVai('${v}')">${sIc(i,22)}<span class="srt2"><b>${l}</b><small>${d}</small></span><span class="sch">›</span></button>`).join("")}</div>`+`<div class="slist" style="margin-top:12px"><button class="srow" onclick="socEsci()">${sIc("home",22)}<span class="srt2"><b>Torna a Golazo</b><small>Partite, classifiche e notizie</small></span><span class="sch">›</span></button></div>`;
 
 // finestre di conferma e di domanda dell'app (niente finestre del browser)
 function sDialogo(html,setup){return new Promise(res=>{let d=document.getElementById("sdlg");if(!d){d=document.createElement("div");d.id="sdlg";document.body.appendChild(d)}
