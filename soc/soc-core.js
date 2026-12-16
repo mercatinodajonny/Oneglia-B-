@@ -25,13 +25,17 @@ const socDemo=()=>!SB||S.demo||!S.fcore||S.club==="demo";
 const socPuo=p=>!S.perms||can(p);
 
 // ---------- dati (tabelle vere su Supabase; in demo: dati di esempio dichiarati)
+// dati riservati della società (codice fiscale del legale rappresentante, firma): solo a chi gestisce la società
+const CLUB_PUB="id,nome,tipo,codice_fiscale,partita_iva,sede,email,telefono,matricola_figc,stato,piano,created_at,abbonamento,forma_giuridica,rasd,sede_legale,impianto,pec,legale_nome,legale_carica,comitato,delegazione,colori,stemma,chiave_pubblica,creato_da,prova_dal,iban,safeguarding,soglia_compensi";
+async function socRiservati(cl){try{if(!cl||!cl.id||!(typeof can==="function"&&can("societa.gestire")))return;let r=await SB.rpc("club_riservati",{c:cl.id});
+  if(r.error)r=await SB.from("clubs").select("legale_cf,firma").eq("id",cl.id).maybeSingle();const d=Array.isArray(r.data)?r.data[0]:r.data;if(d){cl.legale_cf=d.legale_cf;cl.firma=d.firma}}catch(e){}}
 async function socCarica(force){if(SOC.carico&&!force)return;SOC.carico=true;SOC.err=null;
   if(socDemo()){SOC.db=socDemoDb();SOC.carico="ok";socRender();return}
   const c=S.club,q=(t,sel)=>SB.from(t).select(sel||"*").eq("club_id",c);
   try{const R=await Promise.all([SB.from("seasons").select("*").eq("club_id",c).order("inizio",{ascending:false}),SB.from("teams").select("*").eq("club_id",c),q("categorie"),q("tesserati"),q("tesseramenti"),q("genitori"),q("certificati"),q("documenti"),q("consensi"),
-      q("piani_quota"),q("quote"),q("incassi"),q("campi"),q("regole_campo"),q("eccezioni_campo"),q("chiusure_campo"),q("richieste_spostamento"),q("staff_soc"),q("contratti"),q("compensi"),q("messaggi"),SB.from("clubs").select("*").eq("id",c).maybeSingle(),q("famiglie")]);
+      q("piani_quota"),q("quote"),q("incassi"),q("campi"),q("regole_campo"),q("eccezioni_campo"),q("chiusure_campo"),q("richieste_spostamento"),q("staff_soc"),q("contratti"),q("compensi"),q("messaggi"),SB.from("clubs").select(CLUB_PUB).eq("id",c).maybeSingle(),q("famiglie")]);
     const k=["stagioni","squadre","categorie","tesserati","tesseramenti","genitori","certificati","documenti","consensi","piani","quote","incassi","campi","regole","eccezioni","chiusure","richieste","staff","contratti","compensi","messaggi","club","famiglie"];
-    const db={};R.forEach((r,i)=>{db[k[i]]=r.error?(k[i]==="club"?null:[]):r.data||(k[i]==="club"?null:[])});db.club=db.club||{id:c,nome:S.clubName};SOC.db=db;
+    const db={};R.forEach((r,i)=>{db[k[i]]=r.error?(k[i]==="club"?null:[]):r.data||(k[i]==="club"?null:[])});db.club=db.club||{id:c,nome:S.clubName};SOC.db=db;await socRiservati(db.club);
     if(!SOC.stagione||!db.stagioni.some(s=>s.id===SOC.stagione))SOC.stagione=(db.stagioni.find(s=>s.attiva)||db.stagioni[0]||{}).id||null;
     await socPartite();SOC.carico="ok"}catch(e){SOC.err="Non riesco a caricare i dati della società";SOC.carico=false}
   socRender()}

@@ -46,7 +46,7 @@ function gioQuando(d){const n=daysTo(d);return n===0?"Oggi":n===1?"Domani":G_GL[
 function gioDati(){const pid=getMe();if(!pid||!SB)return null;const k=S.accKey+"|"+pid;if(GIO.mt&&GIO.mt.k===k)return GIO.mt;if(GIO.mtL===k)return null;GIO.mtL=k;
   (async()=>{const out={k,t:null,docs:[],cons:[],inc:[],club:null};try{const p=gioMe()||{};let r=await SB.from("tesserati").select("*").eq("legacy_pid",pid);let t=(r.data||[])[0];
     if(!t){r=await SB.from("tesserati").select("*");const L=r.data||[];t=L.find(x=>tkey((x.nome||"")+(x.cognome||""))===tkey((p.nome||"")+(p.cognome||"")))||(L.length===1?L[0]:null)}out.t=t||null;
-    const cl=await SB.from("clubs").select("*").eq("id",S.club).maybeSingle();out.club=cl.data||null;
+    const cl=await SB.from("clubs").select("id,nome,stemma,iban,email,telefono,sede,sede_legale,codice_fiscale,colori").eq("id",S.club).maybeSingle();out.club=cl.data||null;
     if(t){const [d,c,i]=await Promise.all([SB.from("documenti").select("*").eq("tesserato_id",t.id),SB.from("consensi").select("*").eq("tesserato_id",t.id),SB.from("incassi").select("*").eq("tesserato_id",t.id).order("data",{ascending:false})]);
       out.docs=d.data||[];out.cons=c.data||[];out.inc=(i.data||[]).filter(x=>!x.stornato)}}catch(e){}GIO.mt=out;GIO.mtL=null;if(gioAttiva())gioRender()})();return null}
 const G_DOC=[["identita","Documento d'identità"],["tesseramento","Modulo di tesseramento"]],G_CONS=[["privacy","Consenso privacy"],["foto","Consenso foto e video"],["uscite","Consenso uscite e trasporto"]];
@@ -128,7 +128,7 @@ async function gioCarica(tipo,f){const m=GIO.mt;if(!f)return;if(!m||!m.t){toast(
 async function gioFirma(tipo,l){const m=GIO.mt;if(!m||!m.t){toast("La società non ti ha ancora inserito nel nuovo archivio");return}const chi=gzNome(),ora=new Date();
   if(!await sConferma(`${l}: ${gioGen()?"firmi come genitore di "+gioNomeBreve():"firmi"} (${chi}, ${ora.toLocaleDateString("it-IT")} ${ora.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}). Confermi di averlo letto e di accettarlo?`,{ok:"Firmo",no:"Annulla"}))return;
   const {data,error}=await SB.from("consensi").insert({club_id:m.t.club_id,tesserato_id:m.t.id,tipo,firmato_da:(chi+" <"+gzEmail()+">").slice(0,200)}).select().single();if(error){toast("Non salvato, riprova");return}m.cons.push(data);toast("Fatto: firmato");gioRender()}
-async function gioRicevuta(id){const m=GIO.mt;if(!m)return;const prima=SOC.db;SOC.db={incassi:m.inc,tesserati:[m.t],club:m.club||{}};try{await socRicevutaPDF(id)}finally{SOC.db=prima}}
+async function gioRicevuta(id){const m=GIO.mt;if(!m)return;const cl={...(m.club||{})};try{let r=await SB.rpc("firma_ricevuta",{i:id});if(r.error)r=await SB.from("clubs").select("firma,legale_cf").eq("id",S.club).maybeSingle();const d=Array.isArray(r.data)?r.data[0]:r.data;if(d){cl.firma=d.firma;if(d.legale_cf)cl.legale_cf=d.legale_cf}}catch(e){}const prima=SOC.db;SOC.db={incassi:m.inc,tesserati:[m.t],club:cl};try{await socRicevutaPDF(id)}finally{SOC.db=prima}}
 // ---------- Io (o il nome del figlio)
 function gioIo(){const p=gioMe(),pid=p.id,t=GIO.ioTab,per=GIO.per;const inP=d=>per==="tutta"||(d||"").slice(0,7)===per;
   const M=S.matches.filter(m=>isPlayed(m)&&inP(m.data)),T=S.trainings.filter(x=>x.presenze&&x.presenze[pid]&&inP(x.data));
