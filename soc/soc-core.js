@@ -45,12 +45,21 @@ async function socPartite(){const db=SOC.db;db.partite=[];db.tutte=[];
 function socDemoDb(){const T=(S.teams&&S.teams.length?S.teams:[{id:S.team||"demo",nome:gzTeamName()||"Squadra"}]);const sid="demo-stagione";
   const db={demo:true,club:{id:S.club,nome:S.clubName||"Società di esempio",stato:"prova"},stagioni:[{id:sid,nome:"2026/2027",inizio:"2026-07-01",fine:"2027-06-30",attiva:true}],
     categorie:[],squadre:[],tesserati:[],tesseramenti:[],genitori:[],certificati:[],documenti:[],consensi:[],piani:[],quote:[],incassi:[],campi:[{id:"c1",nome:"Campo A",impianto:"Comunale",tipo:"11",diviso:true},{id:"c2",nome:"Campo B",impianto:"Comunale",tipo:"7",diviso:false}],
-    regole:[],eccezioni:[],chiusure:[],richieste:[],staff:[],contratti:[],compensi:[],messaggi:[],famiglie:[],partite:[]};
+    regole:[],eccezioni:[],chiusure:[],richieste:[],staff:[],contratti:[],compensi:[],messaggi:[],famiglie:[],partite:[],tutte:[]};
   T.forEach((t,i)=>{const cid="cat"+i;db.categorie.push({id:cid,nome:t.categoria||t.nome,fascia:/under|allievi|giov/i.test(t.categoria||t.nome)?"Giovanili":"Prima squadra",formato:11,ordine:i});db.squadre.push({id:t.id,nome:t.nome,categoria_id:cid,season_id:sid});
     const d=gzDati(t.id);(d.players||[]).forEach(p=>{const id="t"+p.id;db.tesserati.push({id,nome:p.nome||"",cognome:p.cognome||"",numero:p.numero,ruolo:p.ruolo,nascita:p.nascita||null,telefono:p.telefono||""});db.tesseramenti.push({tesserato_id:id,season_id:sid,team_id:t.id,stato:"bozza"});
       if(p.certScad)db.certificati.push({id:"ce"+p.id,tesserato_id:id,tipo:"agonistico",scadenza:p.certScad});if(p.telGenitore)db.genitori.push({id:"g"+p.id,tesserato_id:id,relazione:"Genitore",nome:"",telefono:p.telGenitore,riferimento:true})});
     (d.matches||[]).filter(m=>m.casa).forEach(m=>db.partite.push({team_id:t.id,data:m.data,ora:m.ora,avversario:m.avversario}));
     db.regole.push({id:"r"+i,team_id:t.id,campo_id:"c1",meta:i%2?"sud":"nord",giorni:[2,4],inizio:i%2?"17:00":"18:30",fine:i%2?"18:30":"20:00",dal:"2026-09-01",al:"2027-05-31"})});
+  if(S.demo){let k=0;const rnd=()=>{k=(k*9301+49297)%233280;return k/233280};const dd=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+    T.forEach((t,i)=>{const dt=gzDati(t.id),eur=/piccoli|pulcini/i.test(t.categoria||t.nome)?240:/prima/i.test(t.nome)?0:360;
+      (dt.matches||[]).forEach(m=>db.tutte.push({team_id:t.id,data:m.data,ora:m.ora||"",avversario:m.avversario||"",casa:!!m.casa,gf:m.golFatti,gs:m.golSubiti}));
+      const pid="pi"+i;if(eur)db.piani.push({id:pid,season_id:sid,team_id:t.id,nome:"Quota "+t.nome,importo:eur,rate:[{importo:eur/3,scadenza:dd(-70)},{importo:eur/3,scadenza:dd(-10)},{importo:eur/3,scadenza:dd(50)}]});
+      (dt.players||[]).forEach((p,j)=>{const id="t"+p.id,r=rnd();
+        DOC_RICHIESTI.forEach(([tp])=>{if(rnd()<.95)db.documenti.push({id:"d"+id+tp,tesserato_id:id,tipo:tp,stato:"ok"})});
+        if(eur){const qid="q"+id;db.quote.push({id:qid,tesserato_id:id,piano_id:pid});const pag=r<.6?3:r<.85?2:r<.95?1:0;for(let x=0;x<pag;x++)db.incassi.push({id:"in"+id+x,quota_id:qid,rata:x,tesserato_id:id,importo:eur/3,data:dd(-75+x*30),metodo:"Contanti",numero:db.incassi.length+1})}
+        if(!db.genitori.some(g=>g.tesserato_id===id)&&/^20(0[89]|1)/.test(p.nascita||""))db.genitori.push({id:"g"+id,tesserato_id:id,relazione:"Genitore",nome:"Genitore di "+p.nome,telefono:"",riferimento:true})})});
+    db.richieste=[{id:"rq1",team_id:T[4]?T[4].id:T[0].id,stato:"attesa",da_data:dd(2),da_inizio:"18:30",a_data:dd(2),a_inizio:"17:00",a_fine:"18:30",a_campo:"c1",a_meta:"nord",motivo:"Partita spostata, serve il campo prima"},{id:"rq2",team_id:T[6]?T[6].id:T[0].id,stato:"attesa",da_data:dd(4),da_inizio:"19:00",a_data:dd(5),a_inizio:"19:00",a_fine:"20:30",a_campo:"c2",motivo:"Recupero allenamento"}]}
   SOC.stagione=sid;return db}
 // righe della stagione/categoria scelte
 function socSquadreCat(cat){const db=SOC.db;return db.squadre.filter(t=>(!t.season_id||t.season_id===SOC.stagione)&&(cat==null||cat==="tutte"||t.categoria_id===cat))}
@@ -102,7 +111,7 @@ function socBarra(){const db=SOC.db;const cats=db.categorie.slice().sort((a,b)=>
   return `<div class="sbar"><label class="ssel"><select aria-label="Categoria" onchange="SOC.categoria=this.value;SOC.sel.clear();socSalvaStato();socRender()"><option value="tutte">Tutta la società</option>${cats.map(c=>`<option value="${c.id}" ${SOC.categoria===c.id?"selected":""}>${sEsc(c.nome)}</option>`).join("")}</select></label>
     <label class="ssel r"><select aria-label="Stagione" onchange="SOC.stagione=this.value;socSalvaStato();socRender()">${db.stagioni.map(s=>`<option value="${s.id}" ${SOC.stagione===s.id?"selected":""}>${sEsc(String(s.nome).replace(/^(\d{4})\/\d{2}(\d{2})$/,"$1/$2"))}</option>`).join("")||`<option>Nessuna stagione</option>`}</select></label>${gzAvatarBtn("sbav")}</div>
    ${socSolaLettura()?`<div class="swarn">Stai guardando la stagione ${sEsc(st.nome)}: è in sola lettura.</div>`:""}
-   ${db.demo?`<div class="sinfo">Dati di esempio della prova: non sono di una società vera.</div>`:""}`}
+   ${db.demo?`<div class="sinfo">${S.demo?`Stai provando la demo: i dati sono di esempio e non vengono salvati. <a href="${location.pathname}" style="font-weight:700">Esci dalla demo</a>`:"Dati di esempio della prova: non sono di una società vera."}</div>`:""}`}
 // testata comune
 function socTesta(tit,sotto,prim){return `<div class="shead"><div><h1>${sEsc(tit)}</h1>${sotto?`<p>${sotto}</p>`:""}</div>${prim&&!socSolaLettura()?`<button class="sp p" onclick="${prim[1]}">${prim[0]}</button>`:""}</div>`}
 const SOC_DESC={"campi:fissi":"Gli orari che si ripetono ogni settimana per tutta la stagione. Se cambi un orario, scegli da che giorno vale: il calendario si aggiorna da solo.","campi:richieste":"I mister chiedono di spostare un allenamento: tu approvi, rifiuti o proponi un altro orario.","campi:orari":"I campi dell'impianto e i giorni in cui sono chiusi.",

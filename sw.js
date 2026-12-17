@@ -1,7 +1,7 @@
 // Golazo – service worker: apertura istantanea e loghi sempre pronti
 // pagina: rete prima (così gli aggiornamenti arrivano subito), copia salvata se la rete è lenta o assente
 // loghi, icone e librerie: copia salvata prima, aggiornata in background
-const STATIC = "gz-static-v27", PAGE = "gz-page-v27";
+const STATIC = "gz-static-v28", PAGE = "gz-page-v28";
 
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
@@ -13,7 +13,7 @@ self.addEventListener("activate", e => {
 });
 
 function isStatic(url) {
-  return /\/assets\//.test(url.pathname) || /\/soc\//.test(url.pathname) || /\/gio\//.test(url.pathname) || /\/video\//.test(url.pathname) || /\/acc\//.test(url.pathname) || /\/ds\//.test(url.pathname) || /\/mis\//.test(url.pathname) || /\/gzsel\./.test(url.pathname) || /\.(png|webp|svg|jpg|jpeg|woff2?)$/i.test(url.pathname) ||
+  return /\/assets\//.test(url.pathname) || /\/soc\//.test(url.pathname) || /\/gio\//.test(url.pathname) || /\/video\//.test(url.pathname) || /\/acc\//.test(url.pathname) || /\/ds\//.test(url.pathname) || /\/mis\//.test(url.pathname) || /\/demo\//.test(url.pathname) || /\/gzsel\./.test(url.pathname) || /\.(png|webp|svg|jpg|jpeg|woff2?)$/i.test(url.pathname) ||
     url.hostname === "a.espncdn.com" || url.hostname === "cdn.jsdelivr.net";
 }
 

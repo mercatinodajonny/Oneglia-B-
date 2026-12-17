@@ -46,3 +46,6 @@
 #pub .chi-r:not(:first-child)>*{align-self:flex-start!important;text-align:left!important}
 #pub .chi-r .chi-x,#pub .chi-r .chi-x *{text-align:left!important}
 #pub .chi-r:last-child:nth-child(even){grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px}
+#pub .chi-demo{display:flex;flex-direction:column;gap:3px;width:100%;margin:14px 0 0;padding:14px 18px;border:1.5px dashed rgba(15,123,63,.45);border-radius:22px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#pub .chi-demo b{font-size:16px;color:#0F7B3F}#pub .chi-demo small{font-size:13px;opacity:.7}
+.gzdemo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:60;background:#111827;color:#fff;font:600 13px/1 inherit;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}

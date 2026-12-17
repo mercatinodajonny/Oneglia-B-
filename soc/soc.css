@@ -306,3 +306,4 @@ body.soc-on :is(.sazioni,.sgrid,.scard,.slist,.stab,.scat,.src,.sempty){border-r
 .span-r{cursor:default}.span-d{width:56px;flex:none;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.span-d b{font-size:14px;text-transform:capitalize}.span-d small{font-size:13px;color:#5F6773}
 .span-cat .srt2{gap:6px}.span-bar{display:block;height:6px;border-radius:3px;background:#EEF0F3;overflow:hidden}.span-bar i{display:block;height:100%;background:#0F7B3F;border-radius:3px}
 .span-n{font-size:18px;font-weight:700;min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.scat .scf{display:none!important}.scat{padding-left:16px}
