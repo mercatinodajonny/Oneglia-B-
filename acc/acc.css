@@ -45,3 +45,4 @@
 #pub .chi-r:not(:first-child){align-items:flex-start!important;text-align:left!important}
 #pub .chi-r:not(:first-child)>*{align-self:flex-start!important;text-align:left!important}
 #pub .chi-r .chi-x,#pub .chi-r .chi-x *{text-align:left!important}
+#pub .chi-r:last-child:nth-child(even){grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px}
