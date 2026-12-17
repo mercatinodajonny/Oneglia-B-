@@ -695,13 +695,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-17-03">
-<link rel="stylesheet" href="video/video.css?v=2026-12-17-03">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-17-03">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-17-03">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-17-03">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-17-03">
-<script src="gzacct.js?v=2026-12-17-03"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-17-04">
+<link rel="stylesheet" href="video/video.css?v=2026-12-17-04">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-17-04">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-17-04">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-17-04">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-17-04">
+<script src="gzacct.js?v=2026-12-17-04"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -782,7 +782,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-17-03";
+const BUILD="2026-12-17-04";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1176,7 +1176,7 @@ function homePreferiti(tutte){
   const ord=(a,b)=>{const la=liveDi(a),lb=liveDi(b);const ia=la&&la.st==="in"?0:1,ib=lb&&lb.st==="in"?0:1;return ia-ib||(a.ora||"99").localeCompare(b.ora||"99")};
   const mieD=tutte.filter(m=>m.data===D&&m.cat&&mieIn(m.cat)(m)).sort(ord);
   const prossimo=[...new Set(tutte.filter(m=>m.cat&&mieIn(m.cat)(m)).map(m=>m.data))].filter(d=>d>D).sort()[0];
-  const strip=`<div class="hdt" role="tablist">${giorni.map(d=>{const g=giornoLab(d);const lb=/^(Oggi|Ieri|Domani)$/.test(g)?g:["dom","lun","mar","mer","gio","ven","sab"][new Date(d+"T12:00:00").getDay()]+" "+(+d.slice(8,10))+" "+["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][+d.slice(5,7)-1];return `<button role="tab" aria-selected="${d===D}" class="${d===D?"on":""}" onclick="PUB.hDay='${d}';PUB.hDayMan=true;PUB.hOpen={};pubRender()">${lb}${favDays.has(d)?'<i aria-label="giocano i tuoi preferiti"></i>':""}</button>`}).join("")}</div>`;
+  const strip=`<div class="hdt" role="tablist">${giorni.map(d=>{const g=giornoLab(d);const lb=/^(Oggi|Ieri|Domani)$/.test(g)?g:["Dom","Lun","Mar","Mer","Gio","Ven","Sab"][new Date(d+"T12:00:00").getDay()]+" "+(+d.slice(8,10))+" "+["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][+d.slice(5,7)-1];return `<button role="tab" aria-selected="${d===D}" class="${d===D?"on":""}" onclick="PUB.hDay='${d}';PUB.hDayMan=true;PUB.hOpen={};pubRender()">${lb}${favDays.has(d)?'<i aria-label="giocano i tuoi preferiti"></i>':""}</button>`}).join("")}</div>`;
   const fonti=[...new Set(mieD.map(m=>fonteDi(m.cat)))];
   const agg=Math.max(0,...mieD.filter(m=>fonteDi(m.cat)==="lnd").map(m=>Date.parse(m.cat.aggiornato||"")||0));
   const nota=fonti.length?`<p class="hsrc">${fonti.map(k=>k==="espn"?"ESPN"+(Object.keys(PUB.liveTs||{}).some(x=>x.endsWith(D))?" · diretta aggiornata alle "+new Date(Math.max(...Object.entries(PUB.liveTs||{}).filter(([x])=>x.endsWith(D)).map(([,v])=>v))).toTimeString().slice(0,5):""):k==="lnd"?"Comunicati LND"+(agg?" · aggiornati al "+fmtD(new Date(agg).toISOString().slice(0,10)).replace(/ \d{4}$/,""):""):FONTI[k].nome).join(" · ")}</p>`:"";
@@ -5848,19 +5848,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-17-03"></script>
-<script src="gio/gio.js?v=2026-12-17-03"></script>
-<script src="video/video.js?v=2026-12-17-03"></script>
-<script src="mis/mis.js?v=2026-12-17-03"></script>
-<script src="soc/soc-core.js?v=2026-12-17-03"></script>
-<script src="soc/soc-campi.js?v=2026-12-17-03"></script>
-<script src="soc/soc-orari.js?v=2026-12-17-03"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-17-03"></script>
-<script src="soc/soc-quote.js?v=2026-12-17-03"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-17-03"></script>
-<script src="soc/soc-staff.js?v=2026-12-17-03"></script>
-<script src="soc/soc-stampe.js?v=2026-12-17-03"></script>
-<script src="soc/soc-societa.js?v=2026-12-17-03"></script>
-<script src="soc/soc-panoramica.js?v=2026-12-17-03"></script>
+<script src="gzsel.js?v=2026-12-17-04"></script>
+<script src="gio/gio.js?v=2026-12-17-04"></script>
+<script src="video/video.js?v=2026-12-17-04"></script>
+<script src="mis/mis.js?v=2026-12-17-04"></script>
+<script src="soc/soc-core.js?v=2026-12-17-04"></script>
+<script src="soc/soc-campi.js?v=2026-12-17-04"></script>
+<script src="soc/soc-orari.js?v=2026-12-17-04"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-17-04"></script>
+<script src="soc/soc-quote.js?v=2026-12-17-04"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-17-04"></script>
+<script src="soc/soc-staff.js?v=2026-12-17-04"></script>
+<script src="soc/soc-stampe.js?v=2026-12-17-04"></script>
+<script src="soc/soc-societa.js?v=2026-12-17-04"></script>
+<script src="soc/soc-panoramica.js?v=2026-12-17-04"></script>
 </body>
 </html>
