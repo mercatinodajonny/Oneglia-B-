@@ -8,7 +8,7 @@ const gAdd=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return 
 const gDow=d=>new Date(d+"T12:00").getDay()||7;
 const G_GG=["","lu","ma","me","gi","ve","sa","do"],G_GL=["","lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"],G_MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const gIc=(p,sz)=>`<svg viewBox="0 0 24 24" width="${sz||22}" height="${sz||22}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const G_IC={oggi:'<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',fare:'<circle cx="6" cy="7" r="2.2"/><path d="M5 7l.8.8 1.4-1.6M11 7h9M11 16h9"/><circle cx="6" cy="16" r="2.2"/>',io:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+const G_IC={sq:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.8 3-6 6-6s5.4 2.2 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.5 2.2 5 5.8"/>',oggi:'<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',fare:'<circle cx="6" cy="7" r="2.2"/><path d="M5 7l.8.8 1.4-1.6M11 7h9M11 16h9"/><circle cx="6" cy="16" r="2.2"/>',io:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   luogo:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',ora:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',palla:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/>',
   ass:'<path d="M7 4c1.5 2 1.5 5 0 7M12 3c2 3 2 7 0 10M17 4c1.5 2 1.5 5 0 7"/><path d="M5 17h14"/>',inf:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M12 10v7M8.5 13.5h7"/>'};
 function gioMe(){return S.players.find(p=>p.id===getMe())||null}
@@ -61,16 +61,16 @@ function gioDaFare(){const pid=getMe(),p=gioMe(),L=[],oggi=gOggi();if(!p)return 
 function gioTesta(t){return `<div class="gh">${clubStemma()?`<img src="${clubStemma()}" alt="" class="gstem">`:""}<h1>${gE(t)}</h1><span class="ggrow"></span>${gzAvatarBtn("gav")}</div>`}
 function gioMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const n=gioDaFare().length,io=gioGen()?gioNomeBreve():"Io";const k=["gio",GIO.vista,n,io].join(":");if(nav.dataset.m===k)return;nav.dataset.m=k;
   const b=(v,l,ic,badge)=>`<a href="#gio-${v}" data-v="${v}" class="${GIO.vista===v?"on":""}" ${GIO.vista===v?'aria-current="page"':""} onclick="event.preventDefault();gioVai('${v}')">${gIc(ic,24)}${badge?`<em class="gbadge">${badge>9?"9+":badge}</em>`:""}<span>${gE(l)}</span></a>`;
-  nav.innerHTML=b("oggi","Oggi",G_IC.oggi)+b("cal","Calendario",G_IC.cal)+b("fare","Da fare",G_IC.fare,n)+b("io",io,G_IC.io)+`<a href="#" class="gzgo" onclick="event.preventDefault();toGolazo()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24"><span>Golazo</span></a>`}
+  nav.innerHTML=b("oggi","Oggi",G_IC.oggi)+b("cal","Calendario",G_IC.cal)+b("fare","Da fare",G_IC.fare,n)+b("sq","Squadra",G_IC.sq)+b("io",io,G_IC.io)+`<a href="#" class="gzgo" onclick="event.preventDefault();toGolazo()"><img src="assets/golazo-icona.svg" alt="" width="24" height="24"><span>Golazo</span></a>`}
 function gioVai(v){GIO.vista=v;GIO.cambia=0;location.replace("#gio-"+v)}
-function gioRoute(){const h=location.hash.slice(1);if(!h.startsWith("gio-")){history.replaceState(null,"","#gio-"+(GIO.vista||"oggi"))}const v=(location.hash.slice(5)||"oggi");GIO.vista=["oggi","cal","fare","io"].includes(v)?v:"oggi";gioRender();window.scrollTo(0,0)}
+function gioRoute(){const h=location.hash.slice(1);if(!h.startsWith("gio-")){history.replaceState(null,"","#gio-"+(GIO.vista||"oggi"))}const v=(location.hash.slice(5)||"oggi");GIO.vista=["oggi","cal","fare","sq","io"].includes(v)?v:"oggi";gioRender();window.scrollTo(0,0)}
 function gioRender(){if(!gioAttiva())return;document.body.classList.add("gio-on");if(!PUB.loghi&&!GIO._lg&&window.pubLoad){GIO._lg=1;pubLoad().then(()=>{if(gioAttiva())gioRender()}).catch(()=>{})}document.body.classList.remove("soc-on");
   if(typeof SOC!=="undefined"&&!SOC.carico&&S.club&&S.club!=="demo"){SOC.carico=true;(async()=>{SOC.carico=false;try{await socCarica(true)}catch(e){}if(gioAttiva())gioRender()})()}
   gioDati();gioMenu();const app=$("#app"),fab=$("#fab");if(fab)fab.hidden=true;
   if(!S.loaded.players||!S.loaded.matches){app.innerHTML=`<div class="gv">${gioTesta("Oggi")}<div class="gskel"></div><div class="gskel"></div></div>`;return}
   const p=gioMe();let body;
   if(!p)body=gioTesta("Oggi")+`<div class="gcard"><b>Il tuo account non è ancora collegato a un giocatore</b><p class="gsub">Chiedi alla società di inserire la tua email nella scheda del giocatore.</p></div>`;
-  else{try{body=({oggi:gioOggi,cal:gioCal,fare:gioFare,io:gioIo})[GIO.vista]()}catch(e){console.error(e);body=gioTesta("Oggi")+`<div class="gcard"><b>Qualcosa non ha funzionato</b><p class="gsub">${gE(e.message)}</p></div>`}}
+  else{try{body=({oggi:gioOggi,cal:gioCal,fare:gioFare,sq:gioSq,io:gioIo})[GIO.vista]()}catch(e){console.error(e);body=gioTesta("Oggi")+`<div class="gcard"><b>Qualcosa non ha funzionato</b><p class="gsub">${gE(e.message)}</p></div>`}}
   app.innerHTML=`<div class="gv">${body}</div>`;bindDisp(()=>{GIO.cambia=0;gioRender()},app);GIO.cambia=0}
 // ---------- Oggi
 function gioOggi(){const p=gioMe(),oggi=gOggi(),E=gioEventi().filter(e=>e.data>=oggi),e=E[0],F=gioDaFare(),news=(S.news||[]).filter(n=>!n.fino||daysTo(n.fino)>=0).sort((a,b)=>String(b.creato||"").localeCompare(String(a.creato||"")));
@@ -164,3 +164,25 @@ function gioRigaPartita(m,pid){const hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?
   return `<div class="gev ${r}"><b>${m.casa?"":"@ "}${gE(m.avversario||"")} · ${hs}–${as}</b><span>${gIc(G_IC.ora,16)}${gE(fmtD(m.data))}${m.ora?" "+gE(m.ora):""} · ${m.casa?"Casa":"Trasferta"}</span><span>${mi?mi+"' giocati":"Non entrato"}${g?" · "+g+(g===1?" gol":" gol"):""}${gi?" · "+gi+" giallo":""}${ro?" · espulso":""}</span></div>`}
 function gioPeriodo(btn){gzMenu(btn,{titolo:"Periodo",gruppi:[{voci:[{l:"Tutta la stagione",sel:GIO.per==="tutta",fn:()=>{GIO.per="tutta";gioRender()}},...(GIO._mesi||[]).map(k=>({l:G_MESI[+k.slice(5)-1][0].toUpperCase()+G_MESI[+k.slice(5)-1].slice(1)+" "+k.slice(0,4),sel:GIO.per===k,fn:()=>{GIO.per=k;gioRender()}}))]}]})}
 function gioSegnala(){const c=(GIO.mt||{}).club||{},p=gioMe(),txt=`Ciao, nei dati di ${fullName(p)} su Golazo c'è un errore: `;if(c.telefono){window.open(waHref(c.telefono,txt),"_blank");return}if(c.email){location.href=`mailto:${c.email}?subject=${encodeURIComponent("Errore nei dati su Golazo")}&body=${encodeURIComponent(txt)}`;return}window.open(waHref("",txt),"_blank")}
+
+// ---------- Squadra: risultati della squadra, migliori e compagni
+function gioSq(){const me=gioMe(),M=S.matches.filter(isPlayed).sort((a,b)=>b.data.localeCompare(a.data)),P=S.players||[];
+  const v=M.filter(m=>+m.golFatti>+m.golSubiti).length,n=M.filter(m=>+m.golFatti===+m.golSubiti).length,pe=M.length-v-n;
+  const gf=M.reduce((a,m)=>a+(+m.golFatti||0),0),gs=M.reduce((a,m)=>a+(+m.golSubiti||0),0);
+  let nos="";try{nos=gzTeamName()||""}catch(x){}
+  const forma=M.slice(0,5).map(m=>{const r=+m.golFatti>+m.golSubiti?["V","t","Vinta"]:+m.golFatti<+m.golSubiti?["P","m","Persa"]:["N","y","Pareggiata"];return `<span class="gform ${r[1]}" title="${gE((m.casa?"vs ":"@ ")+(m.avversario||"")+" "+m.golFatti+"-"+m.golSubiti)}" aria-label="${r[2]}">${r[0]}</span>`}).join("");
+  const tot=k=>{const o={};M.forEach(m=>Object.entries(m[k]||{}).forEach(([id,x])=>{o[id]=(o[id]||0)+(+x||0)}));return o};
+  const pres={};M.forEach(m=>{const ids=new Set([...Object.keys(m.minuti||{}).filter(id=>+m.minuti[id]>0),...((m.formazione&&m.formazione.slots)||[]).filter(Boolean)]);ids.forEach(id=>{pres[id]=(pres[id]||0)+1})});
+  const nome=p=>[p.nome,p.cognome].filter(Boolean).join(" ");
+  const top=(o,l,ic)=>{const L=Object.entries(o).filter(([id,x])=>x>0&&P.find(p=>p.id===id)).sort((a,b)=>b[1]-a[1]).slice(0,3);if(!L.length)return"";
+    return `<h3 class="gh3">${l}</h3><div class="glist">${L.map(([id,x],i)=>{const p=P.find(q=>q.id===id);return `<div class="grig${p.id===(me&&me.id)?" gme":""}"><span class="gsi gpos">${i+1}</span><div><b>${gE(nome(p))}</b></div><strong>${x}</strong></div>`}).join("")}</div>`};
+  const ORD=["POR","DIF","CEN","ATT"],RR=ROLES.slice().sort((a,b)=>(ORD.indexOf(a.k)<0?9:ORD.indexOf(a.k))-(ORD.indexOf(b.k)<0?9:ORD.indexOf(b.k)));
+  const grp=RR.map(r=>({r,ps:P.filter(p=>p.ruolo===r.k)})).filter(g=>g.ps.length),senza=P.filter(p=>!ROLES.some(r=>r.k===p.ruolo));if(senza.length)grp.push({r:{l:"Altri"},ps:senza});
+  const comp=grp.map(g=>`<h3 class="gh3">${gE(g.r.l)} <span class="gcnt">${g.ps.length}</span></h3><div class="glist">${g.ps.slice().sort((a,b)=>(+a.numero||99)-(+b.numero||99)).map(p=>`<div class="grig${p.id===(me&&me.id)?" gme":""}"><span class="gav">${avatar(p)}</span><div><b>${gE(nome(p))}${p.id===(me&&me.id)?' <small class="gtu">Tu</small>':""}</b></div></div>`).join("")}</div>`).join("");
+  return gioTesta("La squadra")+(nos?`<p class="gsub gsqn">${gE(nos)} · ${P.length} giocatori</p>`:"")+
+   (M.length?`<div class="g3">${[[v,"Vinte"],[n,"Pareggiate"],[pe,"Perse"]].map(([x,l])=>`<div><b>${x}</b><span>${l}</span></div>`).join("")}</div>
+   <div class="glist">${[["Partite giocate",M.length],["Gol fatti",gf],["Gol subiti",gs]].map(([l,x])=>`<div class="grig"><div><b>${l}</b></div><strong>${x}</strong></div>`).join("")}
+   <div class="grig"><div><b>Ultime partite</b></div><span class="gformw">${forma}</span></div></div>`
+   :`<div class="gcard"><b>Ancora nessuna partita giocata</b><p class="gsub">Qui vedrai i risultati della squadra quando il mister inserisce i punteggi.</p></div>`)+
+   top(tot("marcatori"),"Capocannonieri")+top(tot("assist"),"Assist")+top(pres,"Più presenze")+
+   `<h3 class="gh3 gbig">Compagni di squadra</h3>`+comp}
