@@ -695,13 +695,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-17-02">
-<link rel="stylesheet" href="video/video.css?v=2026-12-17-02">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-17-02">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-17-02">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-17-02">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-17-02">
-<script src="gzacct.js?v=2026-12-17-02"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-17-03">
+<link rel="stylesheet" href="video/video.css?v=2026-12-17-03">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-17-03">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-17-03">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-17-03">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-17-03">
+<script src="gzacct.js?v=2026-12-17-03"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -782,7 +782,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-17-02";
+const BUILD="2026-12-17-03";
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
   if(m&&m[1]!==BUILD){const k="og_upd_"+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1])}}catch(e){}}
@@ -1204,7 +1204,7 @@ function homePreferiti(tutte){
   // senza preferiti: invito a sceglierli
   const banner=`<button class="hban hbinv" onclick="pubAggiungi()"><span class="hbt"><span class="hplus">+</span><span class="hbn"><b>Scegli le tue squadre</b><small>Le loro partite e notizie arriveranno qui</small></span></span><span class="hbr"><span class="hbd">${PUB.loggato||S.session?"Le ritrovi su tutti i tuoi dispositivi":"Accedi per salvare le tue squadre su tutti i dispositivi"}</span></span></button>`;
   const ha=sq.length||cs.length;
-  const rap=ha?`<div class="hhd"><h2 class="hh">${cs.length&&sq.length?"I tuoi preferiti":cs.length?"I tuoi campionati":"Le tue squadre"}</h2></div><div class="hfav">${sq.map(x=>`<button class="fsq${mieD.some(m=>m.casa===x.n||m.ospite===x.n)?" gioca":""}" onclick="PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.n))};pubRender()" aria-label="${esc(x.n)}"><span>${sqBadge(x.n,34)}</span><span>${esc(x.n)}</span></button>`).join("")}${cs.map(c=>`<button class="fcamp${G[c.id]?" gioca":""}" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()" aria-label="${esc(c.categoria)}"><span>${campBadge(c,30)}</span><span>${esc(campNome(c).n)}</span></button>`).join("")}<button onclick="pubAggiungi()" aria-label="Aggiungi squadre"><span class="hplus2">+</span><span>Aggiungi</span></button></div>`:banner;
+  const rap=ha?`<div class="hhd"><h2 class="hh">${cs.length&&sq.length?"I tuoi preferiti":cs.length?"I tuoi campionati":"Le tue squadre"}</h2></div><div class="hfav">${sq.map(x=>`<button class="fsq${mieD.some(m=>m.casa===x.n||m.ospite===x.n)?" gioca":""}" onclick="PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.n))};pubRender()" aria-label="${esc(x.n)}"><span>${sqBadge(x.n,34)}</span><span class="fsqn">${esc(x.n)}<small>${esc(sqTag(x,C))}</small></span></button>`).join("")}${cs.map(c=>`<button class="fcamp${G[c.id]?" gioca":""}" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()" aria-label="${esc(c.categoria)}"><span>${campBadge(c,30)}</span><span>${esc(campNome(c).n)}</span></button>`).join("")}<button onclick="pubAggiungi()" aria-label="Aggiungi squadre"><span class="hplus2">+</span><span>Aggiungi</span></button></div>`:banner;
   return pubBrand()+`<div class="hv3">`+rap+strip+(ha&&mieD.length?tue:"")+dirHTML+`</div>`}
 function liveView(){const C=PUB.camp||[];const oggi=isoAdd(0);const f=favGet();const mie=new Set((f.sq||[]).map(x=>x.c+"|"+x.n));
   if(PUB._lc!==oggi){PUB._lc=oggi;liveCarica(oggi).then(x=>{if(x&&PUB.vista==="live"&&!PUB.id)pubRenderSoft()})}homeLiveTimer();
@@ -3142,7 +3142,7 @@ function markAll(){COLS.forEach(c=>S.loaded[c]=true)}
 async function loadMember(){
   const email=(S.session.user.email||"").toLowerCase();
   // FCORE: società, squadre e permessi dal database (se la Fase 1 è installata)
-  try{const r=await SB.rpc("my_access");
+  try{let r=await SB.rpc("my_access");if(r.error){await new Promise(z=>setTimeout(z,800));r=await SB.rpc("my_access")}
     if(!r.error&&Array.isArray(r.data)){const acc=r.data;S.fcore=true;S.access=acc;
       if(!acc.length){S.member=null;S.role=null;S.canWrite=false;S.isManager=false;S.perms=new Set();return}
       const clubs=[...new Set(acc.map(a=>a.club_id))];let club=localStorage.getItem("og_club");if(!clubs.includes(club))club=clubs[0];
@@ -3516,7 +3516,8 @@ background:var(--bg);color:var(--text);font-family:var(--gz-font)}#pub .lg{max-w
 #pub .pinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;padding:16px;margin-top:12px}#pub .pinfo div{display:flex;flex-direction:column;gap:2px;min-width:0}#pub .pinfo span{font-size:12px;color:var(--muted)}#pub .pinfo b{font-size:16px;font-weight:600}
 #pub .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:0;overflow:hidden;background:var(--line)}#pub .pst{background:var(--card);display:flex;flex-direction:column;align-items:center;padding:14px 4px;gap:2px}#pub .pst b{font-size:20px;font-weight:800;letter-spacing:-.02em}#pub .pst b small{font-size:14px;color:var(--muted)}#pub .pst span{font-size:12px;color:var(--muted);text-align:center}#pub .pevs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0}#pub .pevs span{display:inline-flex;align-items:center;gap:5px;background:var(--card);border-radius:var(--gz-r-pill);padding:5px 10px;font-size:14px;font-weight:600;box-shadow:var(--gz-sh1)}#pub .pevs .icball{width:14px;height:14px}
 #pub .plist{padding:2px 0;margin-top:10px}#pub .plr{display:flex;align-items:center;gap:10px;padding:11px 14px}#pub .plr+.plr{border-top:.5px solid var(--line)}#pub .plr>span:first-child:not(.prz){flex:1}#pub .plr small{color:var(--muted);font-size:12px}#pub .prz{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800;color:#fff}#pub .prz.w{background:var(--gz-green)}#pub .prz.l{background:var(--gz-red)}#pub .prz.d{background:var(--gz-neutral)}#pub .plo{flex:1;min-width:0;display:flex;flex-direction:column}#pub .plo b{font-size:16px;font-weight:600}#pub .plsc{font-weight:800}#pub .plga{flex-basis:100%;display:none}
-#pub .hcamps{padding:2px 0;overflow:hidden}#pub .hfav+.hdays{margin-top:14px!important}#pub .hgrp:not(.o)+.hgrp:not(.o){margin-top:-8px;border-top-left-radius:0;border-top-right-radius:0;box-shadow:none}#pub .hgrp:not(.o)+.hgrp:not(.o) .hgh{border-top:.5px solid var(--line)}#pub .hgrp:not(.o):has(+.hgrp:not(.o)){border-bottom-left-radius:0;border-bottom-right-radius:0}#pub .hsrc.err{color:var(--muted);font-size:12px}#pub .hcr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}#pub .hcr+.hcr{border-top:.5px solid var(--line)}#pub .hcr:active{background:var(--fill)}#pub .hct{flex:1;min-width:0;display:flex;flex-direction:column}#pub .hct b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pub .hct small{font-size:12px;color:var(--muted)}#pub .hctop{display:flex;gap:8px;flex:none}#pub .hctop>span{display:flex;flex-direction:column;align-items:center;gap:1px}#pub .hctop i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}#pub .hcr .hchev{color:var(--muted);font-size:20px}
+#pub .hcamps{padding:2px 0;overflow:hidden}#pub .hfav+.hdays{margin-top:14px!important}
+.hfav button.fsq{width:72px}.hfav .fsqn{display:flex;flex-direction:column;align-items:center;max-width:72px!important;line-height:1.2}.hfav .fsqn small{font-size:11px;font-weight:500;color:var(--gz-mut,#6b7280);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pub .hgrp:not(.o)+.hgrp:not(.o){margin-top:-8px;border-top-left-radius:0;border-top-right-radius:0;box-shadow:none}#pub .hgrp:not(.o)+.hgrp:not(.o) .hgh{border-top:.5px solid var(--line)}#pub .hgrp:not(.o):has(+.hgrp:not(.o)){border-bottom-left-radius:0;border-bottom-right-radius:0}#pub .hsrc.err{color:var(--muted);font-size:12px}#pub .hcr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}#pub .hcr+.hcr{border-top:.5px solid var(--line)}#pub .hcr:active{background:var(--fill)}#pub .hct{flex:1;min-width:0;display:flex;flex-direction:column}#pub .hct b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pub .hct small{font-size:12px;color:var(--muted)}#pub .hctop{display:flex;gap:8px;flex:none}#pub .hctop>span{display:flex;flex-direction:column;align-items:center;gap:1px}#pub .hctop i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}#pub .hcr .hchev{color:var(--muted);font-size:20px}
 #pub .hcn{display:block;clear:both;padding-top:6px;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pub .hhone .hhero{height:182px;min-height:0}#pub .hhcamp .hhc{margin-top:6px}
 #pub .hhc{display:block;margin-top:10px;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pub .hdays button.on{background:#0f1f17!important;color:#fff!important}#pub .hdays button.on small{opacity:.8}
 #pub .hhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}#pub .hva{border:0;background:none;color:var(--gz-ink);font:600 14px var(--gz-font);font-family:inherit;cursor:pointer;padding:6px 2px}
@@ -4371,6 +4372,11 @@ const etaDi=c=>{const t=String(c.categoria||"");const m=t.match(/\b(?:under|u)\s
 const delRank=c=>{const d=String(c.delegazione||"");if(/nazionale|serie d|divisione/i.test(d))return 0;if(/regionale/i.test(d))return 0.5;return DEL_ORD[d.replace(/\s*\(.*\)$/,"")]||9};
 const campRank=c=>c.id==="coppa-italia"?1.2:campLiv(c)===16?1.5:campLiv(c),campSort=(a,b)=>campRank(a)-campRank(b)||c5Rank(a)-c5Rank(b)||etaDi(b)-etaDi(a)||delRank(a)-delRank(b)||String(a.delegazione||"").localeCompare(String(b.delegazione||""))||String(a.girone).localeCompare(String(b.girone))||String(a.categoria).localeCompare(String(b.categoria));
 // nome breve e chiaro del campionato (i dati LND hanno nomi lunghi e diversi tra delegazioni): {n:"Under 14", s:"Provinciale · Savona · Girone A"}
+function sqTag(x,C){const c=(C||[]).find(k=>k.id===x.c);const t=((c&&(c.categoria||""))+" "+(c?campNome(c).n:"")).toLowerCase();const n=String(x.n||"");
+ if(/\bsq(uadra)?\.?\s*b\b|\sb$/i.test(n))return "Squadra B";
+ const u=t.match(/under\s*(\d+)/);if(u)return "Under "+u[1];
+ for(const [r,l] of [[/junior/,"Juniores"],[/allievi/,"Allievi"],[/giovanissimi/,"Giovanissimi"],[/esordienti/,"Esordienti"],[/pulcini/,"Pulcini"],[/femminil/,"Femminile"],[/serie d/,"Serie D"],[/eccellenza/,"Eccellenza"],[/promozione/,"Promozione"],[/prima cat/,"1ª Categoria"],[/seconda cat/,"2ª Categoria"],[/terza cat/,"3ª Categoria"],[/calcio a 5|c5/,"Calcio a 5"]])if(r.test(t))return l;
+ return c?campNome(c).n:""}
 function campNome(c){if(!c)return {n:"",s:""};let t=String(c.categoria||"").trim();const d=String(c.delegazione||"").replace(/\s*\(.*\)$/,"");
   const giro=c.girone&&!/^(unico|s)$/i.test(c.girone)?"Girone "+c.girone:"";
   if(c.delegazione==="Estero"||/nazionale|interregional|divisione/i.test(c.delegazione||"")||/^(serie [a-d]|coppa italia)$/i.test(t))return {n:t,s:[c.paese||"",giro].filter(Boolean).join(" · ")};
@@ -5403,6 +5409,8 @@ function ambPref(A){let last=null,chi=null;try{last=localStorage.getItem("og_acc
 function entraCome(i){const a=(PUB.acc||[])[i];if(!a){PUB.scegli=true;pubGo("account");return}const k=accKey(a);PUB.chiOra=null;
   try{localStorage.setItem("og_acc",localStorage.getItem("og_mis")==="1"?k+"|mis":k);localStorage.setItem("og_club",a.club_id);if(a.team_id)localStorage.setItem("og_team",a.team_id);sessionStorage.setItem("fc_app","1")}catch(e){}
   if(S.session&&S.accKey===k&&S.loaded.players){closePublic();location.hash="home";route();return}
+  // non ancora entrati in nessuna area: si entra subito, senza ricaricare la pagina
+  if(!S.session&&SB){history.replaceState(null,"",location.pathname+location.search);closePublic();return}
   history.replaceState(null,"",location.pathname+location.search);location.reload()}
 async function logout(){try{PUB.prof=undefined;PUB.ad=null;PUB.vet=undefined;PUB.admin=false;PUB.loggato=false;PUB.acc=null;PUB.mr=undefined;PUB.inv=null;PUB.email=null;PUB.chiOra=null;PUB.scegli=false}catch(e){}try{sessionStorage.removeItem("fc_app");sessionStorage.removeItem("gz_risp");["og_acc","og_chi","og_club","og_team","og_namb","gz_soc"].forEach(k=>localStorage.removeItem(k))}catch(e){}if(SB)await SB.auth.signOut();else location.reload()}
 
@@ -5840,19 +5848,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-17-02"></script>
-<script src="gio/gio.js?v=2026-12-17-02"></script>
-<script src="video/video.js?v=2026-12-17-02"></script>
-<script src="mis/mis.js?v=2026-12-17-02"></script>
-<script src="soc/soc-core.js?v=2026-12-17-02"></script>
-<script src="soc/soc-campi.js?v=2026-12-17-02"></script>
-<script src="soc/soc-orari.js?v=2026-12-17-02"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-17-02"></script>
-<script src="soc/soc-quote.js?v=2026-12-17-02"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-17-02"></script>
-<script src="soc/soc-staff.js?v=2026-12-17-02"></script>
-<script src="soc/soc-stampe.js?v=2026-12-17-02"></script>
-<script src="soc/soc-societa.js?v=2026-12-17-02"></script>
-<script src="soc/soc-panoramica.js?v=2026-12-17-02"></script>
+<script src="gzsel.js?v=2026-12-17-03"></script>
+<script src="gio/gio.js?v=2026-12-17-03"></script>
+<script src="video/video.js?v=2026-12-17-03"></script>
+<script src="mis/mis.js?v=2026-12-17-03"></script>
+<script src="soc/soc-core.js?v=2026-12-17-03"></script>
+<script src="soc/soc-campi.js?v=2026-12-17-03"></script>
+<script src="soc/soc-orari.js?v=2026-12-17-03"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-17-03"></script>
+<script src="soc/soc-quote.js?v=2026-12-17-03"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-17-03"></script>
+<script src="soc/soc-staff.js?v=2026-12-17-03"></script>
+<script src="soc/soc-stampe.js?v=2026-12-17-03"></script>
+<script src="soc/soc-societa.js?v=2026-12-17-03"></script>
+<script src="soc/soc-panoramica.js?v=2026-12-17-03"></script>
 </body>
 </html>
