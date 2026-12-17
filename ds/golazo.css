@@ -101,3 +101,7 @@ body.mis2 .gzsub{color:var(--g-mut)}
 .g-leg{display:flex;gap:16px;justify-content:center;margin:-4px 0 12px;font-size:12px;color:var(--g-mut)}.g-leg span{display:inline-flex;align-items:center;gap:6px}.g-leg i{width:8px;height:8px;border-radius:50%;background:var(--g-g)}.g-leg i.m{background:var(--g-m)}
 .g-add{margin:0 0 12px}
 .g-row .g-rt b,.g-step .g-rt b{white-space:normal}
+.g-ev::before,.g-eb{display:none!important}
+.g-ev{padding-left:18px}.g-ev.m .g-kick{color:var(--g-ink2)}
+.g-er{padding-left:14px}
+.g-dots i.m{background:var(--g-ink2)}.g-leg i.m{background:var(--g-ink2)}
