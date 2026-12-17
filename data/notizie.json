@@ -1,5 +1,5 @@
 {
-"aggiornato": "2026-12-16T23:25+00:00",
+"aggiornato": "2026-12-17T05:43+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
@@ -139,7 +139,7 @@
 "d": "2026-12-16T18:21:22+00:00",
 "sq": [
 "Sestri Levante 1919 S.r.l",
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://imperiapost.it/wp-content/uploads/2026/10/stadio-ciccione.jpg"
 },
@@ -200,15 +200,6 @@
 "d": "2026-12-16T17:40:51+00:00",
 "sq": [],
 "img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/02/andrea-menichinelli-481610.jpg"
-},
-{
-"t": "Samp, Ravanelli ed Esposito parzialmente al lavoro con la squadra",
-"f": "Levante News",
-"z": "Genova",
-"u": "https://www.levantenews.it/2026/12/16/samp-ravanelli-ed-esposito-parzialmente-al-lavoro-con-la-squadra/",
-"d": "2026-12-16T17:38:20+00:00",
-"sq": [],
-"img": "https://cdn.levantenews.it/photogallery_new/images/2024/03/calcio-54625.jpg"
 },
 {
 "t": "Fifa: dal Programma di Solidarietà 250 milioni di dollari ai club",
@@ -346,7 +337,7 @@
 "sq": [
 "Spezia"
 ],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2021/04/goran-pandev-186476.jpg"
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2012/03/pandev-14044.jpg"
 },
 {
 "t": "Bologna: Orsolini ricoverato in osservazione in clinica per trauma toracico",
@@ -427,7 +418,7 @@
 "d": "2026-12-16T12:57:29+00:00",
 "sq": [
 "Juventus",
-"Roma 1927",
+"Roma 1927 Sq. B",
 "Como"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/b610a6037272555921d41b7cf492493a.jpg"
@@ -615,6 +606,15 @@
 "d": "2026-12-15T18:17:32+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/4/25/8bf1e736f7540a119b139b5160ea06ff.jpg"
+},
+{
+"t": "Calcio: Serie A, anticipi e posticipi di gennaio",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/15/calcio-serie-a-anticipi-e-posticipi-di-gennaio_d93cddc2-3f10-43f0-bd87-a9cc8a906afe.html",
+"d": "2026-12-15T18:14:55+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/14/25d1fa34611cb780b57b47d4a49ad51c.jpg"
 }
 ]
 }
