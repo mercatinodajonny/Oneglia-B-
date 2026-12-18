@@ -1,7 +1,62 @@
 {
-"aggiornato": "2026-12-18T02:14+00:00",
+"aggiornato": "2026-12-18T09:28+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Conference League, un'Atalanta da poker si qualifica agli ottavi di finale",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/conference-league-unatalanta-da-poker-si-qualifica-agli-ottavi-di-finale_7e527700-5e44-40a6-85db-b52972cc3b31.html",
+"d": "2026-12-18T09:07:32+00:00",
+"sq": [
+"Atalanta"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/6df98a5636808a402c9203a15bd467b3.jpg"
+},
+{
+"t": "Serie A: alle 20,45 in campo Lecce-Inter DIRETTA",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/serie-a-venerdi-alle-2045-in-campo-lecce-inter-diretta_a8a6d264-51f3-4d9c-970f-aa702f477687.html",
+"d": "2026-12-18T09:05:34+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/22786d9b439cb6e9c39f53b074add32e.jpg"
+},
+{
+"t": "Serie A: alle 18,30 in campo Frosinone-Lazio DIRETTA",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/serie-a-venerdi-alle-1830-in-campo-frosinone-lazio-diretta_f8d1d2b7-6d61-447a-963e-7430dfc07e62.html",
+"d": "2026-12-18T09:05:09+00:00",
+"sq": [
+"Frosinone",
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/5c0d7f0c9af382d859644f7122dc66b6.jpg"
+},
+{
+"t": "Calcio mercato, Endrick esce allo scoperto: 'Voglio andare via dal Real'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/endrick-esce-allo-scoperto-voglio-andare-via-dal-real_4d52ba7f-5253-4ee6-91b3-abef9c45b903.html",
+"d": "2026-12-18T09:04:31+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/21db7ecac98c96f5e8971ec2736351c7.jpg"
+},
+{
+"t": "Cairese-Carcarese così lontano, così vicino: anatomia del derby tra ex, intrecci e sfottò in arrivo",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/cairese-carcarese-cosi-lontano-cosi-vicino-anatomia-del-derby-tra-ex-intrecci-e-sfottoo-in-arrivo/",
+"d": "2026-12-18T08:10:02+00:00",
+"sq": [
+"Carcarese Sq. B",
+"Cairese"
+],
+"img": ""
+},
 {
 "t": "Conference League: Sarri, 'ottima interpretazione del match, inglesi favorite'",
 "f": "ANSA",
@@ -10,26 +65,6 @@
 "d": "2026-12-17T23:00:29+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/441be519f18d03bfa8ec251583ee5a50.jpg"
-},
-{
-"t": "Endrick esce allo scoperto: \"Voglio andare via dal Real\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/endrick-esce-allo-scoperto-voglio-andare-via-dal-real_4d52ba7f-5253-4ee6-91b3-abef9c45b903.html",
-"d": "2026-12-17T22:59:08+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/21db7ecac98c96f5e8971ec2736351c7.jpg"
-},
-{
-"t": "Conference League, un'Atalanta da poker si qualifica agli ottavi di finale",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/conference-league-unatalanta-da-poker-si-qualifica-agli-ottavi-di-finale_7e527700-5e44-40a6-85db-b52972cc3b31.html",
-"d": "2026-12-17T22:18:33+00:00",
-"sq": [
-"Atalanta"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/6df98a5636808a402c9203a15bd467b3.jpg"
 },
 {
 "t": "Conference League: l'Atalanta batte 4-0 il Mjallby e passa agli ottavi",
@@ -193,26 +228,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/dd321aaa941b88525ed4b436d8f43377.jpg"
 },
 {
-"t": "Serie A: venerdì alle 20,45 in campo Lecce-Inter DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/serie-a-venerdi-alle-2045-in-campo-lecce-inter-diretta_a8a6d264-51f3-4d9c-970f-aa702f477687.html",
-"d": "2026-12-17T16:50:15+00:00",
-"sq": [
-"Lecce"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/22786d9b439cb6e9c39f53b074add32e.jpg"
-},
-{
-"t": "La Genova Calcio cade a Pietra ma non perde l’orgoglio, Monteforte: “Riparto dalla prestazione. Episodio? Ho accettato tutto”",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/12/la-genova-calcio-cade-a-pietra-ma-non-perde-lorgoglio-monteforte-riparto-dalla-prestazione-episodio-ho-accettato-tutto/",
-"d": "2026-12-17T16:34:04+00:00",
-"sq": [],
-"img": ""
-},
-{
 "t": "Cagliari: l'emergenza in difesa è in parte rientrata ma Mina ancora in forse",
 "f": "ANSA",
 "z": "Italia",
@@ -222,18 +237,6 @@
 "Cagliari"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/10/27/12700db37169044f75ba3c2ea67a9dcf.jpg"
-},
-{
-"t": "Serie a: venerdì alle 18,30 in campo Frosinone-Lazio DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/serie-a-venerdi-alle-1830-in-campo-frosinone-lazio-diretta_f8d1d2b7-6d61-447a-963e-7430dfc07e62.html",
-"d": "2026-12-17T16:15:51+00:00",
-"sq": [
-"Frosinone",
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/5c0d7f0c9af382d859644f7122dc66b6.jpg"
 },
 {
 "t": "Juve: Locatelli, 'torno a marzo, Spalletti è un tecnico credibile'",
@@ -254,15 +257,6 @@
 "Pianese"
 ],
 "img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498384.jpg"
-},
-{
-"t": "Galliera, Bucci spiega il blitz sul commissario: “Dobbiamo essere pronti in caso di sconfitta al Tar”",
-"f": "Genova24",
-"z": "Genova",
-"u": "https://www.genova24.it/2026/12/galliera-bucci-spiega-il-blitz-sul-commissario-dobbiamo-essere-pronti-in-caso-di-sconfitta-al-tar-484210/",
-"d": "2026-12-17T16:00:18+00:00",
-"sq": [],
-"img": ""
 },
 {
 "t": "Flamengo: Jorginho squalificato quattro mesi per doping",
@@ -321,15 +315,6 @@
 "d": "2026-12-17T13:54:33+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/b7d09bde6d2d99fef6b3a4e37227a48d.jpg"
-},
-{
-"t": "L’ex Mario Situm dà l’addio al calcio, sarà tecnico delle giovanili in patria",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/17/lex-mario-situm-da-laddio-al-calcio-sara-tecnico-delle-giovanili-in-patria-686477/",
-"d": "2026-12-17T13:51:42+00:00",
-"sq": [],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2016/04/mario-situm-97669.jpg"
 },
 {
 "t": "Galliani incontra Mancini ed esprime \"piena fiducia al ct ed al suo staff\"",
@@ -593,6 +578,26 @@
 "d": "2026-12-16T17:32:45+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/674c6c8ac8193839e12f87049bad8db8.jpg"
+},
+{
+"t": "Under 14 Provinciali, Anthony Albanese del Vallecrosia Academy in testa alla classifica marcatori con 17 reti",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/under-14-provinciali-anthony-albanese-del-vallecrosia-academy-in-testa-alla-classifica-marcatori-con-17-reti/",
+"d": "2026-12-16T17:21:15+00:00",
+"sq": [
+"Vallecrosia Academy ASD"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-28-at-16.10.36.jpeg"
+},
+{
+"t": "Abodi 'messaggio Giorgetti a Marotta? Non è nel suo lessico, vorrei una prova'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/16/abodi-messaggio-giorgetti-a-marotta-non-e-nel-suo-lessico-vorrei-una_b08ab325-6056-4418-90c0-01e140be2eee.html",
+"d": "2026-12-16T17:17:04+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/14/fa710d5f651484464c1c170ccf0e9adf.jpg"
 }
 ]
 }
