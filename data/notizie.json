@@ -1,7 +1,245 @@
 {
-"aggiornato": "2026-12-19T11:55+00:00",
+"aggiornato": "2026-12-19T16:58+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Milan: Krosche, Endrick? Non parlo di chi gioca per altri",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/milan-krosche-endrick-non-parlo-di-chi-gioca-per-altri_e18a4880-9701-4046-aa67-564046d9ec04.html",
+"d": "2026-12-19T16:45:41+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/9898a7e6942d4a7f683d8ae3ea668ebc.jpg"
+},
+{
+"t": "Serie A: Milan-Como in campo alle 18 DIRETTA",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/serie-a-milan-como-in-campo-sabato-alle-18-diretta-_08b61a46-105f-4a1a-9368-77eb08d1bbb8.html",
+"d": "2026-12-19T16:45:04+00:00",
+"sq": [
+"Como"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/52b16ed91212512a7809657ec1ec6c18.jpg"
+},
+{
+"t": "Jimenez sempre più 10: “Una tripletta non la facevo dai tempi dei pulcini. Ora sotto con il girone di ritorno”",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/19/jimenez-sempre-piu-10-una-tripletta-non-la-facevo-dai-tempi-dei-pulcini-ora-sotto-con-il-girone-di-ritorno-686823/",
+"d": "2026-12-19T16:41:31+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498519.jpg"
+},
+{
+"t": "Sassuolo stende 4-1 il Parma nel derby salvezza del Mapei Stadium",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/19/leggi-notizia/articolo/sassuolo-stende-4-1-il-parma-nel-derby-salvezza-del-mapei-stadium.html",
+"d": "2026-12-19T16:15:26+00:00",
+"sq": [
+"Sassuolo",
+"Parma"
+],
+"img": "https://www.sanremonews.it/"
+},
+{
+"t": "Serie A, oggi Milan-Como: a San Siro il big match tra Amorim e Fabregas - Diretta",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/19/leggi-notizia/articolo/serie-a-oggi-milan-como-a-san-siro-il-big-match-tra-amorim-e-fabregas-diretta.html",
+"d": "2026-12-19T16:11:22+00:00",
+"sq": [
+"Como"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02a9-219b5a166ea1-cfe90e5334d7-1000_format_medium_goncalo_ramos.jpeg.jpeg"
+},
+{
+"t": "Sassuolo in rimonta, è 4-1 al Parma",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/sassuolo-in-rimonta-e-4-1-al-parma_b5fdb2ae-7c00-4e72-860a-261fb7fb25ce.html",
+"d": "2026-12-19T16:09:23+00:00",
+"sq": [
+"Sassuolo",
+"Parma"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/12/856b10f601e4ff5962ff760ac47eebad.jpg"
+},
+{
+"t": "Serie A: il Sassuolo batte il Parma in rimonta 4-1",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/serie-a-sassuolo-parma-in-campo-sabato-alle-15-diretta_12f79cfa-32aa-4c3b-b687-0d3418cef721.html",
+"d": "2026-12-19T16:02:15+00:00",
+"sq": [
+"Sassuolo",
+"Parma"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/a77ea197ec1b0119021e8925c853d7dc.jpg"
+},
+{
+"t": "Empoli – Sampdoria LIVE (1-0): Shpendi sblocca la partita su un pasticcio difensivo dei blucerchiati",
+"f": "Genova24",
+"z": "Genova",
+"u": "https://www.genova24.it/2026/12/empoli-sampdoria-cronaca-risultato-484382/",
+"d": "2026-12-19T15:32:46+00:00",
+"sq": [
+"Sampdoria",
+"Empoli"
+],
+"img": ""
+},
+{
+"t": "Media Brasile, 'Ancelotti valuta l'addio alla Selecao'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/media-brasile-ancelotti-valuta-laddio-alla-selecao_a9234c88-d0da-44fb-8e18-67f2be09747a.html",
+"d": "2026-12-19T15:18:00+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/7087d9e34f1a91948ca960814bef439b.jpg"
+},
+{
+"t": "Carabinieri, aperto concorso per 69 allievi ufficiali: domande entro il 16 gennaio",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/19/carabinieri-aperto-concorso-per-69-allievi-ufficiali-domande-entro-il-16-gennaio-686797/",
+"d": "2026-12-19T15:06:54+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/carabinieri-di-pattuglia-in-grande-uniforme-497772.jpg"
+},
+{
+"t": "Il Catanzaro punta sull'IA per monitorare condizioni e performance",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/il-catanzaro-punta-sullia-per-monitorare-condizioni-e-performance_14740d0d-8461-40c2-994b-e29e64de327f.html",
+"d": "2026-12-19T15:04:06+00:00",
+"sq": [
+"Catanzaro"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/e08598834a01ed09aec91be6d6e6e946.jpg"
+},
+{
+"t": "Serie A, oggi Milan-Como: orario, probabili formazioni e dove vederla in tv",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/19/leggi-notizia/articolo/serie-a-oggi-milan-como-orario-probabili-formazioni-e-dove-vederla-in-tv.html",
+"d": "2026-12-19T14:24:04+00:00",
+"sq": [
+"Como"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-225825ab6151-1441d1e058f8-1000_format_medium_pulisic_nico_paz_milan_como_ipa_fg.jpeg.jpeg"
+},
+{
+"t": "Torino: Abate, 'stiamo gettando basi per un futuro migliore'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/torino-abate-stiamo-gettando-basi-per-un-futuro-migliore_9c868dc1-c4af-4980-952b-55a289da8ce2.html",
+"d": "2026-12-19T14:18:05+00:00",
+"sq": [
+"Torino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/89aeb4f3ac7ed09f35e3695f3f04be70.jpg"
+},
+{
+"t": "Nicola: anche per il Venezia quella col Monza sarà la partita più importante",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/nicola-anche-per-il-venezia-quella-col-monza-sara-la-partita-piu_d3d95520-4b44-47ed-bdbc-57b540a71efc.html",
+"d": "2026-12-19T13:57:54+00:00",
+"sq": [
+"Venezia",
+"Monza"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/7a20ec42a0ae0e0283e63235ba5a05a2.jpg"
+},
+{
+"t": "Calcio. Eccellenza, nessun vincitore nel derby della Val Bormida: Cairese-Carcarese finisce 1-1",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/19/leggi-notizia/argomenti/calcio-1/articolo/calcio-eccellenza-dopo-17-anni-torna-il-derby-della-val-bormida-la-webcronaca-di-cairese-carcares.html",
+"d": "2026-12-19T13:55:00+00:00",
+"sq": [
+"Carcarese Sq. B",
+"Cairese"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/IMG-20261219-WA0038.jpg"
+},
+{
+"t": "Roma: Rensch convocato per la Juve, tifosi contro Figc e Aia",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/roma-rensch-convocato-per-la-juve-tifosi-contro-figc-e-aia_2bf38e1f-78fb-4498-a45c-53a617643c69.html",
+"d": "2026-12-19T13:25:12+00:00",
+"sq": [
+"Roma 1927"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/5/10/d903c7870e98c172f1a6130655d8c157.jpg"
+},
+{
+"t": "Dimissioni o esonero, Di Francesco verso l'addio al Lecce",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/dimissioni-o-esonero-di-francesco-verso-laddio-al-lecce_db7a3929-d450-4b34-8825-b4653198fe7b.html",
+"d": "2026-12-19T13:20:31+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.ansa.it"
+},
+{
+"t": "Cairese – Carcarese LIVE: la cronaca del derby della Val Bormida",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/cairese-carcarese-live-la-cronaca-del-derby-della-val-bormida/",
+"d": "2026-12-19T13:16:48+00:00",
+"sq": [
+"Carcarese Sq. B",
+"Cairese"
+],
+"img": ""
+},
+{
+"t": "Cagliari a Torino con il nuovo presidente, Pisacane guarda al mercato",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/cagliari-a-torino-con-il-nuovo-presidente-pisacane-guarda-al-mercato_61a88dc7-7143-4787-b7f2-b6e1a44d3886.html",
+"d": "2026-12-19T12:59:34+00:00",
+"sq": [
+"Cagliari",
+"Torino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/7f79cc6433d0aad7edefa4b64fb855d0.jpg"
+},
+{
+"t": "Cardinale incontra Rivera 'è il Milan, abbiamo parlato di progetti'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/cardinale-incontra-rivera-e-il-milan-abbiamo-parlato-di-progetti_d37ada1c-1363-47a5-96e9-b377e9ee4c4e.html",
+"d": "2026-12-19T12:42:35+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/22/a47e61881f64025cbd3cf2753b093804.jpg"
+},
+{
+"t": "Accordo con la federcalcio, gli arbitri spagnoli i più pagati d'Europa",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/accordo-con-la-federcalcio-gli-arbitri-spagnoli-i-piu-pagati-deuropa_85dc9388-ff87-47a2-bdd1-88e28acaf74c.html",
+"d": "2026-12-19T12:13:20+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/412e5f7644aba0ac8cf4b1d4e00f4a8c.jpg"
+},
+{
+"t": "Lazio salvezza raggiunta, nel post di Frattesi il cane ora diventa 'sognatore'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/lazio-salvezza-raggiunta-nel-post-di-frattesi-il-cane-ora-diventa-sognatore_cb9cf0ac-7c16-407b-9541-2c378512c32a.html",
+"d": "2026-12-19T12:05:34+00:00",
+"sq": [
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/713627e1a70510d37d2e3609821abee5.jpg"
+},
 {
 "t": "Dalla Sanremese alla Sampdoria: Gabriele Vieru approda nel calcio professionistico",
 "f": "Calcio Flash Ponente",
@@ -26,15 +264,6 @@
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_savona_visita_tifosi_ospedale_san_paolo_2026.jpg"
 },
 {
-"t": "Monte Faudo, quattro Comuni fanno squadra: Dolcedo approva il protocollo d’intesa per valorizzare l’area",
-"f": "ImperiaPost",
-"z": "Imperia",
-"u": "https://imperiapost.it/839585/monte-faudo-quattro-comuni-fanno-squadra-dolcedo-approva-il-protocollo-dintesa-per-valorizzare-larea",
-"d": "2026-12-19T11:00:00+00:00",
-"sq": [],
-"img": ""
-},
-{
 "t": "Vado, battere il Pineto per chiudere un grande 2026",
 "f": "SvSport",
 "z": "Savona",
@@ -56,15 +285,6 @@
 "Savona Fbc 1907 ASD"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/pallanuoto_rari_nantes_savona_-_primorac_kotor_2026-27_116.jpg"
-},
-{
-"t": "Lavoro, al via il concorso per il reclutamento di 69 allievi ufficiali dell’Arma dei Carabinieri",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/19/leggi-notizia/articolo/lavoro-al-via-il-concorso-per-il-reclutamento-di-69-allievi-ufficiali-dellarma-dei-carabinieri.html",
-"d": "2026-12-19T10:36:30+00:00",
-"sq": [],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-2257d44ac1a9-a20eac14346b-1000_format_medium_carabinieri.png.jpeg"
 },
 {
 "t": "Prima Categoria B. La Priamar nella tana del Multedo, domani il Sassello riceve la capolista Serra Riccò",
@@ -95,7 +315,7 @@
 "u": "https://www.svsport.it/2026/12/19/leggi-notizia/argomenti/calcio-1/articolo/calcio-eccellenza-doppio-anticipo-nel-pomeriggio-ma-i-riflettori-sono-tutti-sul-derby-cairese.html",
 "d": "2026-12-19T10:06:35+00:00",
 "sq": [
-"Carcarese",
+"Carcarese Sq. B",
 "Cairese"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_collage_buttu_valmati_2026-27.jpg"
@@ -107,7 +327,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/juve-yildiz-fermato-dallinfluenza-salta-la-roma_282a4759-5848-4fb4-8876-120ddcd550eb.html",
 "d": "2026-12-19T09:42:00+00:00",
 "sq": [
-"Roma"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/8/8/b06732a129855557bfcc823800804c60.jpg"
 },
@@ -230,15 +450,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/c02f5220e71186819d4defaf89b4e927.jpg"
 },
 {
-"t": "Emanuel Parodi, dal record italiano alla panchina: l’atleta dello Strong Runner Team diventa istruttore tecnico",
-"f": "Genova24",
-"z": "Genova",
-"u": "https://www.genova24.it/2026/12/emanuel-parodi-dal-record-italiano-alla-panchina-latleta-dello-strong-runner-team-diventa-istruttore-tecnico-484360/",
-"d": "2026-12-18T19:41:37+00:00",
-"sq": [],
-"img": ""
-},
-{
 "t": "Lazio travolgente: a Frosinone la capolista della Serie A vince 6-2",
 "f": "ANSA",
 "z": "Italia",
@@ -292,7 +503,7 @@
 "d": "2026-12-18T17:31:38+00:00",
 "sq": [
 "Juventus",
-"Roma"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/c7822862ec1c32b8f35dcdf0666be11f.jpg"
 },
@@ -332,15 +543,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/aa0618c7744e8ac6a366229fd90d98e6.jpg"
 },
 {
-"t": "Calcio dilettanti: a Natale puoi… Dipende da come andranno queste cinque partite",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/12/calcio-dilettanti-a-natale-puoi-dipende-da-come-andranno-queste-cinque-partite/",
-"d": "2026-12-18T16:49:46+00:00",
-"sq": [],
-"img": ""
-},
-{
 "t": "Fabregas sfida il Milan, proviamo a vincere",
 "f": "ANSA",
 "z": "Italia",
@@ -362,29 +564,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/75834c869153c7049b494bba66a043fc.jpg"
 },
 {
-"t": "Serie A: Milan-Como in campo sabato alle 18 DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/serie-a-milan-como-in-campo-sabato-alle-18-diretta-_08b61a46-105f-4a1a-9368-77eb08d1bbb8.html",
-"d": "2026-12-18T16:38:54+00:00",
-"sq": [
-"Como"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/52b16ed91212512a7809657ec1ec6c18.jpg"
-},
-{
-"t": "Serie A: Sassuolo-Parma in campo sabato alle 15 DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/serie-a-sassuolo-parma-in-campo-sabato-alle-15-diretta_12f79cfa-32aa-4c3b-b687-0d3418cef721.html",
-"d": "2026-12-18T16:37:16+00:00",
-"sq": [
-"Sassuolo",
-"Parma"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/36f9cef4c329ad747f8782954668cb0b.jpg"
-},
-{
 "t": "Vado. Domani i rossoblu sfidano il Pineto, Riolfo: \"Facciamoci un bel regalo di Natale\"",
 "f": "SvSport",
 "z": "Savona",
@@ -395,17 +574,6 @@
 "Vado"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_riolfo_dicembre_2026.jpg"
-},
-{
-"t": "Pallanuoto, il Lerici Sport sfida l’Aragno Rivaloresi: “Lavorato duramente per ripetere l’ultima vittoria”",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/18/pallanuoto-il-lerici-sport-sfida-laragno-rivaloresi-lavorato-duramente-per-ripetere-lultima-vittoria-686701/",
-"d": "2026-12-18T16:31:30+00:00",
-"sq": [
-"Lerici F.c."
-],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498451.jpg"
 },
 {
 "t": "Tennistavolo, sesta giornata di campionato da incorniciare per il GSTT Bordighera",
@@ -441,18 +609,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/26bf40e28f1bbf8b6b89db0c8edf36bc.jpg"
 },
 {
-"t": "Genoa, De Rossi: “Ostigard viene in panchina, sarà partita difficilissima con l’Udinese”",
-"f": "Genova24",
-"z": "Genova",
-"u": "https://www.genova24.it/2026/12/genoa-de-rossi-pre-udinese-484315/",
-"d": "2026-12-18T15:54:09+00:00",
-"sq": [
-"Udinese",
-"Genoa"
-],
-"img": ""
-},
-{
 "t": "Serie A: Bologna-Fiorentina in campo domenica alle 12.30 DIRETTA",
 "f": "ANSA",
 "z": "Italia",
@@ -483,7 +639,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/calcio-juve-yildiz-influenzato-e-in-dubbio-per-roma_8cda2ec7-2a74-420a-942e-3f69272e82bd.html",
 "d": "2026-12-18T15:23:08+00:00",
 "sq": [
-"Roma"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/8/23/d6647b76a12f8c01bb70c93b503c329c.jpg"
 },
@@ -497,18 +653,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/10/2243744090e79cfcc8113e0727eb4470.jpg"
 },
 {
-"t": "È sfida tra filosofie tra Spezia e Pianese, la squadra che tiene più il possesso contro la terzultima di tutta la Serie C",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/18/e-sfida-tra-filosofie-tra-spezia-e-pianese-la-squadra-che-tiene-piu-il-possesso-contro-la-terzultima-di-tutta-la-serie-c-686678/",
-"d": "2026-12-18T15:08:27+00:00",
-"sq": [
-"Pianese",
-"Spezia"
-],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/serie-c-26-27-spezia-pineto-2-1-29-11-2026-497379.jpg"
-},
-{
 "t": "Premier League, Pochettino: 'Lo United anche penultimo è più attraente del 90% dei club'",
 "f": "ANSA",
 "z": "Italia",
@@ -516,136 +660,6 @@
 "d": "2026-12-18T13:34:15+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/69fa4756ff94e0b332abe7069efbefd4.jpg"
-},
-{
-"t": "Gasperini: \"Accetto la squalifica, ma quanto successo domenica non è normale\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/gasperini-accetto-la-squalifica-ma-quanto-successo-domenica-non-e-normale_b78dd783-43ec-450e-9c1c-0afa71ef94c4.html",
-"d": "2026-12-18T12:56:29+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/2803320a49999e3c8cbb78de2a819431.jpg"
-},
-{
-"t": "Zanetti: \"A gennaio 4 innesti per puntare alla salvezza\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/zanetti-a-gennaio-4-innesti-per-puntare-alla-salvezza_b95073c5-4b9f-49ea-9702-c05564d84615.html",
-"d": "2026-12-18T12:51:21+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/11/f304f03f0e090603113e31bef4396b4c.jpg"
-},
-{
-"t": "Gocce Oro a Vado Ligure, il Marchio di Fabbrica brilla sotto l'albero: a Natale regala l'eccellenza dell'artigianato orafo",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/18/leggi-notizia/argomenti/rubriche-4/articolo/gocce-oro-a-vado-ligure-il-marchio-di-fabbrica-brilla-sotto-lalbero-a-natale-regala-leccellenza-1.html",
-"d": "2026-12-18T12:00:00+00:00",
-"sq": [
-"Vado"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/gocce_oro_vado_2026_2.jpg"
-},
-{
-"t": "Prima Categoria. La tredicesima giornata incombe: le designazioni",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/18/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-la-tredicesima-giornata-incombe-le-designazioni.html",
-"d": "2026-12-18T11:44:01+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2024/09/calcio_arbitro_daniele_santini_2023-24.jpg"
-},
-{
-"t": "Supercoppa italiana: Inter-Lazio in campo martedì alle 21 DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/supercoppa-la-lega-calcio-serie-a-in-campo-per-la-sostenibilita_965ed1ad-9d99-4b8f-8b10-06996bbdd477.html",
-"d": "2026-12-18T11:17:35+00:00",
-"sq": [
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/89af47eb7d482d15d7502a75b9175d2a.jpg"
-},
-{
-"t": "Promozione. Le designazioni del week end, Pontelungo - Virtus Sanremese affidata a Fraticelli",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/18/leggi-notizia/argomenti/calcio-1/articolo/calcio-promozione-le-designazioni-del-week-end-pontelungo-virtus-sanremese-affidata-a-fraticel.html",
-"d": "2026-12-18T11:05:01+00:00",
-"sq": [
-"Virtus Sanremese Calcio",
-"Pontelungo 1949 Sq. B"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/pietra_ligure_-_lavagnese_2026-136.JPG"
-},
-{
-"t": "Calcio a 5 serie C, l’Airole chiude il 2026 con una vittoria dopo due sconfitte",
-"f": "Riviera24",
-"z": "Imperia",
-"u": "https://www.riviera24.it/2026/12/calcio-a-5-serie-c-lairole-chiude-il-2026-con-una-vittoria-dopo-due-sconfitte-987471/",
-"d": "2026-12-18T10:45:07+00:00",
-"sq": [
-"Airole F.c."
-],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/01/airole-fc-foto-squadra-2025-2026-jpg-701788.jpg"
-},
-{
-"t": "Ferrieri Caputi e Mariani in corsa per nuovo premio Uefa per arbitri",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/ferrieri-caputi-e-mariani-in-corsa-per-nuovo-premio-uefa-per-arbitri_3022c8d5-ce7b-4393-92be-80fa3e73a43e.html",
-"d": "2026-12-18T10:39:35+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2024/8/18/5a3eaacec26c1f1434a97c665e3a009f.jpg"
-},
-{
-"t": "Conference League, un'Atalanta da poker si qualifica agli ottavi di finale",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/conference-league-unatalanta-da-poker-si-qualifica-agli-ottavi-di-finale_7e527700-5e44-40a6-85db-b52972cc3b31.html",
-"d": "2026-12-18T09:07:32+00:00",
-"sq": [
-"Atalanta"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/6df98a5636808a402c9203a15bd467b3.jpg"
-},
-{
-"t": "Calcio mercato, Endrick esce allo scoperto: 'Voglio andare via dal Real'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/endrick-esce-allo-scoperto-voglio-andare-via-dal-real_4d52ba7f-5253-4ee6-91b3-abef9c45b903.html",
-"d": "2026-12-18T09:04:31+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/21db7ecac98c96f5e8971ec2736351c7.jpg"
-},
-{
-"t": "Conference League: Sarri, 'ottima interpretazione del match, inglesi favorite'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/conference-league-sarri-ottima-interpretazione-del-match-inglesi-favorite_1bfda290-f14a-4726-8d16-5fa3dbbd38f1.html",
-"d": "2026-12-17T23:00:29+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/441be519f18d03bfa8ec251583ee5a50.jpg"
-},
-{
-"t": "Conference League: l'Atalanta batte 4-0 il Mjallby e passa agli ottavi",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/conference-league-latalanta-batte-4-0-il-mjallby-e-passa-agli-ottavi_9db53f54-60b7-4b6f-9862-d94a6f21367d.html",
-"d": "2026-12-17T21:55:45+00:00",
-"sq": [
-"Atalanta"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/6de823348b6bdf4b3448c8aead10763b.jpg"
-},
-{
-"t": "Cardinale: \"Desiderio per il 2027? Scudetto e Europa League\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/cardinale-desiderio-per-il-2027-scudetto-e-europa-league_c8c7f216-d08a-4a67-8fa7-3f9d9f0d3d14.html",
-"d": "2026-12-17T20:30:40+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/9/12/40f5e9de7fe91bc24129d5b77afd9850.jpg"
 }
 ]
 }
