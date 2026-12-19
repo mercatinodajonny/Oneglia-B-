@@ -1,29 +1,66 @@
 {
-"aggiornato": "2026-12-18T20:32+00:00",
+"aggiornato": "2026-12-19T00:25+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
-"t": "Lecce Inter 0-2 DIRETTA e FOTO",
+"t": "Chivu: \"Lazio favorita, per noi era importante ritrovare la vittoria\"",
 "f": "ANSA",
 "z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/lecce-inter-0-2-diretta-e-foto_a8a6d264-51f3-4d9c-970f-aa702f477687.html",
-"d": "2026-12-18T20:11:05+00:00",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/chivu-lazio-favorita-per-noi-era-importante-ritrovare-la-vittoria_fbc4f0ad-36e6-44cf-8d1f-d36a99e516cc.html",
+"d": "2026-12-18T22:52:46+00:00",
 "sq": [
-"Lecce"
+"Lazio"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/d931bebbd671101d467e1816c3c9e4bb.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/b7d09bde6d2d99fef6b3a4e37227a48d.jpg"
 },
 {
 "t": "La Lazio è inarrestabile, 6-2 a Frosinone e resta in fuga",
 "f": "ANSA",
 "z": "Italia",
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/la-lazio-e-inarrestabile-6-2-a-frosinone-e-resta-in-fuga_f8d1d2b7-6d61-447a-963e-7430dfc07e62.html",
-"d": "2026-12-18T19:55:04+00:00",
+"d": "2026-12-18T22:20:10+00:00",
 "sq": [
 "Frosinone",
 "Lazio"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/ae0e5c71f1baabde863da80a22d69e00.jpg"
+},
+{
+"t": "Manita in faccia al Lecce, l'Inter continua la rincorsa alla Lazio",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/manita-in-faccia-al-lecce-linter-continua-la-rincorsa-alla-lazio_6d239ba1-9ee6-4f88-8a8b-6e7e6c28ef2d.html",
+"d": "2026-12-18T22:19:34+00:00",
+"sq": [
+"Lazio",
+"Lecce"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/e3b2c0a59c22881b2f4996280a4e6aaf.jpg"
+},
+{
+"t": "A Frosinone una Lazio da scudetto, l'Inter risponde. Attesa per Milan-Como",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/a-frosinone-una-lazio-da-scudetto-linter-risponde.-attesa-per-milan-como_a8a6d264-51f3-4d9c-970f-aa702f477687.html",
+"d": "2026-12-18T22:16:34+00:00",
+"sq": [
+"Frosinone",
+"Lazio",
+"Como"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/d1d4146648141fce07081743bfca88f6.jpg"
+},
+{
+"t": "L'Inter risponde alla Lazio e strapazza il Lecce a domicilio",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/linter-risponde-alla-lazio-e-strapazza-il-lecce-a-domicilio_aaf9eb80-5076-4d3c-a534-0c82bfd92d36.html",
+"d": "2026-12-18T21:40:36+00:00",
+"sq": [
+"Lazio",
+"Lecce"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/c02f5220e71186819d4defaf89b4e927.jpg"
 },
 {
 "t": "Lazio travolgente: a Frosinone la capolista della Serie A vince 6-2",
@@ -47,6 +84,17 @@
 "Campese F.b.c."
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/calcio_ceriale_mambrin_ottobre_2026.jpg"
+},
+{
+"t": "Serie A, oggi Lecce-Inter - Diretta",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/18/leggi-notizia/articolo/serie-a-oggi-lecce-inter-diretta.html",
+"d": "2026-12-18T18:48:57+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-2256816db83e-8db98f693e59-1000_format_medium_thuram_inter_ipa_fg_2_.jpeg.jpeg"
 },
 {
 "t": "Biellese. Prina dopo lo 0-0 con il Celle Varazze. \"Loro non da ultimo posto, noi facciamo fatica quando giochiamo sui prati \"(VIDEO)",
@@ -79,7 +127,7 @@
 "d": "2026-12-18T17:31:38+00:00",
 "sq": [
 "Juventus",
-"Roma 1927 Sq. B"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/c7822862ec1c32b8f35dcdf0666be11f.jpg"
 },
@@ -270,7 +318,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/18/calcio-juve-yildiz-influenzato-e-in-dubbio-per-roma_8cda2ec7-2a74-420a-942e-3f69272e82bd.html",
 "d": "2026-12-18T15:23:08+00:00",
 "sq": [
-"Roma 1927 Sq. B"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/8/23/d6647b76a12f8c01bb70c93b503c329c.jpg"
 },
@@ -595,46 +643,6 @@
 "d": "2026-12-17T15:52:50+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/3/6b5869cf391b59ff8a85050ff5a9bc8d.jpg"
-},
-{
-"t": "Calcio: Gattuso, 'l'Olimpico pieno è uno spettacolo, l'ho detto a Lotito'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/calcio-gattuso-olimpico-pieno-e-uno-spettacolo-lho-detto-a-lotito_ca7fd344-cbf2-49b4-ab75-c7951d7e64d4.html",
-"d": "2026-12-17T15:38:30+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/c3cc111593b7c201f43e35a33e381546.jpg"
-},
-{
-"t": "Calcio: Gattuso 'all'inizio fortunati, ora in alto perché andiamo forte'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/calcio-gattuso-allinizio-fortunati-ora-in-alto-perche-andiamo-forte_fbcc5cd3-0668-43d1-8a68-96a346227129.html",
-"d": "2026-12-17T14:31:43+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/76aaf3161e1c70dea33ed59daa76fec2.jpg"
-},
-{
-"t": "Lecce: Di Francesco 'Inter corazzata, ma noi siamo pronti a lottare'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/lecce-di-francesco-inter-corazzata-ma-noi-siamo-pronti-a-lottare_98f55026-7c65-476c-815e-08379830c246.html",
-"d": "2026-12-17T14:20:16+00:00",
-"sq": [
-"Lecce"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/7f253a906c7340f05ad07f8fd61948f4.jpg"
-},
-{
-"t": "Conte torna a Napoli 'tumulto nel cuore, orgoglioso di aver vinto qui'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/17/conte-torna-a-napoli-tumulto-nel-cuore-orgoglioso-di-aver-vinto-qui_06a20e2d-b732-4905-ab04-028754ff5400.html",
-"d": "2026-12-17T14:13:56+00:00",
-"sq": [
-"Napoli"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/17/3919d9945485d1ce442d43ce34d64559.jpg"
 }
 ]
 }
