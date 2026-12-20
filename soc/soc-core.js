@@ -89,7 +89,7 @@ function socRiferimento(tid){const G=SOC.db.genitori.filter(g=>g.tesserato_id===
 
 // ---------- router
 function socRoute(){if(SOC.sel)SOC.sel.clear();SOC_AZ=null;const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"panoramica"))}
-  const v=(location.hash.slice(5)||"panoramica").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"?v:"panoramica";socSalvaStato();socRender();window.scrollTo(0,0)}
+  const v=(location.hash.slice(5)||"panoramica").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"||v==="avvisi"?v:"panoramica";socSalvaStato();socRender();window.scrollTo(0,0)}
 function socVai(v){location.replace("#soc-"+v)}
 const SOC_VIEWS={};
 function socRender(){if(!socAttiva())return;document.body.classList.add("soc-on");socMenu();const app=$("#app");
