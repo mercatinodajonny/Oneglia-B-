@@ -23,3 +23,8 @@ create policy mov_r on public.movimenti for select using (has_perm(club_id,null,
 create policy mov_i on public.movimenti for insert with check (has_perm(club_id,null,'cassa.gestire'));
 create policy mov_u on public.movimenti for update using (has_perm(club_id,null,'cassa.gestire')) with check (has_perm(club_id,null,'cassa.gestire'));
 -- come per gli incassi: i movimenti non si cancellano, si stornano
+
+-- Foto dei tesserati (immagine piccola, già ridotta dall'app)
+alter table public.tesserati add column if not exists foto text;
+alter table public.tesserati drop constraint if exists tesserati_foto_ok;
+alter table public.tesserati add constraint tesserati_foto_ok check (foto is null or (length(foto) < 300000 and foto like 'data:image/%'));

@@ -12,7 +12,13 @@ function avvLista(){const db=SOC.db,I=avvImp(),oggi=sOggi(),gg=d=>Math.round((ne
   if(!I.off.includes("co"))T.forEach(t=>{if(!t.nascita)return;const y=+oggi.slice(0,4),c=y+t.nascita.slice(4),n=gg(c);if(n>=0&&n<=6)L.push({k:"co",t,d:n===0?"Compie gli anni oggi":"Compleanno il "+sData(c),m:`Tanti auguri ${t.nome||""} da tutta la ${club}!`})});
   return L.map(x=>({...x,tel:tel(x.t)}))}
 {const base=SOC_VIEWS.panoramica;SOC_VIEWS.panoramica=function(){const L=avvLista(),n=L.filter(x=>x.k!=="co").length;
-  return base().replace('<div class="span-g">',`<button class="span-avv" onclick="socVai('avvisi')"><span>${sIc("chat",22)}</span><span><b>${n?n+" avvis"+(n===1?"o":"i")+" da mandare":"Nessun avviso da mandare"}</b><small>Quote, certificati e compleanni, con il messaggio già pronto</small></span><span class="sch">›</span></button><div class="span-g">`)}}
+  const db=SOC.db,T=socTesseratiCat(SOC.categoria),cs=T.map(t=>({t,s:socStatoCert(t.id)}));const nc=k=>cs.filter(x=>x.s.k===k).length,mancanti=cs.filter(x=>x.s.t==="Mancante").length;
+  let inc=0,res=0;if(typeof socQuoteCat==="function")socQuoteCat().forEach(q=>socRate(q).forEach(r=>{inc+=r.pagato||0;res+=r.resto||0}));
+  const prox=cs.filter(x=>x.s.c&&x.s.c.scadenza&&x.s.k!=="g").sort((a,b)=>a.s.c.scadenza.localeCompare(b.s.c.scadenza)).slice(0,6);
+  const extra=`<div class="span-w"><div class="scard span-cassa"><h3 class="g-h3">Cassa della stagione</h3><div class="spc-r"><span>Incassato</span><b class="g">${sEuro(inc)}</b></div><div class="spc-r"><span>Da incassare</span><b>${sEuro(res)}</b></div><div class="spc-bar"><i style="width:${inc+res?Math.round(inc/(inc+res)*100):0}%"></i></div><button class="sp" onclick="socVai('quote')">Vai alle quote</button></div>
+   <div class="scard span-vm"><h3 class="g-h3">Visite mediche</h3><div class="spvm">${[["r",nc("r")-mancanti,"scadute"],["y",nc("y"),"in scadenza"],["n",mancanti,"mancanti"],["g",nc("g"),"in regola"]].map(([k,n,l])=>`<span class="${k}"><b>${n}</b>${l}</span>`).join("")}</div>
+    ${prox.length?`<div class="spvl">${prox.map(x=>`<button onclick="socScheda('${x.t.id}','cert')">${socAvT(x.t)}<span>${sEsc(socNome(x.t))}</span><em class="${x.s.k}">${sEsc(sData(x.s.c.scadenza))}</em></button>`).join("")}</div>`:""}</div></div>`;
+  return base().replace('<div class="span-g">',`<button class="span-avv" onclick="socVai('avvisi')"><span>${sIc("chat",22)}</span><span><b>${n?n+" avvis"+(n===1?"o":"i")+" da mandare":"Nessun avviso da mandare"}</b><small>Quote, certificati e compleanni, con il messaggio già pronto</small></span><span class="sch">›</span></button>`+extra+`<div class="span-g">`)}}
 SOC_VIEWS.avvisi=function(){const L=avvLista(),I=avvImp();
   const grp=AVV_TIPI.map(([k,l])=>({k,l,x:L.filter(a=>a.k===k)})).filter(g=>g.x.length);
   return socTesta("Avvisi","Chi avvisare oggi, con il messaggio WhatsApp già scritto")+
