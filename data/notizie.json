@@ -1,7 +1,93 @@
 {
-"aggiornato": "2026-12-20T04:51+00:00",
+"aggiornato": "2026-12-20T10:46+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Juve: Bremer post Roma, 'il modo migliore per chiudere l'anno'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/juve-bremer-post-roma-il-modo-migliore-per-chiudere-lanno_56f1cff5-f063-482a-b6da-95e19fea5022.html",
+"d": "2026-12-20T10:38:52+00:00",
+"sq": [
+"Roma 1927 Sq. B"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/ca929d708b5611f95be94744335c33a2.jpg"
+},
+{
+"t": "Lunedì Angelozzi in conferenza, aspettative alte dal primo calciomercato firmato Mike Repole",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/20/lunedi-angelozzi-in-conferenza-aspettative-alte-dal-primo-calciomercato-firmato-mike-repole-686862/",
+"d": "2026-12-20T10:30:42+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/serie-c-26-27-spezia-vado-3-0-15-11-2026-496502.jpg"
+},
+{
+"t": "Eccellenza a scartamento ridotto, ma incontri fondamentali per Pietra, Savona e Albissole",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/20/leggi-notizia/argomenti/calcio-1/articolo/calcio-eccellenza-a-scartamento-ridotto-ma-incontri-fondamentali-per-pietra-savona-e-albissole.html",
+"d": "2026-12-20T10:16:27+00:00",
+"sq": [
+"Albissole 1909 Sq. B",
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/09/calcio_pietra_ligure_-_savona_2026-27_99.jpg"
+},
+{
+"t": "Torino: si ferma Zapata, non convocato per il Cagliari",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/torino-si-ferma-zapata-non-convocato-per-il-cagliari_085dddcd-c781-4ef6-b161-461f2d2c719f.html",
+"d": "2026-12-20T10:12:54+00:00",
+"sq": [
+"Cagliari",
+"Torino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/5/24/559e1ba66e598f81e501e465f6b30798.jpg"
+},
+{
+"t": "Serie D. Ultima dell'anno con vista sul mercato per Celle Varazze e Millesimo",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/20/leggi-notizia/argomenti/calcio-1/articolo/calcio-serie-d-ultima-dellanno-con-vista-sul-mercato-per-celle-varazze-e-millesimo.html",
+"d": "2026-12-20T10:06:11+00:00",
+"sq": [
+"Celle Varazze F.b.c.",
+"Millesimo Calcio"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_celle_varazze_-_millesimo_2026-27_116.jpg"
+},
+{
+"t": "Serie A, oggi Fiorentina-Bologna: orario, probabili formazioni e dove vederla",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/20/leggi-notizia/articolo/serie-a-oggi-fiorentina-bologna-orario-probabili-formazioni-e-dove-vederla.html",
+"d": "2026-12-20T09:00:41+00:00",
+"sq": [
+"Fiorentina",
+"Bologna"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ab-21f939b6f24c-d650e31a52cf-1000_format_medium_pellegrino.jpeg.jpeg"
+},
+{
+"t": "A Sarzana sei appuntamenti tra fiabe, tradizioni e fantasia con l’Associazione Vittoria",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/20/a-sarzana-sei-appuntamenti-tra-fiabe-tradizioni-e-fantasia-con-lassociazione-vittoria-686852/",
+"d": "2026-12-20T08:47:10+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/11/l-orangerie-del-natale-di-sarzana-497167.jpg"
+},
+{
+"t": "Turismo: “Il cinema straordinaria opportunità di promozione”",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/20/turismo-il-cinema-straordinaria-opportunita-di-promozione/",
+"d": "2026-12-20T06:59:12+00:00",
+"sq": [],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/12/generico-dicembre-2026-99259.jpg"
+},
 {
 "t": "Premier: il Manchester City vince con Haaland, rischia con Donnarumma",
 "f": "ANSA",
@@ -22,7 +108,7 @@
 "sq": [
 "Sassuolo",
 "Parma",
-"Como"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/28f0b77e48816e6f6e5a7956d49f5723.jpg"
 },
@@ -84,17 +170,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/917cb2ef360df7f4fc8228ae94aa0ba7.jpg"
 },
 {
-"t": "Samp sottotono ad Empoli, sconfitta 2-0 al Castellani. Espulso Garternmann",
-"f": "Levante News",
-"z": "Genova",
-"u": "https://www.levantenews.it/2026/12/19/samp-sottotono-ad-empoli-sconfitta-2-0-al-castellani-espulso-garternmann/",
-"d": "2026-12-19T21:27:24+00:00",
-"sq": [
-"Empoli"
-],
-"img": "https://cdn.levantenews.it/photogallery_new/images/2026/10/calcio-96576.jpg"
-},
-{
 "t": "Under 14 Provinciali, Federico Pirero conquista il Man of the Match Elettricom Mattia Baruzzo di Junior Soccer-Imperia 0-3",
 "f": "Calcio Flash Ponente",
 "z": "Imperia",
@@ -102,7 +177,7 @@
 "d": "2026-12-19T20:44:11+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_5992-scaled.jpeg"
 },
@@ -126,7 +201,7 @@
 "d": "2026-12-19T20:32:17+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/Imperia-Under-14.jpg"
 },
@@ -485,18 +560,6 @@
 "img": ""
 },
 {
-"t": "Calcio, Serie D: Imperia – Sestri Levante, stretta più ampia. Il divieto sugli alcolici si estende a 400 metri dallo stadio /Ecco tutte le modifiche",
-"f": "ImperiaPost",
-"z": "Imperia",
-"u": "https://imperiapost.it/840578/calcio-serie-d-imperia-sestri-levante-stretta-piu-ampia-il-divieto-sugli-alcolici-si-estende-a-400-metri-dallo-stadio-ecco-tutte-le-modifiche",
-"d": "2026-12-19T17:00:00+00:00",
-"sq": [
-"Sestri Levante 1919 S.r.l",
-"Imperia Calcio Srl"
-],
-"img": ""
-},
-{
 "t": "Jimenez riporta una tripletta allo Spezia dal tris di Galabinov al Chievo nell’estate del Covid",
 "f": "Città della Spezia",
 "z": "La Spezia",
@@ -505,7 +568,7 @@
 "sq": [
 "Spezia"
 ],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2020/07/andrej-galabinov-176344.jpg"
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498522.jpg"
 },
 {
 "t": "Jimenez sempre più 10: “Una tripletta non la facevo dai tempi dei pulcini. Ora sotto con il girone di ritorno”",
@@ -583,74 +646,6 @@
 "Cairese"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/IMG-20261219-WA0038.jpg"
-},
-{
-"t": "Accordo con la federcalcio, gli arbitri spagnoli i più pagati d'Europa",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/accordo-con-la-federcalcio-gli-arbitri-spagnoli-i-piu-pagati-deuropa_85dc9388-ff87-47a2-bdd1-88e28acaf74c.html",
-"d": "2026-12-19T12:13:20+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/412e5f7644aba0ac8cf4b1d4e00f4a8c.jpg"
-},
-{
-"t": "Dalla Sanremese alla Sampdoria: Gabriele Vieru approda nel calcio professionistico",
-"f": "Calcio Flash Ponente",
-"z": "Imperia",
-"u": "https://calcioflashponente.it/dalla-sanremese-alla-sampdoria-gabriele-vieru-approda-nel-calcio-professionistico/",
-"d": "2026-12-19T11:26:35+00:00",
-"sq": [
-"Sampdoria",
-"Sanremese Calcio"
-],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/IMG-20261219-WA0008.jpg"
-},
-{
-"t": "Savona. Ultras, società e giocatori all'ospedale San Paolo per gli auguri ai giovani pazienti",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/19/leggi-notizia/argomenti/calcio-1/articolo/calcio-savona-ultras-societa-e-giocatori-allospedale-san-paolo-per-gli-auguri-ai-giovani-pazie.html",
-"d": "2026-12-19T11:10:14+00:00",
-"sq": [
-"Savona Fbc 1907 ASD"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_savona_visita_tifosi_ospedale_san_paolo_2026.jpg"
-},
-{
-"t": "Vado, battere il Pineto per chiudere un grande 2026",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/19/leggi-notizia/argomenti/calcio-1/articolo/calcio-vado-battere-il-pineto-per-chiudere-un-grande-2026.html",
-"d": "2026-12-19T10:51:12+00:00",
-"sq": [
-"Pineto",
-"Vado"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_vado_generica_in_campo_foto_forte_ottobre_2026.jpg"
-},
-{
-"t": "Pallanuoto. R. N. Savona, archiviata l’Euro Cup: ora testa alla Coppa Italia. Del Lungo avverte i tifosi: “Preparate la cardioaspirina”",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/19/leggi-notizia/argomenti/pallanuoto/articolo/pallanuoto-r-n-savona-archiviata-leuro-cup-ora-testa-alla-coppa-italia-del-lungo-avverte-i.html",
-"d": "2026-12-19T10:46:42+00:00",
-"sq": [
-"Savona Fbc 1907 ASD"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/pallanuoto_rari_nantes_savona_-_primorac_kotor_2026-27_116.jpg"
-},
-{
-"t": "Prima Categoria B. La Priamar nella tana del Multedo, domani il Sassello riceve la capolista Serra Riccò",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/19/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-b-la-priamar-nella-tana-del-multedo-domani-il-sassello-riceve-la-capolist.html",
-"d": "2026-12-19T10:13:16+00:00",
-"sq": [
-"Serra Ricco 1971",
-"Sassello",
-"Multedo 1930"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_priamar_-_serra_ricco_135.jpg"
 }
 ]
 }
