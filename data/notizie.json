@@ -1,15 +1,187 @@
 {
-"aggiornato": "2026-12-21T15:00+00:00",
+"aggiornato": "2026-12-21T22:35+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
-"t": "Sanremo, grande partecipazione al concerto di Natale degli allievi della Scuola di Musica “Ottorino Respighi”",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/21/leggi-notizia/argomenti/sanremo-ospedaletti/articolo/sanremo-grande-partecipazione-al-concerto-di-natale-degli-allievi-della-scuola-di-musica-ottorin.html",
-"d": "2026-12-21T14:33:18+00:00",
+"t": "Chivu: 'Inter coraggio ed energia, per la storia'. Gattuso: 'Lazio, niente passi indietro e goditela'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/supercoppa-chivu-questa-finale-fa-bene-al-calcio-italiano_a19819ee-c181-4418-922b-5dd7a4c900f9.html",
+"d": "2026-12-21T19:45:37+00:00",
+"sq": [
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/13/b7d09bde6d2d99fef6b3a4e37227a48d.jpg"
+},
+{
+"t": "Supercoppa: Zaccagni, giochiamocela spensierati e a viso aperto",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/supercoppa-zaccagni-giochiamocela-spensierati-e-a-viso-aperto_cd140aca-80fe-46f6-b7a0-c23f55cb615c.html",
+"d": "2026-12-21T19:22:16+00:00",
 "sq": [],
-"img": "https://www.sanremonews.it/fileadmin/archivio/sanremonews/2026/12/Saggio_Natale_2026_Ottorino_Respighi_20Dic2026.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/9a48070b94768a62d8b70e9a4ee83083.jpg"
+},
+{
+"t": "Ceriale. Enea Bonforte firma per la Sampdoria, un nuovo giocatore biancoblu passa a un club professionistico",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/21/leggi-notizia/argomenti/calcio-1/articolo/calcio-ceriale-enea-bonforte-firma-per-la-sampdoria-un-nuovo-giocatore-biancoblu-passa-a-un-club.html",
+"d": "2026-12-21T18:14:29+00:00",
+"sq": [
+"Sampdoria"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_enea_bonforte_firma_sampdoria_inverno_2026.jpg"
+},
+{
+"t": "Milan, Juve e Roma: é caccia all'attaccante, purché sia un affare",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/commissione-controllo-club-lazio-e-monza-mercato-bloccato-a-gennaio_5ad1fc49-ab58-4479-bca9-98cc7f560b0d.html",
+"d": "2026-12-21T17:56:01+00:00",
+"sq": [
+"Roma 1927 Sq. B"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/9/10/b5cfe792d71224a4b388041c8607f6c3.jpg"
+},
+{
+"t": "Il Savona riprende l'Albaro in dieci uomini, gli highlights del match (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/21/leggi-notizia/argomenti/calcio-1/articolo/calcio-il-savona-riprende-lalbaro-in-dieci-uomini-gli-highlights-del-match-video.html",
+"d": "2026-12-21T17:37:39+00:00",
+"sq": [
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_savona_-_albaro_frame.jpg"
+},
+{
+"t": "Supercoppa: Chivu 'coraggio e energia, scriviamo altra pagina Inter'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/supercoppa-chivu-coraggio-e-energia-scriviamo-altra-pagina-inter_9df88e68-dfad-4630-80c3-1bf958d260b3.html",
+"d": "2026-12-21T17:20:21+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/75c8b7785dc3f57d594d40a167336a32.jpg"
+},
+{
+"t": "Supercoppa, Guida designato per dirigere Inter-Lazio",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/supercoppa-guida-designato-per-dirigere-inter-lazio_fd0edb32-c3cf-4a7a-b8ee-f60604ebc108.html",
+"d": "2026-12-21T17:17:54+00:00",
+"sq": [
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/45e617933ece81045faa002f2bd8351e.jpg"
+},
+{
+"t": "Supercoppa, Inter-Lazio in campo martedì alle 21 DIRETTA",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/supercoppa-italiana-inter-lazio-in-campo-martedi-alle-21-diretta_965ed1ad-9d99-4b8f-8b10-06996bbdd477.html",
+"d": "2026-12-21T17:17:30+00:00",
+"sq": [
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/89af47eb7d482d15d7502a75b9175d2a.jpg"
+},
+{
+"t": "Campionato italiano a squadre di Jujitsu, la Liguria conquista il secondo posto assoluto",
+"f": "Riviera24",
+"z": "Imperia",
+"u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
+"d": "2026-12-21T17:15:26+00:00",
+"sq": [],
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737455.jpg"
+},
+{
+"t": "Supercoppa: Guida designato per dirigere Inter-Lazio",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/supercoppa-guida-designato-per-dirigere-inter-lazio_04b0650a-cb92-4304-8286-dd855e5d19f2.html",
+"d": "2026-12-21T17:08:38+00:00",
+"sq": [
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/45e617933ece81045faa002f2bd8351e.jpg"
+},
+{
+"t": "Supercoppa: Lautaro 'Inter si merita questa finale e sa cosa fare'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/supercoppa-lautaro-inter-si-merita-questa-finale-e-sa-cosa-fare_0cfd3550-4bcc-4493-8d7d-9b080a152484.html",
+"d": "2026-12-21T16:52:38+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/d3aa28a8a2a41f1974a5c31dc675e7b4.jpg"
+},
+{
+"t": "Lo spagnolo Martinez nominato ct degli Stati Uniti",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/lo-spagnolo-martinez-nominato-ct-degli-stati-uniti_82c04bb3-8c75-41f4-852d-0d6b56c07b4a.html",
+"d": "2026-12-21T15:48:18+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/6/90a96f47fd4dc02f73f7f13eada23e9c.jpg"
+},
+{
+"t": "Repole, il mercato in entrata e in uscita e la lotta promozione: alle 18 torna Radio Picco con le parole di Angelozzi",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/21/repole-il-mercato-in-entrata-e-in-uscita-e-la-lotta-promozione-alle-18-torna-radio-picco-con-le-parole-di-angelozzi-687114/",
+"d": "2026-12-21T15:43:36+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/08/serie-c-26-27-spezia-campobasso-1-0-29-08-2026-492124.jpg"
+},
+{
+"t": "Npsg Mec Var, il derby con la Futura si chiude al tie-break",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/21/npsg-mec-var-il-derby-con-la-futura-si-chiude-al-tie-break-687112/",
+"d": "2026-12-21T15:38:41+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/npsg-mec-var-il-derby-con-la-futura-si-chiude-al-tie-break-fonte-foto-npsg-mec-var-21-dicembre-2026-498678.jpg"
+},
+{
+"t": "NPSG, rimonta da applausi: ribaltato il derby con la Futura",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/21/npsg-rimonta-da-applausi-ribaltato-il-derby-con-la-futura-687111/",
+"d": "2026-12-21T15:36:30+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/pallavolo-futura-498677.jpg"
+},
+{
+"t": "Udinese: ds, si cerca un attaccante già abituato alla Serie A",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/udinese-ds-si-cerca-un-attaccante-gia-abituato-alla-serie-a_88ab6952-bdd3-49d5-b60c-4822a4384b8d.html",
+"d": "2026-12-21T15:34:16+00:00",
+"sq": [
+"Udinese"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/e3a90d5071861da295275c9ca554857f.jpg"
+},
+{
+"t": "Promozione. Il big match alla Virtus Sanremese: gli scatti del 2-0 matuziano al Pontelungo (FOTOGALLERY)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/21/leggi-notizia/argomenti/calcio-1/articolo/calcio-promozione-il-big-match-alla-virtus-sanremese-gli-scatti-del-2-0-matuziano-al-pontelungo.html",
+"d": "2026-12-21T15:23:00+00:00",
+"sq": [
+"Virtus Sanremese Calcio",
+"Pontelungo 1949 Sq. B"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026.JPG"
+},
+{
+"t": "Alassio. Approvato il progetto esecutivo per il nuovo impianto fotovoltaico sulle tribune dello stadio Ferrando",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/21/leggi-notizia/argomenti/calcio-1/articolo/alassio-approvato-il-progetto-esecutivo-per-il-nuovo-impianto-fotovoltaico-sulle-tribune-dello-stad-1.html",
+"d": "2026-12-21T15:12:02+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/parcheggio_via_Pera__4_.jpeg"
 },
 {
 "t": "Lazio,'grave la fuga di notizia,ora faremo tutto il necessario per operare su mercato'",
@@ -23,15 +195,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/14/f985703b5d33ccb8436f3f9bc5381cb0.jpg"
 },
 {
-"t": "Rai è la voce più cercata dagli italiani su Wikipedia nel 2026, sul podio anche Sal Da Vinci e i Mondiali di calcio",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/21/leggi-notizia/articolo/rai-e-la-voce-piu-cercata-dagli-italiani-su-wikipedia-nel-2026-sul-podio-anche-sal-da-vinci-e-i-m.html",
-"d": "2026-12-21T13:56:48+00:00",
-"sq": [],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-225c21e40345-5ddd70c88418-1000_format_medium_saldavincispagna.jpeg.jpeg"
-},
-{
 "t": "Calcio: Juve scrive a Tevez, 'grazie di tutto, Carlitos'",
 "f": "ANSA",
 "z": "Italia",
@@ -41,25 +204,13 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2015/5/2/5259eb48a0bf86bd2ecd9f03186a7383.jpg"
 },
 {
-"t": "La commissione di controllo dei club: 'Mercato bloccato a gennaio per Lazio a Monza'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/commissione-controllo-club-lazio-e-monza-mercato-bloccato-a-gennaio_5ad1fc49-ab58-4479-bca9-98cc7f560b0d.html",
-"d": "2026-12-21T12:21:44+00:00",
-"sq": [
-"Lazio",
-"Monza"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/14/f985703b5d33ccb8436f3f9bc5381cb0.jpg"
-},
-{
 "t": "L'Albissole riparte col 4-1 di Arenzano e Lepera va in testa alla classifica cannonieri",
 "f": "SvSport",
 "z": "Savona",
 "u": "https://www.svsport.it/2026/12/21/leggi-notizia/argomenti/calcio-1/articolo/calcio-lalbissole-riparte-col-4-1-di-arenzano-e-lepera-va-in-testa-alla-classifica-cannonieri.html",
 "d": "2026-12-21T12:01:10+00:00",
 "sq": [
-"Albissole 1909"
+"Albissole 1909 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_albissole_foto_squadra_inverno_2026.jpg"
 },
@@ -73,33 +224,6 @@
 "Torino"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/d6e4f2073e4ee381dfd81469df5c0149.jpg"
-},
-{
-"t": "Matrimoni e unioni civili al Picco: allo stadio ci si potrà dire sì",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/21/matrimoni-e-unioni-civili-al-picco-allo-stadio-ci-si-potra-dire-si-687051/",
-"d": "2026-12-21T11:56:40+00:00",
-"sq": [],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2025/11/stadio-picco-tribuna-spezia-calcio-476690.jpg"
-},
-{
-"t": "Il mercato targato Repole, Angelozzi: “Abbiamo un buon budget, cerco due esterni e un centrocampista”",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/21/il-mercato-targato-repole-angelozzi-abbiamo-un-buon-budget-cerco-due-esterni-e-un-centrocampista-687047/",
-"d": "2026-12-21T11:38:46+00:00",
-"sq": [],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/guido-angelozzi-498644.jpg"
-},
-{
-"t": "“Kalaj ha un problema al cuore e diventerà uno scout”, Angelozzi annuncia l’addio al calcio del difensore",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/21/kalaj-ha-un-problema-al-cuore-e-diventera-uno-scout-angelozzi-annuncia-laddio-al-calcio-del-difensore-687037/",
-"d": "2026-12-21T11:23:44+00:00",
-"sq": [],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/guido-angelozzi-498646.jpg"
 },
 {
 "t": "Sanremese. Gianluca Festa non è più l'allenatore dei matuziani",
@@ -122,17 +246,6 @@
 "Vado"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_riolfo_foto_inverno_2026.jpg"
-},
-{
-"t": "Ginestra non ci sta: “Sul pareggio del Ravenna c’è un fallo tutta la vita, persi due punti per quell’episodio”",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/21/ginestra-non-ci-sta-sul-pareggio-del-ravenna-ce-un-fallo-tutta-la-vita-presi-due-punti-per-quellepisodio-687026/",
-"d": "2026-12-21T10:43:43+00:00",
-"sq": [
-"Ravenna"
-],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/ciro-ginestra-498640.jpg"
 },
 {
 "t": "Serie D. Pareggi d'orgoglio per Celle Varazze e Millesimo",
@@ -346,7 +459,7 @@
 "d": "2026-12-20T18:43:24+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_gallione_pontelungo_inverno_2026-27.jpg"
 },
@@ -361,17 +474,6 @@
 "Arsenal"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/6f95e9a8dac6088508994235c0d695a9.jpg"
-},
-{
-"t": "Supercoppa italiana: Inter-Lazio in campo martedì alle 21 DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/supercoppa-italiana-inter-lazio-in-campo-martedi-alle-21-diretta_965ed1ad-9d99-4b8f-8b10-06996bbdd477.html",
-"d": "2026-12-20T18:35:21+00:00",
-"sq": [
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/89af47eb7d482d15d7502a75b9175d2a.jpg"
 },
 {
 "t": "Calcio: l'Arsenal vince 3-2 nel testa-coda, United sempre più ultimo",
@@ -392,27 +494,6 @@
 "d": "2026-12-20T18:24:29+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/c277632ec61875d5491b7eaa363a0bba.jpg"
-},
-{
-"t": "Virtus Sanremese campione d'inverno, mister Fiuzzi: \"Bravi ad aggredire subito il Pontelungo\" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/20/leggi-notizia/argomenti/calcio-1/articolo/calcio-virtus-sanremese-campione-dinverno-mister-fiuzzi-bravi-ad-aggredire-subito-il-pontelung.html",
-"d": "2026-12-20T18:18:44+00:00",
-"sq": [
-"Virtus Sanremese Calcio",
-"Pontelungo 1949"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_fiuzzi_dicembre_2026.jpg"
-},
-{
-"t": "Albingaunia, tre punti d'oro per Cocco: \"Ragazzi eccezionali e ho uno staff di cui essere orgoglioso\" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/20/leggi-notizia/argomenti/calcio-1/articolo/calcio-albingaunia-tre-punti-doro-per-cocco-ragazzi-eccezionali-e-ho-uno-staff-di-cui-essere-o.html",
-"d": "2026-12-20T17:48:45+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_cocco_intervista_dicembre_2026_a_loano.jpg"
 },
 {
 "t": "Torino: Cairo, 'anche i tifosi hanno fatto un regalo per le mie nozze'",
@@ -477,17 +558,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/11/8/763929c71bd2e9394a79764d1e2b9bb5.jpg"
 },
 {
-"t": "Savona, Sarpero dopo il 2-2 con l'Albaro: \"Potevamo vincere, leggo però critiche esagerate verso di me e la squadra \" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/20/leggi-notizia/argomenti/calcio-1/articolo/calcio-savona-sarpero-dopo-il-2-2-con-lalbaro-potevamo-vincere-leggo-pero-critiche-esagerate.html",
-"d": "2026-12-20T17:18:35+00:00",
-"sq": [
-"Savona Fbc 1907 ASD"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/08/calcio_savona_sarpero_panchina_agosto_2026.jpg"
-},
-{
 "t": "'Nicola, dimostrato di essere competitivi ma serve pazienza'",
 "f": "ANSA",
 "z": "Italia",
@@ -540,7 +610,7 @@
 "d": "2026-12-20T16:09:45+00:00",
 "sq": [
 "Sestri Levante 1919 S.r.l",
-"Imperia Calcio"
+"Imperia Calcio Srl"
 ],
 "img": "https://cdn.riviera24.it/photogallery_new/images/2026/11/imperia-calcio-732879.jpg"
 },
@@ -565,86 +635,6 @@
 "Torino"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/1b65a663939325adb6958f697e98cd71.jpg"
-},
-{
-"t": "La Juve batte 3-0 la Roma all'Olimpico CRONACA e FOTO Milan-Como termina 1-1 Al Sassuolo il derby salvezza con il Parma",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/19/la-juve-batte-3-0-la-roma-allolimpico-cronaca-e-foto-milan-como-termina-1-1-al-sassuolo_3c30e99d-b3d1-42db-bc30-31fca60a0402.html",
-"d": "2026-12-20T15:23:58+00:00",
-"sq": [
-"Sassuolo",
-"Parma",
-"Roma 1927 Sq. B"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/28f0b77e48816e6f6e5a7956d49f5723.jpg"
-},
-{
-"t": "Bologna: Palladino \"bravi i ragazzi, nelle difficoltà hanno saputo reagire\"",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/bologna-palladino-bravi-i-ragazzi-nelle-difficolta-hanno-saputo-reagire_e9edcd74-f53e-4c81-b297-35efc073462e.html",
-"d": "2026-12-20T15:07:13+00:00",
-"sq": [
-"Bologna"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/833830df7b3b7cce475980fe45b04789.jpg"
-},
-{
-"t": "Paratici, non accettabile il cammino fino ad oggi della Fiorentina",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/paratici-non-accettabile-il-cammino-fino-ad-oggi-della-fiorentina_d0959a34-6acc-4fb3-a39d-4fb475434527.html",
-"d": "2026-12-20T14:59:09+00:00",
-"sq": [
-"Fiorentina"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/8d0e526043ca331b71f6aebcb6212921.jpg"
-},
-{
-"t": "Lecce, con Di Francesco è risoluzione consensuale",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/lecce-con-di-francesco-e-risoluzione-consensuale_1a55c3b7-90dd-4b88-b254-8f6a58a663b9.html",
-"d": "2026-12-20T14:31:38+00:00",
-"sq": [
-"Lecce"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/70c96db87c314567196c48b36ed932c6.jpg"
-},
-{
-"t": "Fiorentina: Paratici 'tutti responsabili, ma avanti con Vanoli'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/fiorentina-paratici-tutti-responsabili-ma-avanti-con-vanoli_e931af8f-29f9-40a1-af53-51c475154c35.html",
-"d": "2026-12-20T14:23:02+00:00",
-"sq": [
-"Fiorentina"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/3/16/2dae04a93c145742c3900f4a0d6e1ca9.jpg"
-},
-{
-"t": "Torino-Cagliari, l'ex Glik accolto con cori e applausi",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/torino-cagliari-lex-glik-accolto-con-cori-e-applausi_2eae029e-bf1f-4003-8cc9-986686e07ad9.html",
-"d": "2026-12-20T14:14:03+00:00",
-"sq": [
-"Cagliari",
-"Torino"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/95c66143f4374e5ce96fd93db6e5b496.jpg"
-},
-{
-"t": "Fiorentina altra sconfitta, e scatta la contestazione dei tifosi",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/fiorentina-altra-sconfitta-e-scatta-la-contestazione-dei-tifosi_ebb1bc23-6e98-40d5-8cb0-8ceb94cd394b.html",
-"d": "2026-12-20T14:12:09+00:00",
-"sq": [
-"Fiorentina"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/282f018e2d0e2a8a9bb4788bcc00780d.jpg"
 }
 ]
 }
