@@ -1,7 +1,39 @@
 {
-"aggiornato": "2026-12-21T22:35+00:00",
+"aggiornato": "2026-12-22T03:53+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Neymar rinnova il suo contratto con il Santos fino al 2027",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/22/neymar-rinnova-il-suo-contratto-con-il-santos-fino-al-2027_981ddae1-d510-4336-a78f-3336884ab991.html",
+"d": "2026-12-22T00:10:53+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/8/14/f085258dd5a0bbf8f811c68b7bd56698.jpg"
+},
+{
+"t": "Supercoppa, Inter-Lazio in campoalle 21 DIRETTA",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/supercoppa-italiana-inter-lazio-in-campo-martedi-alle-21-diretta_965ed1ad-9d99-4b8f-8b10-06996bbdd477.html",
+"d": "2026-12-21T23:05:22+00:00",
+"sq": [
+"Lazio"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/89af47eb7d482d15d7502a75b9175d2a.jpg"
+},
+{
+"t": "Premier: l'Aston Villa in 10 batte 2-0 il Chelsea, Var protagonista",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/premier-laston-villa-in-10-batte-2-0-il-chelsea-var-protagonista_a2bada2d-2bfc-4155-84d2-107c822bd0a1.html",
+"d": "2026-12-21T22:43:48+00:00",
+"sq": [
+"Aston Villa",
+"Chelsea"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/b10e0bb5a77644588713efefccc0f41b.jpg"
+},
 {
 "t": "Chivu: 'Inter coraggio ed energia, per la storia'. Gattuso: 'Lazio, niente passi indietro e goditela'",
 "f": "ANSA",
@@ -21,6 +53,17 @@
 "d": "2026-12-21T19:22:16+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/9a48070b94768a62d8b70e9a4ee83083.jpg"
+},
+{
+"t": "Golfo Dianese, mister Mauro Robotti si gode il primato:”Sognare è bello, in questo momento ancora di più”",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/golfo-dianese-mister-mauro-robotti-si-gode-il-primatosognare-e-bello-in-questo-momento-ancora-di-piu/",
+"d": "2026-12-21T18:15:11+00:00",
+"sq": [
+"Golfo Dianese 1923"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_1850-scaled.jpeg"
 },
 {
 "t": "Ceriale. Enea Bonforte firma per la Sampdoria, un nuovo giocatore biancoblu passa a un club professionistico",
@@ -65,6 +108,15 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/75c8b7785dc3f57d594d40a167336a32.jpg"
 },
 {
+"t": "Argentina Taggia Levà, un 2026 da protagonista:”La nostra forza è il gruppo”",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/argentina-taggia-leva-un-2026-da-protagonistala-nostra-forza-e-il-gruppo/",
+"d": "2026-12-21T17:19:50+00:00",
+"sq": [],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/11/DSC_4966-scaled.jpeg"
+},
+{
 "t": "Supercoppa, Guida designato per dirigere Inter-Lazio",
 "f": "ANSA",
 "z": "Italia",
@@ -76,24 +128,25 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/45e617933ece81045faa002f2bd8351e.jpg"
 },
 {
-"t": "Supercoppa, Inter-Lazio in campo martedì alle 21 DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/supercoppa-italiana-inter-lazio-in-campo-martedi-alle-21-diretta_965ed1ad-9d99-4b8f-8b10-06996bbdd477.html",
-"d": "2026-12-21T17:17:30+00:00",
-"sq": [
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/89af47eb7d482d15d7502a75b9175d2a.jpg"
-},
-{
 "t": "Campionato italiano a squadre di Jujitsu, la Liguria conquista il secondo posto assoluto",
 "f": "Riviera24",
 "z": "Imperia",
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737455.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737453.jpg"
+},
+{
+"t": "Dal Ceriale Progetto Calcio alla Sampdoria: il classe 2014 Enea Bonforte firma con la Sampdoria",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/dal-ceriale-progetto-calcio-alla-sampdoria-il-classe-2014-enea-bonforte-firma-con-la-sampdoria/",
+"d": "2026-12-21T17:13:59+00:00",
+"sq": [
+"Ceriale Progetto Calcio",
+"Sampdoria"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-17.57.01.jpeg"
 },
 {
 "t": "Supercoppa: Guida designato per dirigere Inter-Lazio",
@@ -114,6 +167,38 @@
 "d": "2026-12-21T16:52:38+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/d3aa28a8a2a41f1974a5c31dc675e7b4.jpg"
+},
+{
+"t": "UFFICIALE: Nikos Kostenoglou è il nuovo allenatore della Sanremese Calcio",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/ufficiale-nikos-kostenoglou-e-il-nuovo-allenatore-della-sanremese-calcio/",
+"d": "2026-12-21T16:04:18+00:00",
+"sq": [
+"Sanremese Calcio"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000af4c820aa7d0d5ca96ab0f5b-1024x576.png"
+},
+{
+"t": "Winter Season, poker di Biagini e l’Oro Littardi supera 7-2 il Da Mena. Da questa sera si torna a pieno regime",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/winter-season-poker-di-biagini-e-loro-littardi-supera-7-2-il-da-mena-da-questa-sera-si-torna-a-pieno-regime/",
+"d": "2026-12-21T15:55:42+00:00",
+"sq": [],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-10-10-at-08.50.52.jpeg"
+},
+{
+"t": "Under 14 Provinciali, il Vallecrosia Academy batte 5-1 il Golfo Dianese: doppietta di Albanese",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/under-14-provinciali-il-vallecrosia-academy-batte-5-1-il-golfo-dianese-doppietta-di-albanese/",
+"d": "2026-12-21T15:49:27+00:00",
+"sq": [
+"Vallecrosia Academy ASD",
+"Golfo Dianese 1923"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-15.20.18.jpeg"
 },
 {
 "t": "Lo spagnolo Martinez nominato ct degli Stati Uniti",
@@ -152,6 +237,17 @@
 "img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/pallavolo-futura-498677.jpg"
 },
 {
+"t": "Under 17 Provinciali, Ospedaletti di mister Sturaro inarrestabile: tripletta di Vicari e nona vittoria consecutiva",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/under-17-provinciali-ospedaletti-di-mister-sturaro-inarrestabile-tripletta-di-vicari-e-nona-vittoria-consecutiva/",
+"d": "2026-12-21T15:36:21+00:00",
+"sq": [
+"Ospedaletti Calcio"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_5123-scaled.jpeg"
+},
+{
 "t": "Udinese: ds, si cerca un attaccante già abituato alla Serie A",
 "f": "ANSA",
 "z": "Italia",
@@ -170,7 +266,7 @@
 "d": "2026-12-21T15:23:00+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949 Sq. B"
+"Pontelungo 1949"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026.JPG"
 },
@@ -204,6 +300,17 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2015/5/2/5259eb48a0bf86bd2ecd9f03186a7383.jpg"
 },
 {
+"t": "Promozione A, Virtus Sanremese a +7. Mister Fiuzzi:”Nel 2027 vogliamo provare subito a fare l’allungo decisivo”",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/promozione-a-virtus-sanremese-a-7-mister-fiuzzinel-2027-vogliamo-provare-subito-a-fare-lallungo-decisivo/",
+"d": "2026-12-21T12:12:58+00:00",
+"sq": [
+"Virtus Sanremese Calcio"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-11.34.08.jpeg"
+},
+{
 "t": "L'Albissole riparte col 4-1 di Arenzano e Lepera va in testa alla classifica cannonieri",
 "f": "SvSport",
 "z": "Savona",
@@ -213,6 +320,18 @@
 "Albissole 1909 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_albissole_foto_squadra_inverno_2026.jpg"
+},
+{
+"t": "Junior Soccer Under 17, il gol di Adam Essemghouli contro la Virtus Sanremese",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/junior-soccer-under-17-il-gol-di-adam-essemghouli-contro-la-virtus-sanremese/",
+"d": "2026-12-21T12:00:25+00:00",
+"sq": [
+"Virtus Sanremese Calcio",
+"Junior Soccer"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_6085-scaled.jpeg"
 },
 {
 "t": "Serie A: lesioni per Ismajli e Mandragora, Torino in allarme per il derby",
@@ -235,6 +354,17 @@
 "Sanremese Calcio"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/09/calcio_sanremese_mister_festa_serale_agosto_2026.jpg"
+},
+{
+"t": "Colpo di scena Sanremese: esonerato mister Gianluca Festa",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/colpo-di-scena-sanremese-esonerato-mister-gianluca-festa/",
+"d": "2026-12-21T11:06:09+00:00",
+"sq": [
+"Sanremese Calcio"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_0671-2-scaled-1.jpeg"
 },
 {
 "t": "Vado. Riolfo guarda oltre l'1-1: «È la squadra che voglio, per la salvezza servirà questa fame» (VIDEO)",
@@ -459,7 +589,7 @@
 "d": "2026-12-20T18:43:24+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949 Sq. B"
+"Pontelungo 1949"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_gallione_pontelungo_inverno_2026-27.jpg"
 },
@@ -505,136 +635,6 @@
 "Torino"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/7/8/de0ad1f75fafd47d147ed6eb0a2151ee.jpg"
-},
-{
-"t": "Torino: Abate, 'vittoria di sofferenza, così è ancora più bello'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/torino-abate-vittoria-di-sofferenza-cosi-e-ancora-piu-bello_4fd3495c-d65b-4e0a-978d-e62e7238926b.html",
-"d": "2026-12-20T17:33:20+00:00",
-"sq": [
-"Torino"
-],
-"img": "https://www.ansa.it"
-},
-{
-"t": "Cagliari: Pisacane, 'grazie al mercato torneremo a fare punti'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/cagliari-pisacane-grazie-al-mercato-torneremo-a-fare-punti_d63af24f-020e-4a01-8b67-9847e26a7854.html",
-"d": "2026-12-20T17:32:33+00:00",
-"sq": [
-"Cagliari"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/a4d060289a09282da86585e47c9707c6.jpg"
-},
-{
-"t": "Buffon, Bonucci e Chiellini a Buenos Aires per l'addio di Tévez",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/buffon-bonucci-e-chiellini-a-buenos-aires-per-laddio-di-tevez_cd2e4706-9781-47db-816e-d683fb833c42.html",
-"d": "2026-12-20T17:29:51+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2014/12/9/eef7d24ceba4cfe5fecaf3a786f32cad.jpg"
-},
-{
-"t": "Juve: Bremer post Roma, 'il modo migliore per chiudere l'anno'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/juve-bremer-post-roma-il-modo-migliore-per-chiudere-lanno_56f1cff5-f063-482a-b6da-95e19fea5022.html",
-"d": "2026-12-20T17:27:39+00:00",
-"sq": [
-"Roma 1927 Sq. B"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/ca929d708b5611f95be94744335c33a2.jpg"
-},
-{
-"t": "Gila dall'ospedale: 'Grazie, non vi lascerò mai soli'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/gila-dallospedale-grazie-non-vi-lascero-mai-soli_082601f9-3a93-4aaa-bb14-9f03c159b8dc.html",
-"d": "2026-12-20T17:27:18+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/11/8/763929c71bd2e9394a79764d1e2b9bb5.jpg"
-},
-{
-"t": "'Nicola, dimostrato di essere competitivi ma serve pazienza'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/nicola-dimostrato-di-essere-competitivi-ma-serve-pazienza_5e408014-e06d-4e99-ba15-9668792f0718.html",
-"d": "2026-12-20T17:05:57+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/f0cff55c92880a5986735fda80aef2aa.jpg"
-},
-{
-"t": "Serie A: Juric, 'la vittoria del Monza a Venezia è stata completa'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/serie-a-juric-la-vittoria-del-monza-a-venezia-e-stata-completa_dddb39f4-ed8e-465c-8687-d1ab45c449c4.html",
-"d": "2026-12-20T16:55:05+00:00",
-"sq": [
-"Venezia",
-"Monza"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/5/7199344faaad307560780586cbf917d7.jpg"
-},
-{
-"t": "Serie A: per il Torino tre punti sotto l'albero, battuto il Cagliari",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/serie-a-per-il-torino-tre-punti-sotto-lalbero-battuto-il-cagliari_a391c17f-edc3-409c-8b05-20ba85d7c932.html",
-"d": "2026-12-20T16:34:14+00:00",
-"sq": [
-"Cagliari",
-"Torino"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/029b6c8197f41266dd2ff28452b06f97.jpg"
-},
-{
-"t": "Serie A: Monza e Varela non si fermano più, il Venezia rimontato perde ancora",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/serie-a-monza-e-varela-non-si-fermano-piu-il-venezia-rimontato-perde-ancora_697f357f-c2c0-4bb3-b8fa-df253d5344fd.html",
-"d": "2026-12-20T16:27:09+00:00",
-"sq": [
-"Venezia",
-"Monza"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/a773070b5696bf9c345164c6e4668e1c.jpg"
-},
-{
-"t": "Imperia, sconfitta di misura contro il Sestri Levante: finisce 1-2",
-"f": "Riviera24",
-"z": "Imperia",
-"u": "https://www.riviera24.it/2026/12/imperia-sconfitta-di-misura-contro-il-sestri-levante-finisce-1-2-987793/",
-"d": "2026-12-20T16:09:45+00:00",
-"sq": [
-"Sestri Levante 1919 S.r.l",
-"Imperia Calcio Srl"
-],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/11/imperia-calcio-732879.jpg"
-},
-{
-"t": "Serie A: operazione riuscita per Gila, rientro per la prossima stagione",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/serie-a-operazione-riuscita-per-gila-rientro-per-la-prossima-stagione_da873de5-f9ae-46d5-9fd0-73ec01a88a91.html",
-"d": "2026-12-20T16:02:45+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/2466fceb1b6f376e56134034fcc65254.jpg"
-},
-{
-"t": "Serie A: il Monza espugna Venezia 2-1, il Torino batte il Cagliari 1-0",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/20/serie-a-il-monza-espugna-venezia-2-1-il-torino-batte-il-cagliari-1-0_8ac16c83-cce3-46dd-9239-0b17cea94367.html",
-"d": "2026-12-20T15:57:30+00:00",
-"sq": [
-"Cagliari",
-"Venezia",
-"Torino"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/20/1b65a663939325adb6958f697e98cd71.jpg"
 }
 ]
 }
