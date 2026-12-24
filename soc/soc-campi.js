@@ -75,11 +75,12 @@ function socGriglia(){const d=SOC.giorno||sOggi(),v=SOC.vista||"giorno",oggi=sOg
   const head=`<div class="acal-h"><h2><b>${mese[0].toUpperCase()+mese.slice(1)}</b> ${anno}</h2><div class="acal-nav">${sTel()?`<button class="acal-dots" onclick="SOC._altro=[['Cerca un orario libero','socCercaBuco()'],['Chiudi un campo','socChiudiCampo()'],['Stampa la settimana','socStampaSett()']];socAltroMenu()" aria-label="Altre azioni">${sIc("dots",20)}</button>`:""}<button class="acal-add" onclick="socNuovo('${d}')" aria-label="Prenota">+</button><button class="acal-ar" onclick="calVai(-1)" aria-label="Indietro">${'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'}</button><button class="acal-oggi" onclick="SOC.giorno=sOggi();socRender()">Oggi</button><button class="acal-ar" onclick="calVai(1)" aria-label="Avanti"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
    <div class="acal-bar"><div class="acal-seg" role="tablist" style="--i:${vi}"><i></i>${[["giorno","Giorno"],["sett","Settimana"],["mese","Mese"]].map(([k,l])=>`<button role="tab" aria-selected="${v===k}" class="${v===k?"on":""}" onclick="SOC.vista='${k}';socRender()">${l}</button>`).join("")}</div>
    </div>
-   ${db.campi.length>1&&!(sTel()&&v==="giorno")?`<div class="acal-campi">${[...(v==="sett"?[]:[["tutti","Tutti i campi"]]),...db.campi.map(c=>[c.id,c.nome])].map(([k,l])=>`<button class="${(v==="sett"?calCampoSett():SOC.campoF||"tutti")===k?"on":""}" onclick="SOC.campoF='${k}';socRender()">${sEsc(l)}</button>`).join("")}</div>`:""}`;
+   ${db.campi.length>1&&!(sTel()&&v!=="mese")?`<div class="acal-campi">${[...(v==="sett"?[]:[["tutti","Tutti i campi"]]),...db.campi.map(c=>[c.id,c.nome])].map(([k,l])=>`<button class="${(v==="sett"?calCampoSett():SOC.campoF||"tutti")===k?"on":""}" onclick="SOC.campoF='${k}';socRender()">${sEsc(l)}</button>`).join("")}</div>`:""}`;
   const dop=(v==="giorno"?[d]:[0,1,2,3,4,5,6].map(i=>sAdd(lun,i))).some(g=>calOcc(g).some(o=>o.doppio));
-  const avviso=dop&&v!=="mese"&&!(sTel()&&v==="giorno")?`<p class="acal-dop">${sIc("x",14)} Ci sono orari sovrapposti, segnati "Doppio"</p>`:"";
+  const avviso=dop&&v!=="mese"&&!sTel()?`<p class="acal-dop">${sIc("x",14)} Ci sono orari sovrapposti, segnati "Doppio"</p>`:"";
   let body="";
   if(v==="giorno"&&sTel())body=calGiornoTel(d,lun,oggi);
+  else if(v==="sett"&&sTel())body=calSettTel(d,lun,oggi);
   else if(v==="giorno"){body=`<div class="astrip">${[0,1,2,3,4,5,6].map(i=>{const g=sAdd(lun,i),n=new Date(g+"T12:00").getDate(),has=calOcc(g).some(o=>o.k!=="c");return `<button class="${g===d?"sel":""} ${g===oggi?"oggi":""}" onclick="SOC.giorno='${g}';socRender()"><span>${LETT[i+1]}</span><b>${n}</b><i class="${has?"on":""}"></i></button>`}).join("")}</div>
      <p class="acal-data">${sEsc(GIORNI_L[sDow(d)][0].toUpperCase()+GIORNI_L[sDow(d)].slice(1))} ${x.getDate()} ${mese} ${anno}</p>
      ${(()=>{const cols=[];db.campi.filter(c=>(SOC.campoF||"tutti")==="tutti"||c.id===SOC.campoF).sort((a,b)=>(a.ordine||0)-(b.ordine||0)).forEach(c=>{if(c.diviso){cols.push([c,"nord"]);cols.push([c,"sud"])}else cols.push([c,null])});if(!cols.length)cols.push([{id:null,nome:""},null]);
@@ -199,9 +200,9 @@ function calTipoOcc(o){return o.k==="p"?"par":o.k==="q"?"ric":(o.r&&o.r.tipo&&o.
 const CAL_IC={all:'<path d="M12 4l5 15H7z"/><path d="M4 20h16"/>',par:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8l3 2.2-1.1 3.6h-3.8L9 10.2z"/>',eve:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',ric:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',campo:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.5"/>'};
 const calI=(k,z)=>`<svg viewBox="0 0 24 24" width="${z||20}" height="${z||20}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAL_IC[k]}</svg>`;
 function calGiornoTel(d,lun,oggi){const x=new Date(d+"T12:00"),F=SOC.tipoF||"tutte";
-  const strip=`<div class="kgstrip">${[0,1,2,3,4,5,6].map(i=>{const g=sAdd(lun,i),n=new Date(g+"T12:00").getDate(),has=calOcc(g).some(o=>o.k!=="c");return `<button class="${g===d?"sel":""} ${g===oggi?"oggi":""}" onclick="SOC.giorno='${g}';socRender()"><span>${GIORNI[i+1]}</span><b>${n}</b><i class="${has?"on":""}"></i></button>`}).join("")}</div>`;
+  const strip=`<div class="kgstrip">${[0,1,2,3,4,5,6].map(i=>{const g=sAdd(lun,i),n=new Date(g+"T12:00").getDate(),has=calOcc(g).some(o=>o.k!=="c")||calPartiteFuori(g).length;return `<button class="${g===d?"sel":""} ${g===oggi?"oggi":""}" onclick="SOC.giorno='${g}';socRender()"><span>${GIORNI[i+1]}</span><b>${n}</b><i class="${has?"on":""}"></i></button>`}).join("")}</div>`;
   const tutte=calOcc(d),ch=tutte.filter(o=>o.k==="c"),O=tutte.filter(o=>o.k!=="c").sort((a,b)=>a.ini-b.ini);
-  const cnt=k=>O.filter(o=>calTipoOcc(o)===k).length,campi=new Set(O.map(o=>o.campo_id).filter(Boolean)).size;
+  const PF=calPartiteFuori(d);const cnt=k=>O.filter(o=>calTipoOcc(o)===k).length+(k==="par"?PF.length:0),campi=new Set(O.map(o=>o.campo_id).filter(Boolean)).size;
   const V=O.filter(o=>F==="tutte"||calTipoOcc(o)===F);
   const tit=GIORNI_L[sDow(d)][0].toUpperCase()+GIORNI_L[sDow(d)].slice(1)+" "+x.getDate()+" "+MESI[x.getMonth()];
   const filtri=`<div class="kgf">${[["tutte","Tutte",""],["all","Allenamenti","all"],["par","Partite","par"],["eve","Eventi","eve"]].map(([k,l,i])=>`<button class="${F===k?"on":""}" onclick="SOC.tipoF='${k}';socRender()">${i?calI(i,17):""}${l}</button>`).join("")}</div>`;
@@ -210,9 +211,11 @@ function calGiornoTel(d,lun,oggi){const x=new Date(d+"T12:00"),F=SOC.tipoF||"tut
     const dove=[calCampo(o.campo_id),o.meta?"metà "+o.meta:""].filter(Boolean).join(" · ");
     const fn=t==="ric"?"SOC.sub.campi='richieste';socRender()":`socBloccoInfo('${d}','${o.id}')`;
     return `<button class="kgc ${t}" onclick="${fn}"><span class="kgci">${calI(t,22)}</span><span class="kgct"><b>${sEsc(nm)}</b><small>${sHHMM(o.ini)}–${sHHMM(o.fin)}${dove?" · "+sEsc(dove):""}</small></span>${o.doppio?`<em class="kgdop" title="Stesso orario di un altro allenamento" aria-label="Stesso orario di un altro allenamento">!</em>`:""}</button>`};
+  const PV=F==="tutte"||F==="par"?PF:[];const sqN=id=>sSquadra(id).nome;
+  const parte=PV.length?`<div class="kgcampo"><div class="kgch">${calI("par",18)}<b>Partite</b><span>${PV.length}</span></div>${PV.map(p=>`<div class="kgc par"><span class="kgtm"><b>${p.ora?sEsc(p.ora.slice(0,5)):"—"}</b><small>${p.ora?"":"ora da<br>definire"}</small></span><span class="kgct"><b>${sEsc(sqN(p.team_id))} ${p.casa?"vs":"@"} ${sEsc(p.avversario||"")}</b><small>${p.casa?"In casa":"In trasferta"}${p.camp&&p.camp!==sqN(p.team_id)?" · "+sEsc(p.camp):""}${p.gf!=null&&p.gf!==""?" · finita "+sEsc(p.gf)+"–"+sEsc(p.gs):""}</small></span><span class="kgci">${calI("par",20)}</span></div>`).join("")}</div>`:"";
   let corpo="";
-  if(!V.length)corpo=`<div class="kgv">${calI("eve",36)}<b>${F==="tutte"?"Nessuna attività":"Niente in questo giorno"}</b><p>${ch.length?"I campi sono chiusi: "+ch.map(c=>sEsc(calCampo(c.campo_id))).join(", ")+".":"Tocca + per prenotare un campo."}</p></div>`;
-  else{const campi=[...new Set(V.map(o=>(o.campo_id||"")+"|"+(o.meta||"")))].sort((x,y)=>{const m=k=>Math.min(...V.filter(o=>(o.campo_id||"")+"|"+(o.meta||"")===k).map(o=>o.ini));return m(x)-m(y)||x.localeCompare(y)});
+  if(!V.length&&!PV.length)corpo=`<div class="kgv">${calI("eve",36)}<b>${F==="tutte"?"Nessuna attività":"Niente in questo giorno"}</b><p>${ch.length?"I campi sono chiusi: "+ch.map(c=>sEsc(calCampo(c.campo_id))).join(", ")+".":"Tocca + per prenotare un campo."}</p></div>`;
+  else if(V.length){const campi=[...new Set(V.map(o=>(o.campo_id||"")+"|"+(o.meta||"")))].sort((x,y)=>{const m=k=>Math.min(...V.filter(o=>(o.campo_id||"")+"|"+(o.meta||"")===k).map(o=>o.ini));return m(x)-m(y)||x.localeCompare(y)});
     corpo=campi.map(k=>{const [cid,meta]=k.split("|");const L=V.filter(o=>(o.campo_id||"")===cid&&(o.meta||"")===meta);
       const slot={};L.forEach(o=>{const t=calTipoOcc(o),key=o.ini+"-"+o.fin+"-"+(t==="par"||t==="ric"?o.id:t);(slot[key]=slot[key]||[]).push(o)});
       const cards=Object.values(slot).sort((x,y)=>x[0].ini-y[0].ini).map(G=>{const o=G[0],t=calTipoOcc(o);
@@ -222,6 +225,36 @@ function calGiornoTel(d,lun,oggi){const x=new Date(d+"T12:00"),F=SOC.tipoF||"tut
         return `<button class="kgc ${t}" onclick="${fn}"><span class="kgtm"><b>${sHHMM(o.ini)}</b><small>${sHHMM(o.fin)}</small></span><span class="kgct"><b>${sEsc(nm)}</b><small>${sEsc(sq.join(" · ")||"")}</small>${G.length>1?`<em class="kginsieme">${G.length} squadre insieme</em>`:""}</span><span class="kgci">${calI(t,20)}</span></button>`}).join("");
       return `<div class="kgcampo"><div class="kgch">${calI("campo",18)}<b>${sEsc(calCampo(cid)||"Senza campo")}${meta?` <small>· metà ${sEsc(meta)}</small>`:""}</b><span>${L.length}</span></div>${cards}</div>`}).join("")}
   const rie=`<div class="kgr">${[["all",cnt("all"),"Allenamenti"],["par",cnt("par"),"Partite"],["eve",cnt("eve"),"Eventi"],["campo",campi,"Campi occupati"]].map(([i,n,l])=>`<div class="${n&&i==="all"?"on":""}">${calI(i,20)}<span><b>${n}</b>${l}</span></div>`).join("")}</div>`;
-  return strip+`<div class="kgd"><h3>${sEsc(tit)}</h3><span>${calI("eve",15)} ${O.length} ${O.length===1?"attività":"attività"}</span></div>`+filtri+corpo+(O.length?rie:"")}
+  const tot=O.length+PF.length;return strip+`<div class="kgd"><h3>${sEsc(tit)}</h3><span>${calI("eve",15)} ${tot} attività</span></div>`+filtri+parte+corpo+(tot?rie:"")}
 
 function calSlot(d,ids){const L=ids.split(",").map(id=>calOcc(d).find(o=>o.id===id)).filter(Boolean);socPannello(`<h2>${sHHMM(L[0].ini)}–${sHHMM(L[0].fin)}</h2><p class="snote">${sEsc(calCampo(L[0].campo_id))}${L[0].meta?" · metà "+sEsc(L[0].meta):""}</p><div class="slist saltro">${L.map(o=>`<button class="srow" onclick="socChiudiPannello();socBloccoInfo('${d}','${o.id}')"><b>${sEsc(o.team_id?sSquadra(o.team_id).nome:"Attività")}</b><span class="sch">›</span></button>`).join("")}</div>`)}
+
+// ---------- partite dai calendari ufficiali, aggiunte da sole al calendario della società
+function socClubKey(n){return tkey(String(n||"").toLowerCase().replace(/\(.*?\)/g," ").replace(/\b(a\.?s\.?d\.?|s\.?s\.?d\.?|u\.?s\.?d?\.?|a\.?c\.?|f\.?c\.?|calcio|polisportiva|sporting|club|football|asd|ssd|srl|19\d\d|20\d\d)\b/g," "))}
+function socCatMatch(nome,c){const t=(c.categoria||"").toLowerCase(),n=String(nome||"").toLowerCase();if(/femminil/.test(t)!==/femminil/.test(n))return false;if(/calcio a 5|futsal/.test(t))return /calcio a 5|futsal/.test(n);
+  if(/junior/.test(n))return /junior/.test(t);
+  let u=(n.match(/under\s*(\d+)/)||[])[1];if(!u&&/allievi/.test(n))u="17";if(!u&&/giovanissimi/.test(n))u="15";
+  if(u)return t.includes("under "+u)||(u==="17"&&/allievi/.test(t))||(u==="15"&&/giovanissimi/.test(t));
+  if(/junior/.test(n))return /junior/.test(t);
+  if(/esordienti|pulcini|piccoli|primi calci|scuola/.test(n))return false;
+  return campLiv(c)<=8&&!/under|junior|allievi|giovanissimi/.test(t)}
+async function socAutoPartite(){const db=SOC.db;SOC._autoDb=db;if(!db||db.demo)return;let C;try{C=await pubLoad()}catch(e){return}if(!C||!C.length||SOC.db!==db)return;
+  const ck=socClubKey((db.club&&db.club.nome)||S.clubName);if(ck.length<4)return;const nos=k=>k&&(k===ck||(k.length>=4&&(k.startsWith(ck)||ck.startsWith(k))));
+  const gia=new Set(db.tutte.map(p=>p.team_id+"|"+p.data));let n=0;
+  (db.squadre||[]).filter(s=>!SOC.stagione||!s.season_id||s.season_id===SOC.stagione).forEach(s=>{const cat=(db.categorie.find(x=>x.id===s.categoria_id)||{}).nome||"";
+    C.filter(c=>socCatMatch(cat+" "+s.nome,c)).forEach(c=>{const d=c.dati||{};[...(d.risultati||[]),...(d.programma||[])].forEach(m=>{const hc=nos(tkey(m.casa)),ho=nos(tkey(m.ospite));if(!(hc||ho)||!m.data||gia.has(s.id+"|"+m.data))return;gia.add(s.id+"|"+m.data);
+      const p={team_id:s.id,data:m.data,ora:m.ora||"",avversario:hc?m.ospite:m.casa,casa:hc,gf:m.gc==null?null:(hc?m.gc:m.go),gs:m.gc==null?null:(hc?m.go:m.gc),auto:true,camp:campNome(c).n};db.tutte.push(p);if(hc)db.partite.push({team_id:s.id,data:m.data,ora:m.ora||"",avversario:m.ospite,luogo:"",auto:true});n++})})});
+  if(n&&SOC.db===db)socRender()}
+
+function calPartiteFuori(d){const casa=socCampoPartite();return (SOC.db.tutte||[]).filter(p=>p.data===d&&!(p.casa&&p.ora&&casa)&&(SOC.categoria==="tutte"||sSquadra(p.team_id).categoria_id===SOC.categoria)).sort((a,b)=>(a.ora||"99").localeCompare(b.ora||"99"))}
+
+// ---------- Settimana da telefono: un giorno sotto l'altro, righe compatte
+function calSettTel(d,lun,oggi){const sqN=id=>sSquadra(id).nome;
+  return `<div class="kgw">${[0,1,2,3,4,5,6].map(i=>{const g=sAdd(lun,i),x=new Date(g+"T12:00");
+    const O=calOcc(g).filter(o=>o.k!=="c"&&o.k!=="p").sort((a,b)=>a.ini-b.ini),ch=calOcc(g).filter(o=>o.k==="c");
+    const slot={};O.forEach(o=>{const t=calTipoOcc(o),k=o.ini+"-"+o.fin+"-"+(o.campo_id||"")+"-"+(o.meta||"")+"-"+(t==="ric"?o.id:t);(slot[k]=slot[k]||[]).push(o)});
+    const righe=Object.values(slot).map(G=>{const o=G[0],t=calTipoOcc(o);return {ini:o.ini,h:`<div class="kgwr ${t}"><span class="kgwt">${sHHMM(o.ini)}<small>${sHHMM(o.fin)}</small></span><span class="kgwx"><b>${t==="ric"?"Richiesta in attesa":t==="eve"?sEsc(sTipo(o.r&&o.r.tipo)||"Evento"):"Allenamento"}</b><small>${sEsc(G.map(x=>x.team_id?sqN(x.team_id):"").filter(Boolean).join(" · "))}${o.campo_id?" — "+sEsc(calCampo(o.campo_id))+(o.meta?" metà "+sEsc(o.meta):""):""}</small></span></div>`}});
+    const casa=socCampoPartite();(SOC.db.tutte||[]).filter(p=>p.data===g&&(SOC.categoria==="tutte"||sSquadra(p.team_id).categoria_id===SOC.categoria)).forEach(p=>righe.push({ini:p.ora?sMin(p.ora):9999,h:`<div class="kgwr par"><span class="kgwt">${p.ora?sEsc(p.ora.slice(0,5)):"—"}<small>${p.ora?"partita":"da definire"}</small></span><span class="kgwx"><b>${sEsc(sqN(p.team_id))} ${p.casa?"vs":"@"} ${sEsc(p.avversario||"")}</b><small>${p.casa?"In casa":"In trasferta"}</small></span></div>`}));
+    righe.sort((a,b)=>a.ini-b.ini);
+    const lab=GIORNI_L[sDow(g)][0].toUpperCase()+GIORNI_L[sDow(g)].slice(1)+" "+x.getDate();
+    return `<div class="kgwd${g===oggi?" oggi":""}"><button class="kgwh" onclick="SOC.giorno='${g}';SOC.vista='giorno';socRender()"><b>${lab}</b>${g===oggi?"<em>Oggi</em>":""}<span>${righe.length?righe.length+(righe.length===1?" attività":" attività"):ch.length?"Campi chiusi":"Libero"}</span><span class="sch">›</span></button>${righe.map(r=>r.h).join("")}</div>`}).join("")}</div>`}

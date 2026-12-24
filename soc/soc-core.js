@@ -96,6 +96,7 @@ const SOC_VIEWS={};
 function socRender(){if(!socAttiva())return;document.body.classList.add("soc-on");socMenu();const app=$("#app");
   if(!SOC.carico){app.innerHTML=`<div class="sv"><div class="sskel"></div><div class="sskel"></div></div>`;socCarica();return}
   if(SOC.carico!=="ok"){app.innerHTML=`<div class="sv"><div class="sempty"><b>${sEsc(SOC.err||"Caricamento…")}</b><button class="sp p" onclick="SOC.carico=false;socCarica(true)">Riprova</button></div></div>`;return}
+  if(typeof socAutoPartite==="function"&&SOC._autoDb!==SOC.db)socAutoPartite();
   const f=SOC_VIEWS[SOC.schermata]||SOC_VIEWS.campi;let body="";try{body=f()}catch(e){console.error(e);body=`<div class="sempty"><b>Qualcosa non ha funzionato</b><p>${sEsc(e.message)}</p></div>`}
   app.innerHTML=`<div class="sv">${socBarra()}${body}</div>${socSelBar()}`;const fab=$("#fab");if(fab)fab.hidden=true}
 function socMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const voci=SOC_VOCI.filter(([k])=>k!=="quote"||socPuo("cassa.leggere"));
