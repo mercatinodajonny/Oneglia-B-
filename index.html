@@ -687,9 +687,9 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 #pub .hrow.my::before,.hv3 .hrow.my::before,.lv3 .hrow.my::before{display:none}#pub .mr-t.my .n{flex:0 1 auto}#pub .mr-t .mystar{flex:none;color:#F5B400;margin:0 auto 0 -4px}
 #pub .v3c .hrow{padding:6px 0}#pub .v3c .mr-st{min-height:40px}#pub .v3c .mr-tm{gap:2px}#pub .v3c .mr-t{font-size:15px;min-height:22px}#pub .v3c .mr-t img{width:20px!important;height:20px!important}#pub .v3c .hcat{display:none}
 
-#pub .pbar button.on{color:#15803D!important;background:var(--gz-acc-bg,#E8F7EE)!important}
+#pub .pbar button.on{color:var(--gz-acc-dk)!important;background:var(--gz-acc-bg,var(--gz-acc-bg))!important}
 /* Home pubblica · stile di riferimento */
-:root{--gz-acc:#16A34A;--gz-acc-bg:#E8F7EE}
+:root{--gz-acc:var(--gz-acc);--gz-acc-bg:var(--gz-acc-bg)}
 .hdt button.on{color:var(--gz-ink)!important}.hdt button.on::after{background:var(--gz-acc)!important}.hdt i{background:var(--gz-acc)!important}
 .v3top h2{font-size:26px!important;font-weight:800!important;letter-spacing:-.025em}
 .h4all{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gz-line);background:var(--gz-card);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--gz-ink);cursor:pointer}
@@ -706,20 +706,20 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 .hfav button>:first-child{width:56px!important;height:56px!important}.hfav button.fsq{width:76px}
 
 .onb .ppfoot{display:flex!important;flex-direction:column!important;gap:0!important}.onb .ppfoot>button{width:100%;flex:none!important}
-.onbbar i:nth-child(1){background:#16A34A!important}.onbbar i:nth-child(2){background:#fff!important;box-shadow:inset 0 0 0 1px #D5D9DF}.onbbar i:nth-child(3){background:#DC2626!important}.onbbar i:not(.on){opacity:.25}
+.onbbar i:nth-child(1){background:var(--gz-acc)!important}.onbbar i:nth-child(2){background:#fff!important;box-shadow:inset 0 0 0 1px #D5D9DF}.onbbar i:nth-child(3){background:#DC2626!important}.onbbar i:not(.on){opacity:.25}
 .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ptile .pimg{width:68px!important;height:68px!important;border-radius:50%;background:#fff;border:1px solid var(--gz-line);display:grid!important;place-items:center;overflow:hidden;flex:none}.ptile .pimg>*{width:46px!important;height:46px!important;min-width:0!important;box-shadow:none!important;border:0!important;background:none!important;border-radius:0!important;padding:0!important;display:grid;place-items:center}.ptile .pimg img{width:46px!important;height:46px!important;object-fit:contain!important;box-shadow:none!important;background:none!important;border-radius:0!important}
 /* percorso d'ingresso */
 .onb{min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 12px) 20px 150px;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
-.onblogo{height:34px;width:auto;align-self:center;margin:4px 0 14px}.onbbar{display:flex;gap:6px;margin:0 auto 22px;width:160px}.onbbar i{flex:1;height:4px;border-radius:4px;background:var(--gz-line)}.onbbar i.on{background:#16A34A}
+.onblogo{height:34px;width:auto;align-self:center;margin:4px 0 14px}.onbbar{display:flex;gap:6px;margin:0 auto 22px;width:160px}.onbbar i{flex:1;height:4px;border-radius:4px;background:var(--gz-line)}.onbbar i.on{background:var(--gz-acc)}
 .ppick .onbbar{margin:6px 0 16px}
 .onb h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
 .onbl{display:flex;flex-direction:column;gap:10px;margin-top:18px}.onbo{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--gz-card);border:1.5px solid var(--gz-line);border-radius:18px;padding:14px;font:inherit;color:var(--gz-ink);cursor:pointer}
-.onbo.on{border-color:#16A34A;background:#F3FBF6}.onbi{width:44px;height:44px;border-radius:50%;background:var(--gz-fill);display:grid;place-items:center;flex:none}.onbo.on .onbi{background:#E1F4E8;color:#15803D}
+.onbo.on{border-color:var(--gz-acc);background:var(--gz-acc-bg)}.onbi{width:44px;height:44px;border-radius:50%;background:var(--gz-fill);display:grid;place-items:center;flex:none}.onbo.on .onbi{background:var(--gz-acc-bg);color:var(--gz-acc-dk)}
 .onbt{flex:1;min-width:0}.onbt b{display:block;font-size:16px}.onbt small{font-size:13.5px;color:var(--gz-muted);line-height:1.3}
-.onbr{width:22px;height:22px;border-radius:50%;border:2px solid var(--gz-faint);flex:none;position:relative}.onbo.on .onbr{border-color:#16A34A}.onbo.on .onbr::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#16A34A}
-.onbacc,.onbsec{display:block;width:100%;margin-top:10px;border:0;background:none;font:inherit;font-size:15px;color:var(--gz-ink2);padding:10px;cursor:pointer}.onbacc b{color:#15803D}.onbsec{border:1px solid var(--gz-line);background:var(--gz-card);border-radius:999px;font-weight:600;color:var(--gz-ink)}
-.onbok{text-align:center;align-items:center}.onbck{width:96px;height:96px;border-radius:50%;background:#E8F7EE;color:#16A34A;display:grid;place-items:center;margin:26px auto 18px}
-.ppgo{background:#16A34A!important;color:#fff!important}.bgo{background:#16A34A!important;color:#fff!important}
+.onbr{width:22px;height:22px;border-radius:50%;border:2px solid var(--gz-faint);flex:none;position:relative}.onbo.on .onbr{border-color:var(--gz-acc)}.onbo.on .onbr::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--gz-acc)}
+.onbacc,.onbsec{display:block;width:100%;margin-top:10px;border:0;background:none;font:inherit;font-size:15px;color:var(--gz-ink2);padding:10px;cursor:pointer}.onbacc b{color:var(--gz-acc-dk)}.onbsec{border:1px solid var(--gz-line);background:var(--gz-card);border-radius:999px;font-weight:600;color:var(--gz-ink)}
+.onbok{text-align:center;align-items:center}.onbck{width:96px;height:96px;border-radius:50%;background:var(--gz-acc-bg);color:var(--gz-acc);display:grid;place-items:center;margin:26px auto 18px}
+.ppgo{background:var(--gz-acc)!important;color:#fff!important}.bgo{background:var(--gz-acc)!important;color:#fff!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -731,13 +731,14 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-26">
-<link rel="stylesheet" href="video/video.css?v=2026-12-24-26">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-26">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-26">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-24-26">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-26">
-<script src="gzacct.js?v=2026-12-24-26"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-25-01">
+<link rel="stylesheet" href="video/video.css?v=2026-12-25-01">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-25-01">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-25-01">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-25-01">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-25-01">
+<link rel="stylesheet" href="ds/tema.css?v=2026-12-25-01">
+<script src="gzacct.js?v=2026-12-25-01"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -818,7 +819,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-24-26";;
+const BUILD="2026-12-25-01";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -5920,19 +5921,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-24-26"></script>
-<script src="gio/gio.js?v=2026-12-24-26"></script>
-<script src="video/video.js?v=2026-12-24-26"></script>
-<script src="mis/mis.js?v=2026-12-24-26"></script>
-<script src="soc/soc-core.js?v=2026-12-24-26"></script>
-<script src="soc/soc-campi.js?v=2026-12-24-26"></script>
-<script src="soc/soc-orari.js?v=2026-12-24-26"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-24-26"></script>
-<script src="soc/soc-quote.js?v=2026-12-24-26"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-24-26"></script>
-<script src="soc/soc-staff.js?v=2026-12-24-26"></script>
-<script src="soc/soc-stampe.js?v=2026-12-24-26"></script><script src="soc/soc-documenti.js?v=2026-12-24-26"></script>
-<script src="soc/soc-societa.js?v=2026-12-24-26"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-24-26"></script><script src="soc/soc-panoramica.js?v=2026-12-24-26"></script><script src="soc/soc-avvisi.js?v=2026-12-24-26"></script><script src="soc/soc-contabilita.js?v=2026-12-24-26"></script>
+<script src="gzsel.js?v=2026-12-25-01"></script>
+<script src="gio/gio.js?v=2026-12-25-01"></script>
+<script src="video/video.js?v=2026-12-25-01"></script>
+<script src="mis/mis.js?v=2026-12-25-01"></script>
+<script src="soc/soc-core.js?v=2026-12-25-01"></script>
+<script src="soc/soc-campi.js?v=2026-12-25-01"></script>
+<script src="soc/soc-orari.js?v=2026-12-25-01"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-25-01"></script>
+<script src="soc/soc-quote.js?v=2026-12-25-01"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-25-01"></script>
+<script src="soc/soc-staff.js?v=2026-12-25-01"></script>
+<script src="soc/soc-stampe.js?v=2026-12-25-01"></script><script src="soc/soc-documenti.js?v=2026-12-25-01"></script>
+<script src="soc/soc-societa.js?v=2026-12-25-01"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-25-01"></script><script src="soc/soc-panoramica.js?v=2026-12-25-01"></script><script src="soc/soc-avvisi.js?v=2026-12-25-01"></script><script src="soc/soc-contabilita.js?v=2026-12-25-01"></script>
 </body>
 </html>

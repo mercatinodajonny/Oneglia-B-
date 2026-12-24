@@ -1,0 +1,29 @@
+/* ===== GOLAZO · stile 3 (Revolut): Manrope, sfumatura blu-viola in alto, card bianche molto arrotondate, nero per le azioni, blu per gli accenti ===== */
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-800.woff2) format("woff2");font-weight:800;font-display:swap}
+html:root{--gz-acc:#3B6CF6;--gz-acc-dk:#2F56D9;--gz-acc-bg:#EEF2FF;--gz-bg:#F4F4F8;--gz-font:Manrope,-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
+  --gz-sfondo:radial-gradient(80% 340px at 8% 0%,#8FB8FF 0%,rgba(143,184,255,0) 70%),radial-gradient(70% 320px at 100% 40px,#C2A8FF 0%,rgba(194,168,255,0) 70%),linear-gradient(180deg,#7EA6FA 0px,#B9CCFB 220px,#F4F4F8 430px) no-repeat,#F4F4F8}
+html body,html body :is(button,input,select,textarea,a,span,b,small,p,h1,h2,h3,h4,em,label,td,th,div){font-family:var(--gz-font)!important}
+html{background:#F4F4F8}
+body,#pub,body.soc-on,body.gio-on{background:var(--gz-sfondo)!important;background-attachment:scroll!important}
+/* titoli più decisi */
+:is(.v3top h2,.sv h1,.dsh-h h1,.g-pg h1,.gh1,.ptit){font-weight:800!important;letter-spacing:-.025em}
+/* card: bianche, angoli 22, niente bordi duri */
+:is(.card,.v3c,.h4c,.dsh-c,.scard,.slist,.stab,.g-card,.g-list,.gcard,.glist,.kgcampo,.kgwd,.gcom,.h4vuoto,.onbo,.ptile,.src,.dsh-k,.dsh-q button){border-radius:22px!important;border-color:transparent!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important}
+:is(.dsh-k,.dsh-q button){background:rgba(255,255,255,.72)!important;backdrop-filter:blur(8px)}
+.dsh-k b{font-size:30px!important;font-weight:800!important}
+/* azioni: nero pieno, a pillola */
+:is(.sp.p,.g-btn.pri,.btn.p,.ppgo,.bgo,.h4p,.cta .b1){background:#191C1F!important;color:#fff!important;border-radius:999px!important}
+.gcomgo{border-radius:999px!important}
+/* link e stati attivi in blu */
+:is(.sh a,.v3top a,.dsh-ct a,.g-h3 a,.glink){color:var(--gz-acc)!important}
+.hdt button.on::after{background:var(--gz-acc)!important}
+#pub .pbar button.on{color:var(--gz-acc)!important;background:var(--gz-acc-bg)!important}
+/* barre in basso: bianche, nette */
+:is(#pub .pbar,nav.bar){background:rgba(255,255,255,.94)!important}
+@media (min-width:1000px){body.soc-on{background:var(--gz-sfondo)!important}body.soc-on nav.bar{background:#fff!important}}
+html body .sbar{background:transparent!important;border-bottom:0!important}html body .sbar.stuck,html body .sbar[data-stuck]{background:rgba(244,244,248,.9)!important}
+html body.soc-on .sbar{background:transparent!important;border-bottom:0!important}

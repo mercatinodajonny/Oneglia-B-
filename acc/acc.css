@@ -57,9 +57,9 @@
 #pub .chi-2{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){#pub .chi-2{grid-template-columns:1fr 1fr}}
 #pub .chi-card{background:var(--gz-card);border:1px solid var(--gz-line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--gz-sh2)}
 #pub .chi-ch{display:flex;gap:14px;align-items:center}#pub .chi-ch b{display:block;font-size:22px;letter-spacing:-.01em;color:var(--gz-ink)}#pub .chi-ch small{display:block;color:var(--gz-muted);font-size:15px;margin-top:2px}
-#pub .chi-ci{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--gz-fill);color:var(--gz-ink)}#pub .chi-card.fan .chi-ci{background:#E7F6EC;color:#16A34A}
-#pub .chi-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}#pub .chi-card li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--gz-ink)}#pub .chi-card li svg{color:#16A34A;flex:none}
-#pub .chi-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:999px;font:700 17px var(--gz-font);cursor:pointer;margin-top:auto;background:#111214;color:#fff}#pub .chi-card.fan .chi-go{background:#16A34A}
+#pub .chi-ci{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--gz-fill);color:var(--gz-ink)}#pub .chi-card.fan .chi-ci{background:#E7F6EC;color:var(--gz-acc)}
+#pub .chi-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}#pub .chi-card li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--gz-ink)}#pub .chi-card li svg{color:var(--gz-acc);flex:none}
+#pub .chi-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:999px;font:700 17px var(--gz-font);cursor:pointer;margin-top:auto;background:#111214;color:#fff}#pub .chi-card.fan .chi-go{background:var(--gz-acc)}
 #pub .chi-al{color:var(--gz-muted);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:22px 4px 8px}
 #pub .chi-altri{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:760px){#pub .chi-altri{grid-template-columns:repeat(3,1fr)}}
 #pub .chi-altri button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:18px;padding:10px 12px;font:inherit;color:var(--gz-ink);cursor:pointer}
