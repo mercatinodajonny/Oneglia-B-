@@ -8,11 +8,11 @@ const SOC_CAMPI=[["Denominazione",[["nome","Denominazione completa"],["forma_giu
   ["Sede e contatti",[["sede_legale","Sede legale"],["impianto","Indirizzo dell'impianto"],["pec","PEC","email"],["email","Email","email"],["telefono","Telefono","tel"],["iban","IBAN"]]],
   ["Persone",[["legale_nome","Legale rappresentante: nome e cognome"],["legale_cf","Legale rappresentante: codice fiscale"],["safeguarding","Responsabile safeguarding"],["colori","Colori sociali"]]]];
 SOC_VIEWS.societa=function(){const sub=SOC.sub.societa||"dati";const tabs=socTabs("societa",[["dati","Dati della società"],["stagioni","Stagioni e categorie"]]);
-  if(sub==="stagioni")return socTesta("Società","Stagioni, categorie, squadre e mister")+tabs+socStagioni();
+  if(sub==="stagioni")return socTesta("Impostazioni","Stagioni, categorie, squadre e mister")+tabs+socStagioni();
   const c=SOC.db.club||{},ed=can("societa.gestire")&&!socDemo()&&!socSolaLettura();
   const fld=([k,l,t,o])=>t==="sel"?`<label class="sfld"><span>${l}</span><select id="so_${k}" ${ed?"":"disabled"} onchange="$('#soSave').hidden=false">${o.map(x=>`<option ${c[k]===x?"selected":""}>${x}</option>`).join("")}</select></label>`
     :`<label class="sfld"><span>${l}</span><input id="so_${k}" type="${t||"text"}" value="${sEsc(c[k]||"")}" ${ed?"":"readonly"} oninput="$('#soSave').hidden=false"></label>`;
-  return socTesta("Società",c.stato==="prova"?"In prova: l'abbonamento lo attiva Golazo dopo il controllo dei dati":c.stato==="attiva"?"Abbonamento attivo":"")+tabs+
+  return socTesta("Impostazioni",c.stato==="prova"?"In prova: l'abbonamento lo attiva Golazo dopo il controllo dei dati":c.stato==="attiva"?"Abbonamento attivo":"")+tabs+
    `<div class="scard sstemma">${c.stemma?`<img src="${sEsc(c.stemma)}" alt="Stemma">`:`<span class="sini lg">${sEsc((c.nome||"S")[0])}</span>`}<div><b>${sEsc(c.nome||"")}</b><span>Stemma</span></div>${ed?`<label class="sp sm">${c.stemma?"Cambia":"Carica"}<input type="file" accept="image/*" hidden onchange="socImg('stemma',this.files[0])"></label>`:""}</div>
    <div class="scard sstemma">${c.firma?`<img src="${sEsc(c.firma)}" alt="Firma e timbro">`:`<span class="sini lg">✍︎</span>`}<div><b>Firma e timbro del presidente</b><span>Compare sulle ricevute e sui PDF</span></div>${ed?`<label class="sp sm">${c.firma?"Cambia":"Carica"}<input type="file" accept="image/*" hidden onchange="socImg('firma',this.files[0])"></label>`:""}</div>
    ${SOC_CAMPI.map(([g,L])=>`<h3 class="sh3">${g}</h3><div class="scard sgrid2">${L.map(fld).join("")}</div>`).join("")}

@@ -3,10 +3,10 @@
 const SCAD_STAFF=[["patentino","Patentino"],["blsd","Corso BLSD (defibrillatore)"],["safeguarding","Formazione safeguarding"],["penale","Certificato penale"]];
 const sScad=d=>{if(!d)return {k:"r",t:"Mancante"};const n=Math.round((new Date(d)-new Date(sOggi()))/864e5);return n<0?{k:"r",t:"Scaduto"}:n<=30?{k:"y",t:"Scade il "+sData(d)}:{k:"g",t:"Valido fino al "+sData(d)}};
 SOC_VIEWS.staff=function(){const sub=SOC.sub.staff||"persone";const tabs=socTabs("staff",[["persone","Persone"],["contratti","Contratti"],["compensi","Compensi"],["permessi","Permessi"]]);const db=SOC.db;
-  if(sub==="contratti")return socTesta("Staff e contratti","Contratti e accordi",["+ Nuovo contratto","socContratto()"])+tabs+socContratti();
-  if(sub==="compensi")return socTesta("Staff e contratti","Registro compensi")+tabs+socCompensi();
-  if(sub==="permessi")return socTesta("Staff e contratti","Chi può fare cosa",can("utenti.gestire")?["Invita persona","socInvita()"]:null)+tabs+socPermessi();
-  return socTesta("Staff e contratti",db.staff.length+" persone",["+ Aggiungi persona","socStaffForm()"])+tabs+(db.staff.length?`<div class="stab"><table><thead><tr><th>Nome</th><th>Ruolo</th><th>Squadre</th><th>Telefono</th>${SCAD_STAFF.map(([,l])=>`<th>${l}</th>`).join("")}</tr></thead><tbody>
+  if(sub==="contratti")return socTesta("Staff","Contratti e accordi",["+ Nuovo contratto","socContratto()"])+tabs+socContratti();
+  if(sub==="compensi")return socTesta("Staff","Registro compensi")+tabs+socCompensi();
+  if(sub==="permessi")return socTesta("Staff","Chi può fare cosa",can("utenti.gestire")?["Invita persona","socInvita()"]:null)+tabs+socPermessi();
+  return socTesta("Staff",db.staff.length+" persone",["+ Aggiungi persona","socStaffForm()"])+tabs+(db.staff.length?`<div class="stab"><table><thead><tr><th>Nome</th><th>Ruolo</th><th>Squadre</th><th>Telefono</th>${SCAD_STAFF.map(([,l])=>`<th>${l}</th>`).join("")}</tr></thead><tbody>
     ${db.staff.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(s=>`<tr><td><button class="slink" onclick="socStaffForm('${s.id}')">${sEsc(s.nome)}</button></td><td>${sEsc(s.ruolo||"")}</td><td>${sEsc((s.team_ids||[]).map(id=>sSquadra(id).nome).join(", "))}</td><td>${s.telefono?`<a href="tel:${sEsc(s.telefono)}">${sEsc(s.telefono)}</a>`:"—"}</td>${SCAD_STAFF.map(([k])=>`<td>${sTag(sScad((s.scadenze||{})[k]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
     :`<div class="sempty"><b>Nessuna persona nello staff</b></div>`)};
 function socStaffForm(id){const s=id?SOC.db.staff.find(x=>x.id===id):{scadenze:{},team_ids:[]};const sq=socSquadreCat("tutte");
