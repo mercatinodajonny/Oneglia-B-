@@ -1,15 +1,100 @@
 {
-"aggiornato": "2026-12-24T08:45+00:00",
+"aggiornato": "2026-12-24T16:26+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
-"t": "Il mare d'inverno, il fascino dei borghi e il caro-neve: così la Riviera si gioca la partita del turismo natalizio",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/24/leggi-notizia/argomenti/altre-notizie/articolo/il-mare-dinverno-il-fascino-dei-borghi-e-il-caro-neve-cosi-la-riviera-si-gioca-la-partita-del-tu.html",
-"d": "2026-12-24T06:21:00+00:00",
+"t": "Napoli, De Laurentiis 'tifosi delusi? Non si può solo vincere'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/napoli-de-laurentiis-tifosi-delusi-non-si-puo-solo-vincere_364d2147-6b01-417f-9a2e-ee11f91d5101.html",
+"d": "2026-12-24T15:58:37+00:00",
+"sq": [
+"Napoli"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/14/8fe76de0edc8cad367385a49d874476b.jpg"
+},
+{
+"t": "Nuovo stadio di Cagliari, slitta di un mese e mezzo termine bando di gara",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/nuovo-stadio-di-cagliari-slitta-di-un-mese-e-mezzo-termine-bando-di-gara_32332a2b-aaba-4058-8903-7b97a4cd0667.html",
+"d": "2026-12-24T15:36:43+00:00",
+"sq": [
+"Cagliari"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2025/11/12/93f14c4eca7d33d88daeda3e1de3ca77.jpg"
+},
+{
+"t": "Torna album 'Calciatrici', per terzo anno Panini dedica collezione al calcio femminile",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/torna-album-calciatrici-per-terzo-anno-panini-dedica-collezione-al-calcio_faf1876a-8b5c-4fb4-8aba-efd0e2a519eb.html",
+"d": "2026-12-24T13:38:55+00:00",
 "sq": [],
-"img": "https://www.sanremonews.it/fileadmin/archivio/sanremonews/2025/12/luci_sanremo_ponte_immacolata_-_7dic2025__9_.jpg"
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/6b5efee2ed7b84f386934d5f9b5d3196.jpg"
+},
+{
+"t": "Totti e il retroscena su Luis Enrique: 'A Roma non gli abbiamo dato una grandissima mano'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/totti-e-retroscena-su-luis-enriquea-roma-non-gli-abbiamo-dato-una_e8e4f772-f3b7-45ef-abbb-d152c63a7089.html",
+"d": "2026-12-24T12:22:11+00:00",
+"sq": [
+"Roma"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/1339a33e4f5ea17f10ded16395af1320.jpg"
+},
+{
+"t": "COMUNICATO STAMPA PONTELUNGO: LA PRESA DI POSIZIONE DEL PRESIDENTE MICHELE NERI DOPO LA GARA CON LA VIRTUS SANREMESE",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/comunicato-stampa-pontelungo-la-presa-di-posizione-del-presidente-michele-neri-dopo-la-gara-con-la-virtus-sanremese/",
+"d": "2026-12-24T12:19:31+00:00",
+"sq": [
+"Virtus Sanremese Calcio",
+"Pontelungo 1949"
+],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/68186.png"
+},
+{
+"t": "Cristiano Ronaldo vince Supercoppa saudita e vola a quota 37 trofei",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/calcio-cristiano-ronaldo-vince-supercoppa-saudita-e-vola-a-quota-37-trofei_48683512-ff36-45a5-b935-e218ac9f4620.html",
+"d": "2026-12-24T11:33:19+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/e98508606d2b3643e60cf2ca4524af69.jpg"
+},
+{
+"t": "Carlin’s Boys, il presidente Fabio Calvo traccia il bilancio:”Vogliamo salire di categoria quanto prima”",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/carlins-boys-il-presidente-fabio-calvo-traccia-il-bilanciovogliamo-salire-di-categoria-quanto-prima/",
+"d": "2026-12-24T11:10:46+00:00",
+"sq": [],
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000c32091f4b14e4fda8a2e17a7.png"
+},
+{
+"t": "SONDAGGIO ECCELLENZA: chi vince? Pietra Ligure in pole, la Cairese in salita e il Savona spera nell'”effetto neopromossa”",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/sondaggio-eccellenza-chi-vince-pietra-ligure-in-pole-la-cairese-in-salita-e-il-savona-spera-nelleffetto-neopromossa/",
+"d": "2026-12-24T09:59:56+00:00",
+"sq": [
+"Pietra Ligure 1956",
+"Cairese",
+"Savona Fbc 1907 ASD"
+],
+"img": ""
+},
+{
+"t": "Ceriale, Mambrin non si accontenta: “La metà classifica deve essere uno stimolo, non un traguardo”",
+"f": "IVG",
+"z": "Savona",
+"u": "https://www.ivg.it/2026/12/ceriale-mambrin-non-si-accontenta-la-meta-classifica-deve-essere-uno-stimolo-non-un-traguardo/",
+"d": "2026-12-24T09:54:27+00:00",
+"sq": [],
+"img": ""
 },
 {
 "t": "Tensione tra la Fiorentina ed un insoddisfatto Mastantuono",
@@ -52,27 +137,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/84c5c4fd606d8390314ad029bfe2a750.jpg"
 },
 {
-"t": "Celle Varazze. Likaxhiu e Donaggio riprendono il Borgosesia. (GLI HIGHLIGHTS DEL MATCH)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-celle-varazze-likhaxiu-e-donaggio-riprendono-il-borgosesia-gli-highlights-del-match.html",
-"d": "2026-12-23T18:19:20+00:00",
-"sq": [
-"Celle Varazze F.b.c.",
-"Borgosesia Calcio"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_celle_varazze_collage_donaggo_likaxhiu_2026-27.jpg"
-},
-{
-"t": "Torneo delle Regioni 2027, svelate le avversarie della Liguria",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-torneo-delle-regioni-2027-svelate-le-avversarie-della-liguria.html",
-"d": "2026-12-23T17:09:57+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/03/calcio_torneo_delle_regioni_2026_u19_terza_giornata.jpg"
-},
-{
 "t": "Figc: Galliani 'io super partes, preferito rimandare nomine vicepresidenti'",
 "f": "ANSA",
 "z": "Italia",
@@ -80,17 +144,6 @@
 "d": "2026-12-23T17:07:13+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/7d9b56b7116efcac7da8abfe6bf956e8.jpg"
-},
-{
-"t": "Savona, Rignanese pareggia e poi spreca: “Bravi a riprendere la partita, mi assumo la responsabilità dell’errore nel finale”",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/12/savona-rignanese-pareggia-e-poi-spreca-bravi-a-riprendere-la-partita-mi-assumo-la-responsabilita-dellerrore-nel-finale/",
-"d": "2026-12-23T16:59:07+00:00",
-"sq": [
-"Savona Fbc 1907 ASD"
-],
-"img": ""
 },
 {
 "t": "Figc: Galliani 'pronti a collaborare con Abodi, necessarie misure sui giovani'",
@@ -131,18 +184,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/def420e90a014dd742768bc2fdcc07b0.jpg"
 },
 {
-"t": "Lo Spezia riprende il 27, al Picco arriva un Grosseto in crisi. I tifosi alla squadra: “Vogliamo il massimo”",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/23/lo-spezia-riprende-il-27-al-picco-arriva-un-grosseto-in-crisi-i-tifosi-alla-squadra-vogliamo-il-massimo-687398/",
-"d": "2026-12-23T15:17:47+00:00",
-"sq": [
-"Grosseto",
-"Spezia"
-],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/07/generico-luglio-2026-489417.jpg"
-},
-{
 "t": "De Siervo, 'grazie Lazio, con telecamera Lotito calcio narrato come cinema'",
 "f": "ANSA",
 "z": "Italia",
@@ -170,29 +211,9 @@
 "d": "2026-12-23T13:09:43+00:00",
 "sq": [
 "Lazio",
-"Roma 1927"
+"Roma"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/22/576bfb13b8e777ea5caaf268fc20bdb5.jpg"
-},
-{
-"t": "La sfida prenatalizia è bianconera, gli scatti di San Francesco Loano - Albingaunia (FOTOGALLERY)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/scatti-dautore/articolo/calcio-la-sfida-prenatalizia-e-bianconera-gli-scatti-di-san-francesco-loano-albingaunia-fotog.html",
-"d": "2026-12-23T12:08:49+00:00",
-"sq": [
-"San Francesco Loano"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_collage_loano_-_albingaunia_2026-27.jpg"
-},
-{
-"t": "L'Albingaunia vince a Loano, Rimondo: \"Questo gruppo sta diventando famiglia, fondamentale avere una rosa ampia\" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-lalbingaunia-vince-a-loano-rimondo-questo-gruppo-sta-diventando-famiglia-fondamentale.html",
-"d": "2026-12-23T11:38:03+00:00",
-"sq": [],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_tommaso_rimondo_intervista_dicemrbe_2026.jpg"
 },
 {
 "t": "Juniores Interprovinciali, l’Andora vola sulle ali di Yaya Conte: doppietta al Pietra Ligure e vetta della classifica marcatori",
@@ -226,29 +247,6 @@
 "d": "2026-12-23T10:45:57+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/8/27/fca6cc9a75c2f447cd3237a4a3148885.jpg"
-},
-{
-"t": "San Michele Albenga. Mister Poggi pronto per il girone di ritorno: \"Inizierà un altro campionato, prima parte di stagione positiva\"",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-san-michele-albenga-mister-poggi-pronto-per-il-girone-di-ritorno-iniziera-un-altro-camp.html",
-"d": "2026-12-23T10:44:35+00:00",
-"sq": [
-"San Michele Calcio Albenga"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_poggi_san_michele_albenga_2026-27.jpg"
-},
-{
-"t": "Serie D. Aggiornata la classifica \"Giovani di Valore\" Millesimo e Celle Varazze a metà graduatoria",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-serie-d-aggiornata-la-classifica-giovani-di-valore-millesimo-e-celle-varazze-a-meta-gra.html",
-"d": "2026-12-23T10:43:11+00:00",
-"sq": [
-"Celle Varazze F.b.c.",
-"Millesimo Calcio"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_celle_varazze_-_millesimo_2026-27_87.jpg"
 },
 {
 "t": "La Lazio di Gattuso trionfa in casa Inter, prova di forza ed è Supercoppa",
@@ -344,18 +342,6 @@
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2023-11-27-at-09.08.44.jpeg"
 },
 {
-"t": "Poker Veloce all'Oneglia, gli scatti dal Levratto (FOTOGALLERY)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/22/leggi-notizia/argomenti/calcio-1/articolo/calcio-poker-veloce-alloneglia-gli-scatti-dal-levratto-fotogallery.html",
-"d": "2026-12-22T18:54:02+00:00",
-"sq": [
-"Oneglia Calcio",
-"Veloce 1910 Sq. B"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_collage.jpg"
-},
-{
 "t": "Bacio a Jenni Hermoso \"non consensuale\", confermata la condanna a Rubiales",
 "f": "ANSA",
 "z": "Italia",
@@ -363,28 +349,6 @@
 "d": "2026-12-22T18:44:26+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2023/8/22/5cf8b77e4f209a3ff53d4dea8f48bf48.jpg"
-},
-{
-"t": "Albaro. Gallotti recrimina sul rigore: \"Arbitro incerto sull'episodio, i ragazzi avrebbero meritato di battere il Savona\" (VIDEO)",
-"f": "SvSport",
-"z": "Savona",
-"u": "https://www.svsport.it/2026/12/22/leggi-notizia/argomenti/calcio-1/articolo/calcio-albaro-gallotti-recrimina-sul-rigore-arbitro-incerto-sullepisodio-i-ragazzi-avrebbero.html",
-"d": "2026-12-22T18:22:47+00:00",
-"sq": [
-"Savona Fbc 1907 ASD"
-],
-"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/05/calcio_athletic_gallotti_maggio_2026.png"
-},
-{
-"t": "Virtus Sanremese, esordio nel calcio dei grandi per il classe 2009 Simone Marino",
-"f": "Calcio Flash Ponente",
-"z": "Imperia",
-"u": "https://calcioflashponente.it/virtus-sanremese-esordio-nel-calcio-dei-grandi-per-il-classe-2009-simone-marino/",
-"d": "2026-12-22T18:20:03+00:00",
-"sq": [
-"Virtus Sanremese Calcio"
-],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/IMG_20261202_193428.png"
 },
 {
 "t": "Calcio: morto Congiu, l'ultimo numero 11 del Cagliari prima di Gigi Riva",
@@ -405,18 +369,6 @@
 "d": "2026-12-22T17:04:06+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/9/22/8e8a59ac7df1d38eb75a56e45f8a6e2c.jpg"
-},
-{
-"t": "Imperia Under 14, il gol di Leonardo Ramondo contro la Junior Soccer",
-"f": "Calcio Flash Ponente",
-"z": "Imperia",
-"u": "https://calcioflashponente.it/imperia-under-14-il-gol-di-leonardo-ramondo-contro-la-junior-soccer/",
-"d": "2026-12-22T16:19:44+00:00",
-"sq": [
-"Junior Soccer",
-"Imperia Calcio Srl"
-],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_5996-scaled.jpeg"
 },
 {
 "t": "Calcio: Cagliari, lesione al soleo e Mina fuori per qualche settimana",
@@ -522,17 +474,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/9a48070b94768a62d8b70e9a4ee83083.jpg"
 },
 {
-"t": "Milan, Juve e Roma: é caccia all'attaccante, purché sia un affare",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/commissione-controllo-club-lazio-e-monza-mercato-bloccato-a-gennaio_5ad1fc49-ab58-4479-bca9-98cc7f560b0d.html",
-"d": "2026-12-21T17:56:01+00:00",
-"sq": [
-"Roma 1927"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/9/10/b5cfe792d71224a4b388041c8607f6c3.jpg"
-},
-{
 "t": "Supercoppa: Chivu 'coraggio e energia, scriviamo altra pagina Inter'",
 "f": "ANSA",
 "z": "Italia",
@@ -559,7 +500,7 @@
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737453.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737451.jpg"
 },
 {
 "t": "Supercoppa: Guida designato per dirigere Inter-Lazio",
@@ -582,44 +523,16 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/d3aa28a8a2a41f1974a5c31dc675e7b4.jpg"
 },
 {
-"t": "Lo spagnolo Martinez nominato ct degli Stati Uniti",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/lo-spagnolo-martinez-nominato-ct-degli-stati-uniti_82c04bb3-8c75-41f4-852d-0d6b56c07b4a.html",
-"d": "2026-12-21T15:48:18+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/6/90a96f47fd4dc02f73f7f13eada23e9c.jpg"
-},
-{
-"t": "Udinese: ds, si cerca un attaccante già abituato alla Serie A",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/udinese-ds-si-cerca-un-attaccante-gia-abituato-alla-serie-a_88ab6952-bdd3-49d5-b60c-4822a4384b8d.html",
-"d": "2026-12-21T15:34:16+00:00",
+"t": "Imperia, sconfitta di misura contro il Sestri Levante: finisce 1-2",
+"f": "Riviera24",
+"z": "Imperia",
+"u": "https://www.riviera24.it/2026/12/imperia-sconfitta-di-misura-contro-il-sestri-levante-finisce-1-2-987793/",
+"d": "2026-12-20T16:09:45+00:00",
 "sq": [
-"Udinese"
+"Sestri Levante 1919 S.r.l",
+"Imperia Calcio"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/e3a90d5071861da295275c9ca554857f.jpg"
-},
-{
-"t": "Lazio,'grave la fuga di notizia,ora faremo tutto il necessario per operare su mercato'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/laziograve-la-fuga-di-notiziaora-faremo-tutto-il-necessario-per-operare-su-mercato_3cf3325e-58ff-481a-90c3-89fd802ad39b.html",
-"d": "2026-12-21T14:25:03+00:00",
-"sq": [
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/14/f985703b5d33ccb8436f3f9bc5381cb0.jpg"
-},
-{
-"t": "Calcio: Juve scrive a Tevez, 'grazie di tutto, Carlitos'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/21/calcio-juve-scrive-a-tevez-grazie-di-tutto-carlitos_22d87df1-f566-4994-9255-ff2be48e1458.html",
-"d": "2026-12-21T13:27:17+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2015/5/2/5259eb48a0bf86bd2ecd9f03186a7383.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/11/imperia-calcio-732879.jpg"
 }
 ]
 }
