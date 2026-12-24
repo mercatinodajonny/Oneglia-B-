@@ -1,5 +1,5 @@
 /* Golazo · area giocatore e genitore. Stesse regole della Home: font di sistema, testo 16/400, titolo 28/700,
-   titoletti 14/600 grigi, card bianche raggio 20 con bordo #E4E7EC, pulsanti solo a pillola o tondi, verde #0F7B3F */
+   titoletti 14/600 grigi, card bianche raggio 20 con bordo var(--gz-line), pulsanti solo a pillola o tondi, verde var(--gz-green) */
 body.gio-on{background:var(--gz-bg);color:var(--gz-ink);font:400 16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 body.gio-on #app{max-width:none;padding:0}
 body.gio-on button,body.gio-on input,body.gio-on label{font-family:inherit;letter-spacing:inherit}
@@ -25,7 +25,7 @@ body.gio-on #app h3.gh3{display:flex;align-items:center;justify-content:space-be
 .gdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--gz-amber)}.gdot.r{background:var(--gz-red)}.gdot.g{background:var(--gz-green)}
 /* pulsanti: pillole (36 secondarie, 44 nelle card) e tondi (40) */
 .gpill{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--gz-green-bg);color:var(--gz-green-dk);font-size:15px;font-weight:600;cursor:pointer}
-.gpill.wide{width:100%;min-height:50px;margin-top:8px;background:var(--gz-green);color:#fff;font-size:16px}
+.gpill.wide{width:100%;min-height:50px;margin-top:8px;background:var(--gz-green);color:var(--gz-card);font-size:16px}
 /* risposta: nella card due pillole affiancate */
 .grisp{display:flex;gap:8px;margin-top:12px}
 body.gio-on .grisp .dvb{flex:1 1 0;justify-content:center;height:44px;min-height:44px;font-size:15px}
@@ -41,8 +41,8 @@ body.gio-on .gtondi .dvb span{display:none}
 .grisul{display:flex;align-items:center;gap:12px}.grisul>div{flex:1;display:flex;flex-direction:column;gap:2px}.grisul b{font-size:16px;font-weight:600}.grisul small{color:var(--gz-muted);font-size:14px}
 .gpos{display:flex;flex-direction:column;align-items:center;background:var(--gz-fill);border-radius:16px;padding:8px 12px}.gpos b{font-size:20px}.gpos small{font-size:12px}
 /* figli del genitore: stessi chip della Home */
-.gfig{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}.gfig button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--gz-line);background:var(--gz-card);font-size:15px;font-weight:600;color:var(--gz-ink);cursor:pointer}.gfig button.on{background:var(--gz-green);border-color:var(--gz-green);color:#fff}
-.gskel{height:120px;border-radius:var(--gz-r-card);background:linear-gradient(90deg,#EEF0F3,#F7F8FA,#EEF0F3);background-size:200% 100%;animation:gsk 1.2s infinite;margin:12px 0}@keyframes gsk{to{background-position:-200% 0}}
+.gfig{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px}.gfig button{flex:none;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--gz-line);background:var(--gz-card);font-size:15px;font-weight:600;color:var(--gz-ink);cursor:pointer}.gfig button.on{background:var(--gz-green);border-color:var(--gz-green);color:var(--gz-card)}
+.gskel{height:120px;border-radius:var(--gz-r-card);background:linear-gradient(90deg,var(--gz-fill),var(--gz-fill),var(--gz-fill));background-size:200% 100%;animation:gsk 1.2s infinite;margin:12px 0}@keyframes gsk{to{background-position:-200% 0}}
 /* calendario */
 .gcalbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .gar{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--gz-line);background:var(--gz-card);font-size:22px;line-height:1;color:var(--gz-ink);cursor:pointer;display:grid;place-items:center;padding:0}
@@ -56,7 +56,7 @@ body.gio-on .gtondi .dvb span{display:none}
 .gweek b,.gmg b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:500}
 .gmg b{width:32px;height:32px;font-size:15px}
 .gweek .oggi b,.gmg .oggi b{color:var(--gz-green);font-weight:700}
-.gweek .sel b,.gmg .sel b{background:var(--gz-green);color:#fff;font-weight:700}
+.gweek .sel b,.gmg .sel b{background:var(--gz-green);color:var(--gz-card);font-weight:700}
 .gdots{display:flex;gap:3px;height:6px}.gdots b{width:6px!important;height:6px!important;border-radius:50%;background:var(--gz-green)}.gdots b.m{background:var(--gz-red)}
 .gmese{font-size:17px;font-weight:700;margin:0 4px 8px;text-transform:capitalize}
 .gmg{display:grid;grid-template-columns:repeat(7,1fr);padding:8px 4px}.gmg>span{text-align:center;font-size:12px;font-weight:600;color:var(--gz-muted);padding:4px 0}.gmg .fuori{opacity:.35}
@@ -88,7 +88,7 @@ body.gio-on nav.bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 body.gio-on nav.bar a{position:relative;flex:1;max-width:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:18px;color:var(--gz-muted);font-size:12px;font-weight:600;letter-spacing:.01em;text-decoration:none}
 body.gio-on nav.bar a span{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.gio-on nav.bar a.on{background:var(--gz-fill);color:var(--gz-green)}body.gio-on nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
-.gbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gz-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;font-style:normal;text-align:center}
+.gbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gz-red);color:var(--gz-card);font-size:11px;font-weight:700;line-height:18px;font-style:normal;text-align:center}
 @media (min-width:1000px){.gv{padding-top:24px}}
 @media (prefers-reduced-motion:reduce){.gskel{animation:none}}
 .gvs{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gvs h2{margin:0!important}.glogo{object-fit:contain;flex:none}.gev .gx b{display:flex;align-items:center;gap:6px}
@@ -98,7 +98,7 @@ body.gio-on nav.bar a.on{background:var(--gz-fill);color:var(--gz-green)}body.gi
 .gvsx.gris{font-size:24px;font-weight:700;color:var(--gz-ink);margin-top:-26px;font-variant-numeric:tabular-nums}.grisul2 .gsfida{margin-top:0}
 .gtabs{display:flex!important;overflow-x:auto;scrollbar-width:none;gap:2px}.gtabs::-webkit-scrollbar{display:none}.gtabs button{flex:1 0 auto;padding:0 12px!important;font-size:14px!important;white-space:nowrap}
 .gsm{flex:0 0 auto}.gsm button{padding:0 10px!important;font-size:13px!important}body.gio-on .gcalbar,.gcalnav{flex-wrap:wrap;row-gap:8px}
-.gform{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:13px;margin-left:4px}.gform.t{background:#E6F4EC;color:#0F7B3F}.gform.m{background:#FBE9EC;color:#C8102E}.gform.y{background:#EEF0F3;color:#4B5563}
-.gformw{display:flex}.gpos{font-weight:700;color:var(--gz-mut,#6b7280);background:#EEF0F3}.grig.gme{background:#F3FAF6}.gtu{font-size:12px;font-weight:600;color:#0F7B3F;margin-left:4px}
-.gav{width:40px;height:40px;flex:none;display:flex}.gav>*{width:40px!important;height:40px!important;font-size:15px!important}.gnum{color:var(--gz-mut,#6b7280);font-weight:600}.gcnt{color:var(--gz-mut,#9ca3af);font-weight:500;margin-left:4px}.gsqn{margin:-6px 0 14px}.gh3.gbig{margin-top:26px}
+.gform{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:13px;margin-left:4px}.gform.t{background:var(--gz-green-bg);color:var(--gz-green)}.gform.m{background:var(--gz-red-bg);color:var(--gz-red-tx)}.gform.y{background:var(--gz-fill);color:var(--gz-ink2)}
+.gformw{display:flex}.gpos{font-weight:700;color:var(--gz-mut,var(--gz-muted));background:var(--gz-fill)}.grig.gme{background:var(--gz-green-bg)}.gtu{font-size:12px;font-weight:600;color:var(--gz-green);margin-left:4px}
+.gav{width:40px;height:40px;flex:none;display:flex}.gav>*{width:40px!important;height:40px!important;font-size:15px!important}.gnum{color:var(--gz-mut,var(--gz-muted));font-weight:600}.gcnt{color:var(--gz-mut,var(--gz-faint));font-weight:500;margin-left:4px}.gsqn{margin:-6px 0 14px}.gh3.gbig{margin-top:26px}
 body.gio-on #nav a span{font-size:11px}

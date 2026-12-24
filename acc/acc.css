@@ -1,12 +1,12 @@
 /* Golazo · parte "Accedi" (Chi sei?, Accedi, Primo accesso), stile app squadra tipo YouCoach:
    fascia verde in alto con il titolo in bianco, pannello bianco che sale sopra, scelte grandi a riquadri. Font e pulsanti come la Home. */
 #pub .chi,#pub .plog2{position:relative;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em}
-#pub .chi::before,#pub .plog2::before{content:"";position:absolute;left:-16px;right:-16px;top:calc(-16px - env(safe-area-inset-top));height:calc(250px + env(safe-area-inset-top));background:radial-gradient(120% 90% at 100% 0%,#1FA055 0%,#0F7B3F 55%,#0A5C2E 100%);border-radius:0 0 28px 28px;z-index:0}
+#pub .chi::before,#pub .plog2::before{content:"";position:absolute;left:-16px;right:-16px;top:calc(-16px - env(safe-area-inset-top));height:calc(250px + env(safe-area-inset-top));background:radial-gradient(120% 90% at 100% 0%,#1FA055 0%,var(--gz-green) 55%,var(--gz-green-dk) 100%);border-radius:0 0 28px 28px;z-index:0}
 #pub .chi>*,#pub .plog2>*{position:relative;z-index:1}
 /* --- Chi sei? --- */
 #pub .chi{padding-top:8px}
-#pub .chi .e2x{background:rgba(255,255,255,.18);color:#fff;border:0;width:40px;height:40px;border-radius:50%}
-#pub .chi-t{color:#fff;font-size:32px;font-weight:700;letter-spacing:-.02em;margin:18px 4px 4px}
+#pub .chi .e2x{background:rgba(255,255,255,.18);color:var(--gz-card);border:0;width:40px;height:40px;border-radius:50%}
+#pub .chi-t{color:var(--gz-card);font-size:32px;font-weight:700;letter-spacing:-.02em;margin:18px 4px 4px}
 #pub .chi-s{color:rgba(255,255,255,.85);font-size:16px;margin:0 4px 26px}
 #pub .chi-l{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
 #pub .chi-r{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:138px;padding:16px;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:20px;box-shadow:0 6px 20px rgba(10,40,20,.08);text-align:left;cursor:pointer;font-family:inherit;color:var(--gz-ink)}
@@ -24,19 +24,19 @@
 #pub .chi-a button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border-radius:999px;border:1.5px solid var(--gz-green);background:var(--gz-card);color:var(--gz-green);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
 /* --- Accedi / Primo accesso --- */
 #pub .plog2 .ph{padding-top:4px}
-#pub .plog2 .lback{background:rgba(255,255,255,.18);color:#fff;border:0}
-#pub .plog2 .ph h1{background:#fff;border-radius:999px;padding:7px 14px;line-height:0!important}
+#pub .plog2 .lback{background:rgba(255,255,255,.18);color:var(--gz-card);border:0}
+#pub .plog2 .ph h1{background:var(--gz-card);border-radius:999px;padding:7px 14px;line-height:0!important}
 #pub .plog2 .ph h1 img{height:22px!important}
 #pub .plog2 .lhead{margin:18px 4px 22px}
-#pub .plog2 .lkick{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none}
-#pub .plog2 .ltit{color:#fff;font-size:32px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px}
+#pub .plog2 .lkick{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.18);color:var(--gz-card);font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:none}
+#pub .plog2 .ltit{color:var(--gz-card);font-size:32px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px}
 #pub .plog2 .lsot{color:rgba(255,255,255,.88);font-size:15px;line-height:1.4;margin:0}
 #pub .plog2 .lcard{background:var(--gz-card);border:1px solid var(--gz-line);border-radius:24px;box-shadow:0 10px 30px rgba(10,40,20,.10);padding:18px}
 #pub .plog2 .pseg{background:var(--gz-fill);border-radius:999px;padding:3px;margin-bottom:16px}
 #pub .plog2 .pseg button{min-height:40px;border-radius:999px;font-size:15px;font-weight:600}
 #pub .plog2 .pf span{font-size:14px;font-weight:600;color:var(--gz-ink2)}
 #pub .plog2 .pf input{min-height:50px;border-radius:14px;border:1px solid var(--gz-line);background:var(--gz-fill);font-size:16px;padding:0 14px}
-#pub .plog2 .pf input:focus{background:#fff;border-color:var(--gz-green);outline:0;box-shadow:0 0 0 3px rgba(15,123,63,.15)}
+#pub .plog2 .pf input:focus{background:var(--gz-card);border-color:var(--gz-green);outline:0;box-shadow:0 0 0 3px rgba(15,123,63,.15)}
 #pub .plog2 .cta{min-height:52px;border-radius:999px;font-size:16px;font-weight:600}
 #pub .plog2 .lbox{background:var(--gz-green-bg);color:var(--gz-green-dk);border-radius:14px}
 #pub .plog2 .plink{color:var(--gz-green);font-weight:600}
@@ -47,5 +47,5 @@
 #pub .chi-r .chi-x,#pub .chi-r .chi-x *{text-align:left!important}
 #pub .chi-r:last-child:nth-child(even){grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px}
 #pub .chi-demo{display:flex;flex-direction:column;gap:3px;width:100%;margin:14px 0 0;padding:14px 18px;border:1.5px dashed rgba(15,123,63,.45);border-radius:22px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#pub .chi-demo b{font-size:16px;color:#0F7B3F}#pub .chi-demo small{font-size:13px;opacity:.7}
-.gzdemo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:60;background:#111827;color:#fff;font:600 13px/1 inherit;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#pub .chi-demo b{font-size:16px;color:var(--gz-green)}#pub .chi-demo small{font-size:13px;opacity:.7}
+.gzdemo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:60;background:var(--gz-ink);color:var(--gz-card);font:600 13px/1 inherit;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}

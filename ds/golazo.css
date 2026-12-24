@@ -1,8 +1,8 @@
 /* Golazo · design system comune (componenti g-*). Stesse regole della Home:
    font di sistema Apple, titolo 28/700, testo 16, titoletti 14/600 grigi, card bianche raggio 20 con bordo, pulsanti a pillola o tondi,
-   verde #0F7B3F solo per l'azione principale e "ok", rosso per partite ed errori, ambra per "in scadenza". */
-:root{--g-bg:#F2F2F7;--g-card:#fff;--g-ink:#14181F;--g-ink2:#3A414C;--g-mut:#5F6773;--g-line:#E4E7EC;--g-fill:#EEF0F3;
-  --g-g:#0F7B3F;--g-gbg:#E7F3EC;--g-gdk:#0A5C2E;--g-r:#C8102E;--g-rbg:#FDECEF;--g-a:#A15C07;--g-abg:#FFF3DF;--g-m:#2457C5;--g-mbg:#E9EFFB;--g-rad:20px;
+   verde var(--gz-green) solo per l'azione principale e "ok", rosso per partite ed errori, ambra per "in scadenza". */
+:root{--g-bg:var(--gz-bg);--g-card:var(--gz-card);--g-ink:var(--gz-ink);--g-ink2:var(--gz-ink2);--g-mut:var(--gz-muted);--g-line:var(--gz-line);--g-fill:var(--gz-fill);
+  --g-g:var(--gz-green);--g-gbg:var(--gz-green-bg);--g-gdk:var(--gz-green-dk);--g-r:var(--gz-red-tx);--g-rbg:var(--gz-red-bg);--g-a:var(--gz-amber-tx);--g-abg:var(--gz-amber-bg);--g-m:#2457C5;--g-mbg:#E9EFFB;--g-rad:20px;
   --g-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
 .g-card,.g-list,.g-empty,.g-wk{background:var(--g-card);border:1px solid var(--g-line);border-radius:var(--g-rad)}
 .g-card{padding:16px;margin-bottom:12px}
@@ -11,15 +11,15 @@
 /* pulsanti */
 .g-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--g-gbg);color:var(--g-gdk);font:600 15px/1 var(--g-font);letter-spacing:-.01em;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out}
 .g-btn:active{transform:scale(.97)}
-.g-btn.pri{background:var(--g-g);color:#fff;min-height:50px;font-size:16px}
+.g-btn.pri{background:var(--g-g);color:var(--gz-card);min-height:50px;font-size:16px}
 .g-btn.sec{background:var(--g-gbg);color:var(--g-gdk)}
 .g-btn.dan{background:var(--g-rbg);color:var(--g-r)}
 .g-btn.ico{width:44px;min-width:44px;padding:0;background:var(--g-card);border:1px solid var(--g-line);color:var(--g-ink)}
-.g-btn.wa{background:#E6F6EC;border-color:#E6F6EC;color:#128C4A}
+.g-btn.wa{background:var(--gz-fill);border-color:var(--gz-line);color:#128C4A}
 .g-btn.wide{width:100%}.g-btn.sm{min-height:36px;padding:0 14px;font-size:14px}
 .g-mt{margin-top:12px}
 .g-chip{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border-radius:999px;border:0;font:600 14px/1 var(--g-font);cursor:pointer;background:var(--g-gbg);color:var(--g-gdk)}
-.g-chip.pri{background:var(--g-g);color:#fff}.g-chip.r{background:var(--g-rbg);color:var(--g-r)}
+.g-chip.pri{background:var(--g-g);color:var(--gz-card)}.g-chip.r{background:var(--g-rbg);color:var(--g-r)}
 /* righe */
 .g-list{overflow:hidden;margin-bottom:12px}
 .g-row,.g-er,.g-step{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 14px;border:0;border-top:1px solid var(--g-line);background:none;text-align:left;font-family:var(--g-font);color:var(--g-ink);cursor:pointer}
@@ -54,7 +54,7 @@
 .g-wk button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:2px 0;cursor:pointer;font-family:var(--g-font);color:var(--g-ink)}
 .g-wk span{font-size:12px;font-weight:600;color:var(--g-mut)}
 .g-wk b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:500}
-.g-wk .oggi b{background:var(--g-g);color:#fff;font-weight:700}
+.g-wk .oggi b{background:var(--g-g);color:var(--gz-card);font-weight:700}
 .g-dots{display:flex;gap:3px;height:6px}.g-dots i{width:6px;height:6px;border-radius:50%;background:var(--g-g)}.g-dots i.m{background:var(--g-m)}
 .g-wkbar{display:flex;align-items:center;gap:8px;margin:0 0 10px}.g-wkbar b{flex:1;text-align:center;font-size:16px;font-weight:600}
 /* impegni in elenco */
@@ -64,14 +64,14 @@
 .g-pill{flex:none;height:28px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;background:var(--g-fill);color:var(--g-ink2);font-variant-numeric:tabular-nums}
 .g-pill.g{background:var(--g-gbg);color:var(--g-gdk)}.g-pill.r{background:var(--g-rbg);color:var(--g-r)}.g-pill.a{background:var(--g-abg);color:var(--g-a)}
 /* passi */
-.g-step{cursor:default}.g-sn{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--g-fill);color:var(--g-mut)}.g-sn.ok{background:var(--g-g);color:#fff}
+.g-step{cursor:default}.g-sn{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--g-fill);color:var(--g-mut)}.g-sn.ok{background:var(--g-g);color:var(--gz-card)}
 /* segmenti, filtri, ricerca */
 .g-seg{display:flex;background:var(--g-fill);border-radius:999px;padding:3px;margin:4px 0 12px}
 .g-seg button{flex:1;min-height:36px;border:0;border-radius:999px;background:none;font:600 15px/1 var(--g-font);color:var(--g-mut);cursor:pointer}
 .g-seg button.on{background:var(--g-card);color:var(--g-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .g-fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
 .g-fil button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-card);font:600 14px/1 var(--g-font);color:var(--g-ink);cursor:pointer}
-.g-fil button i{font-style:normal;font-weight:500;color:var(--g-mut);margin-left:2px}.g-fil button.on{background:var(--g-g);border-color:var(--g-g);color:#fff}.g-fil button.on i{color:rgba(255,255,255,.85)}
+.g-fil button i{font-style:normal;font-weight:500;color:var(--g-mut);margin-left:2px}.g-fil button.on{background:var(--g-g);border-color:var(--g-g);color:var(--gz-card)}.g-fil button.on i{color:rgba(255,255,255,.85)}
 .g-srch{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--g-card);border:1px solid var(--g-line);color:var(--g-mut);margin:0 0 10px}
 .g-srch input{flex:1;border:0;background:none;font:400 16px var(--g-font);color:var(--g-ink);outline:0;min-width:0;padding:0}
 .g-srch:focus-within{border-color:var(--g-g);box-shadow:0 0 0 3px rgba(15,123,63,.15)}
