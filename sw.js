@@ -1,7 +1,7 @@
 // Golazo – service worker: apertura istantanea e loghi sempre pronti
 // pagina: rete prima (così gli aggiornamenti arrivano subito), copia salvata se la rete è lenta o assente
 // loghi, icone e librerie: copia salvata prima, aggiornata in background
-const STATIC = "gz-static-v51", PAGE = "gz-page-v43";
+const STATIC = "gz-static-v52", PAGE = "gz-page-v44";
 
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
