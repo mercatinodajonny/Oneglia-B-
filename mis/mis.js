@@ -25,7 +25,7 @@ function misSett(off,qui){const L=misLun(off),E=misEventi();let h="";for(let i=0
   h+=`<button class="${iso===todayISO()?"oggi":""} ${qui&&MIS.giorno===iso?"sel":""}" onclick="${qui?`MIS.giorno=MIS.giorno==='${iso}'?null:'${iso}';render()`:`MIS.cv='sett';MIS.wk=${off};MIS.giorno='${iso}';location.hash='partite'`}" aria-label="${misE(misGiorno(iso))}${ev.length?", "+ev.length+" impegni":""}"><span>${MIS_GG[d.getDay()]}</span><b>${d.getDate()}</b><i class="g-dots">${ev.slice(0,3).map(e=>`<i class="${e.k==="m"?"m":"t"}"></i>`).join("")}</i></button>`}
   return `<div class="g-wk">${h}</div>`}
 function misOggi(){if(loading(["players","matches","trainings","disp"]))return `<div class="view">${header("")}<div class="skel"></div><div class="skel"></div></div>`;
-  const nome=(S.member&&(S.member.nome||"").split(" ")[0])||"";const E=misEventi().filter(e=>e.data>=todayISO()&&!(e.k==="m"&&isPlayed(e.o)));const e=E[0];
+  const nome=(S.member&&(S.member.nome||"").split(" ")[0])||"";const E=misEventi().filter(e=>e.k!=="r"&&e.data>=todayISO()&&!(e.k==="m"&&isPlayed(e.o)));const e=E[0];
   let big="";
   if(e){const m=e.k==="m";const azPri=m?`<button class="g-btn pri" onclick="misApri('${e.id}')">${cw("matches")?"Prepara la partita":"Apri la partita"}</button>`:`<button class="g-btn pri" onclick="openTraining('${e.id}')">${cw("trainings")&&daysTo(e.data)<=0?"Fai l'appello":"Vedi chi viene"}</button>`;
     big=`<section class="g-card g-ev ${e.k}" aria-label="Prossimo impegno"><span class="g-kick">${m?"Partita"+(e.o.giornata?" · "+misE(e.o.giornata):""):"Allenamento"}</span>

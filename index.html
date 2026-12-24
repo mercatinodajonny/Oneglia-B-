@@ -697,13 +697,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-08">
-<link rel="stylesheet" href="video/video.css?v=2026-12-24-08">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-08">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-08">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-24-08">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-08">
-<script src="gzacct.js?v=2026-12-24-08"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-09">
+<link rel="stylesheet" href="video/video.css?v=2026-12-24-09">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-09">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-09">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-24-09">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-09">
+<script src="gzacct.js?v=2026-12-24-09"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -784,7 +784,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-24-08";;
+const BUILD="2026-12-24-09";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -1653,7 +1653,7 @@ window.addEventListener("hashchange",route);
 function gzGuardia(){try{if(document.querySelector("#pub.on")||!(S.session||S.offline))return;if(!(history.state&&history.state.gzg))history.pushState({gzg:1},"",location.href)}catch(e){}}
 let GZ_HC=0,GZ_CLK=0;addEventListener("hashchange",()=>{GZ_HC=Date.now()});addEventListener("click",()=>{GZ_CLK=Date.now()},true);
 addEventListener("popstate",e=>{const t0=Date.now();setTimeout(()=>gzIndietro(t0),30)});
-function gzIndietro(t0){if(GZ_HC>=t0||t0-GZ_CLK<900)return; // era un cambio di scheda, non il tasto indietro
+function gzIndietro(t0){if(GZ_HC>=t0||t0-GZ_CLK<900||t0-(S._ignT||0)<1500)return; // era un cambio di scheda, non il tasto indietro
   if(document.querySelector("#pub.on")||!(S.session||S.offline||S.club))return;const soc=document.body.classList.contains("soc-on"),gio=document.body.classList.contains("gio-on"),first=soc?"soc-panoramica":gio?"gio-oggi":"home",h=location.hash.slice(1);
   if(h&&h!==first&&!(soc&&h.startsWith("soc-campi"))){location.replace("#"+first);setTimeout(gzGuardia,0);return}
   if(Date.now()-(S._exitT||0)<2200){history.back();return}S._exitT=Date.now();toast("Premi di nuovo indietro per uscire");setTimeout(gzGuardia,0)}
@@ -1664,8 +1664,9 @@ let sheetRefresh=null;
 function sheetHist(){try{const st=history.state||{};if(st.gzs===1)return;if(st.gzs===0){history.replaceState({...st,gzs:1},"")}else history.pushState({gzs:1},"");S._onDead=false}catch(e){}}
 function openSheet(html,refresh){$("#sheet").innerHTML=`<div class="grab"></div>`+html;if(!$("#sheet").classList.contains("on"))sheetHist();$("#sheet").classList.add("on");$("#scrim").classList.add("on");$("#sheet").scrollTop=0;sheetRefresh=refresh||null}
 function closeSheet(dalTasto){const rp=document.getElementById("rfpadw");if(rp)rp.remove();const pk=$("#picker");if(pk){pk.classList.remove("on");$("#pscrim").classList.remove("on")}const era=$("#sheet").classList.contains("on");$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");sheetRefresh=null;
-  if(era&&dalTasto!==true){try{const st=history.state||{};if(st.gzs===1){history.replaceState({...st,gzs:0},"");S._onDead=true}}catch(e){}}}
-addEventListener("popstate",e=>{const sh=$("#sheet");if(sh&&sh.classList.contains("on")){e.gzDone=1;closeSheet(true);return}
+  if(era&&dalTasto!==true){try{const st=history.state||{};if(st.gzs===1){S._ignPop=true;S._ignT=Date.now();history.back()}}catch(e){}}}
+addEventListener("popstate",e=>{if(S._ignPop){S._ignPop=false;e.gzDone=1;const sh2=$("#sheet");if(sh2&&sh2.classList.contains("on"))try{history.pushState({gzs:1},"")}catch(x){}return}
+  const sh=$("#sheet");if(sh&&sh.classList.contains("on")){e.gzDone=1;closeSheet(true);return}
   if(S._onDead){S._onDead=false;e.gzDone=1;history.back();return}
   const st=history.state||{};if(st.gzs!=null){e.gzDone=1;history.back();return}});
 addEventListener("hashchange",()=>{S._onDead=false});
@@ -5866,19 +5867,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-24-08"></script>
-<script src="gio/gio.js?v=2026-12-24-08"></script>
-<script src="video/video.js?v=2026-12-24-08"></script>
-<script src="mis/mis.js?v=2026-12-24-08"></script>
-<script src="soc/soc-core.js?v=2026-12-24-08"></script>
-<script src="soc/soc-campi.js?v=2026-12-24-08"></script>
-<script src="soc/soc-orari.js?v=2026-12-24-08"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-24-08"></script>
-<script src="soc/soc-quote.js?v=2026-12-24-08"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-24-08"></script>
-<script src="soc/soc-staff.js?v=2026-12-24-08"></script>
-<script src="soc/soc-stampe.js?v=2026-12-24-08"></script><script src="soc/soc-documenti.js?v=2026-12-24-08"></script>
-<script src="soc/soc-societa.js?v=2026-12-24-08"></script>
-<script src="soc/soc-panoramica.js?v=2026-12-24-08"></script><script src="soc/soc-avvisi.js?v=2026-12-24-08"></script><script src="soc/soc-contabilita.js?v=2026-12-24-08"></script>
+<script src="gzsel.js?v=2026-12-24-09"></script>
+<script src="gio/gio.js?v=2026-12-24-09"></script>
+<script src="video/video.js?v=2026-12-24-09"></script>
+<script src="mis/mis.js?v=2026-12-24-09"></script>
+<script src="soc/soc-core.js?v=2026-12-24-09"></script>
+<script src="soc/soc-campi.js?v=2026-12-24-09"></script>
+<script src="soc/soc-orari.js?v=2026-12-24-09"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-24-09"></script>
+<script src="soc/soc-quote.js?v=2026-12-24-09"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-24-09"></script>
+<script src="soc/soc-staff.js?v=2026-12-24-09"></script>
+<script src="soc/soc-stampe.js?v=2026-12-24-09"></script><script src="soc/soc-documenti.js?v=2026-12-24-09"></script>
+<script src="soc/soc-societa.js?v=2026-12-24-09"></script>
+<script src="soc/soc-panoramica.js?v=2026-12-24-09"></script><script src="soc/soc-avvisi.js?v=2026-12-24-09"></script><script src="soc/soc-contabilita.js?v=2026-12-24-09"></script>
 </body>
 </html>
