@@ -54,7 +54,7 @@ def espn(lega, categoria, sid, paese=None):
     for i, r in enumerate(righe, 1):
         r["pos"] = i; r.pop("rank", None)
     ev = []
-    for anno in (a, a + 1):
+    for anno in ((dt.date.today().year if dt.date.today().month >= 2 else dt.date.today().year - 1,) if lega in SOLARE else (a, a + 1)):
         d = json.loads(get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lega}/scoreboard?dates={anno}&limit=1000"))
         ev += d.get("events", [])
         time.sleep(1)
@@ -66,7 +66,10 @@ def espn(lega, categoria, sid, paese=None):
         in_stag = f"{a}-07-01" <= e["date"][:10] < f"{a + 1}-07-01"
         if uefa:
             if not in_stag or (slug and slug != "league-phase" and not any(slug.startswith(k) for k, _ in FASI_UEFA)): continue
-        elif not (slug.startswith(f"{a}-{str(a + 1)[2:]}") or (slug == "regular-season" and in_stag)): continue
+        elif lega in SOLARE:
+            y = dt.date.today().year if dt.date.today().month >= 2 else dt.date.today().year - 1
+            if e["date"][:4] != str(y): continue
+        elif not (slug.startswith(f"{a}-{str(a + 1)[2:]}") or (slug in ("regular-season", "first-phase") and in_stag)): continue
         c = e["competitions"][0]
         h = next(x for x in c["competitors"] if x["homeAway"] == "home")
         o = next(x for x in c["competitors"] if x["homeAway"] == "away")
@@ -99,7 +102,7 @@ def espn(lega, categoria, sid, paese=None):
     ris = [m for m in partite if "gc" in m]
     prog = [m for m in partite if "gc" not in m]
     out = {"id": sid, "categoria": categoria, "girone": "Unico", "delegazione": "Estero" if paese else "Nazionale",
-           "stagione": f"{a}/{a + 1}", "aggiornato": dt.date.today().isoformat(),
+           "stagione": (str(dt.date.today().year if dt.date.today().month >= 2 else dt.date.today().year - 1) if lega in SOLARE else f"{a}/{a + 1}"), "aggiornato": dt.date.today().isoformat(),
            "dati": {"classifica": {"righe": righe}, "risultati": ris, "programma": prog,
                     "loghi": loghi, "colori": colori, "espn": ids, "lega": lega, "fonte": "ESPN (dati pubblici)"}}
     if paese:
@@ -112,7 +115,14 @@ def espn(lega, categoria, sid, paese=None):
 
 ESTERO = [("esp.1", "LaLiga", "laliga", "Spagna"), ("eng.1", "Premier League", "premier-league", "Inghilterra"),
           ("ger.1", "Bundesliga", "bundesliga", "Germania"), ("fra.1", "Ligue 1", "ligue-1", "Francia"),
-          ("uefa.champions", "Champions League", "champions-league", "Europa"), ("uefa.europa", "Europa League", "europa-league", "Europa")]
+          ("uefa.champions", "Champions League", "champions-league", "Europa"), ("uefa.europa", "Europa League", "europa-league", "Europa"),
+          ("uefa.europa.conf", "Conference League", "conference-league", "Europa"),
+          ("eng.2", "Championship", "championship", "Inghilterra"), ("esp.2", "LaLiga 2", "laliga-2", "Spagna"),
+          ("ger.2", "2. Bundesliga", "bundesliga-2", "Germania"), ("fra.2", "Ligue 2", "ligue-2", "Francia"),
+          ("ned.1", "Eredivisie", "eredivisie", "Olanda"), ("por.1", "Primeira Liga", "primeira-liga", "Portogallo"),
+          ("bel.1", "Pro League", "pro-league", "Belgio"), ("sco.1", "Premiership", "premiership-scozia", "Scozia"),
+          ("tur.1", "Süper Lig", "super-lig", "Turchia"), ("bra.1", "Brasileirão", "brasileirao", "Brasile")]
+SOLARE = {"bra.1"}  # campionati che vanno da gennaio a dicembre
 
 
 TURNI = [("preliminary", "Turno preliminare"), ("first-round", "Trentaduesimi"), ("second-round", "Sedicesimi"),
