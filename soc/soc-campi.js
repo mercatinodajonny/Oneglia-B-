@@ -212,8 +212,16 @@ function calGiornoTel(d,lun,oggi){const x=new Date(d+"T12:00"),F=SOC.tipoF||"tut
     return `<button class="kgc ${t}" onclick="${fn}"><span class="kgci">${calI(t,22)}</span><span class="kgct"><b>${sEsc(nm)}</b><small>${sHHMM(o.ini)}–${sHHMM(o.fin)}${dove?" · "+sEsc(dove):""}</small></span>${o.doppio?`<em class="kgdop" title="Stesso orario di un altro allenamento" aria-label="Stesso orario di un altro allenamento">!</em>`:""}</button>`};
   let corpo="";
   if(!V.length)corpo=`<div class="kgv">${calI("eve",36)}<b>${F==="tutte"?"Nessuna attività":"Niente in questo giorno"}</b><p>${ch.length?"I campi sono chiusi: "+ch.map(c=>sEsc(calCampo(c.campo_id))).join(", ")+".":"Tocca + per prenotare un campo."}</p></div>`;
-  else{const h0=Math.min(...V.map(o=>Math.floor(o.ini/60))),h1=Math.max(...V.map(o=>Math.ceil(o.fin/60)));let rows="";
-    for(let h=h0;h<=h1;h++){const qui=V.filter(o=>Math.floor(o.ini/60)===h);rows+=`<div class="kgh"><span>${String(h).padStart(2,"0")}:00</span><div>${qui.map(card).join("")||'<i></i>'}</div></div>`}
-    corpo=`<div class="kgl">${rows}</div>`}
+  else{const campi=[...new Set(V.map(o=>(o.campo_id||"")+"|"+(o.meta||"")))].sort((x,y)=>{const m=k=>Math.min(...V.filter(o=>(o.campo_id||"")+"|"+(o.meta||"")===k).map(o=>o.ini));return m(x)-m(y)||x.localeCompare(y)});
+    corpo=campi.map(k=>{const [cid,meta]=k.split("|");const L=V.filter(o=>(o.campo_id||"")===cid&&(o.meta||"")===meta);
+      const slot={};L.forEach(o=>{const t=calTipoOcc(o),key=o.ini+"-"+o.fin+"-"+(t==="par"||t==="ric"?o.id:t);(slot[key]=slot[key]||[]).push(o)});
+      const cards=Object.values(slot).sort((x,y)=>x[0].ini-y[0].ini).map(G=>{const o=G[0],t=calTipoOcc(o);
+        const nm=t==="par"?"Partita vs "+(o.partita&&o.partita.avversario||""):t==="ric"?"Richiesta in attesa":t==="eve"?(sTipo(o.r&&o.r.tipo)||"Evento"):"Allenamento";
+        const sq=G.map(x=>x.team_id?sSquadra(x.team_id).nome:"").filter(Boolean);
+        const fn=t==="ric"?"SOC.sub.campi='richieste';socRender()":G.length===1?`socBloccoInfo('${d}','${o.id}')`:`calSlot('${d}','${G.map(x=>x.id).join(",")}')`;
+        return `<button class="kgc ${t}" onclick="${fn}"><span class="kgtm"><b>${sHHMM(o.ini)}</b><small>${sHHMM(o.fin)}</small></span><span class="kgct"><b>${sEsc(nm)}</b><small>${sEsc(sq.join(" · ")||"")}</small>${G.length>1?`<em class="kginsieme">${G.length} squadre insieme</em>`:""}</span><span class="kgci">${calI(t,20)}</span></button>`}).join("");
+      return `<div class="kgcampo"><div class="kgch">${calI("campo",18)}<b>${sEsc(calCampo(cid)||"Senza campo")}${meta?` <small>· metà ${sEsc(meta)}</small>`:""}</b><span>${L.length}</span></div>${cards}</div>`}).join("")}
   const rie=`<div class="kgr">${[["all",cnt("all"),"Allenamenti"],["par",cnt("par"),"Partite"],["eve",cnt("eve"),"Eventi"],["campo",campi,"Campi occupati"]].map(([i,n,l])=>`<div class="${n&&i==="all"?"on":""}">${calI(i,20)}<span><b>${n}</b>${l}</span></div>`).join("")}</div>`;
   return strip+`<div class="kgd"><h3>${sEsc(tit)}</h3><span>${calI("eve",15)} ${O.length} ${O.length===1?"attività":"attività"}</span></div>`+filtri+corpo+(O.length?rie:"")}
+
+function calSlot(d,ids){const L=ids.split(",").map(id=>calOcc(d).find(o=>o.id===id)).filter(Boolean);socPannello(`<h2>${sHHMM(L[0].ini)}–${sHHMM(L[0].fin)}</h2><p class="snote">${sEsc(calCampo(L[0].campo_id))}${L[0].meta?" · metà "+sEsc(L[0].meta):""}</p><div class="slist saltro">${L.map(o=>`<button class="srow" onclick="socChiudiPannello();socBloccoInfo('${d}','${o.id}')"><b>${sEsc(o.team_id?sSquadra(o.team_id).nome:"Attività")}</b><span class="sch">›</span></button>`).join("")}</div>`)}
