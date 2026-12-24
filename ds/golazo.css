@@ -105,4 +105,4 @@ body.mis2 .gzsub{color:var(--g-mut)}
 .g-ev{padding-left:18px}.g-ev.m .g-kick{color:var(--g-ink2)}
 .g-er{padding-left:14px}
 .g-dots i.m{background:var(--g-ink2)}.g-leg i.m{background:var(--g-ink2)}
-.sheet{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y}
+.sheet{overflow-x:hidden;overscroll-behavior:contain}
