@@ -39,7 +39,11 @@ def espn(lega, categoria, sid, paese=None):
     uefa = lega.startswith("uefa.")
     a = stagione_oggi()
     st = json.loads(get(f"https://site.api.espn.com/apis/v2/sports/soccer/{lega}/standings"))
-    ent = st["children"][0]["standings"]["entries"]
+    ent = [x for ch in (st.get("children") or []) for x in ((ch.get("standings") or {}).get("entries") or [])]
+    if len(st.get("children") or []) > 1:  # più gironi/conference: un'unica tabella ordinata per punti
+        for x in ent:
+            for y in x["stats"]:
+                if y["name"] == "rank": y["value"] = 0
     loghi, colori, righe, ids = {}, {}, [], {}
     for e in ent:
         t = e["team"]; n = t["displayName"]
@@ -54,10 +58,14 @@ def espn(lega, categoria, sid, paese=None):
     for i, r in enumerate(righe, 1):
         r["pos"] = i; r.pop("rank", None)
     ev = []
-    for anno in ((dt.date.today().year if dt.date.today().month >= 2 else dt.date.today().year - 1,) if lega in SOLARE else (a, a + 1)):
+    for anno in ((dt.date.today().year - 1, dt.date.today().year, dt.date.today().year + 1) if lega in AUTO_STAG else (dt.date.today().year if dt.date.today().month >= 2 else dt.date.today().year - 1,) if lega in SOLARE else (a, a + 1)):
         d = json.loads(get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lega}/scoreboard?dates={anno}&limit=1000"))
         ev += d.get("events", [])
         time.sleep(1)
+    if lega in AUTO_STAG:
+        vicini = sorted(ev, key=lambda e: abs((dt.datetime.fromisoformat(e["date"][:10]) - dt.datetime.now()).days))
+        anno_s = (vicini[0].get("season") or {}).get("year") if vicini else None
+        ev = [e for e in ev if (e.get("season") or {}).get("year") == anno_s]
     partite, visti = [], set()
     for e in ev:
         if e["id"] in visti: continue
@@ -66,6 +74,8 @@ def espn(lega, categoria, sid, paese=None):
         in_stag = f"{a}-07-01" <= e["date"][:10] < f"{a + 1}-07-01"
         if uefa:
             if not in_stag or (slug and slug != "league-phase" and not any(slug.startswith(k) for k, _ in FASI_UEFA)): continue
+        elif lega in AUTO_STAG:
+            pass
         elif lega in SOLARE:
             y = dt.date.today().year if dt.date.today().month >= 2 else dt.date.today().year - 1
             if e["date"][:4] != str(y): continue
@@ -122,7 +132,13 @@ ESTERO = [("esp.1", "LaLiga", "laliga", "Spagna"), ("eng.1", "Premier League", "
           ("ned.1", "Eredivisie", "eredivisie", "Olanda"), ("por.1", "Primeira Liga", "primeira-liga", "Portogallo"),
           ("bel.1", "Pro League", "pro-league", "Belgio"), ("sco.1", "Premiership", "premiership-scozia", "Scozia"),
           ("tur.1", "Süper Lig", "super-lig", "Turchia"), ("bra.1", "Brasileirão", "brasileirao", "Brasile")]
-SOLARE = {"bra.1"}  # campionati che vanno da gennaio a dicembre
+SOLARE = {"bra.1"}
+ALTRI = [("aus.1", "A-League", "a-league", "Australia"), ("ksa.1", "Saudi Pro League", "saudi-pro-league", "Arabia Saudita"),
+         ("usa.1", "MLS", "mls", "Stati Uniti"), ("mex.1", "Liga MX", "liga-mx", "Messico"),
+         ("sco.2", "Championship scozzese", "championship-scozia", "Scozia"), ("rsa.1", "Premiership", "premiership-sudafrica", "Sudafrica"),
+         ("ind.1", "Indian Super League", "indian-super-league", "India"), ("crc.1", "Primera División", "primera-costa-rica", "Costa Rica"),
+         ("conmebol.libertadores", "Copa Libertadores", "libertadores", "Sudamerica")]
+AUTO_STAG = {x[0] for x in ALTRI}  # campionati che vanno da gennaio a dicembre
 
 
 TURNI = [("preliminary", "Turno preliminare"), ("first-round", "Trentaduesimi"), ("second-round", "Sedicesimi"),
@@ -256,7 +272,7 @@ def main():
             camp.append(espn(lega, cat, sid)); print(cat, "ok")
         except Exception as e:
             print(cat, "ERRORE", e, file=sys.stderr)
-    for lega, cat, sid, paese in ESTERO:
+    for lega, cat, sid, paese in ESTERO + ALTRI:
         try:
             camp.append(espn(lega, cat, sid, paese)); print(cat, "ok")
         except Exception as e:
