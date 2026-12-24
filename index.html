@@ -697,13 +697,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-06">
-<link rel="stylesheet" href="video/video.css?v=2026-12-24-06">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-06">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-06">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-24-06">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-06">
-<script src="gzacct.js?v=2026-12-24-06"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-07">
+<link rel="stylesheet" href="video/video.css?v=2026-12-24-07">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-07">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-07">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-24-07">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-07">
+<script src="gzacct.js?v=2026-12-24-07"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -784,7 +784,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-24-06";;
+const BUILD="2026-12-24-07";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -5358,9 +5358,15 @@ function _pubRender(){
       const det=k=>`PUB.chi='${k}';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0`;
       const righe=[["soc","Società","Gestisci tesserati, quote e campi",(PUB.loggato||S.session)?"entraRuolo('soc')":det("soc")],["gio","Giocatore","Convocazioni, partite e statistiche","entraRuolo('gio')"],["gen","Genitore","Le attività di tuo figlio, documenti e quote","entraRuolo('gen')"],["mis","Mister","Allenamenti, convocati e formazione","entraRuolo('mis')"],["arb","Arbitro","Le tue gare",det("arb")],["bor","Bordocampo","Aggiorna i risultati dal campo",det("bor")]];
       body=`<div class="chi"><button class="e2x" onclick="if((PUB._stk||[]).length)history.back();else{PUB.vista='partite';PUB.id=null;pubRender()}" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <h1 class="chi-t">Chi sei?</h1><p class="chi-s">Scegli come vuoi usare Golazo</p>
-        <div class="chi-l">${righe.map(([k,l,d,on])=>`<button class="chi-r" onclick="${on}"><span class="chi-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IS[k]}</svg></span><span class="chi-x"><b>${l}</b><small>${d}</small></span><span class="chi-c" aria-hidden="true">›</span></button>`).join("")}</div>
-        <p class="chi-a">Hai già un account? <button onclick="entraRuolo('acc')">Accedi</button></p>
+        <h1 class="chi-t">Benvenuto su Golazo</h1><p class="chi-s">Il calcio, dai professionisti al territorio.</p>
+        <h2 class="chi-q">Come vuoi accedere?</h2>
+        <div class="chi-2">${(()=>{const ok='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+          const card=(k,ic,t,d,L,btn,on)=>`<div class="chi-card ${k}"><div class="chi-ch"><span class="chi-ci"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span><b>${t}</b><small>${d}</small></span></div><ul>${L.map(x=>`<li>${ok}<span>${x}</span></li>`).join("")}</ul><button class="chi-go" onclick="${on}">${btn}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+          return card("fan",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.2-7 8-7s7 2.6 8 7"/>',"Giocatore / Fan","Entra nell'app sportiva di Golazo.",["Risultati e classifiche","Serie A, B, C e dilettanti","Statistiche e news","La tua squadra preferita","Bordocampo"],"Continua come Giocatore","PUB.vista='partite';PUB.id=null;pubRender();document.querySelector('#pub').scrollTop=0")
+           +card("soc",IS.soc,"Società","Entra direttamente nel gestionale.",["Tesserati e squadre","Allenamenti e convocazioni","Quote e pagamenti","Documenti e certificati","Calendari e statistiche"],"Continua come Società",righe[0][3])})()}</div>
+        <p class="chi-al">Altri accessi</p>
+        <div class="chi-altri">${righe.slice(1).map(([k,l,d,on])=>`<button onclick="${on}"><span class="chi-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IS[k]}</svg></span><span><b>${l}</b><small>${d}</small></span></button>`).join("")}</div>
+        <p class="chi-a2">Hai già un account?</p><button class="chi-acc" onclick="entraRuolo('acc')">Accedi</button>
         <button class="chi-demo" onclick="location.href=location.pathname+'?demo=1'"><b>Prova la demo</b><small>Una società di esempio con 8 categorie e 160 giocatori, senza account</small></button>
 </div>`;
     } else
@@ -5860,19 +5866,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-24-06"></script>
-<script src="gio/gio.js?v=2026-12-24-06"></script>
-<script src="video/video.js?v=2026-12-24-06"></script>
-<script src="mis/mis.js?v=2026-12-24-06"></script>
-<script src="soc/soc-core.js?v=2026-12-24-06"></script>
-<script src="soc/soc-campi.js?v=2026-12-24-06"></script>
-<script src="soc/soc-orari.js?v=2026-12-24-06"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-24-06"></script>
-<script src="soc/soc-quote.js?v=2026-12-24-06"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-24-06"></script>
-<script src="soc/soc-staff.js?v=2026-12-24-06"></script>
-<script src="soc/soc-stampe.js?v=2026-12-24-06"></script><script src="soc/soc-documenti.js?v=2026-12-24-06"></script>
-<script src="soc/soc-societa.js?v=2026-12-24-06"></script>
-<script src="soc/soc-panoramica.js?v=2026-12-24-06"></script><script src="soc/soc-avvisi.js?v=2026-12-24-06"></script><script src="soc/soc-contabilita.js?v=2026-12-24-06"></script>
+<script src="gzsel.js?v=2026-12-24-07"></script>
+<script src="gio/gio.js?v=2026-12-24-07"></script>
+<script src="video/video.js?v=2026-12-24-07"></script>
+<script src="mis/mis.js?v=2026-12-24-07"></script>
+<script src="soc/soc-core.js?v=2026-12-24-07"></script>
+<script src="soc/soc-campi.js?v=2026-12-24-07"></script>
+<script src="soc/soc-orari.js?v=2026-12-24-07"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-24-07"></script>
+<script src="soc/soc-quote.js?v=2026-12-24-07"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-24-07"></script>
+<script src="soc/soc-staff.js?v=2026-12-24-07"></script>
+<script src="soc/soc-stampe.js?v=2026-12-24-07"></script><script src="soc/soc-documenti.js?v=2026-12-24-07"></script>
+<script src="soc/soc-societa.js?v=2026-12-24-07"></script>
+<script src="soc/soc-panoramica.js?v=2026-12-24-07"></script><script src="soc/soc-avvisi.js?v=2026-12-24-07"></script><script src="soc/soc-contabilita.js?v=2026-12-24-07"></script>
 </body>
 </html>

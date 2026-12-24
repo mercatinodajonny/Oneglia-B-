@@ -49,3 +49,24 @@
 #pub .chi-demo{display:flex;flex-direction:column;gap:3px;width:100%;margin:14px 0 0;padding:14px 18px;border:1.5px dashed rgba(15,123,63,.45);border-radius:22px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 #pub .chi-demo b{font-size:16px;color:var(--gz-green-tx)}#pub .chi-demo small{font-size:13px;opacity:.7}
 .gzdemo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:60;background:var(--gz-ink);color:var(--gz-card);font:600 13px/1 inherit;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+/* Benvenuto: due ingressi */
+#pub .chi{background:var(--gz-bg)!important;padding-top:24px}
+#pub .chi .chi-t{font-size:32px;font-weight:800;letter-spacing:-.025em;text-align:center;color:var(--gz-ink)!important;margin:28px 0 6px}
+#pub .chi .chi-s{text-align:center;color:var(--gz-muted)!important;font-size:17px;margin:0 0 18px}
+#pub .chi-q{font-size:22px;font-weight:700;text-align:center;letter-spacing:-.01em;margin:6px 0 16px;color:var(--gz-ink)}
+#pub .chi-2{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){#pub .chi-2{grid-template-columns:1fr 1fr}}
+#pub .chi-card{background:var(--gz-card);border:1px solid var(--gz-line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--gz-sh2)}
+#pub .chi-ch{display:flex;gap:14px;align-items:center}#pub .chi-ch b{display:block;font-size:22px;letter-spacing:-.01em;color:var(--gz-ink)}#pub .chi-ch small{display:block;color:var(--gz-muted);font-size:15px;margin-top:2px}
+#pub .chi-ci{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--gz-fill);color:var(--gz-ink)}#pub .chi-card.fan .chi-ci{background:#E7F6EC;color:#16A34A}
+#pub .chi-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}#pub .chi-card li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--gz-ink)}#pub .chi-card li svg{color:#16A34A;flex:none}
+#pub .chi-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:999px;font:700 17px var(--gz-font);cursor:pointer;margin-top:auto;background:#111214;color:#fff}#pub .chi-card.fan .chi-go{background:#16A34A}
+#pub .chi-al{color:var(--gz-muted);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:22px 4px 8px}
+#pub .chi-altri{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:760px){#pub .chi-altri{grid-template-columns:repeat(3,1fr)}}
+#pub .chi-altri button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:18px;padding:10px 12px;font:inherit;color:var(--gz-ink);cursor:pointer}
+#pub .chi-altri .chi-i{width:34px;height:34px;border-radius:50%;background:var(--gz-fill);color:var(--gz-ink);display:grid;place-items:center;flex:none}
+#pub .chi-altri b{display:block;font-size:15px}#pub .chi-altri small{display:none}
+#pub .chi-a2{text-align:center;color:var(--gz-muted);margin:22px 0 8px;font-size:15px}
+#pub .chi-acc{display:block;width:100%;min-height:54px;border-radius:999px;border:1.5px solid var(--gz-ink);background:transparent;color:var(--gz-ink);font:700 17px var(--gz-font);cursor:pointer}
+#pub .chi::before{display:none!important}
+#pub .chi .e2x{background:var(--gz-fill)!important;color:var(--gz-ink)!important}
+@media(min-width:760px){#pub .lg:has(.chi){max-width:760px!important}#pub .chi{max-width:760px;margin:0 auto}}
