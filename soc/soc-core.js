@@ -10,7 +10,7 @@ const SOC_IC={camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13
   euro:'<circle cx="12" cy="12" r="9"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.6 11h6M7.6 13.4h6"/>',chat:'<path d="M4 5.5h16v10H9l-5 4z"/>',badge:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"/>',
   print:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2.5"/><path d="M7 14h10v6.5H7z"/>',building:'<path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5M8 10h2M14 10h2"/>',
   altro:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
-  ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',dots:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+  ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',dots:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const sIc=(k,sz)=>`<svg viewBox="0 0 24 24" width="${sz||20}" height="${sz||20}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SOC_IC[k]||""}</svg>`;
 const sEsc=s=>esc(s==null?"":String(s));
 const sEuro=v=>(+v||0).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
@@ -114,7 +114,11 @@ function socBarra(){const db=SOC.db;const cats=db.categorie.slice().sort((a,b)=>
    ${socSolaLettura()?`<div class="swarn">Stai guardando la stagione ${sEsc(st.nome)}: è in sola lettura.</div>`:""}
    ${db.demo?``:""}`}
 // testata comune
-function socTesta(tit,sotto,prim){return `<div class="shead"><div><h1>${sEsc(tit)}</h1>${sotto?`<p>${sotto}</p>`:""}</div>${prim&&!socSolaLettura()?`<button class="sp p" onclick="${prim[1]}">${prim[0]}</button>`:""}</div>`}
+function socTesta(tit,sotto,prim,altro){const ro=socSolaLettura();SOC._altro=altro||null;
+  const pb=prim&&!ro?`<button class="sp p${/^\+ /.test(prim[0])?" spiu":""}" onclick="${prim[1]}" aria-label="${sEsc(prim[0].replace(/^\+ /,""))}">${/^\+ /.test(prim[0])?sIc("plus",20)+`<span>${sEsc(prim[0].slice(2))}</span>`:prim[0]}</button>`:"";
+  const ab=altro&&altro.length?`<span class="saltro-d">${altro.map(([l,f])=>`<button class="sp" onclick="${f}">${l}</button>`).join("")}</span><button class="sp sdotsb" onclick="socAltroMenu()" aria-label="Altre azioni">${sIc("dots",20)}</button>`:"";
+  return `<div class="shead"><div><h1>${sEsc(tit)}</h1>${sotto?`<p>${sotto}</p>`:""}</div>${pb||ab?`<div class="shbtn">${ab}${pb}</div>`:""}</div>`}
+function socAltroMenu(){const a=SOC._altro||[];socPannello(`<h2>Altre azioni</h2><div class="slist saltro">${a.map(([l,f])=>`<button class="srow" onclick="socChiudiPannello();${f}"><b>${l}</b><span class="sch">›</span></button>`).join("")}</div>`)}
 const SOC_DESC={"campi:fissi":"Gli orari che si ripetono ogni settimana per tutta la stagione. Se cambi un orario, scegli da che giorno vale: il calendario si aggiorna da solo.","campi:richieste":"I mister chiedono di spostare un allenamento: tu approvi, rifiuti o proponi un altro orario.","campi:orari":"I campi dell'impianto e i giorni in cui sono chiusi.",
  "tesserati:elenco":"Tutti i ragazzi tesserati. Tocca un nome per aprire la scheda con dati, genitori, documenti e quote.","tesserati:cert":"Certificati medici scaduti o in scadenza: senza certificato valido il ragazzo non può giocare.","tesserati:doc":"Documenti che mancano a ogni ragazzo (documento d'identità, moduli firmati, consensi).","tesserati:iscr":"Iscrizioni della stagione ancora da completare.",
  "quote:da":"Le rate che i genitori devono ancora pagare. Tocca \"Incassa\" quando ricevi i soldi: la ricevuta si crea da sola.","quote:pagate":"Tutti i pagamenti ricevuti, con la ricevuta da ristampare o mandare su WhatsApp.","quote:piani":"Quanto costa l'iscrizione di ogni categoria e in quante rate si paga.",

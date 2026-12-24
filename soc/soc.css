@@ -367,3 +367,16 @@ body.soc-on :is(.sazioni,.sgrid,.scard,.slist,.stab,.scat,.src,.sempty){border-r
 .dsh-ppf{border-top-color:var(--gz-line)!important;color:var(--gz-muted)}.dsh-ppf a{color:var(--gz-ink)!important}.dsh-pp.vuoto p{opacity:1!important;color:var(--gz-muted)}
 .dsh-2{align-items:start}.dsh-col{display:flex;flex-direction:column;gap:14px}.dsh-col .dsh-pi{margin-top:0}
 .dsh-lg{flex:none;display:grid;place-items:center}.dsh-lg .tlogo{width:30px!important;height:30px!important;object-fit:contain}
+/* intestazione: + in alto a destra, altre azioni nel menu ⋯ */
+.shbtn{display:flex;align-items:center;gap:8px;flex:none}.saltro-d{display:flex;gap:8px}.sdotsb{display:none!important}
+.sp.spiu{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:999px){.shead .sp.p{position:static!important;left:auto;right:auto;bottom:auto;box-shadow:none!important}
+ .shead .sp.spiu{width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:50%;justify-content:center}.shead .sp.spiu span{display:none}
+ .saltro-d{display:none}.sdotsb{display:grid!important;place-items:center;width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:50%}
+ .sdesc{display:none}
+ .srighe .src>button{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:12px;text-align:left}
+ .srct{display:flex;flex-direction:column;min-width:0;flex:1}.srct b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srct span{font-size:13px;color:var(--st2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .src{min-height:64px}}
+@media (max-width:999px){.srighe:not(.selm) .src>input[type=checkbox]{display:none}.srct b{color:var(--gz-ink)}.src .sch{color:var(--gz-faint);font-size:22px}.src{padding:0 14px}}
+.saltro .srow b{flex:1}
+.saltro-d{display:none!important}.sdotsb{display:grid!important;place-items:center;width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:50%}.sdesc{display:none!important}
