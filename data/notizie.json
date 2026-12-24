@@ -1,7 +1,16 @@
 {
-"aggiornato": "2026-12-24T01:24+00:00",
+"aggiornato": "2026-12-24T08:45+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Il mare d'inverno, il fascino dei borghi e il caro-neve: così la Riviera si gioca la partita del turismo natalizio",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/24/leggi-notizia/argomenti/altre-notizie/articolo/il-mare-dinverno-il-fascino-dei-borghi-e-il-caro-neve-cosi-la-riviera-si-gioca-la-partita-del-tu.html",
+"d": "2026-12-24T06:21:00+00:00",
+"sq": [],
+"img": "https://www.sanremonews.it/fileadmin/archivio/sanremonews/2025/12/luci_sanremo_ponte_immacolata_-_7dic2025__9_.jpg"
+},
 {
 "t": "Tensione tra la Fiorentina ed un insoddisfatto Mastantuono",
 "f": "ANSA",
@@ -152,15 +161,6 @@
 "d": "2026-12-23T14:28:29+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/11/26/5d41ba29e50e405b718b18cb0fd98a25.jpg"
-},
-{
-"t": "Calcio, il Golfo Paradiso si assicura Denis Mecani",
-"f": "Levante News",
-"z": "Genova",
-"u": "https://www.levantenews.it/2026/12/23/calcio-il-golfo-paradiso-si-assicura-denis-mecani/",
-"d": "2026-12-23T14:09:37+00:00",
-"sq": [],
-"img": "https://cdn.levantenews.it/photogallery_new/images/2026/10/calcio-96574.jpg"
 },
 {
 "t": "Supercoppa: Lazio tornata a Roma, festa a Fiumicino con 400 tifosi",
@@ -351,7 +351,7 @@
 "d": "2026-12-22T18:54:02+00:00",
 "sq": [
 "Oneglia Calcio",
-"Veloce 1910"
+"Veloce 1910 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_collage.jpg"
 },
@@ -414,7 +414,7 @@
 "d": "2026-12-22T16:19:44+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio"
+"Imperia Calcio Srl"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_5996-scaled.jpeg"
 },
@@ -467,7 +467,7 @@
 "sq": [
 "Savona Fbc 1907 ASD"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737522.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737524.jpg"
 },
 {
 "t": "Sanremese Calcio, dal vertice sulla gestione dello stadio all’annuncio di Kostenoglou nuovo allenatore",
@@ -559,7 +559,7 @@
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737451.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737453.jpg"
 },
 {
 "t": "Supercoppa: Guida designato per dirigere Inter-Lazio",
