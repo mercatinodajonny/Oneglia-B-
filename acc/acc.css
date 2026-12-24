@@ -21,7 +21,7 @@
 #pub .chi-r .chi-c{display:none}
 #pub .chi-r:first-child .chi-c{display:block;font-size:24px;color:var(--gz-muted)}
 #pub .chi-a{margin:22px 0 8px;text-align:center;font-size:15px;color:var(--gz-muted)}
-#pub .chi-a button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border-radius:999px;border:1.5px solid var(--gz-green);background:var(--gz-card);color:var(--gz-green);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+#pub .chi-a button{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;border-radius:999px;border:1.5px solid var(--gz-green);background:var(--gz-card);color:var(--gz-green-tx);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
 /* --- Accedi / Primo accesso --- */
 #pub .plog2 .ph{padding-top:4px}
 #pub .plog2 .lback{background:rgba(255,255,255,.18);color:var(--gz-card);border:0}
@@ -39,7 +39,7 @@
 #pub .plog2 .pf input:focus{background:var(--gz-card);border-color:var(--gz-green);outline:0;box-shadow:0 0 0 3px rgba(15,123,63,.15)}
 #pub .plog2 .cta{min-height:52px;border-radius:999px;font-size:16px;font-weight:600}
 #pub .plog2 .lbox{background:var(--gz-green-bg);color:var(--gz-green-dk);border-radius:14px}
-#pub .plog2 .plink{color:var(--gz-green);font-weight:600}
+#pub .plog2 .plink{color:var(--gz-green-tx);font-weight:600}
 @media (min-width:700px){#pub .chi::before,#pub .plog2::before{border-radius:0 0 32px 32px}}
 #pub .chi .chi-s{color:rgba(255,255,255,.88)!important}
 #pub .chi-r:not(:first-child){align-items:flex-start!important;text-align:left!important}
@@ -47,5 +47,5 @@
 #pub .chi-r .chi-x,#pub .chi-r .chi-x *{text-align:left!important}
 #pub .chi-r:last-child:nth-child(even){grid-column:1/-1;flex-direction:row;align-items:center;min-height:84px}
 #pub .chi-demo{display:flex;flex-direction:column;gap:3px;width:100%;margin:14px 0 0;padding:14px 18px;border:1.5px dashed rgba(15,123,63,.45);border-radius:22px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#pub .chi-demo b{font-size:16px;color:var(--gz-green)}#pub .chi-demo small{font-size:13px;opacity:.7}
+#pub .chi-demo b{font-size:16px;color:var(--gz-green-tx)}#pub .chi-demo small{font-size:13px;opacity:.7}
 .gzdemo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:60;background:var(--gz-ink);color:var(--gz-card);font:600 13px/1 inherit;padding:8px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
