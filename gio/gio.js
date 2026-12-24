@@ -79,10 +79,11 @@ function gioOggi(){const p=gioMe(),oggi=gOggi(),E=gioEventi().filter(e=>e.data>=
     ${e.ritrovo?`<p class="grow">${gIc(G_IC.ok,18)}<span>Ritrovo: ${gE(e.ritrovo)}</span></p>`:""}<div onclick="event.stopPropagation()">${gioBtnRisp(e)}</div></div>`:`<div class="gcard"><b>Nessun impegno in programma</b><p class="gsub">Quando il mister fissa una partita o un allenamento lo vedi qui.</p></div>`;
   const F2=e?F.filter(x=>!(x.t==="risp"&&x.e&&x.e.k===e.k&&x.e.id===e.id)):F;
   const fare=F2.length?`<h3 class="gh3">Cose da fare <button class="glink" onclick="gioVai('fare')">Vedi tutte</button></h3><div class="glist">${F2.slice(0,3).map(gioRigaFare).join("")}</div>`:`<div class="gok">${gIc(G_IC.ok,20)}<span>Tutto in regola</span></div>`;
-  const com=news.length?`<h3 class="gh3">Comunicazioni${news.length>3?` <button class="glink" onclick="GIO.tutteNews=1;gioRender()">Vedi tutte</button>`:""}</h3><div class="glist">${news.slice(0,GIO.tutteNews?50:3).map(n=>`<div class="grig gnews ${n.urgente?"urg":""}"><div><b>${gE(n.testo)}</b><small>${gE([n.autore,n.creato?fmtD(String(n.creato).slice(0,10)):""].filter(Boolean).join(" · "))}</small></div></div>`).join("")}</div>`:"";
+  const com0=gioComTop(news);
+  const com=news.length&&!com0?`<button class="gcomall" onclick="gioComTutte()">${gIc(G_IC.megafono||'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>',18)}<span>Comunicazioni</span><small>${news.length}</small><span class="gcomch">›</span></button>`:"";
   const ris=lp?(()=>{const hs=lp.casa?lp.golFatti:lp.golSubiti,as=lp.casa?lp.golSubiti:lp.golFatti,r=+lp.golFatti>+lp.golSubiti?"Vittoria":+lp.golFatti<+lp.golSubiti?"Sconfitta":"Pareggio";
     return `<h3 class="gh3">Ultimo risultato</h3><div class="gcard grisul2"><div class="gsfida">${(()=>{const [h,w]=gioDue({casa:lp.casa!==false,avv:lp.avversario});return h+`<span class="gvsx gris">${hs}–${as}</span>`+w})()}</div><p class="gcasa">${gE(fmtD(lp.data,1))} · ${r}${cl?` · ${cl.pos}° in classifica`:""}</p></div>`})():"";
-  return gioTesta(gioGen()?"Oggi":"Ciao, "+(p.nome||""))+gioPillFigli()+prox+fare+com+ris}
+  return gioTesta(gioGen()?"Oggi":"Ciao, "+(p.nome||""))+gioPillFigli()+com0+prox+fare+com+ris}
 function gioRigaFare(x){const az=x.t==="risp"?`<div class="gtondi">${dvBtn("si",false,`${x.e.k}|${x.e.id}|${getMe()}|si`,"Ci sono")}${dvBtn("no",false,`${x.e.k}|${x.e.id}|${getMe()}|no`,"Non ci sono")}</div>`
    :x.t==="doc"?`<label class="gpill">Carica<input type="file" accept="image/*,application/pdf" capture="environment" hidden onchange="gioCarica('${x.tipo}',this.files[0])"></label>`
    :x.t==="cons"&&!gioGen()&&gioMinore()?`<span class="gk" style="margin:0">La firma un genitore</span>`
@@ -188,3 +189,25 @@ function gioSq(){const me=gioMe(),M=S.matches.filter(isPlayed).sort((a,b)=>b.dat
    `<h3 class="gh3 gbig">Compagni di squadra</h3>`+comp}
 
 function gMese(d,n){const x=new Date(d+"T12:00:00");x.setDate(1);x.setMonth(x.getMonth()+n);const o=new Date();const iso=x.toISOString().slice(0,10);return x.getFullYear()===o.getFullYear()&&x.getMonth()===o.getMonth()?gOggi():iso}
+
+// ---------- comunicazioni in primo piano: la più urgente/recente non letta in cima alla Home
+const GCOM_IC='<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/>';
+function gioComKey(){return "gz_letti_"+(S.club||"")+"_"+(S.team||"")}
+function gioComLetti(){try{return new Set(JSON.parse(localStorage.getItem(gioComKey())||"[]"))}catch(e){return new Set()}}
+function gioComId(n){return String(n.id||n.creato||n.testo)}
+function gioComPri(n){return n.prio||(n.urgente?"urgente":"info")}
+function gioComTit(n){if(n.titolo)return n.titolo;const t=String(n.testo||"").split(/[.!?\n]/)[0];return t.length>70?t.slice(0,68)+"…":t}
+function gioComQuando(c){if(!c)return "";const d=new Date(c),o=new Date(),ieri=new Date(Date.now()-864e5),h=d.toTimeString().slice(0,5);
+  return d.toDateString()===o.toDateString()?"Oggi, "+h:d.toDateString()===ieri.toDateString()?"Ieri, "+h:d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+", "+h}
+function gioComOrd(L){const r={urgente:0,importante:1,info:2};return L.slice().sort((a,b)=>r[gioComPri(a)]-r[gioComPri(b)]||String(b.creato||"").localeCompare(String(a.creato||"")))}
+function gioComTop(news){const letti=gioComLetti();const U=gioComOrd(news.filter(n=>!letti.has(gioComId(n))));if(!U.length)return "";const n=U[0],pr=gioComPri(n),tit=gioComTit(n);
+  let prev=String(n.testo||"").trim();if(!n.titolo)prev=prev.slice(String(prev.split(/[.!?\n]/)[0]).length).replace(/^[.!?\s]+/,"");const pv=prev?(prev.length>110?prev.slice(0,108)+"…":prev):"";
+  const lab={urgente:"Urgente",importante:"Importante",info:"Informativa"}[pr];
+  return `<div class="gcom ${pr}"><div class="gcomh"><span class="gcomi">${gIc(GCOM_IC,20)}</span><span class="gcoml">Nuova comunicazione · ${lab}</span>${U.length>1?`<span class="gcomn" aria-label="${U.length} non lette">${U.length}</span>`:""}</div>
+    <h3>${gE(tit)}</h3><p class="gcomm">${gE([n.autore||"Società",gioComQuando(n.creato)].filter(Boolean).join(" · "))}</p>${pv?`<p class="gcomp">${gE(pv)}</p>`:""}
+    <div class="gcomb"><button class="gcomgo" onclick="gioComLeggi('${gE(gioComId(n))}')">Leggi comunicazione</button><button class="glink" onclick="gioComTutte()">Vedi tutte</button></div></div>`}
+function gioComSegna(id){const L=gioComLetti();L.add(id);try{localStorage.setItem(gioComKey(),JSON.stringify([...L].slice(-300)))}catch(e){}}
+function gioComLeggi(id){const n=(S.news||[]).find(x=>gioComId(x)===id);if(!n)return;gioComSegna(id);const pr=gioComPri(n);
+  openSheet(`<div class="gcomsh ${pr}"><span class="gcoml">${{urgente:"Urgente",importante:"Importante",info:"Informativa"}[pr]}</span><h2>${gE(gioComTit(n))}</h2><p class="gcomm">${gE([n.autore||"Società",gioComQuando(n.creato)].filter(Boolean).join(" · "))}</p><p class="gcomtx">${gE(n.testo||"")}</p><div class="actions"><button class="btn p" onclick="closeSheet()">Ho letto</button></div></div>`);gioRender()}
+function gioComTutte(){const news=(S.news||[]).filter(n=>!n.fino||daysTo(n.fino)>=0);const letti=gioComLetti();const L=gioComOrd(news);
+  openSheet(`<h2>Comunicazioni</h2>${L.length?`<div class="gcomlist">${L.map(n=>{const nl=!letti.has(gioComId(n)),pr=gioComPri(n);return `<button class="gcomr ${pr}${nl?" nl":""}" onclick="gioComLeggi('${gE(gioComId(n))}')"><span class="gcomi">${gIc(GCOM_IC,18)}</span><span class="gcomrt"><b>${gE(gioComTit(n))}</b><small>${gE([n.autore||"Società",gioComQuando(n.creato)].filter(Boolean).join(" · "))}</small></span>${nl?'<i class="gcomdot" aria-label="Non letta"></i>':""}</button>`}).join("")}</div>`:`<p class="muted">Nessuna comunicazione.</p>`}`)}

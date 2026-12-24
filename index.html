@@ -715,13 +715,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-18">
-<link rel="stylesheet" href="video/video.css?v=2026-12-24-18">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-18">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-18">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-24-18">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-18">
-<script src="gzacct.js?v=2026-12-24-18"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-19">
+<link rel="stylesheet" href="video/video.css?v=2026-12-24-19">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-19">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-19">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-24-19">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-19">
+<script src="gzacct.js?v=2026-12-24-19"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -802,7 +802,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-24-18";;
+const BUILD="2026-12-24-19";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -2579,15 +2579,16 @@ async function distintaPDF(m,d){
 function newsSheet(){
   const t=todayISO();
   openSheet(`<h2>Nuova comunicazione</h2><p class="muted small" style="margin:4px 0 0">Compare in cima alla Home per tutti.</p>
+  ${field("nTit","Titolo","")}
   ${field("nTxt","Messaggio","","textarea")}
   <div class="f2">${field("nAut","Firma (facoltativa)","Il mister")}${field("nFino","Visibile fino al",t,"date")}</div>
-  <div class="row" style="margin-top:14px"><span class="sp">Importante (in rosso, sempre in cima)</span><button class="chip" id="nUrg">No</button></div>
+  <p class="muted small" style="margin:14px 0 6px">Tipo di comunicazione</p><div class="row wrap2" id="nPri">${[["urgente","Urgente"],["importante","Importante"],["info","Informativa"]].map(([k,l],i)=>`<button class="chip${i===1?" on":""}" data-p="${k}">${l}</button>`).join("")}</div>
   <div class="row wrap2" style="margin-top:12px">${["Allenamento di oggi spostato alle 17:00","Allenamento annullato","Ritrovo anticipato","Portare documento"].map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>
   <div class="actions"><button class="btn" onclick="closeSheet()">Annulla</button><button class="btn p" id="sv">Pubblica</button></div>`);
-  let urg=false;$("#nUrg").onclick=e=>{urg=!urg;e.target.textContent=urg?"Sì":"No";e.target.classList.toggle("on",urg)};
-  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("#nTxt").value=b.dataset.q;$("#nTxt").focus()});
+  let pri="importante";document.querySelectorAll("#nPri [data-p]").forEach(b=>b.onclick=()=>{pri=b.dataset.p;document.querySelectorAll("#nPri [data-p]").forEach(x=>x.classList.toggle("on",x===b))});
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{$("#nTit").value=b.dataset.q;if(/annullat|spostat|anticipat/i.test(b.dataset.q))document.querySelector('#nPri [data-p="urgente"]').click();$("#nTxt").focus()});
   $("#sv").onclick=async()=>{const testo=val("nTxt");if(!testo){toast("Scrivi il messaggio");return}
-    if(await save("news",uid(),{testo,autore:val("nAut"),fino:val("nFino"),urgente:urg,creato:new Date().toISOString()})){toast("Comunicazione pubblicata");closeSheet()}};
+    if(await save("news",uid(),{titolo:val("nTit"),testo,autore:val("nAut"),fino:val("nFino"),prio:pri,urgente:pri==="urgente",creato:new Date().toISOString()})){toast("Comunicazione pubblicata");closeSheet()}};
 }
 async function delNews(id){if(await remove("news",id))toast("Comunicazione tolta")}
 
@@ -5888,19 +5889,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-24-18"></script>
-<script src="gio/gio.js?v=2026-12-24-18"></script>
-<script src="video/video.js?v=2026-12-24-18"></script>
-<script src="mis/mis.js?v=2026-12-24-18"></script>
-<script src="soc/soc-core.js?v=2026-12-24-18"></script>
-<script src="soc/soc-campi.js?v=2026-12-24-18"></script>
-<script src="soc/soc-orari.js?v=2026-12-24-18"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-24-18"></script>
-<script src="soc/soc-quote.js?v=2026-12-24-18"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-24-18"></script>
-<script src="soc/soc-staff.js?v=2026-12-24-18"></script>
-<script src="soc/soc-stampe.js?v=2026-12-24-18"></script><script src="soc/soc-documenti.js?v=2026-12-24-18"></script>
-<script src="soc/soc-societa.js?v=2026-12-24-18"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-24-18"></script><script src="soc/soc-panoramica.js?v=2026-12-24-18"></script><script src="soc/soc-avvisi.js?v=2026-12-24-18"></script><script src="soc/soc-contabilita.js?v=2026-12-24-18"></script>
+<script src="gzsel.js?v=2026-12-24-19"></script>
+<script src="gio/gio.js?v=2026-12-24-19"></script>
+<script src="video/video.js?v=2026-12-24-19"></script>
+<script src="mis/mis.js?v=2026-12-24-19"></script>
+<script src="soc/soc-core.js?v=2026-12-24-19"></script>
+<script src="soc/soc-campi.js?v=2026-12-24-19"></script>
+<script src="soc/soc-orari.js?v=2026-12-24-19"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-24-19"></script>
+<script src="soc/soc-quote.js?v=2026-12-24-19"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-24-19"></script>
+<script src="soc/soc-staff.js?v=2026-12-24-19"></script>
+<script src="soc/soc-stampe.js?v=2026-12-24-19"></script><script src="soc/soc-documenti.js?v=2026-12-24-19"></script>
+<script src="soc/soc-societa.js?v=2026-12-24-19"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-24-19"></script><script src="soc/soc-panoramica.js?v=2026-12-24-19"></script><script src="soc/soc-avvisi.js?v=2026-12-24-19"></script><script src="soc/soc-contabilita.js?v=2026-12-24-19"></script>
 </body>
 </html>
