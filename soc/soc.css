@@ -366,3 +366,4 @@ body.soc-on :is(.sazioni,.sgrid,.scard,.slist,.stab,.scat,.src,.sempty){border-r
 .dsh-vs{margin:14px 0!important}.dsh-or{border-color:var(--gz-line)!important}.dsh-or small{opacity:1!important;color:var(--gz-muted)}
 .dsh-ppf{border-top-color:var(--gz-line)!important;color:var(--gz-muted)}.dsh-ppf a{color:var(--gz-ink)!important}.dsh-pp.vuoto p{opacity:1!important;color:var(--gz-muted)}
 .dsh-2{align-items:start}.dsh-col{display:flex;flex-direction:column;gap:14px}.dsh-col .dsh-pi{margin-top:0}
+.dsh-lg{flex:none;display:grid;place-items:center}.dsh-lg .tlogo{width:30px!important;height:30px!important;object-fit:contain}
