@@ -70,3 +70,5 @@
 #pub .chi::before{display:none!important}
 #pub .chi .e2x{background:var(--gz-fill)!important;color:var(--gz-ink)!important}
 @media(min-width:760px){#pub .lg:has(.chi){max-width:760px!important}#pub .chi{max-width:760px;margin:0 auto}}
+
+#pub .chi-card.fan .chi-go{background:#111214}#pub .chi-card li svg{color:var(--gz-ink)}#pub .chi-card.fan .chi-ci{background:var(--gz-fill);color:var(--gz-ink)}
