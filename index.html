@@ -697,13 +697,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-07">
-<link rel="stylesheet" href="video/video.css?v=2026-12-24-07">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-07">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-07">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-24-07">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-07">
-<script src="gzacct.js?v=2026-12-24-07"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-08">
+<link rel="stylesheet" href="video/video.css?v=2026-12-24-08">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-08">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-08">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-24-08">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-08">
+<script src="gzacct.js?v=2026-12-24-08"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -784,7 +784,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-24-07";;
+const BUILD="2026-12-24-08";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -1823,11 +1823,11 @@ function openTraining(id){
     ${daysTo(t.data)>=0?dispBlock("t",id):""}
     ${fasiHTML(t.fasi)}
     ${daysTo(t.data)>=0?`<div class="row wrap2" style="margin-top:12px">${calBtn(gcal("Allenamento "+TEAM+(t.tipo&&t.tipo!=="Allenamento"?" · "+t.tipo:""),t.data,t.ora,90,t.luogo,""))}</div>`:""}
-    <div class="stat3"><div><b style="color:var(--gz-green)">${cnt("P")}</b><span>presenti</span></div><div><b style="color:var(--gz-red)">${cnt("A")}</b><span>assenti</span></div><div><b style="color:var(--gz-amber)">${cnt("G")}</b><span>giustificati</span></div></div>
+    ${daysTo(t.data)>0?`<div class="card small" style="margin-top:14px">L'appello si fa il giorno dell'allenamento. Intanto qui sopra vedi chi ha detto che c'è.</div><div class="actions" style="position:sticky;bottom:0;background:var(--bg2);padding:10px 0"><button class="btn" onclick="closeSheet()">Chiudi</button></div>`:`    <div class="stat3"><div><b style="color:var(--gz-green)">${cnt("P")}</b><span>presenti</span></div><div><b style="color:var(--gz-red)">${cnt("A")}</b><span>assenti</span></div><div><b style="color:var(--gz-amber)">${cnt("G")}</b><span>giustificati</span></div></div>
     <div class="row" style="margin-top:14px"><h3 style="margin:0" class="sp">Appello</h3>${cw("trainings")?`<button class="btn sm" id="allP">Presenti tutti gli altri</button>`:""}</div>${preComp?`<p class="muted small" style="margin:6px 2px 0">Ho già segnato chi aveva risposto: controlla e tocca solo chi manca.</p>`:""}
     ${ROLES.map(r=>{const g=ps.filter(p=>p.ruolo===r.k);return g.length?`<h3>${r.l}</h3><div class="list">${g.map(p=>`<div class="li" style="cursor:default">${avatar(p)}<div class="nm"><b>${esc(fullName(p))}</b></div><div class="att">${["P","A","G"].map(k=>`<button class="${k} ${draft[p.id]===k?"on":""}" data-p="${p.id}" data-k="${k}" ${ro()} aria-label="${k==="P"?"Presente":k==="A"?"Assente":"Giustificato"}">${k}</button>`).join("")}</div></div>`).join("")}</div>`:""}).join("")}
     <p class="muted small">P = presente · A = assente · G = giustificato</p>
-    <div class="actions" style="position:sticky;bottom:0;background:var(--bg2);padding:10px 0"><button class="btn" onclick="closeSheet()">Chiudi</button>${cw("trainings")?`<button class="btn p" id="sv">Salva presenze</button>`:""}</div>`};
+    <div class="actions" style="position:sticky;bottom:0;background:var(--bg2);padding:10px 0"><button class="btn" onclick="closeSheet()">Chiudi</button>${cw("trainings")?`<button class="btn p" id="sv">Salva presenze</button>`:""}</div>`}`};
   const bind=()=>{
     bindDisp(()=>{const tt=S.trainings.find(x=>x.id===id);if(tt)Object.assign(t,tt);const y=$("#sheet").scrollTop;$("#sheet").innerHTML=`<div class="grab"></div>`+draw();bind();$("#sheet").scrollTop=y},$("#sheet"));
     document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const p=b.dataset.p,k=b.dataset.k;draft[p]=draft[p]===k?undefined:k;if(!draft[p])delete draft[p];const y=$("#sheet").scrollTop;$("#sheet").innerHTML=`<div class="grab"></div>`+draw();bind();$("#sheet").scrollTop=y});
@@ -2621,7 +2621,7 @@ function dispBlock(kind,id,opts={}){
   
   if(S.canWrite&&!opts.compact){const W=cw("disp");
     const ps=sortedPlayers();const grp=(k)=>ps.filter(p=>map[p.id]===k);const none=ps.filter(p=>!map[p.id]||map[p.id]==="forse");
-    const line=(arr,lab)=>arr.length?`<div class="small" style="margin-top:10px"><b>${lab}</b> ${arr.map(p=>W?`<button class="tag" style="border:0;cursor:pointer;margin:2px" data-dcy="${kind}|${id}|${p.id}">${esc(p.cognome)}</button>`:`<span class="tag" style="margin:2px">${esc(p.cognome)}</span>`).join("")}</div>`:"";
+    const line=(arr,lab)=>arr.length?`<div class="small" style="margin-top:10px"><b>${lab}</b> ${arr.map(p=>W?`<button class="tag" style="border:0;cursor:pointer;margin:2px" data-dcy="${kind}|${id}|${p.id}">${esc(p.cognome+(p.nome?" "+p.nome[0]+".":""))}</button>`:`<span class="tag" style="margin:2px">${esc(p.cognome+(p.nome?" "+p.nome[0]+".":""))}</span>`).join("")}</div>`:"";
     h+=line(grp("si"),"Ci sono:")+line(grp("no"),"Non ci sono:")+line(none,"Non hanno risposto:")+(W?`<p class="muted small" style="margin:8px 0 0">Staff: tocca un nome per segnare la risposta (es. data su WhatsApp).</p>`:`<p class="muted small" style="margin:8px 0 0">Ogni giocatore risponde dalla sua app.</p>`);
   }
   return h+`</div>`;
@@ -5866,19 +5866,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-24-07"></script>
-<script src="gio/gio.js?v=2026-12-24-07"></script>
-<script src="video/video.js?v=2026-12-24-07"></script>
-<script src="mis/mis.js?v=2026-12-24-07"></script>
-<script src="soc/soc-core.js?v=2026-12-24-07"></script>
-<script src="soc/soc-campi.js?v=2026-12-24-07"></script>
-<script src="soc/soc-orari.js?v=2026-12-24-07"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-24-07"></script>
-<script src="soc/soc-quote.js?v=2026-12-24-07"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-24-07"></script>
-<script src="soc/soc-staff.js?v=2026-12-24-07"></script>
-<script src="soc/soc-stampe.js?v=2026-12-24-07"></script><script src="soc/soc-documenti.js?v=2026-12-24-07"></script>
-<script src="soc/soc-societa.js?v=2026-12-24-07"></script>
-<script src="soc/soc-panoramica.js?v=2026-12-24-07"></script><script src="soc/soc-avvisi.js?v=2026-12-24-07"></script><script src="soc/soc-contabilita.js?v=2026-12-24-07"></script>
+<script src="gzsel.js?v=2026-12-24-08"></script>
+<script src="gio/gio.js?v=2026-12-24-08"></script>
+<script src="video/video.js?v=2026-12-24-08"></script>
+<script src="mis/mis.js?v=2026-12-24-08"></script>
+<script src="soc/soc-core.js?v=2026-12-24-08"></script>
+<script src="soc/soc-campi.js?v=2026-12-24-08"></script>
+<script src="soc/soc-orari.js?v=2026-12-24-08"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-24-08"></script>
+<script src="soc/soc-quote.js?v=2026-12-24-08"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-24-08"></script>
+<script src="soc/soc-staff.js?v=2026-12-24-08"></script>
+<script src="soc/soc-stampe.js?v=2026-12-24-08"></script><script src="soc/soc-documenti.js?v=2026-12-24-08"></script>
+<script src="soc/soc-societa.js?v=2026-12-24-08"></script>
+<script src="soc/soc-panoramica.js?v=2026-12-24-08"></script><script src="soc/soc-avvisi.js?v=2026-12-24-08"></script><script src="soc/soc-contabilita.js?v=2026-12-24-08"></script>
 </body>
 </html>
