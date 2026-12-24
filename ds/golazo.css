@@ -121,3 +121,23 @@ body.mis2 .gzsub{color:var(--g-mut)}
 .g-ek{width:30px;height:30px;border-radius:50%;background:var(--g-fill);display:grid;place-items:center;flex:none;color:var(--g-ink)}.g-ek.m{background:#FDECEC;color:#E5484D}
 .g-er.r{cursor:default;opacity:.92}
 .g-leg{display:none}
+/* area mister · stile app da allenatore, in verde */
+.g-ev.m{background:linear-gradient(135deg,#15803D,#16A34A)!important;color:#fff!important;border:0!important}
+.g-ev.m :is(.g-kick,.g-when,.g-where,b,small,span){color:#fff}.g-ev.m .g-kick{opacity:.85}.g-ev.m .g-where,.g-ev.m .g-when{opacity:.9}
+.g-ev.m .g-cnt span{background:rgba(255,255,255,.16)!important;color:#fff!important}.g-ev.m .g-cnt b{color:#fff!important}
+.g-ev.m .g-btn.pri{background:#fff!important;color:#15803D!important}.g-ev.m .g-btn.wa{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
+.g-ev.m .g-crest{background:#fff;border-radius:50%}
+.g-u10{padding:14px 12px 12px}.g-u10b{display:flex;justify-content:space-between;align-items:flex-end;gap:4px;height:118px}
+.g-u10c{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.g-u10c i{width:70%;max-width:22px;border-radius:6px}.g-u10c i.v{background:#22C55E}.g-u10c i.n{background:#D1D5DB}.g-u10c i.p{background:#EF4444}
+.g-u10c em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--gz-muted);font-variant-numeric:tabular-nums}.g-u10l{height:22px;display:grid;place-items:center}.g-u10l img,.g-u10l .tlogo{width:20px!important;height:20px!important}
+.g-u10k{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:12px;color:var(--gz-muted);font-weight:600}.g-u10k span{display:inline-flex;align-items:center;gap:5px}.g-u10k i{width:9px;height:9px;border-radius:3px}.g-u10k i.v{background:#22C55E}.g-u10k i.n{background:#D1D5DB}.g-u10k i.p{background:#EF4444}
+.g-sr{padding:12px 0 12px}.g-srt{margin:0 14px 8px;font-size:13px;color:var(--gz-muted)}.g-srt b{color:var(--gz-ink);font-size:15px}
+.g-srl{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 14px}.g-srl::-webkit-scrollbar{display:none}
+.g-sri{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;font:inherit;color:var(--gz-ink);cursor:pointer;padding:0}
+.g-sra{position:relative;display:block}.g-sra .av{width:52px!important;height:52px!important;font-size:16px;box-shadow:0 0 0 2.5px #22C55E}.g-sri.a .g-sra .av{box-shadow:0 0 0 2.5px #F59E0B}.g-sri.r .g-sra .av{box-shadow:0 0 0 2.5px #EF4444}
+.g-sra>i{position:absolute;right:0;bottom:2px;width:12px;height:12px;border-radius:50%;background:#22C55E;border:2px solid var(--gz-card)}.g-sri.a .g-sra>i{background:#F59E0B}.g-sri.r .g-sra>i{background:#EF4444}
+.g-sri b{font-size:12px;font-weight:600;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-sri small{font-size:10.5px;font-weight:600;color:#15803D;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g-sri.a small{color:#B45309}.g-sri.r small{color:#DC2626}
+.g-u10b{height:auto!important;align-items:stretch!important}.g-u10c{justify-content:flex-start!important;gap:0!important}
+.g-u10u{height:40px;display:flex;align-items:flex-end;justify-content:center;width:100%;border-bottom:1px solid var(--gz-line)}.g-u10d{height:40px;display:flex;align-items:flex-start;justify-content:center;width:100%;margin-bottom:4px}
+.g-u10u i{border-radius:5px 5px 2px 2px}.g-u10d i{border-radius:2px 2px 5px 5px}.g-u10c i{width:70%;max-width:20px;display:block}

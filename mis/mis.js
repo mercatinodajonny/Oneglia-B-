@@ -56,7 +56,7 @@ function misOggi(){if(loading(["players","matches","trainings","disp"]))return `
   if(cw("news"))F.push(misRow("msg","Scrivi alla squadra","Arriva a giocatori e genitori","newsSheet()"));
   const poi=E.slice(1,4);
   return `<div class="view">${header(gzOggi(),nome?"Ciao, "+nome:"La tua squadra")}<div class="g-2col"><div>${big}
-   ${F.length?`<h3 class="g-h3">Da fare</h3><div class="g-list">${F.join("")}</div>`:""}</div>
+   ${F.length?`<h3 class="g-h3">Da fare</h3><div class="g-list">${F.join("")}</div>`:""}${misUltime()}${misStatoRosa(dd)}</div>
    <div><h3 class="g-h3">Questa settimana <a href="#partite" onclick="MIS.wk=0">Calendario</a></h3>${misSett(0)}
    ${poi.length?`<h3 class="g-h3">Dopo</h3><div class="g-list">${poi.map(misRigaEv).join("")}</div>`:""}</div></div></div>`}
 
@@ -142,3 +142,15 @@ function misRosa(){if(loading(["players"]))return `<div class="view">${header(""
 (function(){if(typeof VIEWS_GEST==="undefined")return;VIEWS_GEST.home=misOggi;VIEWS_GEST.partite=misCal;VIEWS_GEST.allenamenti=misCal;VIEWS_GEST.rosa=misRosa;VIEWS_GEST.partita=misPartita;
   if(typeof TITLES!=="undefined"){TITLES.partita="Partita";TITLES.home="Oggi"}
   const F=window.fabFor;if(typeof F==="function")window.fabFor=function(){if(S.mode!=="gioc"&&!senzaPermessi()&&["partite","allenamenti"].includes(S.view))return null;if(S.view==="rosa")return null;return F.apply(this,arguments)}})();
+
+// ---------- Ultime partite (barre) e stato della rosa, come una vera app da allenatore
+function misUltime(){const L=[];(S.matches||[]).filter(m=>isPlayed(m)).forEach(m=>L.push({data:m.data,avv:m.avversario||"",gf:+m.golFatti,gs:+m.golSubiti}));
+  const gia=new Set(L.map(x=>x.data));try{misUfficiali().filter(m=>m.gf!=null&&m.gf!==""&&!gia.has(m.data)).forEach(m=>L.push({data:m.data,avv:m.avv,gf:+m.gf,gs:+m.gs}))}catch(e){}
+  const U=L.filter(x=>x.data<=todayISO()).sort((a,b)=>a.data.localeCompare(b.data)).slice(-10);if(U.length<2)return "";
+  const v=U.filter(x=>x.gf>x.gs).length,n=U.filter(x=>x.gf===x.gs).length,p=U.length-v-n,mx=Math.max(1,...U.map(x=>Math.abs(x.gf-x.gs)));
+  return `<h3 class="g-h3">Ultime ${U.length} partite <a href="#partite" onclick="MIS.tab='cla'">Classifica</a></h3><section class="g-card g-u10">
+   <div class="g-u10b">${U.map(x=>{const d=x.gf-x.gs,h=d?Math.round(10+Math.abs(d)/mx*28):5;return `<span class="g-u10c" title="${misE((x.gf>x.gs?"Vinta ":x.gf<x.gs?"Persa ":"Pareggio ")+x.gf+"–"+x.gs+" con "+x.avv)}"><span class="g-u10u">${d>=0?`<i class="${d>0?"v":"n"}" style="height:${h}px"></i>`:""}</span><span class="g-u10d">${d<0?`<i class="p" style="height:${h}px"></i>`:""}</span><em>${misE(x.gf+"–"+x.gs)}</em><span class="g-u10l">${badge(x.avv,22)}</span></span>`}).join("")}</div>
+   <div class="g-u10k"><span><i class="v"></i>Vinte ${v}</span><span><i class="n"></i>Pari ${n}</span><span><i class="p"></i>Perse ${p}</span></div></section>`}
+function misStatoRosa(dd){const P=(S.players||[]).slice();if(!P.length)return "";const st=P.map(p=>({p,s:misStato(p,dd)}));const ord={r:0,a:1,g:2};st.sort((a,b)=>ord[a.s.k]-ord[b.s.k]||String(a.p.cognome||a.p.nome).localeCompare(String(b.p.cognome||b.p.nome)));
+  const ok=st.filter(x=>x.s.k==="g").length;
+  return `<h3 class="g-h3">Stato della rosa <a href="#rosa">Rosa</a></h3><section class="g-card g-sr"><p class="g-srt"><b>${ok}</b> disponibili su ${P.length}</p><div class="g-srl">${st.slice(0,30).map(({p,s})=>`<button class="g-sri ${s.k}" onclick="openPlayer('${p.id}')"><span class="g-sra">${avatar(p)}<i></i></span><b>${misE(p.nome||"")}</b><small>${s.k==="g"?"Disponibile":misE(s.t.split(" · ")[0])}</small></button>`).join("")}</div></section>`}
