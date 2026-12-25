@@ -1,5 +1,5 @@
 {
-"aggiornato": "2026-12-25T02:30+00:00",
+"aggiornato": "2026-12-25T10:20+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
@@ -91,7 +91,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/totti-e-retroscena-su-luis-enriquea-roma-non-gli-abbiamo-dato-una_e8e4f772-f3b7-45ef-abbb-d152c63a7089.html",
 "d": "2026-12-24T12:22:11+00:00",
 "sq": [
-"Roma 1927"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/1339a33e4f5ea17f10ded16395af1320.jpg"
 },
@@ -168,19 +168,6 @@
 "Andora 1966"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_ruben_botte_andora_premiazione_100_presenze.jpg"
-},
-{
-"t": "SONDAGGIO ECCELLENZA: chi vince? Pietra Ligure in pole, la Cairese in salita e il Savona spera nell'”effetto neopromossa”",
-"f": "IVG",
-"z": "Savona",
-"u": "https://www.ivg.it/2026/12/sondaggio-eccellenza-chi-vince-pietra-ligure-in-pole-la-cairese-in-salita-e-il-savona-spera-nelleffetto-neopromossa/",
-"d": "2026-12-24T09:59:56+00:00",
-"sq": [
-"Pietra Ligure 1956",
-"Cairese",
-"Savona Fbc 1907 ASD"
-],
-"img": ""
 },
 {
 "t": "Tensione tra la Fiorentina ed un insoddisfatto Mastantuono",
@@ -318,7 +305,7 @@
 "d": "2026-12-23T13:09:43+00:00",
 "sq": [
 "Lazio",
-"Roma 1927"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/22/576bfb13b8e777ea5caaf268fc20bdb5.jpg"
 },
@@ -515,7 +502,7 @@
 "sq": [
 "Savona Fbc 1907 ASD"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737523.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737524.jpg"
 },
 {
 "t": "Sanremese Calcio, dal vertice sulla gestione dello stadio all’annuncio di Kostenoglou nuovo allenatore",
