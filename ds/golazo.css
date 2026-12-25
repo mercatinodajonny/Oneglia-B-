@@ -122,10 +122,10 @@ body.mis2 .gzsub{color:var(--g-mut)}
 .g-er.r{cursor:default;opacity:.92}
 .g-leg{display:none}
 /* area mister · stile app da allenatore, in verde */
-.g-ev.m{background:linear-gradient(135deg,var(--gz-acc-dk),var(--gz-acc))!important;color:#fff!important;border:0!important}
+.g-ev.m{background:linear-gradient(135deg,#15803D,#16A34A)!important;color:#fff!important;border:0!important}
 .g-ev.m :is(.g-kick,.g-when,.g-where,b,small,span){color:#fff}.g-ev.m .g-kick{opacity:.85}.g-ev.m .g-where,.g-ev.m .g-when{opacity:.9}
 .g-ev.m .g-cnt span{background:rgba(255,255,255,.16)!important;color:#fff!important}.g-ev.m .g-cnt b{color:#fff!important}
-.g-ev.m .g-btn.pri{background:#fff!important;color:var(--gz-acc-dk)!important}.g-ev.m .g-btn.wa{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
+.g-ev.m .g-btn.pri{background:#fff!important;color:#15803D!important}.g-ev.m .g-btn.wa{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
 .g-ev.m .g-crest{background:#fff;border-radius:50%}
 .g-u10{padding:14px 12px 12px}.g-u10b{display:flex;justify-content:space-between;align-items:flex-end;gap:4px;height:118px}
 .g-u10c{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
