@@ -6,7 +6,18 @@ const SOC_DOCS=[
  ["assenza","Giustificazione di assenza","Partita o torneo"],
  ["uscita","Uscita anticipata da scuola","Gara o trasferta"],
  ["iscr","Dichiarazione di tesseramento","Stagione in corso"]];
-{const base=SOC_VIEWS.stampe;SOC_VIEWS.stampe=function(){return base()+`<h3 class="sh3">Documenti pronti</h3><p class="snote" style="margin:-4px 0 10px">Si compilano da soli con i dati della società e del tesserato e hanno la firma del presidente.</p><div class="slist">${SOC_DOCS.map(([k,t,d])=>`<button class="srow" onclick="socDocApri('${k}')">${sIc("doc",22)}<b>${t}</b><span>${d}</span><span class="sch">›</span></button>`).join("")}</div>`}}
+{const base=SOC_VIEWS.stampe;
+ const cartella=(ic,t,d,n,fn)=>`<button class="ios-row" onclick="${fn}"><span class="ios-ri">${sIc(ic,24)}</span><span class="ios-rl">${t}<small>${d}</small></span>${n?`<em class="r">${n}</em>`:""}<span class="ios-ch">›</span></button>`;
+ SOC_VIEWS.stampe=function(){const sub=SOC.sub.stampe||"";const ind=`<button class="ios-back" onclick="SOC.sub.stampe='';socRender()">‹ Documenti</button>`;
+  if(sub==="pronti")return ind+socTesta("Documenti pronti","Si compilano da soli e hanno la firma del presidente")+`<div class="ios-list">${SOC_DOCS.map(([k,t,d])=>cartella("doc",t,d,0,`socDocApri('${k}')`)).join("")}</div>`;
+  if(sub==="stampe")return ind+base().replace(socTesta("Documenti",SOC.categoria==="tutte"?"Tutta la società":(SOC.db.categorie.find(c=>c.id===SOC.categoria)||{}).nome),socTesta("Stampe ed elenchi",""));
+  const T=socTesseratiCat(SOC.categoria),cs=T.filter(t=>socStatoCert(t.id).k==="r").length,dm=T.filter(t=>socStatoDoc(t.id).manca).length;
+  return socTesta("Documenti","",["+ Carica","socDocCarica()"])+`<div class="ios-list">
+   ${cartella("heart","Certificati medici",cs?cs+" scaduti o mancanti":"Tutti in regola",cs,"SOC.sub.tesserati='cert';socVai('tesserati')")}
+   ${cartella("folder","Documenti dei tesserati",dm?dm+" con documenti mancanti":"Identità, moduli, privacy",dm,"SOC.sub.tesserati='doc';socVai('tesserati')")}
+   ${cartella("doc","Documenti pronti",SOC_DOCS.length+" modelli: 730, scuola, assenze, tesseramento",0,"SOC.sub.stampe='pronti';socRender()")}
+   ${cartella("print","Stampe ed elenchi","Elenchi, schede, ricevute, settimana dei campi",0,"SOC.sub.stampe='stampe';socRender()")}</div>`}}
+function socDocCarica(){socPannello(`<h2>Carica un documento</h2><p class="snote">Scegli cosa caricare: si apre l'elenco dei tesserati, tocca il ragazzo e carica il file nella sua scheda.</p><div class="slist saltro">${[["Certificato medico","cert"],["Documento d'identità","doc"],["Modulo di iscrizione","doc"],["Privacy e liberatorie","doc"]].map(([l,k])=>`<button class="srow" onclick="socChiudiPannello();SOC.sub.tesserati='${k}';socVai('tesserati')"><b>${l}</b><span class="sch">›</span></button>`).join("")}</div>`)}
 function socDocApri(k,tid){const D=SOC_DOCS.find(x=>x[0]===k),db=SOC.db,T=socTesseratiCat(SOC.categoria).slice().sort((a,b)=>socNome(a).localeCompare(socNome(b)));
   const t=tid?db.tesserati.find(x=>x.id===tid):null,g=t?socRiferimento(t.id):null,anno=new Date().getFullYear()-(new Date().getMonth()<3?1:0);
   const inp=(id,l,v,ty)=>`<label class="sfld"><span>${l}</span><input id="${id}" type="${ty||"text"}" value="${sEsc(v||"")}"></label>`;
