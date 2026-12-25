@@ -731,13 +731,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-24-26">
-<link rel="stylesheet" href="video/video.css?v=2026-12-24-26">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-24-26">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-24-26">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-24-26">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-24-26">
-<script src="gzacct.js?v=2026-12-24-26"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-25-02">
+<link rel="stylesheet" href="video/video.css?v=2026-12-25-02">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-25-02">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-25-02">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-25-02">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-25-02">
+<script src="gzacct.js?v=2026-12-25-02"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -818,7 +818,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-24-26";;
+const BUILD="2026-12-25-02";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -5920,19 +5920,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-24-26"></script>
-<script src="gio/gio.js?v=2026-12-24-26"></script>
-<script src="video/video.js?v=2026-12-24-26"></script>
-<script src="mis/mis.js?v=2026-12-24-26"></script>
-<script src="soc/soc-core.js?v=2026-12-24-26"></script>
-<script src="soc/soc-campi.js?v=2026-12-24-26"></script>
-<script src="soc/soc-orari.js?v=2026-12-24-26"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-24-26"></script>
-<script src="soc/soc-quote.js?v=2026-12-24-26"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-24-26"></script>
-<script src="soc/soc-staff.js?v=2026-12-24-26"></script>
-<script src="soc/soc-stampe.js?v=2026-12-24-26"></script><script src="soc/soc-documenti.js?v=2026-12-24-26"></script>
-<script src="soc/soc-societa.js?v=2026-12-24-26"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-24-26"></script><script src="soc/soc-panoramica.js?v=2026-12-24-26"></script><script src="soc/soc-avvisi.js?v=2026-12-24-26"></script><script src="soc/soc-contabilita.js?v=2026-12-24-26"></script>
+<script src="gzsel.js?v=2026-12-25-02"></script>
+<script src="gio/gio.js?v=2026-12-25-02"></script>
+<script src="video/video.js?v=2026-12-25-02"></script>
+<script src="mis/mis.js?v=2026-12-25-02"></script>
+<script src="soc/soc-core.js?v=2026-12-25-02"></script>
+<script src="soc/soc-campi.js?v=2026-12-25-02"></script>
+<script src="soc/soc-orari.js?v=2026-12-25-02"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-25-02"></script>
+<script src="soc/soc-quote.js?v=2026-12-25-02"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-25-02"></script>
+<script src="soc/soc-staff.js?v=2026-12-25-02"></script>
+<script src="soc/soc-stampe.js?v=2026-12-25-02"></script><script src="soc/soc-documenti.js?v=2026-12-25-02"></script>
+<script src="soc/soc-societa.js?v=2026-12-25-02"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-25-02"></script><script src="soc/soc-panoramica.js?v=2026-12-25-02"></script><script src="soc/soc-avvisi.js?v=2026-12-25-02"></script><script src="soc/soc-contabilita.js?v=2026-12-25-02"></script>
 </body>
 </html>
