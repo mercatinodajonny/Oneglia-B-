@@ -1,7 +1,90 @@
 {
-"aggiornato": "2026-12-26T16:18+00:00",
+"aggiornato": "2026-12-26T20:49+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Juve, per Milik vacanze di Natale a Dubai",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/juve-per-milik-vacanze-di-natale-a-dubai_a0eb5d6c-f410-42b6-ba52-1c7ad7a0d094.html",
+"d": "2026-12-26T19:15:28+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/4/6/4c685837760f9aecfb27c5bea206ac49.jpg"
+},
+{
+"t": "Serie B: Avellino travolge Juve Stabia 6-0",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/serie-b-il-derby-campano-avellino-juve-stabia-apre-il-19mo-turno_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
+"d": "2026-12-26T18:25:16+00:00",
+"sq": [
+"Juve Stabia",
+"US Avellino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2025/4/19/109fa9910f47242fbe8d6e7d102a402e.jpg"
+},
+{
+"t": "Calciomercato: da Sancho a Icardi, gli svincolati in cerca di una maglia",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/ansa-focus-da-sancho-a-icardi-gli-svincolati-in-cerca-di-una-maglia_219b868d-a5aa-4e81-bf7d-b04fef841fd5.html",
+"d": "2026-12-26T17:55:13+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/8/19/20395f75b124dc5e8a73840905ffaad6.jpg"
+},
+{
+"t": "Premier League: il Tottenham di De Zerbi torna a vincere dopo quasi un mese",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/premier-il-tottenham-di-de-zerbi-torna-a-vincere-dopo-quasi-un-mese_ac5819af-c8df-442b-954f-c8429ffa07bb.html",
+"d": "2026-12-26T17:44:19+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/f4a8c6dde7fe07400b9fb2b661da8fd9.jpg"
+},
+{
+"t": "Lecce, Antonio Calabro è il nuovo allenatore",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/26/leggi-notizia/articolo/lecce-antonio-calabro-e-il-nuovo-allenatore.html",
+"d": "2026-12-26T17:43:34+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-226681eaa894-ef97c044d444-1000_format_medium_antonio_calabro_ipa.jpeg.jpeg"
+},
+{
+"t": "Premier League: Aston Villa-Leeds 2-0, autogol surreale di Gruev da 30 metri",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/calcio-aston-villa-leeds-2-0-autogol-surreale-di-gruev-da-30-metri_3e8bace3-24a2-4504-88a0-ef47a1b869cb.html",
+"d": "2026-12-26T17:34:07+00:00",
+"sq": [
+"Aston Villa"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2025/12/6/7db76a799d9d1f445b72b3d09ab50c88.jpg"
+},
+{
+"t": "Antonio Calabro è il nuovo allenatore del Lecce",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/26/leggi-notizia/articolo/antonio-calabro-e-il-nuovo-allenatore-del-lecce.html",
+"d": "2026-12-26T17:29:50+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.sanremonews.it/"
+},
+{
+"t": "Lecce: ufficiale l'arrivo in panchina di Calabro",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/lecce-ufficiale-larrivo-in-panchina-di-calabro_c65efbd4-ac50-4797-9505-0fbb8dbc97d6.html",
+"d": "2026-12-26T17:25:15+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2010/5/23/fec39cce32bb31c0d9f929320f8ea13c.jpg"
+},
 {
 "t": "Serie A: Antonio Calabro nuovo tecnico Lecce, si attende l'ufficialità da parte club",
 "f": "ANSA",
@@ -14,17 +97,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/18/0eb61ede9ace1a0c1ddf43e5b63de2eb.jpg"
 },
 {
-"t": "Premier League: Aston Villa-Leeds 2-0, autogol surreale di Gruev da 30 metri",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/calcio-aston-villa-leeds-2-0-autogol-surreale-di-gruev-da-30-metri_3e8bace3-24a2-4504-88a0-ef47a1b869cb.html",
-"d": "2026-12-26T14:58:10+00:00",
-"sq": [
-"Aston Villa"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/12/6/7db76a799d9d1f445b72b3d09ab50c88.jpg"
-},
-{
 "t": "Walter Mazzarri esonerato dall'Iraklis in Grecia",
 "f": "ANSA",
 "z": "Italia",
@@ -34,18 +106,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2024/2/17/cf0cdbd2a1d2b9cf030d4859a0c009fa.jpg"
 },
 {
-"t": "Serie B: il derby campano Avellino-Juve Stabia apre il 19mo turno",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/serie-b-il-derby-campano-avellino-juve-stabia-apre-il-19mo-turno_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
-"d": "2026-12-26T10:28:57+00:00",
-"sq": [
-"Juve Stabia",
-"US Avellino"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
-},
-{
 "t": "La Premier League in campo per il Boxing Day",
 "f": "ANSA",
 "z": "Italia",
@@ -53,15 +113,6 @@
 "d": "2026-12-26T10:17:41+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/5ff89c7398cca2c81bc3274675427532.jpg"
-},
-{
-"t": "Juve, per Milik vacanze di Natale a Dubai",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/juve-per-milik-vacanze-di-natale-a-dubai_a0eb5d6c-f410-42b6-ba52-1c7ad7a0d094.html",
-"d": "2026-12-26T09:20:11+00:00",
-"sq": [],
-"img": "https://www.ansa.it"
 },
 {
 "t": "Bonucci rifiuta la panchina del Lecce e resta in Nazionale",
@@ -128,7 +179,7 @@
 "u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-passi-avanti-per-il-ds-michele-romeo-stanno-uscendo-le-nostre-qualita-ne-vedrem.html",
 "d": "2026-12-24T17:17:57+00:00",
 "sq": [
-"Veloce 1910 Sq. B"
+"Veloce 1910"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_michele_romeo_dicembre_2026.jpg"
 },
@@ -199,7 +250,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/totti-e-retroscena-su-luis-enriquea-roma-non-gli-abbiamo-dato-una_e8e4f772-f3b7-45ef-abbb-d152c63a7089.html",
 "d": "2026-12-24T12:22:11+00:00",
 "sq": [
-"Roma 1927"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/1339a33e4f5ea17f10ded16395af1320.jpg"
 },
@@ -339,53 +390,6 @@
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/03/calcio_torneo_delle_regioni_2026_u19_terza_giornata.jpg"
 },
 {
-"t": "Figc: Galliani 'io super partes, preferito rimandare nomine vicepresidenti'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/23/figc-galliani-io-super-partes-preferito-rimandare-nomine-vicepresidenti_61617cd3-1bef-4114-b203-45797992822c.html",
-"d": "2026-12-23T17:07:13+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/7d9b56b7116efcac7da8abfe6bf956e8.jpg"
-},
-{
-"t": "Figc: Galliani 'pronti a collaborare con Abodi, necessarie misure sui giovani'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/23/figc-galliani-pronti-a-collaborare-con-abodi-necessarie-misure-sui-giovani_0fed5cdc-5ee6-47a9-9ed7-f4ff85fb3130.html",
-"d": "2026-12-23T16:36:04+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/ba9337a4d519e9fa13141971fba28f90.jpg"
-},
-{
-"t": "Lotito, sciopero dei tifosi? Parlano i risultati, non é problema mio...",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/23/lotito-sciopero-dei-tifosi-parlano-i-risultati-non-e-problema-mio..._b31a8b41-599a-4f4f-9d9e-d250851e13c4.html",
-"d": "2026-12-23T16:29:20+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/8/30/e3267872406fc516f19ec68c9863d37c.jpg"
-},
-{
-"t": "Calcio: Lotito 'blocco mercato da commissione non ha presupposto giuridico'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/23/calcio-lotito-blocco-mercato-da-commissione-non-ha-presupposto-giuridico_0b950ec6-a48c-4952-abb1-36048f3cdf97.html",
-"d": "2026-12-23T16:10:19+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/a793a22ee663bc56f27a2612cafc847b.jpg"
-},
-{
-"t": "Supercoppa: in Spagna dicono 'la Lazio ha un angelo', Real e Atletico puntano Mandas",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/23/supercoppa-in-spagna-dicono-la-lazio-ha-un-angelo-real-e-atletico-puntano-mandas_d0c7aa01-8e64-458e-892d-ec35ac4bd20f.html",
-"d": "2026-12-23T16:01:32+00:00",
-"sq": [
-"Lazio"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/def420e90a014dd742768bc2fdcc07b0.jpg"
-},
-{
 "t": "Juniores Interprovinciali, l’Andora vola sulle ali di Yaya Conte: doppietta al Pietra Ligure e vetta della classifica marcatori",
 "f": "Calcio Flash Ponente",
 "z": "Imperia",
@@ -406,7 +410,7 @@
 "sq": [
 "Savona Fbc 1907 ASD"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737523.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737522.jpg"
 },
 {
 "t": "Sanremese Calcio, dal vertice sulla gestione dello stadio all’annuncio di Kostenoglou nuovo allenatore",
@@ -426,7 +430,7 @@
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737453.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737452.jpg"
 },
 {
 "t": "Imperia, sconfitta di misura contro il Sestri Levante: finisce 1-2",
