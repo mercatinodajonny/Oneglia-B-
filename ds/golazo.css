@@ -179,3 +179,12 @@ nav.bar .solo-pc{display:none!important}nav.bar .nteam{display:none}
 .gzavi.mav{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#5AC8FA,#007AFF);color:#fff;font-weight:700;font-size:26px}
 .gback.mback{border:0;background:none;font:inherit;font-size:16px;color:var(--gz-ink2);display:flex;align-items:center;gap:2px;padding:6px 0;cursor:pointer;margin:0 0 -4px}
 @media (max-width:999px){body:not(.soc-on):not(.gio-on) #app .gzav{display:none!important}}
+/* riga impegno (allenamenti e partite) */
+.g-ev2{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;font:inherit;text-align:left;padding:13px 14px;color:var(--gz-ink);cursor:pointer}
+.g-list .g-ev2+.g-ev2{border-top:1px solid var(--gz-line)}div.g-ev2{cursor:default}
+.g-ev2t{width:50px;flex:none;text-align:center;border-right:1px solid var(--gz-line);padding-right:12px}.g-ev2t b{display:block;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.g-ev2t small{font-size:12.5px;color:var(--gz-muted)}
+.g-ev2x{flex:1;min-width:0}.g-ev2x>b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;line-height:1.25}.g-ev2b{display:grid;color:#E5484D}
+.g-ev2x>small{display:block;font-size:13.5px;color:var(--gz-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-ev2s{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px}.g-ev2s em{font-style:normal;font-size:13px;font-weight:600;color:var(--gz-ink2);display:inline-flex;align-items:center;gap:5px}
+.g-ev2s em:before{content:"";width:7px;height:7px;border-radius:50%;background:#C7CBD2}.g-ev2s em.g{color:#15803D}.g-ev2s em.g:before{background:#22C55E}.g-ev2s em.r{color:#C81E15}.g-ev2s em.r:before{background:#EF4444}.g-ev2s em.a{color:#B45309}.g-ev2s em.a:before{background:#F59E0B}
+.g-ev2c{color:#B8BCC6;display:grid;flex:none}
