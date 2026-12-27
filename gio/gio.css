@@ -131,3 +131,4 @@ body .gcom h3{font-size:18px!important;font-weight:700!important;color:var(--gz-
 .gprof .gfoto{width:76px;height:76px;flex:none}.gprof .gfoto>*{width:76px!important;height:76px!important;font-size:26px}.gprof-t{min-width:0}.gprof-t h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}.gprof-t p{color:var(--gz-muted);font-size:14.5px;margin:2px 0 8px}
 .gprof-r{display:inline-block;background:#E8F1FF;color:#0B5CD5;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}.gprof-st{position:absolute;right:14px;top:14px;width:28px;height:28px;object-fit:contain;opacity:.9}
 .gmrow b small{display:block;font-size:13px;font-weight:400;color:var(--gz-muted);margin-top:1px}
+.gprof{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;color:inherit}.gprof .gmch{margin-left:auto;color:#B8BCC6}.gnm{cursor:pointer}.ggt{font-size:13px;font-weight:600;color:var(--gz-muted);text-transform:uppercase;letter-spacing:.04em;margin:22px 4px 8px}
