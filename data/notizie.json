@@ -1,5 +1,5 @@
 {
-"aggiornato": "2026-12-27T00:40+00:00",
+"aggiornato": "2026-12-27T07:07+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
 {
@@ -222,6 +222,28 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/25/cb4081a414bbf16b6e0585d5a8fad49b.jpg"
 },
 {
+"t": "Ceriale. Mambrin esulta, ma chiede testa e fame dopo il 2-1 alla Campese: \"Partiti contratti, ma ora siamo in una buona posizione\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-ceriale-mambrin-esulta-ma-chiede-testa-e-fame-dopo-il-2-1-alla-campese-partiti-contrat.html",
+"d": "2026-12-24T18:31:07+00:00",
+"sq": [
+"Campese F.b.c."
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/03/calcio_mambrin_ceriale_marzo_2026.jpg"
+},
+{
+"t": "Veloce. Passi avanti per il ds Michele Romeo: \"Stanno uscendo le nostre qualità, ne vedremo delle belle\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-passi-avanti-per-il-ds-michele-romeo-stanno-uscendo-le-nostre-qualita-ne-vedrem.html",
+"d": "2026-12-24T17:17:57+00:00",
+"sq": [
+"Veloce 1910"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_michele_romeo_dicembre_2026.jpg"
+},
+{
 "t": "Napoli, De Laurentiis: 'Tifosi delusi? Non si può solo vincere'",
 "f": "ANSA",
 "z": "Italia",
@@ -231,6 +253,35 @@
 "Napoli"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/7/14/8fe76de0edc8cad367385a49d874476b.jpg"
+},
+{
+"t": "Gli auguri di fine anno di Giulio Ivaldi, presidente del CR Liguria",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-gli-auguri-di-fine-anno-di-giulio-ivaldi-presidente-del-cr-liguria.html",
+"d": "2026-12-24T16:24:53+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_ind_liguria_ivaldi_microfono.jpeg"
+},
+{
+"t": "San Michele Albenga. Primo Natale da presidente per Cesare Renzini: \"Far rinascere questa società sembrava impossibile\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-san-michele-albenga-primo-natale-da-presidente-per-cesare-renzini-far-rinascere-questa-s.html",
+"d": "2026-12-24T16:17:47+00:00",
+"sq": [
+"San Michele Calcio Albenga"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_san_michele_renzini.jpg"
+},
+{
+"t": "Quattro cimeli dell'Inter per trasformare il ricordo in solidarietà: dalla famiglia Facchetti un dono a \"Per Sempre Sofia\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-quattro-cimeli-dellinter-per-trasformare-il-ricordo-in-solidarieta-dalla-famiglia-facche.html",
+"d": "2026-12-24T16:10:00+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/savonanews/2026/12/cimeli_inter_per_sofia__2_.jpeg"
 },
 {
 "t": "Nuovo stadio di Cagliari, slitta di un mese e mezzo termine bando di gara",
@@ -259,7 +310,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/totti-e-retroscena-su-luis-enriquea-roma-non-gli-abbiamo-dato-una_e8e4f772-f3b7-45ef-abbb-d152c63a7089.html",
 "d": "2026-12-24T12:22:11+00:00",
 "sq": [
-"Roma 1927 Sq. B"
+"Roma"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/1339a33e4f5ea17f10ded16395af1320.jpg"
 },
@@ -271,9 +322,9 @@
 "d": "2026-12-24T12:19:31+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/68186.png"
+"img": ""
 },
 {
 "t": "Cristiano Ronaldo vince Supercoppa saudita e vola a quota 37 trofei",
@@ -291,7 +342,51 @@
 "u": "https://calcioflashponente.it/carlins-boys-il-presidente-fabio-calvo-traccia-il-bilanciovogliamo-salire-di-categoria-quanto-prima/",
 "d": "2026-12-24T11:10:46+00:00",
 "sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000c32091f4b14e4fda8a2e17a7.png"
+"img": ""
+},
+{
+"t": "Pontelungo. Il presidente Neri all'attacco dell'AIA: \"Con questo andazzo presto vi arbitrerete tra di voi, con la Virtus spettacolo indecoroso\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-pontelungo-il-presidente-neri-allattacco-dellaia-con-questo-andazzo-presto-vi-arbitrer.html",
+"d": "2026-12-24T11:05:00+00:00",
+"sq": [
+"Pontelungo 1949 Sq. B"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2025/10/calcio_pontelungo_michele_neri_intervista_19_ottobre_2025.jpg"
+},
+{
+"t": "Il Finale chiude il 2026 al terzo posto, battuto in rimonta il San Cipriano (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-il-finale-chiude-il-2026-al-terzo-posto-battuto-in-rimonta-il-san-cipriano-video.html",
+"d": "2026-12-24T10:55:57+00:00",
+"sq": [
+"San Cipriano"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/11/calcio_finale_alessi_novembre_2026.jpg"
+},
+{
+"t": "Il messaggio natalizio di Franco Rebella, delegato LND Savona",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-il-messaggio-natalizio-di-franco-rebella-delegato-lnd-savona.html",
+"d": "2026-12-24T10:27:49+00:00",
+"sq": [
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2025/12/calcio_franco_rebella_dicembre_2025.jpg"
+},
+{
+"t": "Andora. Cento presenze in biancoblu per Ruben Botte: \"Il suo percorso è un esempio\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-andora-cento-presenze-in-biancoblu-per-ruben-botte-il-suo-percorso-e-un-esempio.html",
+"d": "2026-12-24T10:11:55+00:00",
+"sq": [
+"Andora 1966"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_ruben_botte_andora_premiazione_100_presenze.jpg"
 },
 {
 "t": "Ospedaletti, Fabio Luccisano confermato anche per la stagione 2027/28:”Un bel regalo di Natale”",
@@ -302,7 +397,7 @@
 "sq": [
 "Ospedaletti Calcio"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_3479-scaled.jpeg"
+"img": ""
 },
 {
 "t": "Winter Season: Termoidraulica Longo travolgente, DP Serramenti vince a tavolino",
@@ -311,7 +406,28 @@
 "u": "https://calcioflashponente.it/winter-season-termoidraulica-longo-travolgente-dp-serramenti-vince-a-tavolino/",
 "d": "2026-12-23T20:41:48+00:00",
 "sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-21.36.50-scaled.jpeg"
+"img": ""
+},
+{
+"t": "Celle Varazze. Likaxhiu e Donaggio riprendono il Borgosesia. (GLI HIGHLIGHTS DEL MATCH)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-celle-varazze-likhaxiu-e-donaggio-riprendono-il-borgosesia-gli-highlights-del-match.html",
+"d": "2026-12-23T18:19:20+00:00",
+"sq": [
+"Celle Varazze F.b.c.",
+"Borgosesia Calcio"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_celle_varazze_collage_donaggo_likaxhiu_2026-27.jpg"
+},
+{
+"t": "Torneo delle Regioni 2027, svelate le avversarie della Liguria",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/23/leggi-notizia/argomenti/calcio-1/articolo/calcio-torneo-delle-regioni-2027-svelate-le-avversarie-della-liguria.html",
+"d": "2026-12-23T17:09:57+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/03/calcio_torneo_delle_regioni_2026_u19_terza_giornata.jpg"
 },
 {
 "t": "Juniores Interprovinciali, l’Andora vola sulle ali di Yaya Conte: doppietta al Pietra Ligure e vetta della classifica marcatori",
@@ -323,7 +439,7 @@
 "Pietra Ligure 1956",
 "Andora 1966"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/foto-sintex-16.jpg"
+"img": ""
 },
 {
 "t": "Sanremo Rugby, l’Under 14 biancazzurra sfida il freddo e la pioggia a Savona",
