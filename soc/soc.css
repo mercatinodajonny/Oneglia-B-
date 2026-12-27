@@ -432,3 +432,6 @@ body.soc-on :is(.sazioni,.sgrid,.scard,.slist,.stab,.scat,.src,.sempty){border-r
 .ios-club h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}.ios-club p{color:var(--gz-muted);font-size:15px;margin:2px 0 0}
 nav.bar a.snapp{margin-top:auto}nav.bar a.snapp img{border-radius:6px}
 @media (max-width:999px){nav.bar a.snapp span{white-space:nowrap;font-size:10px;letter-spacing:-.02em}nav.bar a.m{min-width:0;flex:1}}
+.sback{display:none}
+@media (max-width:999px){.sback{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:15px;color:var(--gz-ink2);padding:4px 0 6px;cursor:pointer}}
+@media (max-width:999px){body.soc-on nav.bar a.x{display:none!important}}
