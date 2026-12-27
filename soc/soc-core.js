@@ -89,7 +89,7 @@ const sTag=s=>`<span class="stag ${s.k}">${sEsc(s.t)}</span>`;
 function socRiferimento(tid){const G=SOC.db.genitori.filter(g=>g.tesserato_id===tid);return G.find(g=>g.riferimento)||G[0]||null}
 
 // ---------- router
-function socRoute(){if(SOC.sel)SOC.sel.clear();SOC_AZ=null;const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"panoramica"))}
+function socRoute(){if(SOC.sel)SOC.sel.clear();SOC_AZ=null;try{if(sessionStorage.getItem("gz_dash")){sessionStorage.removeItem("gz_dash");if(innerWidth<1000)history.replaceState(null,"","#soc-panoramica")}}catch(e){}const h=location.hash.slice(1);if(!h.startsWith("soc-")){history.replaceState(null,"","#soc-"+(SOC.schermata||"panoramica"))}
   const v=(location.hash.slice(5)||"panoramica").split("/")[0];SOC.schermata=SOC_VOCI.some(x=>x[0]===v)||v==="altro"||v==="avvisi"?v:"panoramica";socSalvaStato();socRender();window.scrollTo(0,0)}
 function socVai(v){location.replace("#soc-"+v)}
 const SOC_VIEWS={};
