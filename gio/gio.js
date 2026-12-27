@@ -1,7 +1,7 @@
 /* Golazo · Area giocatore e genitore (rifatta da zero, struttura presa da YouCoach, colori Golazo).
    Barra: Oggi · Calendario · Da fare · Io (o nome del figlio) · Golazo. Stessa ossatura dell'area Società. */
 "use strict";
-const GIO={vista:"oggi",ioTab:"stat",per:"tutta",calD:null,calM:"s"};
+const GIO={vista:"oggi",ioTab:"menu",per:"tutta",calD:null,calM:"s"};
 function gioAttiva(){return !!(typeof S!=="undefined"&&S.mode==="gioc"&&S.member&&!senzaPermessi())}
 const gE=s=>esc(s==null?"":String(s)),gOggi=()=>new Date().toISOString().slice(0,10);
 const gAdd=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
@@ -160,7 +160,10 @@ function gioIo(){const p=gioMe(),pid=p.id,t=GIO.ioTab,per=GIO.per;const inP=d=>p
     c=`<h3 class="gh3">Dettagli</h3><div class="gcard gprof">${r("Data di nascita",nasc?fmtD(nasc):"")}${r("Luogo di nascita",tz.luogo_nascita||p.luogoNascita)}${r("Nazionalità",naz1)}${r("Sesso",tz.sesso||p.sesso)}${r("Piede",p.piede)}</div>
      <h3 class="gh3">Stagione</h3><div class="gcard gprof">${r("Numero di maglia",p.numero)}${r("Ruolo principale",ROLE[p.ruolo]?ROLE[p.ruolo].l:p.ruolo)}${r("Ruolo secondario",p.ruolo2)}${r("Matricola",p.matricola||tz.matricola)}</div>
      <button class="gpill wide" onclick="gioSegnala()">Segnala un errore alla società</button>`}
-  return gioTesta(gioGen()?gioNomeBreve():"Io")+gioPillFigli()+testa+tabs+perB+c}
+  const VOCI=[["stat","Le mie statistiche",G_IC.palla],["all","Presenze agli allenamenti",G_IC.cal],["par","Le mie partite",'<path d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z"/>'],["vid","Video",'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10l5-3v10l-5-3"/>'],["pro","Profilo e documenti",G_IC.io]];
+  if(t==="menu")return gioTesta(gioGen()?gioNomeBreve():"Io")+gioPillFigli()+testa+`<div class="gmenu">${VOCI.map(([k,l,ic])=>`<button class="gmrow" onclick="GIO.ioTab='${k}';gioRender();window.scrollTo(0,0)"><span class="gsi">${gIc(ic,22)}</span><b>${l}</b><span class="gmch">${gIc('<path d="M9 6l6 6-6 6"/>',18)}</span></button>`).join("")}</div>`;
+  const lab=(VOCI.find(v=>v[0]===t)||[0,""])[1];
+  return gioTesta(gioGen()?gioNomeBreve():"Io")+gioPillFigli()+`<button class="gback" onclick="GIO.ioTab='menu';gioRender()">${gIc('<path d="M15 6l-6 6 6 6"/>',20)} Io</button><h2 class="gsez">${lab}</h2>`+perB+c}
 function gioRigaPartita(m,pid){const hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?m.golSubiti:m.golFatti,g=+((m.marcatori||{})[pid]||0),mi=+((m.minuti||{})[pid]||0),gi=+((m.gialli||{})[pid]||0),ro=+((m.rossi||{})[pid]||0),r=+m.golFatti>+m.golSubiti?"t":+m.golFatti<+m.golSubiti?"m":"y";
   return `<div class="gev ${r}"><b>${m.casa?"":"@ "}${gE(m.avversario||"")} · ${hs}–${as}</b><span>${gIc(G_IC.ora,16)}${gE(fmtD(m.data))}${m.ora?" "+gE(m.ora):""} · ${m.casa?"Casa":"Trasferta"}</span><span>${mi?mi+"' giocati":"Non entrato"}${g?" · "+g+(g===1?" gol":" gol"):""}${gi?" · "+gi+" giallo":""}${ro?" · espulso":""}</span></div>`}
 function gioPeriodo(btn){gzMenu(btn,{titolo:"Periodo",gruppi:[{voci:[{l:"Tutta la stagione",sel:GIO.per==="tutta",fn:()=>{GIO.per="tutta";gioRender()}},...(GIO._mesi||[]).map(k=>({l:G_MESI[+k.slice(5)-1][0].toUpperCase()+G_MESI[+k.slice(5)-1].slice(1)+" "+k.slice(0,4),sel:GIO.per===k,fn:()=>{GIO.per=k;gioRender()}}))]}]})}

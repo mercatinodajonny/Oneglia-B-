@@ -731,13 +731,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-27-05">
-<link rel="stylesheet" href="video/video.css?v=2026-12-27-05">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-27-05">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-27-05">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-27-05">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-27-05">
-<script src="gzacct.js?v=2026-12-27-05"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-27-06">
+<link rel="stylesheet" href="video/video.css?v=2026-12-27-06">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-27-06">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-27-06">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-27-06">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-27-06">
+<script src="gzacct.js?v=2026-12-27-06"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -818,7 +818,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-27-05";;
+const BUILD="2026-12-27-06";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -4205,9 +4205,9 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 
 /* Preferiti a banner stretti, scorrimento orizzontale */
 #pub .hfav{gap:8px!important;padding:2px 2px 6px!important}
-#pub .hfav button,#pub .hv3 .hfav button,#pub .hfav button.fsq{flex:none;width:auto!important;max-width:210px;flex-direction:row!important;align-items:center;gap:10px!important;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:16px;padding:7px 14px 7px 7px!important;height:54px}
-#pub .hfav button>:first-child{width:38px!important;height:38px!important;flex:none;border:0!important;background:none!important;box-shadow:none!important;display:grid;place-items:center}
-#pub .hfav button>:first-child img,#pub .hfav button>:first-child .tlogo{width:34px!important;height:34px!important}
+#pub .hfav button,#pub .hv3 .hfav button,#pub .hfav button.fsq{flex:none;width:auto!important;max-width:210px;flex-direction:row!important;align-items:center;gap:10px!important;background:var(--gz-card);border:0;border-radius:999px;padding:6px 18px 6px 6px!important;height:56px;box-shadow:0 0 0 .5px rgba(20,33,92,.07),0 1px 2px rgba(20,33,92,.05),0 4px 10px -4px rgba(20,33,92,.14)}#pub .hfav{padding:4px 2px 10px!important}
+#pub .hfav button>:first-child{width:44px!important;height:44px!important;flex:none;border:0!important;background:#F4F5F8!important;border-radius:50%!important;box-shadow:none!important;display:grid;place-items:center}
+#pub .hfav button>:first-child img,#pub .hfav button>:first-child .tlogo{width:30px!important;height:30px!important}
 #pub .hfav .fsqn,#pub .hfav button span:last-child{align-items:flex-start!important;text-align:left;max-width:150px!important;font-size:14px!important;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;flex-direction:column;line-height:1.2}
 #pub .hfav .fsqn small{font-size:12px!important;max-width:150px!important}
 #pub .hfav .hplus2{font-size:22px;color:var(--gz-muted)}
@@ -4777,7 +4777,7 @@ function admView(){
   T.sort((a,b)=>(b.x&&b.x.piano!=="gratis"?1:0)-(a.x&&a.x.piano!=="gratis"?1:0)||a.n.localeCompare(b.n));
   const st=(v,l,c)=>`<div class="astat"><b style="${c?"color:"+c:""}">${v}</b><small>${l}</small></div>`;
   return pubTop("Admin Pro","Società, piani, rose e pagamenti",true)+
-   `<button class="arow" style="margin:0 0 12px;border-radius:16px;background:var(--gz-card);width:100%" onclick="PUB.vista='adminStemmi';PUB.stF='rev';pubRender()"><span class="gzic" aria-hidden="true">🛡️</span><span><b>Stemmi</b><small style="display:block;color:var(--muted)">${(PUB.stemmiLoc||[]).filter(e=>e.stato==="da_ricontrollare"&&!(PUB.loghiSB||{})[e.chiave]).length} da ricontrollare</small></span></button>
+   `<button class="arow" style="margin:0 0 12px;border-radius:16px;background:var(--gz-card);width:100%" onclick="PUB.vista='adminStemmi';PUB.stF='rev';pubRender()"><span class="gzic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/></svg></span><span><b>Stemmi</b><small style="display:block;color:var(--muted)">${(PUB.stemmiLoc||[]).filter(e=>e.stato==="da_ricontrollare"&&!(PUB.loghiSB||{})[e.chiave]).length} da ricontrollare</small></span></button>
    <div class="agrid">${st(nV,"Vetrina")}${st(nC,"Gestione completa")}${st(inc.toLocaleString("it-IT",{style:"currency",currency:"EUR"}),"Incassato "+anno,"var(--tint)")}${st(nD,"Da pagare o scadute",nD?"#d70015":"")}</div>
    ${(()=>{if(!PUB.rich){setTimeout(async()=>{const r=await SB.from("richieste_societa").select("*").order("creato",{ascending:false});PUB.rich=r.data||[];pubRender()},0);return ""}return `<h2>Richieste delle società</h2>${PUB.rich.length?`<div class="card" style="padding:4px 14px">${PUB.rich.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(r.societa)}</b>${r.citta?` · ${esc(r.citta)}`:""}<br><small class="muted">${esc([r.referente,r.ruolo].filter(Boolean).join(", "))}</small><br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.telefono?` · <a href="tel:${esc(r.telefono)}">${esc(r.telefono)}</a>`:""}</div>`).join("")}</div>`:`<div class="card muted" style="padding:14px 16px">Nessuna richiesta per ora.</div>`}`})()}
    ${prossime.length?`<h2>Scadenze nei prossimi 30 giorni</h2><div class="card" style="padding:4px 12px">${prossime.map(x=>`<button class="arow" onclick="PUB.ak='${esc(x.chiave)}';PUB.an=${esc(JSON.stringify(x.nome))};PUB.vista='adminSoc';pubRender()">${sqBadge(x.nome,32)}<span>${esc(x.nome)}</span><small>${esc(fmtD(x.scadenza))}</small></button>`).join("")}</div>`:""}
@@ -5952,19 +5952,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-27-05"></script>
-<script src="gio/gio.js?v=2026-12-27-05"></script>
-<script src="video/video.js?v=2026-12-27-05"></script>
-<script src="mis/mis.js?v=2026-12-27-05"></script>
-<script src="soc/soc-core.js?v=2026-12-27-05"></script>
-<script src="soc/soc-campi.js?v=2026-12-27-05"></script>
-<script src="soc/soc-orari.js?v=2026-12-27-05"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-27-05"></script>
-<script src="soc/soc-quote.js?v=2026-12-27-05"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-27-05"></script>
-<script src="soc/soc-staff.js?v=2026-12-27-05"></script>
-<script src="soc/soc-stampe.js?v=2026-12-27-05"></script><script src="soc/soc-documenti.js?v=2026-12-27-05"></script>
-<script src="soc/soc-societa.js?v=2026-12-27-05"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-27-05"></script><script src="soc/soc-panoramica.js?v=2026-12-27-05"></script><script src="soc/soc-avvisi.js?v=2026-12-27-05"></script><script src="soc/soc-contabilita.js?v=2026-12-27-05"></script>
+<script src="gzsel.js?v=2026-12-27-06"></script>
+<script src="gio/gio.js?v=2026-12-27-06"></script>
+<script src="video/video.js?v=2026-12-27-06"></script>
+<script src="mis/mis.js?v=2026-12-27-06"></script>
+<script src="soc/soc-core.js?v=2026-12-27-06"></script>
+<script src="soc/soc-campi.js?v=2026-12-27-06"></script>
+<script src="soc/soc-orari.js?v=2026-12-27-06"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-27-06"></script>
+<script src="soc/soc-quote.js?v=2026-12-27-06"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-27-06"></script>
+<script src="soc/soc-staff.js?v=2026-12-27-06"></script>
+<script src="soc/soc-stampe.js?v=2026-12-27-06"></script><script src="soc/soc-documenti.js?v=2026-12-27-06"></script>
+<script src="soc/soc-societa.js?v=2026-12-27-06"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-27-06"></script><script src="soc/soc-panoramica.js?v=2026-12-27-06"></script><script src="soc/soc-avvisi.js?v=2026-12-27-06"></script><script src="soc/soc-contabilita.js?v=2026-12-27-06"></script>
 </body>
 </html>

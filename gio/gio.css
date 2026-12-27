@@ -116,3 +116,10 @@ body.gio-on #nav a span{font-size:11px}
 .gcomlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.gcomr{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--gz-line);background:var(--gz-card);border-radius:14px;padding:10px 12px;font:inherit;color:var(--gz-ink);text-align:left;cursor:pointer}
 .gcomrt{flex:1;min-width:0}.gcomrt b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gcomr.nl .gcomrt b{font-weight:800}.gcomrt small{font-size:12.5px;color:var(--gz-muted)}.gcomdot{width:9px;height:9px;border-radius:50%;background:#16A34A;flex:none}.gcomr.urgente .gcomdot{background:#DC2626}
 body .gcom h3{font-size:18px!important;font-weight:700!important;color:var(--gz-ink)!important;margin:10px 0 2px!important;padding:0!important;text-transform:none!important;letter-spacing:-.01em!important}
+
+/* Area Io a cartelle */
+.gmenu{background:var(--gz-card);border-radius:22px;box-shadow:0 0 0 .5px rgba(20,33,92,.07),0 4px 14px -8px rgba(20,33,92,.18);padding:0 16px;margin-top:14px}
+.gmrow{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:15px 0;font:inherit;text-align:left;cursor:pointer;color:var(--gz-ink)}
+.gmrow+.gmrow{border-top:1px solid var(--gz-line)}.gmrow b{flex:1;font-size:16.5px;font-weight:500}.gmrow .gsi{color:var(--gz-ink2);display:grid;place-items:center}.gmch{color:#B8BCC6;display:grid}
+.gback{border:0;background:none;font:inherit;font-size:16px;color:var(--gz-ink2);display:flex;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.gsez{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px}
