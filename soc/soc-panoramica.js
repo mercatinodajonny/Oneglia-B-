@@ -21,16 +21,17 @@ SOC_VIEWS.panoramica=()=>{const db=SOC.db,oggi=sOggi();const T=(db.tesserati||[]
     <span class="ios-loc">${p0.casa?"In casa":"In trasferta"}</span></button>`:"";
   const ult=(db.tutte||[]).filter(p=>p.data<oggi&&p.gf!=null&&p.gf!=="").sort((a,b)=>b.data.localeCompare(a.data))[0];
   const row=(ic,l,n,fn,rosso)=>`<button class="ios-row" onclick="${fn}"><span class="ios-ri">${sIc(ic,22)}</span><span class="ios-rl">${l}</span>${n?`<em class="${rosso?"r":""}">${n}</em>`:""}${chv}</button>`;
-  const grp=(t,L)=>`<div class="ios-gt">${t}</div><div class="ios-list">${L.filter(Boolean).map(([ic,l,n,fn,r])=>row(ic,l,n,fn,r&&n)).join("")}</div>`;
+  const grp=(t,L)=>`<div class="ios-list">${L.filter(Boolean).map(([ic,l,n,fn,r])=>row(ic,l,n,fn,r&&n)).join("")}</div>`;
   const fare=[[scad,"heart","Certificati medici","socPanVai({cert:'Scaduto'})"],puoQ?[rit.length,"euro","Quote in ritardo","socPanVai({quota:'In ritardo'})"]:null,[docM,"doc","Documenti mancanti","socPanVai({doc:'Mancanti'})"],[rich,"cal","Richieste di campo","SOC.sub.campi='richieste';socVai('campi')"],[nAvv,"chat","Avvisi da mandare","socVai('avvisi')"]].filter(x=>x&&x[0]);
   const _sez=[["people","Tesserati",T.length,"socVai('tesserati')"],["cal","Calendario","", "socVai('campi')"],puoQ?["euro","Quote e pagamenti","","socVai('quote')"]:null,puoQ?["euro","Amministrazione","","socVai('contabilita')"]:null,["chat","Comunicazioni","","socVai('messaggi')"],["print","Documenti","","socVai('stampe')"],["badge","Staff","","socVai('staff')"],["building","Impostazioni","","socVai('societa')"]].filter(Boolean);
   const stG=club.stemma?`<img src="${sEsc(club.stemma)}" alt="" class="ios-cst">`:badge(noi,84);
   const pr=p0?`${sEsc(dd(p0.data))}${p0.ora?" · "+sEsc(p0.ora.slice(0,5)):""}`:"";
-  return `<div class="ios-dash"><div class="ios-club">${stG}<h1>${sEsc(noi)}</h1><p>${SOC.stagioneNome?"Stagione "+sEsc(SOC.stagioneNome):""}${nome?(SOC.stagioneNome?" · ":"")+"Ciao "+sEsc(nome):""}</p></div>
+  const rn=(typeof GZ_RN!=="undefined"&&S.member&&GZ_RN[S.member.ruolo])||"Società",pf=typeof PUB!=="undefined"&&PUB.prof,un=(pf&&[pf.nome,pf.cognome].filter(Boolean).join(" "))||[S.member&&S.member.nome,S.member&&S.member.cognome].filter(Boolean).join(" ")||nome||"",ini=un.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
+  return `<div class="ios-dash"><h1 class="ios-acc">Account</h1><button class="ios-me" onclick="socVai('societa')"><span class="ios-mef">${pf&&pf.foto?`<img class="gzavi" src="${sEsc(pf.foto)}" alt="">`:`<span class="gzavi ini">${sEsc(ini)}</span>`}</span><span class="ios-met"><b>${sEsc(un)}</b><span>${sEsc(rn)} · ${sEsc(noi)}</span><small>${SOC.stagioneNome?"Stagione "+sEsc(SOC.stagioneNome)+" · ":""}dati della società</small></span>${chv}</button>
    <div class="ios-list"><button class="ios-row" onclick="socVai('campi')"><span class="ios-ri">${sIc("cal",22)}</span><span class="ios-rl">Partite<small>${p0?"Prossima: "+sEsc(p0.casa?p0.avversario||"":p0.avversario||"")+" · "+pr:"Nessuna partita in programma"}</small></span>${chv}</button></div>
    ${grp("La squadra",[["people","Tesserati",T.length,"socVai('tesserati')",0],["badge","Staff","","socVai('staff')",0]])}
    ${grp("Segreteria",[["heart","Certificati medici",scad,"socPanVai({cert:'Scaduto'})",1],["folder","Documenti",docM,"socVai('stampe')",1],puoQ?["euro","Quote e pagamenti",rit.length,"socVai('quote')",1]:null,puoQ?["building","Amministrazione","","socVai('contabilita')",0]:null])}
-   ${grp("Organizzazione",[["cal","Calendario e campi",rich,"socVai('campi')",1],["chat","Comunicazioni",nAvv,"socVai('messaggi')",1],["altro","Impostazioni","","socVai('societa')",0],["people","Il tuo account","","gzAcctApri(this)",0]])}<div id="smodi"></div>${(setTimeout(socModi,0),"")}
+   ${grp("Organizzazione",[["cal","Calendario e campi",rich,"socVai('campi')",1],["chat","Comunicazioni",nAvv,"socVai('messaggi')",1],["building","Impostazioni società","","socVai('societa')",0],["altro","Impostazioni account","","gzAcctApri(this)",0]])}<div id="smodi"></div>${(setTimeout(socModi,0),"")}
 </div>`};
 
 
