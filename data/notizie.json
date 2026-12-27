@@ -1,7 +1,82 @@
 {
-"aggiornato": "2026-12-27T07:07+00:00",
+"aggiornato": "2026-12-27T14:28+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Calcio: Modena-Palermo 1-1, distanze inviariate in vetta alla B",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/calcio-modena-palermo-1-1-distanze-inviarieta-in-vetta-alla-b_e7781692-ff13-4b29-90ae-48697c1259e4.html",
+"d": "2026-12-27T14:12:50+00:00",
+"sq": [
+"Palermo",
+"Modena"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/2a0beb69fb1d07ebef04c359998cf1f1.jpg"
+},
+{
+"t": "Modena-Palermo 1-1, distanze invariate in vetta alla Serie B",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/modena-palermo-1-1-distanze-invariate-in-vetta-alla-serie-b_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
+"d": "2026-12-27T13:52:57+00:00",
+"sq": [
+"Palermo",
+"Modena"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
+},
+{
+"t": "Torino: Abate ritrova i suoi, al Filadelfia riprendono i lavori",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/torino-abate-ritrova-i-suoi-al-filadelfia-riprendono-i-lavori_f4af360e-4feb-4ebe-b387-ffb06e2993a8.html",
+"d": "2026-12-27T11:00:27+00:00",
+"sq": [
+"Torino"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/71bf0d4291d73c1e7529566661d4c663.jpg"
+},
+{
+"t": "Premier League: altra papera di Donnarumma ma il Manchester City vince di nuovo",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/premier-altra-papera-di-donnarumma-ma-il-manchester-city-vince-di-nuovo_162a0877-c8cc-4e04-9719-1eb65667b7ef.html",
+"d": "2026-12-27T10:49:16+00:00",
+"sq": [
+"Manchester City"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4d7108bfff5f4cdf9368394a96ef79cf.jpg"
+},
+{
+"t": "Finale, il \"Borel\" si prepara a rinnovarsi. Progetto da 1,38 milioni per la riqualificazione: tribune e campo a 5 le prime priorità",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/27/leggi-notizia/argomenti/calcio-1/articolo/calcio-finale-il-borel-si-prepara-a-rinnovarsi-progetto-da-138-milioni-per-la-riqualificazion.html",
+"d": "2026-12-27T10:04:00+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/savonanews/borel_giornata_sole_campo_vuoto.jpg"
+},
+{
+"t": "Simone Inzaghi operato d'urgenza",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/simone-inzaghi-operato-durgenza_88805412-601d-463b-a164-f114a0901e4a.html",
+"d": "2026-12-27T08:36:40+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4eee46d4478ab3102984e498360266bf.jpg"
+},
+{
+"t": "Il mare fa squadra, alla Spezia nasce la Rete civica: adesioni aperte",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/27/il-mare-fa-squadra-alla-spezia-nasce-la-rete-civica-adesioni-aperte-687376/",
+"d": "2026-12-27T08:19:29+00:00",
+"sq": [
+"Spezia"
+],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-aprile-2024-498139.jpg"
+},
 {
 "t": "Moglie Inzaghi \"solo un'appendicite per Simone, tra 4 giorni torna in Arabia\"",
 "f": "ANSA",
@@ -10,26 +85,6 @@
 "d": "2026-12-26T22:40:40+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2025/8/10/23f4d437a5ceb5a0026e068e90a812fa.jpg"
-},
-{
-"t": "Simone Inzaghi operato d'urgenza",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/simone-inzaghi-operato-durgenza_88805412-601d-463b-a164-f114a0901e4a.html",
-"d": "2026-12-26T22:30:24+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4eee46d4478ab3102984e498360266bf.jpg"
-},
-{
-"t": "Premier: altra papera di Donnarumma ma il Manchester City vince di nuovo",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/premier-altra-papera-di-donnarumma-ma-il-manchester-city-vince-di-nuovo_162a0877-c8cc-4e04-9719-1eb65667b7ef.html",
-"d": "2026-12-26T22:19:42+00:00",
-"sq": [
-"Manchester City"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4d7108bfff5f4cdf9368394a96ef79cf.jpg"
 },
 {
 "t": "Premier: altra papera di Donnarumma ma il Manchester City vince di nuovo",
@@ -72,18 +127,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/4/6/4c685837760f9aecfb27c5bea206ac49.jpg"
 },
 {
-"t": "Serie B: Avellino travolge Juve Stabia 6-0",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/serie-b-il-derby-campano-avellino-juve-stabia-apre-il-19mo-turno_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
-"d": "2026-12-26T18:25:16+00:00",
-"sq": [
-"Juve Stabia",
-"US Avellino"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/4/19/109fa9910f47242fbe8d6e7d102a402e.jpg"
-},
-{
 "t": "Calciomercato: da Sancho a Icardi, gli svincolati in cerca di una maglia",
 "f": "ANSA",
 "z": "Italia",
@@ -102,17 +145,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/f4a8c6dde7fe07400b9fb2b661da8fd9.jpg"
 },
 {
-"t": "Lecce, Antonio Calabro è il nuovo allenatore",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/26/leggi-notizia/articolo/lecce-antonio-calabro-e-il-nuovo-allenatore.html",
-"d": "2026-12-26T17:43:34+00:00",
-"sq": [
-"Lecce"
-],
-"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-226681eaa894-ef97c044d444-1000_format_medium_antonio_calabro_ipa.jpeg.jpeg"
-},
-{
 "t": "Premier League: Aston Villa-Leeds 2-0, autogol surreale di Gruev da 30 metri",
 "f": "ANSA",
 "z": "Italia",
@@ -122,17 +154,6 @@
 "Aston Villa"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2025/12/6/7db76a799d9d1f445b72b3d09ab50c88.jpg"
-},
-{
-"t": "Antonio Calabro è il nuovo allenatore del Lecce",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/26/leggi-notizia/articolo/antonio-calabro-e-il-nuovo-allenatore-del-lecce.html",
-"d": "2026-12-26T17:29:50+00:00",
-"sq": [
-"Lecce"
-],
-"img": "https://www.sanremonews.it/"
 },
 {
 "t": "Lecce: ufficiale l'arrivo in panchina di Calabro",
@@ -239,7 +260,7 @@
 "u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-passi-avanti-per-il-ds-michele-romeo-stanno-uscendo-le-nostre-qualita-ne-vedrem.html",
 "d": "2026-12-24T17:17:57+00:00",
 "sq": [
-"Veloce 1910"
+"Veloce 1910 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_michele_romeo_dicembre_2026.jpg"
 },
@@ -295,26 +316,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2025/11/12/93f14c4eca7d33d88daeda3e1de3ca77.jpg"
 },
 {
-"t": "Torna album 'Calciatrici', per terzo anno Panini dedica collezione al calcio femminile",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/torna-album-calciatrici-per-terzo-anno-panini-dedica-collezione-al-calcio_faf1876a-8b5c-4fb4-8aba-efd0e2a519eb.html",
-"d": "2026-12-24T13:38:55+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/6b5efee2ed7b84f386934d5f9b5d3196.jpg"
-},
-{
-"t": "Totti e il retroscena su Luis Enrique: 'A Roma non gli abbiamo dato una grandissima mano'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/totti-e-retroscena-su-luis-enriquea-roma-non-gli-abbiamo-dato-una_e8e4f772-f3b7-45ef-abbb-d152c63a7089.html",
-"d": "2026-12-24T12:22:11+00:00",
-"sq": [
-"Roma"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/1339a33e4f5ea17f10ded16395af1320.jpg"
-},
-{
 "t": "COMUNICATO STAMPA PONTELUNGO: LA PRESA DI POSIZIONE DEL PRESIDENTE MICHELE NERI DOPO LA GARA CON LA VIRTUS SANREMESE",
 "f": "Calcio Flash Ponente",
 "z": "Imperia",
@@ -324,16 +325,7 @@
 "Virtus Sanremese Calcio",
 "Pontelungo 1949 Sq. B"
 ],
-"img": ""
-},
-{
-"t": "Cristiano Ronaldo vince Supercoppa saudita e vola a quota 37 trofei",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/calcio-cristiano-ronaldo-vince-supercoppa-saudita-e-vola-a-quota-37-trofei_48683512-ff36-45a5-b935-e218ac9f4620.html",
-"d": "2026-12-24T11:33:19+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/24/e98508606d2b3643e60cf2ca4524af69.jpg"
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/68186.png"
 },
 {
 "t": "Carlin’s Boys, il presidente Fabio Calvo traccia il bilancio:”Vogliamo salire di categoria quanto prima”",
@@ -342,7 +334,7 @@
 "u": "https://calcioflashponente.it/carlins-boys-il-presidente-fabio-calvo-traccia-il-bilanciovogliamo-salire-di-categoria-quanto-prima/",
 "d": "2026-12-24T11:10:46+00:00",
 "sq": [],
-"img": ""
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000c32091f4b14e4fda8a2e17a7.png"
 },
 {
 "t": "Pontelungo. Il presidente Neri all'attacco dell'AIA: \"Con questo andazzo presto vi arbitrerete tra di voi, con la Virtus spettacolo indecoroso\"",
@@ -397,7 +389,7 @@
 "sq": [
 "Ospedaletti Calcio"
 ],
-"img": ""
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_3479-scaled.jpeg"
 },
 {
 "t": "Winter Season: Termoidraulica Longo travolgente, DP Serramenti vince a tavolino",
@@ -406,7 +398,7 @@
 "u": "https://calcioflashponente.it/winter-season-termoidraulica-longo-travolgente-dp-serramenti-vince-a-tavolino/",
 "d": "2026-12-23T20:41:48+00:00",
 "sq": [],
-"img": ""
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-21.36.50-scaled.jpeg"
 },
 {
 "t": "Celle Varazze. Likaxhiu e Donaggio riprendono il Borgosesia. (GLI HIGHLIGHTS DEL MATCH)",
@@ -439,7 +431,7 @@
 "Pietra Ligure 1956",
 "Andora 1966"
 ],
-"img": ""
+"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/foto-sintex-16.jpg"
 },
 {
 "t": "Sanremo Rugby, l’Under 14 biancazzurra sfida il freddo e la pioggia a Savona",
@@ -450,7 +442,7 @@
 "sq": [
 "Savona Fbc 1907 ASD"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737522.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737524.jpg"
 },
 {
 "t": "Sanremese Calcio, dal vertice sulla gestione dello stadio all’annuncio di Kostenoglou nuovo allenatore",
@@ -471,18 +463,6 @@
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
 "img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737455.jpg"
-},
-{
-"t": "Imperia, sconfitta di misura contro il Sestri Levante: finisce 1-2",
-"f": "Riviera24",
-"z": "Imperia",
-"u": "https://www.riviera24.it/2026/12/imperia-sconfitta-di-misura-contro-il-sestri-levante-finisce-1-2-987793/",
-"d": "2026-12-20T16:09:45+00:00",
-"sq": [
-"Sestri Levante 1919 S.r.l",
-"Imperia Calcio"
-],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/11/imperia-calcio-732879.jpg"
 }
 ]
 }
