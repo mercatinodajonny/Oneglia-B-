@@ -1,7 +1,83 @@
 {
-"aggiornato": "2026-12-27T14:28+00:00",
+"aggiornato": "2026-12-27T19:41+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Figc: la verità di Scaroni 'Marotta? Da lui mi aspettavo scelta diversa'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/scaroni-stimo-marotta-ora-spazio-a-nuova-generazione-dirigenti_eb47e8be-bbfc-4664-a531-84f6ffef4e80.html",
+"d": "2026-12-27T19:38:55+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/23/391b14045e3346385325ad42463d4d34.jpg"
+},
+{
+"t": "Premier League: il Manchester United vince ed esce dalla zona retrocessione",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/premier-league-il-manchester-united-vince-ed-esce-dalla-zona-retrocessione_ab0c1ab8-5696-40dc-8136-df8f0946cd52.html",
+"d": "2026-12-27T19:15:57+00:00",
+"sq": [
+"Manchester United"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/e2a5a579358d43c23dda62be385a0aa8.jpg"
+},
+{
+"t": "Calcio, Galliani: 'Mancini? scintilla non ancora scattata, scatterà'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/calcio-galliani-mancini-scintilla-non-ancora-scattata-scattera_22aea332-c086-4c40-bc8b-69fdc86ebdc0.html",
+"d": "2026-12-27T19:10:54+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/bec057de241634c7e09b35b802c120d2.jpg"
+},
+{
+"t": "Modena-Palermo 1-1, distanze invariate in vetta alla Serie B",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/modena-palermo-1-1-distanze-invariate-in-vetta-alla-serie-b_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
+"d": "2026-12-27T18:19:27+00:00",
+"sq": [
+"Palermo",
+"Modena"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
+},
+{
+"t": "Premier League: torna Joao Pedro, fa tre gol e il Chelsea torna a vincere",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/calcio-torna-joao-pedro-fa-tre-gol-e-il-chelsea-torna-a-vincere_b19bafc5-e1c2-4b1e-a1c2-ec0251bd9a19.html",
+"d": "2026-12-27T17:18:49+00:00",
+"sq": [
+"Chelsea"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/22/1ecda383f07c020ea0f39ab16394b7e4.jpg"
+},
+{
+"t": "Franzoni regala tre punti all’Entella, il 2026 si chiude con i tre punti contro il Benevento",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/27/franzoni-regala-tre-punti-allentella-il-2026-si-chiude-con-i-tre-punti-contro-il-benevento/",
+"d": "2026-12-27T16:58:15+00:00",
+"sq": [
+"Benevento",
+"Entella"
+],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/10/calcio-96576.jpg"
+},
+{
+"t": "Anche il Ravenna farà innesti mirati per rimanere a contatto della capolista Spezia",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/27/anche-il-ravenna-fara-innesti-mirati-per-rimanere-a-contatto-della-capolista-spezia-687694/",
+"d": "2026-12-27T16:26:55+00:00",
+"sq": [
+"Ravenna",
+"Spezia"
+],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/10/generico-ottobre-2026-494937.jpg"
+},
 {
 "t": "Calcio: Modena-Palermo 1-1, distanze inviariate in vetta alla B",
 "f": "ANSA",
@@ -13,18 +89,6 @@
 "Modena"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/2a0beb69fb1d07ebef04c359998cf1f1.jpg"
-},
-{
-"t": "Modena-Palermo 1-1, distanze invariate in vetta alla Serie B",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/modena-palermo-1-1-distanze-invariate-in-vetta-alla-serie-b_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
-"d": "2026-12-27T13:52:57+00:00",
-"sq": [
-"Palermo",
-"Modena"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
 },
 {
 "t": "Torino: Abate ritrova i suoi, al Filadelfia riprendono i lavori",
@@ -65,17 +129,6 @@
 "d": "2026-12-27T08:36:40+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4eee46d4478ab3102984e498360266bf.jpg"
-},
-{
-"t": "Il mare fa squadra, alla Spezia nasce la Rete civica: adesioni aperte",
-"f": "Città della Spezia",
-"z": "La Spezia",
-"u": "https://www.cittadellaspezia.com/2026/12/27/il-mare-fa-squadra-alla-spezia-nasce-la-rete-civica-adesioni-aperte-687376/",
-"d": "2026-12-27T08:19:29+00:00",
-"sq": [
-"Spezia"
-],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-aprile-2024-498139.jpg"
 },
 {
 "t": "Moglie Inzaghi \"solo un'appendicite per Simone, tra 4 giorni torna in Arabia\"",
@@ -260,20 +313,9 @@
 "u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-passi-avanti-per-il-ds-michele-romeo-stanno-uscendo-le-nostre-qualita-ne-vedrem.html",
 "d": "2026-12-24T17:17:57+00:00",
 "sq": [
-"Veloce 1910 Sq. B"
+"Veloce 1910"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_michele_romeo_dicembre_2026.jpg"
-},
-{
-"t": "Napoli, De Laurentiis: 'Tifosi delusi? Non si può solo vincere'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/napoli-de-laurentiis-tifosi-delusi-non-si-puo-solo-vincere_364d2147-6b01-417f-9a2e-ee11f91d5101.html",
-"d": "2026-12-24T16:54:55+00:00",
-"sq": [
-"Napoli"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/14/8fe76de0edc8cad367385a49d874476b.jpg"
 },
 {
 "t": "Gli auguri di fine anno di Giulio Ivaldi, presidente del CR Liguria",
@@ -303,17 +345,6 @@
 "d": "2026-12-24T16:10:00+00:00",
 "sq": [],
 "img": "https://www.svsport.it/fileadmin/archivio/savonanews/2026/12/cimeli_inter_per_sofia__2_.jpeg"
-},
-{
-"t": "Nuovo stadio di Cagliari, slitta di un mese e mezzo termine bando di gara",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/24/nuovo-stadio-di-cagliari-slitta-di-un-mese-e-mezzo-termine-bando-di-gara_32332a2b-aaba-4058-8903-7b97a4cd0667.html",
-"d": "2026-12-24T15:36:43+00:00",
-"sq": [
-"Cagliari"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/11/12/93f14c4eca7d33d88daeda3e1de3ca77.jpg"
 },
 {
 "t": "COMUNICATO STAMPA PONTELUNGO: LA PRESA DI POSIZIONE DEL PRESIDENTE MICHELE NERI DOPO LA GARA CON LA VIRTUS SANREMESE",
@@ -422,18 +453,6 @@
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/03/calcio_torneo_delle_regioni_2026_u19_terza_giornata.jpg"
 },
 {
-"t": "Juniores Interprovinciali, l’Andora vola sulle ali di Yaya Conte: doppietta al Pietra Ligure e vetta della classifica marcatori",
-"f": "Calcio Flash Ponente",
-"z": "Imperia",
-"u": "https://calcioflashponente.it/juniores-interprovinciali-landora-vola-sulle-ali-di-yaya-conte-doppietta-al-pietra-ligure-e-vetta-della-classifica-marcatori/",
-"d": "2026-12-23T11:17:12+00:00",
-"sq": [
-"Pietra Ligure 1956",
-"Andora 1966"
-],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/foto-sintex-16.jpg"
-},
-{
 "t": "Sanremo Rugby, l’Under 14 biancazzurra sfida il freddo e la pioggia a Savona",
 "f": "Riviera24",
 "z": "Imperia",
@@ -462,7 +481,7 @@
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737455.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737454.jpg"
 }
 ]
 }
