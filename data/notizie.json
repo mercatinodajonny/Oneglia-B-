@@ -1,7 +1,85 @@
 {
-"aggiornato": "2026-12-27T19:41+00:00",
+"aggiornato": "2026-12-27T23:47+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Sampdoria, D’Angelo: “Dopo il pareggio attaccato in modo sbagliato. Prendere gol in contropiede errore molto grave”",
+"f": "Genova24",
+"z": "Genova",
+"u": "https://www.genova24.it/2026/12/sampdoria-hellas-verona-dangelo-dichiarazioni-484929/",
+"d": "2026-12-27T21:34:59+00:00",
+"sq": [
+"Sampdoria"
+],
+"img": ""
+},
+{
+"t": "In Premier League Manchester City e Brighton avvicinano l'Arsenal",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/premier-league-il-manchester-united-vince-ed-esce-dalla-zona-retrocessione_ab0c1ab8-5696-40dc-8136-df8f0946cd52.html",
+"d": "2026-12-27T21:32:29+00:00",
+"sq": [
+"Manchester City",
+"Arsenal"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/299028f268c8c3a5344ed220efc67fbd.jpg"
+},
+{
+"t": "In Premier League Manchester City e Brighton avvicinano l'Arsenal",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/in-premier-league-manchester-city-e-brighton-avvicinano-larsenal_4fd6e739-e813-4e7a-8102-916c692e9561.html",
+"d": "2026-12-27T21:28:40+00:00",
+"sq": [
+"Manchester City",
+"Arsenal"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/9fee9cbd8af490e7c2883efdc3d5e051.jpg"
+},
+{
+"t": "Serie B al giro di boa, il Palermo è campione d’inverno",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/27/leggi-notizia/articolo/serie-b-al-giro-di-boa-il-palermo-e-campione-dinverno.html",
+"d": "2026-12-27T20:50:14+00:00",
+"sq": [
+"Palermo"
+],
+"img": "https://www.sanremonews.it/"
+},
+{
+"t": "Modena-Palermo 1-1, distanze invariate in vetta alla Serie B",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/modena-palermo-1-1-distanze-invariate-in-vetta-alla-serie-b_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
+"d": "2026-12-27T20:32:43+00:00",
+"sq": [
+"Palermo",
+"Modena"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
+},
+{
+"t": "Samp, non basta la doppietta di Tutino: il Verona ribalta la gara e vince 3-2",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/27/samp-non-basta-la-doppietta-di-tutino-il-verona-ribalta-la-gara-e-vince-3-2/",
+"d": "2026-12-27T20:32:38+00:00",
+"sq": [
+"Verona"
+],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/12/sampdoria-99611.jpg"
+},
+{
+"t": "Simone Inzaghi operato d'urgenza",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/simone-inzaghi-operato-durgenza_88805412-601d-463b-a164-f114a0901e4a.html",
+"d": "2026-12-27T20:25:53+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4eee46d4478ab3102984e498360266bf.jpg"
+},
 {
 "t": "Figc: la verità di Scaroni 'Marotta? Da lui mi aspettavo scelta diversa'",
 "f": "ANSA",
@@ -12,17 +90,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/7/23/391b14045e3346385325ad42463d4d34.jpg"
 },
 {
-"t": "Premier League: il Manchester United vince ed esce dalla zona retrocessione",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/premier-league-il-manchester-united-vince-ed-esce-dalla-zona-retrocessione_ab0c1ab8-5696-40dc-8136-df8f0946cd52.html",
-"d": "2026-12-27T19:15:57+00:00",
-"sq": [
-"Manchester United"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/e2a5a579358d43c23dda62be385a0aa8.jpg"
-},
-{
 "t": "Calcio, Galliani: 'Mancini? scintilla non ancora scattata, scatterà'",
 "f": "ANSA",
 "z": "Italia",
@@ -30,18 +97,6 @@
 "d": "2026-12-27T19:10:54+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/bec057de241634c7e09b35b802c120d2.jpg"
-},
-{
-"t": "Modena-Palermo 1-1, distanze invariate in vetta alla Serie B",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/modena-palermo-1-1-distanze-invariate-in-vetta-alla-serie-b_ad0d44f0-a065-44f4-ac80-e4c31b846e42.html",
-"d": "2026-12-27T18:19:27+00:00",
-"sq": [
-"Palermo",
-"Modena"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
 },
 {
 "t": "Premier League: torna Joao Pedro, fa tre gol e il Chelsea torna a vincere",
@@ -120,15 +175,6 @@
 "d": "2026-12-27T10:04:00+00:00",
 "sq": [],
 "img": "https://www.svsport.it/fileadmin/archivio/savonanews/borel_giornata_sole_campo_vuoto.jpg"
-},
-{
-"t": "Simone Inzaghi operato d'urgenza",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/simone-inzaghi-operato-durgenza_88805412-601d-463b-a164-f114a0901e4a.html",
-"d": "2026-12-27T08:36:40+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4eee46d4478ab3102984e498360266bf.jpg"
 },
 {
 "t": "Moglie Inzaghi \"solo un'appendicite per Simone, tra 4 giorni torna in Arabia\"",
@@ -356,7 +402,7 @@
 "Virtus Sanremese Calcio",
 "Pontelungo 1949 Sq. B"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/68186.png"
+"img": ""
 },
 {
 "t": "Carlin’s Boys, il presidente Fabio Calvo traccia il bilancio:”Vogliamo salire di categoria quanto prima”",
@@ -365,7 +411,7 @@
 "u": "https://calcioflashponente.it/carlins-boys-il-presidente-fabio-calvo-traccia-il-bilanciovogliamo-salire-di-categoria-quanto-prima/",
 "d": "2026-12-24T11:10:46+00:00",
 "sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000c32091f4b14e4fda8a2e17a7.png"
+"img": ""
 },
 {
 "t": "Pontelungo. Il presidente Neri all'attacco dell'AIA: \"Con questo andazzo presto vi arbitrerete tra di voi, con la Virtus spettacolo indecoroso\"",
@@ -420,7 +466,7 @@
 "sq": [
 "Ospedaletti Calcio"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_3479-scaled.jpeg"
+"img": ""
 },
 {
 "t": "Winter Season: Termoidraulica Longo travolgente, DP Serramenti vince a tavolino",
@@ -429,7 +475,7 @@
 "u": "https://calcioflashponente.it/winter-season-termoidraulica-longo-travolgente-dp-serramenti-vince-a-tavolino/",
 "d": "2026-12-23T20:41:48+00:00",
 "sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-21.36.50-scaled.jpeg"
+"img": ""
 },
 {
 "t": "Celle Varazze. Likaxhiu e Donaggio riprendono il Borgosesia. (GLI HIGHLIGHTS DEL MATCH)",
@@ -461,7 +507,7 @@
 "sq": [
 "Savona Fbc 1907 ASD"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737524.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737523.jpg"
 },
 {
 "t": "Sanremese Calcio, dal vertice sulla gestione dello stadio all’annuncio di Kostenoglou nuovo allenatore",
