@@ -171,3 +171,7 @@ function misPresenze(){if(loading(["players","trainings"]))return `<div class="v
    ${R.map(r=>`<div class="g-ptr"><span class="g-pn">${misE([r.p.nome,r.p.cognome].filter(Boolean).join(" "))}</span><span class="g-pp"><b>${r.pc==null?"–":r.pc+"%"}</b><i class="g-pbar"><i style="width:${r.pc||0}%" class="${r.pc>=75?"ok":r.pc>=50?"me":"ko"}"></i></i></span><span class="solo-pc">${r.P}</span><span class="solo-pc">${r.G}</span><span class="solo-pc">${r.A}</span><span class="solo-pc g-pds">${ult.map(t=>dot(t,r.p)).join("")}</span></div>`).join("")}</div>
    <p class="g-leg"><i class="g-pd p"></i>Presente <i class="g-pd g"></i>Giustificato <i class="g-pd a"></i>Assente</p></div>`}
 if(typeof VIEWS_GEST!=="undefined")VIEWS_GEST.presenze=misPresenze;
+
+// Allenamenti e Partite: lo stesso calendario già filtrato, con il suo titolo (tasti in basso del mister)
+function misCalF(k,tit){return function(){const o=MIS.flt;MIS.flt=k;let h=misCal();MIS.flt=o;return h.replace(/<div class="g-fil">[\s\S]*?<\/div>/,"").replace(/(<h1[^>]*>)Calendario(<\/h1>)/,"$1"+tit+"$2")}}
+if(typeof VIEWS_GEST!=="undefined"){VIEWS_GEST.allenamenti=misCalF("t","Allenamenti");VIEWS_GEST.partite=misCalF("m","Partite");VIEWS_GEST.calendario=misCal;if(typeof TITLES!=="undefined"){TITLES.allenamenti="Allenamenti";TITLES.partite="Partite";TITLES.calendario="Calendario"}}

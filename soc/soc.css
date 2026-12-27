@@ -435,3 +435,14 @@ nav.bar a.snapp{margin-top:auto}nav.bar a.snapp img{border-radius:6px}
 .sback{display:none}
 @media (max-width:999px){.sback{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:15px;color:var(--gz-ink2);padding:4px 0 6px;cursor:pointer}}
 @media (max-width:999px){body.soc-on nav.bar a.x{display:none!important}}
+/* Documenti: riga per ragazzo con barretta a segmenti */
+.sdocf{display:flex;gap:8px;margin:4px 0 12px;overflow-x:auto}.sdocf button{border:0;font:inherit;font-size:14px;font-weight:600;background:var(--gz-card);color:var(--gz-ink2);border-radius:999px;padding:8px 14px;box-shadow:0 0 0 .5px rgba(0,0,0,.08);white-space:nowrap;cursor:pointer}
+.sdocf button em{font-style:normal;color:var(--gz-muted);font-weight:500;margin-left:2px}.sdocf button.on{background:var(--gz-ink);color:#fff}.sdocf button.on em{color:rgba(255,255,255,.7)}
+.sdocl{background:var(--gz-card);border-radius:20px;box-shadow:0 0 0 .5px rgba(0,0,0,.06);overflow:hidden}
+.sdocr{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;font:inherit;text-align:left;padding:12px 16px;cursor:pointer;color:var(--gz-ink)}.sdocr+.sdocr{border-top:1px solid var(--gz-line)}
+.sdocn{flex:1;min-width:0}.sdocn b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sdocn small{font-size:13px;color:var(--gz-muted)}
+.sdocb{display:flex;gap:3px;flex:none}.sdocb i{width:12px;height:6px;border-radius:3px;background:#E4E6EA}.sdocb i.g{background:#34C759}.sdocb i.y{background:#FF9F0A}.sdocb i.r{background:#FF3B30}
+.sdocleg{font-size:13px;color:var(--gz-muted);margin:10px 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.sdocleg i{width:12px;height:6px;border-radius:3px;display:inline-block;margin-left:8px}.sdocleg i:first-child{margin-left:0}.sdocleg i.g{background:#34C759}.sdocleg i.y{background:#FF9F0A}.sdocleg i.r{background:#FF3B30}
+.sdocd{display:flex;flex-direction:column;margin:6px 0 16px}.sdocd>div{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--gz-line)}.sdocd>div:first-child{border-top:0}
+.sdocd i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center}.sdocd .g i{background:#E8F8EC}.sdocd .g i:after{content:"✓";color:#1F9D47;font-style:normal;font-weight:800;font-size:13px}.sdocd .r i{background:#FFEBEA}.sdocd .r i:after{content:"!";color:#E5302A;font-style:normal;font-weight:800;font-size:13px}.sdocd .y i{background:#FFF4E5}.sdocd .y i:after{content:"!";color:#D97706;font-style:normal;font-weight:800;font-size:13px}
+.sdocd b{flex:1;font-weight:500}.sdocd small{font-size:13px;color:var(--gz-muted)}.sdocd .r small{color:#E5302A}.sdocd .y small{color:#D97706}
