@@ -56,7 +56,7 @@ function misOggi(){if(loading(["players","matches","trainings","disp"]))return `
   if(cw("news"))F.push(misRow("msg","Scrivi alla squadra","Arriva a giocatori e genitori","newsSheet()"));
   const poi=E.slice(1,4);
   return `<div class="view">${header(gzOggi(),nome?"Ciao, "+nome:"La tua squadra")}<div class="g-2col"><div>${big}
-   ${F.length?`<h3 class="g-h3">Da fare</h3><div class="g-list">${F.join("")}</div>`:""}${misUltime()}${misStatoRosa(dd)}</div>
+   ${F.length?`<h3 class="g-h3">Da fare</h3><div class="g-list">${F.join("")}</div>`:""}${misUltime()}${misStatoRosa(dd)}<div id="gzmodi"></div>${(setTimeout(()=>gzModi("gzmodi"),0),"")}</div>
    <div><h3 class="g-h3">Questa settimana <a href="#partite" onclick="MIS.wk=0">Calendario</a></h3>${misSett(0)}
    ${poi.length?`<h3 class="g-h3">Dopo</h3><div class="g-list">${poi.map(misRigaEv).join("")}</div>`:""}</div></div></div>`}
 

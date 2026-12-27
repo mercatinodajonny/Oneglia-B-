@@ -168,3 +168,8 @@ nav.bar .solo-pc{display:none!important}nav.bar .nteam{display:none}
 .g-leg{font-size:13px;color:var(--gz-muted);margin:10px 4px}.g-leg .g-pd{margin:0 4px 0 10px}
 @media (max-width:999px){.g-agn{display:none}.g-agd{display:block;margin:4px 0 12px}.g-agl p{font-size:14px;color:var(--gz-ink);font-weight:700;margin:0 0 6px 4px}
  nav.bar .gzgo{white-space:nowrap;font-size:10.5px!important;letter-spacing:-.01em}}
+/* Cambia modalità: uguale in ogni area */
+.gzm-t{font-size:13px;font-weight:600;color:var(--gz-muted);text-transform:uppercase;letter-spacing:.04em;margin:22px 4px 8px}
+.gzm-l{background:var(--gz-card);border-radius:22px;box-shadow:0 0 0 .5px rgba(20,33,92,.07),0 4px 14px -8px rgba(20,33,92,.18);padding:0 16px;margin-bottom:14px}
+.gzm-r{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:14px 0;font:inherit;text-align:left;cursor:pointer;color:var(--gz-ink)}.gzm-r+.gzm-r{border-top:1px solid var(--gz-line)}
+.gzm-i{color:var(--gz-ink2);display:grid;place-items:center}.gzm-x{flex:1;min-width:0}.gzm-x b{display:block;font-size:16.5px;font-weight:500}.gzm-x small{display:block;font-size:13px;color:var(--gz-muted);margin-top:1px}.gzm-c{color:#B8BCC6;display:grid}

@@ -56,3 +56,11 @@ async function gzAcctApri(btn){
 // tasto indietro del telefono nella prima schermata di un'area: chiede conferma prima di uscire
 let GZ_USC=0;function gzPremiAncora(){const n=Date.now();if(n-GZ_USC<2500)return true;GZ_USC=n;toast("Premi di nuovo indietro per uscire");return false}
 async function gzEsciConferma(){if(await sConferma("Vuoi davvero uscire dal tuo account?",{ok:"Sì, esco",no:"No, resto",rosso:true}))logout()}
+
+// "Cambia modalità": lo stesso blocco in ogni area (giocatore, genitore, mister, società)
+async function gzModi(id){const box=document.getElementById(id);if(!box||typeof ambientiDi!=="function")return;
+  try{if(!PUB.acc&&typeof SB!=="undefined"&&SB){const r=await SB.rpc("my_access");PUB.acc=r.data||[]}}catch(e){}
+  const cur=gzAttuale(),me=(typeof S!=="undefined"&&S.member)||{},A=ambientiDi().filter(x=>{if(x.key===cur)return false;const a=(PUB.acc||[])[x.i]||{};if(!me.ruolo)return true;return !(a.ruolo===me.ruolo&&(a.team_id||null)==(me.team_id||null)&&(a.club_id==null||a.club_id===S.club))});
+  window.GZ_AMB=A;if(!A.length||!document.getElementById(id)){box.innerHTML="";return}
+  const ic='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',ch='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  box.innerHTML=`<p class="gzm-t">Cambia modalità</p><div class="gzm-l">${A.map((x,i)=>{const z=gzArea(x);return `<button class="gzm-r" onclick="gzVai(GZ_AMB[${i}])"><span class="gzm-i">${ic}</span><span class="gzm-x"><b>Passa a ${esc(z.l.toLowerCase())}</b><small>${esc(z.sub||"")}</small></span><span class="gzm-c">${ch}</span></button>`}).join("")}</div>`}
