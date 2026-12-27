@@ -428,3 +428,5 @@ body.soc-on :is(.sazioni,.sgrid,.scard,.slist,.stab,.scat,.src,.sempty){border-r
 @media (min-width:1000px){.ios-dash{margin:0 auto}}
 .ios-t{padding:0 10px}
 .ios-rl small{display:block;font-size:13px;color:var(--gz-muted);font-weight:400;margin-top:1px}.ios-back{border:0;background:none;font:inherit;font-size:16px;color:var(--gz-ink2);padding:4px 0 8px;cursor:pointer}
+.ios-club{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 18px}.ios-club .ios-cst,.ios-club>.tlogo,.ios-club>img{width:84px;height:84px;object-fit:contain;margin-bottom:10px}
+.ios-club h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}.ios-club p{color:var(--gz-muted);font-size:15px;margin:2px 0 0}
