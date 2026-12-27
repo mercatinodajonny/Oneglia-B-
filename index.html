@@ -731,13 +731,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-25-04">
-<link rel="stylesheet" href="video/video.css?v=2026-12-25-04">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-25-04">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-25-04">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-25-04">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-25-04">
-<script src="gzacct.js?v=2026-12-25-04"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-27-01">
+<link rel="stylesheet" href="video/video.css?v=2026-12-27-01">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-27-01">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-27-01">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-27-01">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-27-01">
+<script src="gzacct.js?v=2026-12-27-01"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -818,7 +818,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-25-04";;
+const BUILD="2026-12-27-01";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -4199,6 +4199,25 @@ body.acl-on,body.acl-on #pub{overflow:hidden!important}
 #pub .cx-row.g .cx-min{color:var(--gz-green-tx)}#pub .cx-sc{background:var(--gz-green)}
 #pub .cx-pm i{color:var(--gz-red-tx)}#pub .nfi.new .nfk{color:var(--gz-red-tx)}
 #pub .pseg button{color:var(--gz-ink2)}#pub .pseg button.on{color:var(--text)}
+
+/* Preferiti a banner stretti, scorrimento orizzontale */
+#pub .hfav{gap:8px!important;padding:2px 2px 6px!important}
+#pub .hfav button,#pub .hv3 .hfav button,#pub .hfav button.fsq{flex:none;width:auto!important;max-width:210px;flex-direction:row!important;align-items:center;gap:10px!important;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:16px;padding:7px 14px 7px 7px!important;height:54px}
+#pub .hfav button>:first-child{width:38px!important;height:38px!important;flex:none;border:0!important;background:none!important;box-shadow:none!important;display:grid;place-items:center}
+#pub .hfav button>:first-child img,#pub .hfav button>:first-child .tlogo{width:34px!important;height:34px!important}
+#pub .hfav .fsqn,#pub .hfav button span:last-child{align-items:flex-start!important;text-align:left;max-width:150px!important;font-size:14px!important;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;flex-direction:column;line-height:1.2}
+#pub .hfav .fsqn small{font-size:12px!important;max-width:150px!important}
+#pub .hfav .hplus2{font-size:22px;color:var(--gz-muted)}
+/* Ultime partite e scontri diretti: stemmi di entrambe e risultato */
+#pub .mrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px 10px;padding:10px 0 12px;border-top:1px solid var(--gz-line)}#pub .card.prec{padding:4px 16px!important}
+#pub .mrow:first-of-type{border-top:0}
+#pub .mrow>small{grid-column:1/-1;font-size:13px;color:var(--gz-muted);text-align:center}
+#pub .mrow>span{display:flex;align-items:center;gap:7px;min-width:0;font-size:14.5px}
+#pub .mrow>span.r{justify-content:flex-end;text-align:right}
+#pub .mrow>span em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#pub .mrow>span.w em{font-weight:700}
+#pub .mrow>b{font-size:16px;font-weight:800;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+#pub .l5h{margin-bottom:4px}
 </style>`;
 function pubEl(){let el=$("#pub");if(!el){el=document.createElement("div");el.id="pub";document.body.appendChild(el)}if(!PUB._chiuso)el.classList.add("on");return el}
 // dati: prima la copia salvata sul telefono (apertura istantanea), poi quella aggiornata dalla rete
@@ -5136,11 +5155,13 @@ function mCron(m,c,S1){const L=(S1.commentary||[]).slice().reverse();if(!L.lengt
 function mPron(m,S1){const o=(S1.odds||[])[0];if(!o)return "";const ml=x=>{const v=+((x||{}).moneyLine);if(!v)return null;return v>0?100/(v+100):-v/(-v+100)};
   const p=[ml(o.homeTeamOdds),ml(o.drawOdds),ml(o.awayTeamOdds)];if(p.some(x=>x==null))return "";const t=p[0]+p[1]+p[2];const q=p.map(x=>Math.round(x/t*100));
   return `<h2>Pronostico</h2><div class="card prw"><div class="pr3">${[[m.casa,q[0],"1"],["Pareggio",q[1],"X"],[m.ospite,q[2],"2"]].map(([n,v,s])=>`<div><small>${esc(s)}</small><b>${v}%</b><span>${esc(nomeBreve(n))}</span></div>`).join("")}</div><div class="prb"><i style="width:${q[0]}%"></i><i style="width:${q[1]}%"></i><i style="width:${q[2]}%"></i></div><p class="muted" style="font-size:12px;margin:8px 0 0">Probabilità prima del calcio d'inizio, solo a titolo informativo.</p></div>`}
+function dCorta(d){try{const x=new Date(d+"T12:00:00");const y=x.getFullYear()!==new Date().getFullYear();return x.toLocaleDateString("it-IT",y?{day:"numeric",month:"short",year:"2-digit"}:{day:"numeric",month:"short"})}catch(e){return d}}
+function mRiga(d,hn,an,hs,as,hw,aw){return `<div class="mrow"><small>${esc(d?dCorta(d):"")}</small><span class="${hw?"w":""}">${sqBadge(hn,22)}<em>${esc(hn)}</em></span><b>${esc(hs??"")}–${esc(as??"")}</b><span class="r${aw?" w":""}"><em>${esc(an)}</em>${sqBadge(an,22)}</span></div>`}
 function mPrec(m,c,S1){const ss=((S1.seasonseries||[]).find(x=>x.type==="head-to-head")||(S1.seasonseries||[])[0]);const E=ss?(ss.events||[]).filter(e=>e.status==="post"||((e.statusType||{}).completed)):[];
   const testa=E.length?`<h2>Scontri diretti</h2><div class="card prec">${E.slice().reverse().slice(0,8).map(e=>{const C=e.competitors||[];const h=C.find(x=>x.homeAway==="home")||C[0]||{},a=C.find(x=>x.homeAway==="away")||C[1]||{};const hn=nomeBreve((h.team||{}).displayName||""),an=nomeBreve((a.team||{}).displayName||"");const d=String(e.date||"").slice(0,10);
-    return `<div class="prr"><small>${esc(d?fmtD(d):"")}</small><span class="${h.winner?"w":""}">${sqBadge(hn,18)}${esc(hn)}</span><b>${esc(h.score??"")}–${esc(a.score??"")}</b><span class="${a.winner?"w":""} r">${esc(an)}${sqBadge(an,18)}</span></div>`}).join("")}</div>`:"";
+    return mRiga(d,hn,an,h.score,a.score,h.winner,a.winner)}).join("")}</div>`:"";
   const L5=(S1.lastFiveGames||[]).map(t=>{const n=nomeBreve((t.team||{}).displayName||"");const ev=(t.events||[]).slice(0,5);if(!ev.length)return "";
-    return `<div class="l5"><div class="l5h">${sqBadge(n,22)}<b>${esc(n)}</b><span class="forma">${ev.map(e=>`<i class="f ${e.gameResult==="W"?"v":e.gameResult==="L"?"s":"p"}">${e.gameResult==="W"?"V":e.gameResult==="L"?"P":"N"}</i>`).join("")}</span></div>${ev.map(e=>{const o=nomeBreve(((e.opponent||{}).displayName)||"");const d=String(e.gameDate||"").slice(0,10);return `<div class="l5r"><small>${esc(d?fmtD(d):"")}</small><span>${e.atVs==="@"?"in casa del ":"contro "}${esc(o)}</span><b class="${e.gameResult==="W"?"v":e.gameResult==="L"?"s":""}">${esc(e.score||"")}</b></div>`}).join("")}</div>`}).join("");
+    return `<div class="l5"><div class="l5h">${sqBadge(n,22)}<b>${esc(n)}</b><span class="forma">${ev.map(e=>`<i class="f ${e.gameResult==="W"?"v":e.gameResult==="L"?"s":"p"}">${e.gameResult==="W"?"V":e.gameResult==="L"?"P":"N"}</i>`).join("")}</span></div>${ev.map(e=>{const o=nomeBreve(((e.opponent||{}).displayName)||"");const d=String(e.gameDate||"").slice(0,10);const fu=e.atVs==="@";const sc=String(e.score||"").split("-");const W=e.gameResult==="W",L=e.gameResult==="L";return fu?mRiga(d,o,n,sc[0],sc[1],L,W):mRiga(d,n,o,sc[0],sc[1],W,L)}).join("")}</div>`}).join("");
   return (testa||"")+(L5?`<h2>Ultime partite</h2><div class="card l5w">${L5}</div>`:"")||`<div class="card gzvuoto"><b>Nessun precedente disponibile</b></div>`}
 function espnMatchSection(m,c){const lega=(c.dati||{}).lega;if(!m.eid||!lega)return"";const key=`${lega}/summary?event=${m.eid}`;const S1=espnLater(key,()=>PUB.match!=null);
   if(!S1)return `<h2>Formazioni</h2><p class="sub">Caricamento…</p>`;if(S1.errore)return "";
@@ -5920,19 +5941,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-25-04"></script>
-<script src="gio/gio.js?v=2026-12-25-04"></script>
-<script src="video/video.js?v=2026-12-25-04"></script>
-<script src="mis/mis.js?v=2026-12-25-04"></script>
-<script src="soc/soc-core.js?v=2026-12-25-04"></script>
-<script src="soc/soc-campi.js?v=2026-12-25-04"></script>
-<script src="soc/soc-orari.js?v=2026-12-25-04"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-25-04"></script>
-<script src="soc/soc-quote.js?v=2026-12-25-04"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-25-04"></script>
-<script src="soc/soc-staff.js?v=2026-12-25-04"></script>
-<script src="soc/soc-stampe.js?v=2026-12-25-04"></script><script src="soc/soc-documenti.js?v=2026-12-25-04"></script>
-<script src="soc/soc-societa.js?v=2026-12-25-04"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-25-04"></script><script src="soc/soc-panoramica.js?v=2026-12-25-04"></script><script src="soc/soc-avvisi.js?v=2026-12-25-04"></script><script src="soc/soc-contabilita.js?v=2026-12-25-04"></script>
+<script src="gzsel.js?v=2026-12-27-01"></script>
+<script src="gio/gio.js?v=2026-12-27-01"></script>
+<script src="video/video.js?v=2026-12-27-01"></script>
+<script src="mis/mis.js?v=2026-12-27-01"></script>
+<script src="soc/soc-core.js?v=2026-12-27-01"></script>
+<script src="soc/soc-campi.js?v=2026-12-27-01"></script>
+<script src="soc/soc-orari.js?v=2026-12-27-01"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-27-01"></script>
+<script src="soc/soc-quote.js?v=2026-12-27-01"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-27-01"></script>
+<script src="soc/soc-staff.js?v=2026-12-27-01"></script>
+<script src="soc/soc-stampe.js?v=2026-12-27-01"></script><script src="soc/soc-documenti.js?v=2026-12-27-01"></script>
+<script src="soc/soc-societa.js?v=2026-12-27-01"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-27-01"></script><script src="soc/soc-panoramica.js?v=2026-12-27-01"></script><script src="soc/soc-avvisi.js?v=2026-12-27-01"></script><script src="soc/soc-contabilita.js?v=2026-12-27-01"></script>
 </body>
 </html>
