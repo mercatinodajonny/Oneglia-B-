@@ -106,7 +106,7 @@ function socMenu(){const nav=$("#nav");if(!nav)return;nav.style.display="";const
   nav.innerHTML=`<div class="snclub">${club.stemma?`<img src="${sEsc(club.stemma)}" alt="">`:`<span class="sini">${sEsc((club.nome||"S").slice(0,1))}</span>`}<span><b>${sEsc(club.nome||"La tua società")}</b><small>Area società</small></span></div>`
    +voci.map(([v,l,i])=>`<a href="#soc-${v}" data-v="${v}" onclick="event.preventDefault();location.replace('#soc-${v}')" class="${mob.includes(v)?"m":"d"} ${SOC.schermata===v||(v==="panoramica"&&SOC.schermata==="avvisi")?"on":""}" ${SOC.schermata===v?'aria-current="page"':""}>${sIc(i,22)}<span>${l}</span></a>`).join("")
    +`<a href="#soc-altro" data-v="altro" onclick="event.preventDefault();location.replace('#soc-altro')" class="m x ${["staff","stampe","societa","altro","messaggi","contabilita"].includes(SOC.schermata)?"on":""}">${sIc("altro",22)}<span>Altro</span></a>`
-   +(S.demo?`<button class="snout" onclick="location.href=location.pathname">${sIc("home",20)}<span>Esci dalla prova</span></button>`:`<button class="snout" onclick="socEsci()">${sIc("home",20)}<span>Torna a Golazo</span></button>`)}
+   +(S.demo?`<button class="snout" onclick="location.href=location.pathname">${sIc("home",20)}<span>Esci dalla prova</span></button>`:`<a href="#" class="m snapp" onclick="event.preventDefault();socEsci()"><img src="assets/golazo-icona.svg" alt="" width="22" height="22"><span>Torna all'app</span></a>`)}
 function socEsci(){document.body.classList.remove("soc-on");toGolazo()}
 // barra fissa: Categoria a sinistra, Stagione a destra
 function socBarra(){const db=SOC.db;const cats=db.categorie.slice().sort((a,b)=>(a.ordine||0)-(b.ordine||0)||a.nome.localeCompare(b.nome));
