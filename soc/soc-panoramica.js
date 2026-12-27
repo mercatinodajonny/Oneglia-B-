@@ -30,6 +30,13 @@ SOC_VIEWS.panoramica=()=>{const db=SOC.db,oggi=sOggi();const T=(db.tesserati||[]
    <div class="ios-list"><button class="ios-row" onclick="socVai('campi')"><span class="ios-ri">${sIc("cal",22)}</span><span class="ios-rl">Partite<small>${p0?"Prossima: "+sEsc(p0.casa?p0.avversario||"":p0.avversario||"")+" · "+pr:"Nessuna partita in programma"}</small></span>${chv}</button></div>
    ${grp("La squadra",[["people","Tesserati",T.length,"socVai('tesserati')",0],["badge","Staff","","socVai('staff')",0]])}
    ${grp("Segreteria",[["heart","Certificati medici",scad,"socPanVai({cert:'Scaduto'})",1],["folder","Documenti",docM,"socVai('stampe')",1],puoQ?["euro","Quote e pagamenti",rit.length,"socVai('quote')",1]:null,puoQ?["building","Amministrazione","","socVai('contabilita')",0]:null])}
-   ${grp("Organizzazione",[["cal","Calendario e campi",rich,"socVai('campi')",1],["chat","Comunicazioni",nAvv,"socVai('messaggi')",1],["altro","Impostazioni","","socVai('societa')",0],["people","Il tuo account","","gzAcctApri(this)",0]])}
+   ${grp("Organizzazione",[["cal","Calendario e campi",rich,"socVai('campi')",1],["chat","Comunicazioni",nAvv,"socVai('messaggi')",1],["altro","Impostazioni","","socVai('societa')",0],["people","Il tuo account","","gzAcctApri(this)",0]])}<div id="smodi"></div>${(setTimeout(socModi,0),"")}
 </div>`};
 
+
+// altre aree dello stesso account (giocatore, mister…): "Passa a…" in fondo alla dashboard
+async function socModi(){const box=document.getElementById("smodi");if(!box||typeof ambientiDi!=="function")return;
+  try{if(!PUB.acc&&typeof SB!=="undefined"&&SB){const r=await SB.rpc("my_access");PUB.acc=r.data||[]}}catch(e){}
+  const cur=typeof gzAttuale==="function"?gzAttuale():null,A=ambientiDi().filter(x=>x.key!==cur&&!(x.k==="soc"&&!((PUB.acc||[])[x.i]||{}).team_id&&(((PUB.acc||[])[x.i]||{}).club_id===S.club)));SOC._amb=A;if(!A.length||!document.getElementById("smodi"))return;
+  const chv='<span class="ios-ch" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';
+  box.innerHTML=`<div class="ios-gt">Cambia modalità</div><div class="ios-list">${A.map((x,i)=>{const z=gzArea(x);return `<button class="ios-row" onclick="gzVai(SOC._amb[${i}])"><span class="ios-ri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span><span class="ios-rl">Passa a ${sEsc(z.l.toLowerCase())}<small>${sEsc(z.sub||"")}</small></span>${chv}</button>`}).join("")}</div>`}
