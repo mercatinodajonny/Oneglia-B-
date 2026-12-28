@@ -249,6 +249,8 @@ async function gioModi(){const box=document.getElementById("gmodi");if(!box||typ
   const cur=typeof gzAttuale==="function"?gzAttuale():null,me=S.member||{},A=ambientiDi().filter(x=>{const a=(PUB.acc||[])[x.i]||{};return x.key!==cur&&!(x.k==="gio"&&a.ruolo===(me.ruolo||"giocatore"))});GIO._amb=A;if(!A.length||!document.getElementById("gmodi"))return;
   box.innerHTML=`<p class="ggt">Cambia modalità</p><div class="gmenu">${A.map((x,i)=>{const z=gzArea(x);return `<button class="gmrow" onclick="gzVai(GIO._amb[${i}])"><span class="gsi">${gIc('<path d="M7 7h11l-3-3M17 17H6l3 3"/>',22)}</span><b>Passa a ${gE(z.l.toLowerCase())}<small>${gE(z.sub||"")}</small></b><span class="gmch">${gIc('<path d="M9 6l6 6-6 6"/>',18)}</span></button>`}).join("")}</div>`}
 
-function gioRigaMia(m,pid){const hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?m.golSubiti:m.golFatti,r=+m.golFatti>+m.golSubiti?"v":+m.golFatti<+m.golSubiti?"p":"n",mi=+((m.minuti||{})[pid]||0),g=+((m.marcatori||{})[pid]||0),gi=+((m.gialli||{})[pid]||0),ro=+((m.rossi||{})[pid]||0);
-  const ex=[mi?mi+"' giocati":"In panchina",g?g+(g>1?" gol":" gol"):"",gi?"ammonito":"",ro?"espulso":""].filter(Boolean).join(" · ");
-  return `<div class="gmrow gmp"><span class="gmp-s ${r}">${gE(hs)}–${gE(as)}</span><b>${m.casa?"vs ":"@ "}${gE(m.avversario||"")}<small>${gE(fmtD(m.data))} · ${gE(ex)}</small></b></div>`}
+function gioRigaMia(m,pid){const r=+m.golFatti>+m.golSubiti?"v":+m.golFatti<+m.golSubiti?"p":"n",mi=+((m.minuti||{})[pid]||0),g=+((m.marcatori||{})[pid]||0),gi=+((m.gialli||{})[pid]||0),ro=+((m.rossi||{})[pid]||0);
+  const noi=clubNome(),av=m.avversario||"",H=m.casa!==false?noi:av,A=m.casa!==false?av:noi,hs=m.casa!==false?m.golFatti:m.golSubiti,as=m.casa!==false?m.golSubiti:m.golFatti;
+  const cr=n=>n===noi&&clubStemma()?`<img src="${clubStemma()}" alt="" class="gmc-i">`:(typeof sqBadge==="function"?sqBadge(n,24):"");
+  const ex=[mi?mi+"' giocati":"",g?(g>1?g+" gol":"1 gol"):"",gi?"ammonito":"",ro?"espulso":""].filter(Boolean).join(" · ");
+  return `<div class="gmc"><p class="gmc-d">${gE(fmtD(m.data))}${ex?" · "+gE(ex):""}</p><div class="gmc-r"><span class="${H===noi?"io":""}">${cr(H)}<em>${gE(H)}</em></span><b class="${r}">${gE(hs)}–${gE(as)}</b><span class="d ${A===noi?"io":""}"><em>${gE(A)}</em>${cr(A)}</span></div></div>`}
