@@ -29,7 +29,7 @@ async function misCollegaCamp(){let C=PUB.camp;if(!C){toast("Carico i campionati
   openSheet(`<h2>Il tuo campionato</h2><p class="muted small" style="margin:4px 0 12px">Le partite e gli orari arrivano da soli nel calendario della squadra.</p>${L.length?`<div class="g-list">${L.map(c=>`<button class="g-row" onclick="misCollegaOk('${c.id}')"><span class="g-ri">${campBadge(c,26)}</span><span class="g-rt"><b>${misE(campNome(c).n)}</b><small>${misE(c.girone&&!/unico/i.test(c.girone)?"Girone "+c.girone:"")}</small></span>${cur===c.id?`<span class="g-pill g">Collegato</span>`:""}</button>`).join("")}</div>`:`<p>Non trovo campionati con il nome “${misE(TEAM)}”.</p>`}`)}
 async function misCollegaOk(id){if(await save("info","campionato",{id})){S.info.campionato={id};toast("Campionato collegato: partite aggiunte al calendario");closeSheet();render()}}
 function misRisposte(e){const dm=dispMap(e.k==="m"?"m":"t",e.id)||{};const base=e.k==="m"&&(e.o.convocati||[]).length?e.o.convocati:(S.players||[]).map(p=>p.id);const si=base.filter(id=>dm[id]==="si").length,no=base.filter(id=>dm[id]==="no").length;return {si,no,nr:Math.max(0,base.length-si-no)}}
-function misCnt(e){const r=misRisposte(e);return `<div class="g-cnt" role="group" aria-label="Risposte dei giocatori"><span class="y"><b>${r.si}</b>ci sono</span><span class="n"><b>${r.no}</b>non ci sono</span><span><b>${r.nr}</b>senza risposta</span></div>`}
+function misCnt(e){const r=misRisposte(e);return `<div class="g-cnt" role="group" aria-label="Risposte dei giocatori"><span class="y"><b>${r.si}</b>presenti</span><span class="n"><b>${r.no}</b>assenti</span><span><b>${r.nr}</b>senza risposta</span></div>`}
 function misCrest(n,px){return `<span class="g-crest" style="width:${px}px;height:${px}px">${badge(n,px)}</span>`}
 function misVs(m){const noi=TEAM,lor=m.avversario||"Avversario",[h,a]=m.casa?[noi,lor]:[lor,noi];const pl=isPlayed(m);const hs=m.casa?m.golFatti:m.golSubiti,as=m.casa?m.golSubiti:m.golFatti;
   return `<div class="g-vs"><div class="g-sq">${misCrest(h,52)}<b>${misE(h)}</b></div><span class="g-vsx${pl?" ris":""}">${pl?`${misE(hs)}–${misE(as)}`:"VS"}</span><div class="g-sq">${misCrest(a,52)}<b>${misE(a)}</b></div></div>`}
@@ -41,7 +41,7 @@ function misSett(off,qui){const L=misLun(off),E=misEventi();let h="";for(let i=0
 function misOggi(){if(loading(["players","matches","trainings","disp"]))return `<div class="view">${header("")}<div class="skel"></div><div class="skel"></div></div>`;
   const nome=(S.member&&(S.member.nome||"").split(" ")[0])||"";const E=misEventi().filter(e=>e.k!=="r"&&e.k!=="a"&&e.data>=todayISO()&&!(e.k==="m"&&isPlayed(e.o)));const e=E[0];
   let big="";
-  if(e){const m=e.k==="m";const azPri=m?`<button class="g-btn pri" onclick="misApri('${e.id}')">${cw("matches")?"Prepara la partita":"Apri la partita"}</button>`:`<button class="g-btn pri" onclick="openTraining('${e.id}')">${cw("trainings")&&daysTo(e.data)<=0?"Fai l'appello":"Vedi chi viene"}</button>`;
+  if(e){const m=e.k==="m";const azPri=m?`<button class="g-btn pri" onclick="misApri('${e.id}')">${cw("matches")?"Prepara la partita":"Apri la partita"}</button>`:`<button class="g-btn pri" onclick="openTraining('${e.id}')">${cw("trainings")&&daysTo(e.data)<=0?"Fai l'appello":"Presenze e assenze"}</button>`;
     big=`<section class="g-card g-ev ${e.k}" aria-label="Prossimo impegno"><span class="g-kick">${m?"Partita"+(e.o.giornata?" · "+misE(e.o.giornata):""):"Allenamento"}</span>
       ${m?misVs(e.o):`<b class="g-big">${misE(misGiorno(e.data))}${e.ora?" · "+misE(e.ora):""}</b>`}
       ${m?`<p class="g-when">${misE(misGiorno(e.data))}${e.ora?" · "+misE(e.ora):""}</p>`:""}${e.luogo?`<p class="g-where">${misIc("pin",15)}${misE(e.luogo)}</p>`:""}
@@ -56,9 +56,9 @@ function misOggi(){if(loading(["players","matches","trainings","disp"]))return `
   if(cw("news"))F.push(misRow("msg","Scrivi alla squadra","Arriva a giocatori e genitori","newsSheet()"));
   const poi=E.slice(1,4);
   return `<div class="view">${header(gzOggi(),nome?"Ciao, "+nome:"La tua squadra")}<div class="g-2col"><div>${big}
-   ${F.length?`<h3 class="g-h3">Da fare</h3><div class="g-list">${F.join("")}</div>`:""}${misUltime()}${misStatoRosa(dd)}</div>
-   <div><h3 class="g-h3">Questa settimana <a href="#partite" onclick="MIS.wk=0">Calendario</a></h3>${misSett(0)}
-   ${poi.length?`<h3 class="g-h3">Dopo</h3><div class="g-list">${poi.map(misRigaEv).join("")}</div>`:""}</div></div></div>`}
+   ${F.length?`<h3 class="g-h3">Da fare</h3><div class="g-list">${F.join("")}</div>`:""}${innerWidth>=1000?misUltime()+misStatoRosa(dd):""}</div>
+   ${innerWidth>=1000?`<div><h3 class="g-h3">Questa settimana <a href="#partite" onclick="MIS.wk=0">Calendario</a></h3>${misSett(0)}
+   ${poi.length?`<h3 class="g-h3">Dopo</h3><div class="g-list">${poi.map(misRigaEv).join("")}</div>`:""}</div>`:""}</div></div>`}
 
 // ---------- Calendario ----------
 function misSeg(){return `<div class="g-seg" role="tablist"><button role="tab" aria-selected="${MIS.tab!=="cla"}" class="${MIS.tab!=="cla"?"on":""}" onclick="MIS.tab='imp';render()">Impegni</button><button role="tab" aria-selected="${MIS.tab==="cla"}" class="${MIS.tab==="cla"?"on":""}" onclick="MIS.tab='cla';render()">Classifica</button></div>`}
