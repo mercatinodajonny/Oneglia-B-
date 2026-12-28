@@ -110,3 +110,9 @@
 @media (hover:hover){#pub .chi3 .c3r:hover{background:var(--gz-fill)}}
 @media (min-width:1000px){#pub .chi3 .lmain{justify-content:flex-start;padding-top:56px}}
 #pub .plog2 .lmain>*{flex-shrink:0}@media (min-width:1000px){#pub .chi3 .lmain{padding-top:40px;padding-bottom:40px}#pub .chi3 .c3r{min-height:58px}}
+#pub .ent3 .e3cta{display:flex;flex-direction:column;gap:10px}#pub .ent3 .e3cta .cta{width:100%;margin:0}
+#pub .ent3 .e3cta .cta.sec{background:var(--gz-fill);color:var(--gz-ink)}
+#pub .ent3 .e3n{font-weight:700;font-size:16px}
+#pub .ent3 .e3s{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gz-fill);color:var(--gz-muted);margin-left:4px}
+#pub .ent3 .e3p h2{font-size:17px;margin:0 0 10px}#pub .ent3 .c3r{cursor:default}
+#pub .ent3 div.c3r:hover,#pub .ent3 div.c3r:active{background:none!important}
