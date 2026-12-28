@@ -752,13 +752,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-28-10">
-<link rel="stylesheet" href="video/video.css?v=2026-12-28-10">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-28-10">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-28-10">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-28-10">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-28-10">
-<script src="gzacct.js?v=2026-12-28-10"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-28-11">
+<link rel="stylesheet" href="video/video.css?v=2026-12-28-11">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-28-11">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-28-11">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-28-11">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-28-11">
+<script src="gzacct.js?v=2026-12-28-11"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -839,10 +839,10 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-28-10";;
+const BUILD="2026-12-28-11";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
-  if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
+  if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}try{if(S.session&&!document.querySelector("#pub.on"))sessionStorage.setItem("gz_rl","1")}catch(e){}location.reload()}}catch(e){}}
 setTimeout(gzNuovaVersione,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)gzNuovaVersione()});
 // controllo aggiornamenti leggero: legge solo version.txt (pochi byte), non tutta la pagina
 let _cuT=0;async function checkUpdate(){if(Date.now()-_cuT<60000)return;_cuT=Date.now();try{const r=await fetch("version.txt?nc="+Date.now(),{cache:"no-store"});if(!r.ok)return;const t=(await r.text()).trim();const m=/^[0-9-]+$/.test(t)?[0,t]:null;
@@ -1729,9 +1729,7 @@ function setRole(r){S.roleFilter=r;render()}
 function go(v){location.hash=v}
 var GZ_DEMO0=/[?&]demo=/.test(location.search);
 function route(){gzGuardia();
-  // all'apertura dell'app (telefono e computer) si parte sempre dalla Home anche se si è dentro un'area (società, giocatore)
-  if(!window._gzB&&S.member&&!document.querySelector("#pub.on")){window._gzB=1;let pr=false;try{pr=!sessionStorage.getItem("gz_av");sessionStorage.setItem("gz_av","1")}catch(e){}
-    if(pr&&!S.demo&&!GZ_DEMO0&&!sessionStorage.getItem("gz_risp")){setTimeout(()=>{try{document.body.classList.remove("soc-on");toGolazo();pubGo("partite")}catch(e){}},0)}}if(window.socAttiva&&socAttiva()){socRoute();return}if(window.gioAttiva&&gioAttiva()){gioRoute();return}let h=location.hash.slice(1);if(S.mode!=="gioc"&&h==="admin"&&!cw("matches"))h="home";if(S.perms&&S.mode!=="gioc"&&((h==="quote"&&!canQuote())))h="home";if(h==="admin"&&location.hash.slice(1)!==h)S.adminTab="home";S.view=VIEWS[h]?h:"home";try{document.body.classList.toggle("mis-sub",S.view!=="home")}catch(e){}render();window.scrollTo(0,0)}
+  if(window.socAttiva&&socAttiva()){socRoute();return}if(window.gioAttiva&&gioAttiva()){gioRoute();return}let h=location.hash.slice(1);if(S.mode!=="gioc"&&h==="admin"&&!cw("matches"))h="home";if(S.perms&&S.mode!=="gioc"&&((h==="quote"&&!canQuote())))h="home";if(h==="admin"&&location.hash.slice(1)!==h)S.adminTab="home";S.view=VIEWS[h]?h:"home";try{document.body.classList.toggle("mis-sub",S.view!=="home")}catch(e){}render();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 // tasto indietro del telefono nelle aree (mister e società): dalle schede interne torna alla prima, dalla prima chiede conferma
 function gzGuardia(){try{if(document.querySelector("#pub.on")||!(S.session||S.offline))return;if(!(history.state&&history.state.gzg))history.pushState({gzg:1},"",location.href)}catch(e){}}
@@ -3284,6 +3282,10 @@ async function initDb(){
   let last=null;try{last=localStorage.getItem("og_acc")}catch(e){}const lastR=last?last.split("|")[2]:"";
   if(session&&!inApp&&last&&location.hash!=="#pubblico"){if(last==="arb"||last==="bor"){PUB.vista=last==="arb"?"arbitro":"bordo"}else if(!last.includes("|")){}else{inApp=true;try{sessionStorage.setItem("fc_app","1")}catch(e){}}}
   try{const u=session&&session.user;if(u&&!(u.user_metadata||{}).pw_set&&Date.now()-new Date(u.created_at).getTime()<864e5&&(/type=magiclink|type=signup|access_token/.test(location.hash+location.search)||localStorage.getItem("gz_primo")===u.email)){PUB.loggato=true;PUB.email=u.email;PUB.lE=u.email;PUB.chi="gio";PUB.lm="up";PUB.otp="password";PUB.vista="login";showPublic();return}}catch(e){}
+  // all'apertura dell'app si parte sempre dalla Home (risultati); nelle aree si entra da Account.
+  // gz_rl = ricarica chiesta dall'app stessa (cambio area, aggiornamento): lì si resta dove si era
+  {let rl=false;try{rl=sessionStorage.getItem("gz_rl")==="1";sessionStorage.removeItem("gz_rl")}catch(e){}
+   if(!rl&&!PUB.risp){inApp=false;if(["account","arbitro","bordo"].includes(PUB.vista))PUB.vista="partite";try{sessionStorage.removeItem("fc_app")}catch(e){}}}
   if(location.hash==="#pubblico"||!session||!inApp){showPublic();return}
   await startSession(session);
 }
@@ -4371,7 +4373,7 @@ async function socPendente(M){let p=null;try{p=JSON.parse(localStorage.getItem("
     M&&M(r.error.message||"Registrazione non riuscita");try{localStorage.removeItem("gz_soc_pend")}catch(e){}return true}
   try{localStorage.removeItem("gz_soc_pend");localStorage.setItem("og_club",r.data);localStorage.removeItem("og_acc")}catch(e){}
   toast("Società creata: sei in prova");try{const x=await SB.rpc("my_access");PUB.acc=x.data||[]}catch(e){}
-  const i=(PUB.acc||[]).findIndex(a=>a.club_id===r.data);if(i>=0){entraCome(i);return true}closePublic();location.reload();return true}
+  const i=(PUB.acc||[]).findIndex(a=>a.club_id===r.data);if(i>=0){entraCome(i);return true}closePublic();try{sessionStorage.setItem("gz_rl","1")}catch(e){}location.reload();return true}
 async function pubRichiesta(){const v=id=>(($("#"+id)||{}).value||"").trim();const M=t=>{const m=$("#plMsg");if(m)m.textContent=t};
   const d={societa:v("rsS"),citta:v("rsC"),referente:v("rsN"),ruolo:v("rsR"),email:v("plE").toLowerCase(),telefono:v("rsT")};
   if(d.societa.length<2||!/^\S+@\S+\.\S+$/.test(d.email)){M("Scrivi almeno il nome della società e un'email valida");return}
@@ -5540,7 +5542,7 @@ function entraCome(i){const a=(PUB.acc||[])[i];if(!a){PUB.scegli=true;pubGo("acc
   if(S.session&&S.accKey===k&&S.loaded.players){closePublic();location.hash="home";route();return}
   // non ancora entrati in nessuna area: si entra subito, senza ricaricare la pagina
   if(!S.session&&SB){history.replaceState(null,"",location.pathname+location.search);closePublic();return}
-  history.replaceState(null,"",location.pathname+location.search);location.reload()}
+  try{sessionStorage.setItem("gz_rl","1")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()}
 async function logout(){try{PUB.prof=undefined;PUB.ad=null;PUB.vet=undefined;PUB.admin=false;PUB.loggato=false;PUB.acc=null;PUB.mr=undefined;PUB.inv=null;PUB.email=null;PUB.chiOra=null;PUB.scegli=false}catch(e){}try{sessionStorage.removeItem("fc_app");sessionStorage.removeItem("gz_risp");["og_acc","og_chi","og_club","og_team","og_namb","gz_soc"].forEach(k=>localStorage.removeItem(k))}catch(e){}if(SB)await SB.auth.signOut();else location.reload()}
 
 // ---------- Società: squadre, categorie e inviti allo staff (il mister vede solo la sua squadra)
@@ -5977,19 +5979,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-28-10"></script>
-<script src="gio/gio.js?v=2026-12-28-10"></script>
-<script src="video/video.js?v=2026-12-28-10"></script>
-<script src="mis/mis.js?v=2026-12-28-10"></script>
-<script src="soc/soc-core.js?v=2026-12-28-10"></script>
-<script src="soc/soc-campi.js?v=2026-12-28-10"></script>
-<script src="soc/soc-orari.js?v=2026-12-28-10"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-28-10"></script>
-<script src="soc/soc-quote.js?v=2026-12-28-10"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-28-10"></script>
-<script src="soc/soc-staff.js?v=2026-12-28-10"></script>
-<script src="soc/soc-stampe.js?v=2026-12-28-10"></script><script src="soc/soc-documenti.js?v=2026-12-28-10"></script>
-<script src="soc/soc-societa.js?v=2026-12-28-10"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-28-10"></script><script src="soc/soc-panoramica.js?v=2026-12-28-10"></script><script src="soc/soc-avvisi.js?v=2026-12-28-10"></script><script src="soc/soc-contabilita.js?v=2026-12-28-10"></script>
+<script src="gzsel.js?v=2026-12-28-11"></script>
+<script src="gio/gio.js?v=2026-12-28-11"></script>
+<script src="video/video.js?v=2026-12-28-11"></script>
+<script src="mis/mis.js?v=2026-12-28-11"></script>
+<script src="soc/soc-core.js?v=2026-12-28-11"></script>
+<script src="soc/soc-campi.js?v=2026-12-28-11"></script>
+<script src="soc/soc-orari.js?v=2026-12-28-11"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-28-11"></script>
+<script src="soc/soc-quote.js?v=2026-12-28-11"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-28-11"></script>
+<script src="soc/soc-staff.js?v=2026-12-28-11"></script>
+<script src="soc/soc-stampe.js?v=2026-12-28-11"></script><script src="soc/soc-documenti.js?v=2026-12-28-11"></script>
+<script src="soc/soc-societa.js?v=2026-12-28-11"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-28-11"></script><script src="soc/soc-panoramica.js?v=2026-12-28-11"></script><script src="soc/soc-avvisi.js?v=2026-12-28-11"></script><script src="soc/soc-contabilita.js?v=2026-12-28-11"></script>
 </body>
 </html>
