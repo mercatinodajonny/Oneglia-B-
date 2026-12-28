@@ -116,3 +116,6 @@
 #pub .ent3 .e3s{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gz-fill);color:var(--gz-muted);margin-left:4px}
 #pub .ent3 .e3p h2{font-size:17px;margin:0 0 10px}#pub .ent3 .c3r{cursor:default}
 #pub .ent3 div.c3r:hover,#pub .ent3 div.c3r:active{background:none!important}
+#pub .plog2 .lside-ph{display:none}
+@media (min-width:1280px){#pub .plog2 .lside ul,#pub .plog2 .lside h2{max-width:400px}
+ #pub .plog2 .lside-ph{display:block;position:absolute;right:48px;bottom:-90px;width:250px;border-radius:38px;border:9px solid #111;box-shadow:0 30px 70px rgba(0,0,0,.45);z-index:1}}

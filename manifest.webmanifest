@@ -18,10 +18,34 @@
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "description": "Risultati, classifiche e il gestionale della tua società di calcio.",
+ "screenshots": [
+  {
+   "src": "assets/shots/telefono.jpg",
+   "sizes": "1179x2556",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Partite di oggi"
+  },
+  {
+   "src": "assets/shots/telefono-live.jpg",
+   "sizes": "1179x2556",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Partite in diretta"
+  },
+  {
+   "src": "assets/shots/computer.jpg",
+   "sizes": "1440x900",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Golazo su computer"
   }
  ]
 }
