@@ -731,13 +731,13 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-28-04">
-<link rel="stylesheet" href="video/video.css?v=2026-12-28-04">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-28-04">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-28-04">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-28-04">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-28-04">
-<script src="gzacct.js?v=2026-12-28-04"></script>
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-28-05">
+<link rel="stylesheet" href="video/video.css?v=2026-12-28-05">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-28-05">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-28-05">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-28-05">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-28-05">
+<script src="gzacct.js?v=2026-12-28-05"></script>
 </head>
 <body>
 <style>html{-webkit-tap-highlight-color:transparent}a,button,[onclick],[role=button],input,select,label{touch-action:manipulation}img{-webkit-user-drag:none}</style>
@@ -818,7 +818,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-28-04";;
+const BUILD="2026-12-28-05";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}location.reload()}}catch(e){}}
@@ -4385,6 +4385,7 @@ function pubAggiungi(){PUB.onb=false;PUB.q="";PUB.vista="cerca";PUB.id=null;PUB.
 function pubGo(v){PUB._chiuso=false;if(v===PUB.vista&&!PUB.id&&!PUB.sq&&PUB.match==null&&!PUB.pl&&!PUB.mioV&&["partite","live","notizie","cerca"].includes(v)){const el=pubEl();if(el.scrollTop>0){el.scrollTo({top:0,behavior:"smooth"});return}}PUB.addMode=false;if(v==="account"){PUB.scegli=false;PUB.mioV=null}if(v==="entra")PUB.chiSel=false;PUB.vista=v;PUB.id=null;PUB.sq=null;PUB.match=null;pubRender()}
 function pubBar(){const on=k=>PUB.vista===k&&!PUB.id;const b=(k,l,ico)=>`<button class="${on(k)?"on":""}" onclick="pubGo('${k}')">${ico}${l}</button>`;const s=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;const f=p=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
   return `<nav class="pbar">${b("partite","Home",on("partite")?f('<path d="M11.3 3.3a1.1 1.1 0 0 1 1.4 0l8.3 7a.9.9 0 0 1-.6 1.6H19.2V20a1 1 0 0 1-1 1H14.5v-5.5h-5V21H5.8a1 1 0 0 1-1-1v-8.1H3.6a.9.9 0 0 1-.6-1.6z"/>'):s('<path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>'))}${(()=>{const o=isoAdd(0);let nl=0;(PUB.camp||[]).forEach(c=>[...((c.dati||{}).risultati||[]),...((c.dati||{}).programma||[])].forEach(m=>{if(m.data===o){const x=liveDi(m);if(x&&x.st==="in")nl++}}));return `<button class="${PUB.vista==="live"&&!PUB.id?"on":""}" onclick="pubGo('live')"><span class="plive">${s(PUB.vista==="live"&&!PUB.id?'<circle cx="12" cy="12" r="2.4" fill="currentColor"/>':'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',PUB.vista==="live"&&!PUB.id?2.3:1.7)}${nl?`<em>${nl>9?"9+":nl}</em>`:""}</span>Live</button>`})()}${b("notizie","Notizie",on("notizie")?f('<path d="M5 3.5h10a2 2 0 0 1 2 2V8h2a2 2 0 0 1 2 2v8a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 18V5.5a2 2 0 0 1 2-2zm12 6.5v8a1 1 0 0 0 2 0v-8zM6.5 7.5v1.6h7V7.5zm0 4v1.6h7v-1.6zm0 4v1.6h4.5v-1.6z" fill-rule="evenodd"/>'):s('<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 8h3v10a2 2 0 0 1-2 2H5M7 8h6M7 12h6M7 16h4"/>'))}${b("cerca","Cerca",s('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',on("cerca")?2.6:1.7))}${true?`<button class="${PUB.vista==="account"||PUB.vista==="entra"?"on":""}" onclick="pubAccTab()">${s('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>')}Account</button>`:""}</nav>`}
+function gzLside(){return '<aside class="lside"><img src="assets/golazo-scritta-bianca.svg" alt="Golazo" class="lside-l"><h2>Il calcio della tua società, in un\'app sola.</h2><ul><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span><b>Risultati e classifiche</b>Dai dilettanti alla Serie A, aggiornati da soli.</span></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Gestionale della società</b>Tesserati, quote, certificati, documenti e campi.</span></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.8 3-6 6-6s5.4 2.2 6 6M16 5.5a3 3 0 0 1 0 6M18 14c1.8.6 3 2.5 3.3 5"/></svg><span><b>Mister, giocatori e genitori</b>Allenamenti, convocazioni, presenze e statistiche.</span></li></ul></aside>'}
 function pubAccTab(){try{if(typeof gzLoggato==="function"&&gzLoggato()){try{sessionStorage.setItem("gz_dash","1")}catch(e){}if(typeof SOC!=="undefined")SOC.schermata="panoramica";if(typeof GIO!=="undefined")GIO.vista="oggi";return gzEntraArea()}}catch(e){}PUB.chiSel=false;pubGo("entra")}
 function gzHaGio(){try{return typeof S!=="undefined"&&S.mode==="gioc"&&!!S.member}catch(e){return false}}
 // tasto account in alto: da Home/Live/... porta nella propria area; se sei già in un'area (giocatore, arbitro, bordocampo) apre "La mia area" con account e ruoli
@@ -5372,7 +5373,7 @@ function _pubRender(){
       form=st==="email"?`<p class="lnote lbox">Scrivi l'email che hai dato alla società. Ti mandiamo un codice per confermare che è tua, poi scegli la password.</p>${f("plE","Email","email","nome@email.it","email",PUB.lE)}<p class="pmsg" id="plMsg" role="status" aria-live="polite"></p><button class="cta" id="plGo" onclick="pubPrimo()">Continua</button>`
        :st==="codice"?`<p class="lnote lbox">Ti abbiamo mandato un'email a <b>${esc(PUB.lE||"")}</b>. Scrivi qui il codice di 6 cifre, oppure tocca il link nell'email.</p><label class="pf"><span>Codice</span><input id="plC6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" enterkeyhint="go" onkeydown="if(event.key==='Enter')pubPrimoCodice()"></label><p class="pmsg" id="plMsg" role="status" aria-live="polite"></p><button class="cta" id="plGo" onclick="pubPrimoCodice()">Conferma</button><button class="plink" onclick="PUB.otp='email';pubRender()">Cambia email o rimanda il codice</button>`
        :`<p class="lnote lbox">Email confermata. Ora scegli la password per i prossimi accessi.</p><label class="pf"><span>Password</span><span class="pwrap"><input id="plP" type="password" autocomplete="new-password" placeholder="Almeno 8 caratteri" oninput="pwMeter(this.value)"><button type="button" class="pwshow" onclick="pwToggle(this)" aria-label="Mostra password" aria-pressed="false">Mostra</button></span></label><div class="pwbar"><i id="pwB"></i></div><small class="pwtxt" id="pwT">Usa almeno 8 caratteri, con lettere e numeri</small><label class="pf"><span>Conferma password</span><input id="plP2" type="password" autocomplete="new-password" placeholder="Ripeti la password"></label><label class="pterms"><input type="checkbox" id="plT"><span>Ho letto e accetto i <a href="#" onclick="event.preventDefault();pubTermini()">termini d'uso</a> e l'<a href="#" onclick="event.preventDefault();pubTermini()">informativa privacy</a>.</span></label><p class="pmsg" id="plMsg" role="status" aria-live="polite"></p><button class="cta" id="plGo" onclick="pubPrimoPassword()">Salva ed entra</button>`;}
-    body=`<div class="plog2">${hero}<div class="lcard">${seg}${primo?form:form.replace('<button class="cta" id="plGo"','<p class="pmsg" id="plMsg" role="status" aria-live="polite"></p><button class="cta" id="plGo"')}</div>${altro}</div>`;
+    body=`<div class="plog2">${gzLside()}<div class="lmain">${hero}<div class="lcard">${seg}${primo?form:form.replace('<button class="cta" id="plGo"','<p class="pmsg" id="plMsg" role="status" aria-live="polite"></p><button class="cta" id="plGo"')}</div>${altro}</div></div>`;
   } else if(PUB.vista==="bordo"){
     if(!PUB.loggato){PUB.vista="entra";return pubRender()}if(PUB.mr===undefined)mieiRuoli();body=bordoArea();
   } else if(PUB.vista==="arbitro"){
@@ -5452,19 +5453,8 @@ function _pubRender(){
         ["arb","Arbitro","Profilo AIA e designazioni","PUB.chi='arb';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0"],["bor","Bordocampo","Risultati in diretta dal campo","PUB.chi='bor';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0"]];
       const IS={gen:'<circle cx="8" cy="7" r="3"/><path d="M3 20c.5-4 2.5-6.5 5-6.5s4.5 2.5 5 6.5"/><circle cx="17" cy="11" r="2.2"/><path d="M14 20c.3-2.8 1.5-4.5 3-4.5s2.7 1.7 3 4.5"/>',soc:'<path d="M12 2.8 19.5 5.6v5.6c0 4.7-3.2 8.3-7.5 10-4.3-1.7-7.5-5.3-7.5-10V5.6z"/><path d="M8.6 11.8l2.4 2.4 4.4-4.6"/>',...G2};
       const det=k=>`PUB.chi='${k}';PUB.chiSel=true;pubRender();document.querySelector('#pub').scrollTop=0`;
-      const righe=[["soc","Società","Gestisci tesserati, quote e campi",(PUB.loggato||S.session)?"entraRuolo('soc')":det("soc")],["gio","Giocatore","Convocazioni, partite e statistiche","entraRuolo('gio')"],["gen","Genitore","Le attività di tuo figlio, documenti e quote","entraRuolo('gen')"],["mis","Mister","Allenamenti, convocati e formazione","entraRuolo('mis')"],["arb","Arbitro","Le tue gare",det("arb")],["bor","Bordocampo","Aggiorna i risultati dal campo",det("bor")]];
-      body=`<div class="chi"><button class="e2x" onclick="if((PUB._stk||[]).length)history.back();else{PUB.vista='partite';PUB.id=null;pubRender()}" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <h1 class="chi-t">Benvenuto su Golazo</h1><p class="chi-s">Il calcio, dai professionisti al territorio.</p>
-        <h2 class="chi-q">Come vuoi accedere?</h2>
-        <div class="chi-2">${(()=>{const ok='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
-          const card=(k,ic,t,d,L,btn,on)=>`<div class="chi-card ${k}"><div class="chi-ch"><span class="chi-ci"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span><span><b>${t}</b><small>${d}</small></span></div><ul>${L.map(x=>`<li>${ok}<span>${x}</span></li>`).join("")}</ul><button class="chi-go" onclick="${on}">${btn}<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
-          return card("fan",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.2-7 8-7s7 2.6 8 7"/>',"Giocatore / Fan","Entra nell'app sportiva di Golazo.",["Risultati e classifiche","Serie A, B, C e dilettanti","Statistiche e news","La tua squadra preferita","Bordocampo"],"Continua come Giocatore","PUB.vista='partite';PUB.id=null;pubRender();document.querySelector('#pub').scrollTop=0")
-           +card("soc",IS.soc,"Società","Entra direttamente nel gestionale.",["Tesserati e squadre","Allenamenti e convocazioni","Quote e pagamenti","Documenti e certificati","Calendari e statistiche"],"Continua come Società",righe[0][3])})()}</div>
-        <p class="chi-al">Altri accessi</p>
-        <div class="chi-altri">${righe.slice(1).map(([k,l,d,on])=>`<button onclick="${on}"><span class="chi-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IS[k]}</svg></span><span><b>${l}</b><small>${d}</small></span></button>`).join("")}</div>
-        <p class="chi-a2">Hai già un account?</p><button class="chi-acc" onclick="entraRuolo('acc')">Accedi</button>
-        <button class="chi-demo" onclick="location.href=location.pathname+'?demo=1'"><b>Prova la demo</b><small>Una società di esempio con 8 categorie e 160 giocatori, senza account</small></button>
-</div>`;
+      const righe=[["soc","Società","Gestisci tesserati, quote e campi",(PUB.loggato||S.session)?"entraRuolo('soc')":"PUB.chi='soc';PUB.lm='up';pubGo('login')"],["gio","Giocatore","Convocazioni, partite e statistiche","entraRuolo('gio')"],["gen","Genitore","Le attività di tuo figlio, documenti e quote","entraRuolo('gen')"],["mis","Mister","Allenamenti, convocati e formazione","entraRuolo('mis')"],["arb","Arbitro","Le tue gare",det("arb")],["bor","Bordocampo","Aggiorna i risultati dal campo",det("bor")]];
+      body=`<div class="plog2 chi3">${gzLside()}<div class="lmain"><div class="ph"><button class="lback" onclick="if((PUB._stk||[]).length)history.back();else{PUB.vista='partite';PUB.id=null;pubRender()}" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 style="margin:0;line-height:0"><img src="assets/golazo-scritta.svg" alt="Golazo" style="height:30px;width:auto;display:block"></h1><span style="width:44px"></span></div><div class="lhead"><h2 class="ltit">Account</h2><p class="lsot">Entra per vedere la tua squadra, la tua società o le tue gare.</p></div><div class="lcard c3top"><b>Hai già un account?</b><p>Un solo accesso per tutti i tuoi ruoli: società, mister, giocatore.</p><button class="cta" onclick="entraRuolo('acc')">Accedi</button></div><p class="c3h">È la prima volta? Dicci chi sei</p><div class="lcard c3l">${righe.map(([k,l,d,on])=>`<button class="c3r" onclick="${on}"><span class="c3i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IS[k]}</svg></span><span class="c3x"><b>${l}</b><small>${d}</small></span><svg class="c3ch" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join("")}</div><div class="c3f"><button class="plink" onclick="PUB.vista='partite';PUB.id=null;pubRender()">Continua senza account</button><span>·</span><button class="plink" onclick="location.href=location.pathname+'?demo=1'">Prova la demo</button></div></div></div>`;
     } else
     body=`<button class="pback" onclick="pubBack()">‹ Indietro</button>`+`
       <div class="ent" style="--rc:${X.c};--rc2:${X.c2};--rcf:#fff">${hero}${grid}${k==="soc"?`<h2 class="eht">Su computer e telefono</h2>${mock}`:""}${steps}${k==="soc"?piani:""}<div class="ecta">${cta}</div></div>
@@ -5962,19 +5952,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-28-04"></script>
-<script src="gio/gio.js?v=2026-12-28-04"></script>
-<script src="video/video.js?v=2026-12-28-04"></script>
-<script src="mis/mis.js?v=2026-12-28-04"></script>
-<script src="soc/soc-core.js?v=2026-12-28-04"></script>
-<script src="soc/soc-campi.js?v=2026-12-28-04"></script>
-<script src="soc/soc-orari.js?v=2026-12-28-04"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-28-04"></script>
-<script src="soc/soc-quote.js?v=2026-12-28-04"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-28-04"></script>
-<script src="soc/soc-staff.js?v=2026-12-28-04"></script>
-<script src="soc/soc-stampe.js?v=2026-12-28-04"></script><script src="soc/soc-documenti.js?v=2026-12-28-04"></script>
-<script src="soc/soc-societa.js?v=2026-12-28-04"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-28-04"></script><script src="soc/soc-panoramica.js?v=2026-12-28-04"></script><script src="soc/soc-avvisi.js?v=2026-12-28-04"></script><script src="soc/soc-contabilita.js?v=2026-12-28-04"></script>
+<script src="gzsel.js?v=2026-12-28-05"></script>
+<script src="gio/gio.js?v=2026-12-28-05"></script>
+<script src="video/video.js?v=2026-12-28-05"></script>
+<script src="mis/mis.js?v=2026-12-28-05"></script>
+<script src="soc/soc-core.js?v=2026-12-28-05"></script>
+<script src="soc/soc-campi.js?v=2026-12-28-05"></script>
+<script src="soc/soc-orari.js?v=2026-12-28-05"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-28-05"></script>
+<script src="soc/soc-quote.js?v=2026-12-28-05"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-28-05"></script>
+<script src="soc/soc-staff.js?v=2026-12-28-05"></script>
+<script src="soc/soc-stampe.js?v=2026-12-28-05"></script><script src="soc/soc-documenti.js?v=2026-12-28-05"></script>
+<script src="soc/soc-societa.js?v=2026-12-28-05"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-28-05"></script><script src="soc/soc-panoramica.js?v=2026-12-28-05"></script><script src="soc/soc-avvisi.js?v=2026-12-28-05"></script><script src="soc/soc-contabilita.js?v=2026-12-28-05"></script>
 </body>
 </html>

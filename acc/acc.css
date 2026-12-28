@@ -72,3 +72,41 @@
 @media(min-width:760px){#pub .lg:has(.chi){max-width:760px!important}#pub .chi{max-width:760px;margin:0 auto}}
 
 #pub .chi-card.fan .chi-go{background:#111214}#pub .chi-card li svg{color:var(--gz-ink)}#pub .chi-card.fan .chi-ci{background:var(--gz-fill);color:var(--gz-ink)}
+/* Accedi da PC: due metà, come un software */
+#pub .plog2 .lside{display:none}
+@media (min-width:1000px){
+ #pub .plog2{max-width:none!important;display:grid;grid-template-columns:1fr minmax(460px,560px);gap:0;position:fixed;inset:0;z-index:60;margin:0;overflow:auto;background:var(--gz-bg,#F2F2F7)}
+ #pub .plog2::before{display:none}
+ #pub .plog2 .lside{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:56px 64px;color:#fff;background:radial-gradient(90% 70% at 100% 0%,#1FA055 0%,#0F7B3F 40%,#0B3D22 75%,#08291A 100%);position:relative;overflow:hidden}
+ #pub .plog2 .lside::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 70px rgba(255,255,255,.03)}
+ #pub .plog2 .lside-l{height:34px;width:auto;align-self:flex-start}
+ #pub .plog2 .lside h2{font-size:40px;line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0;max-width:520px;color:#fff}
+ #pub .plog2 .lside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;max-width:460px}
+ #pub .plog2 .lside li{display:flex;gap:14px;align-items:flex-start}#pub .plog2 .lside li svg{flex:none;width:42px;height:42px;padding:10px;border-radius:14px;background:rgba(255,255,255,.12)}
+ #pub .plog2 .lside li span{font-size:15px;line-height:1.4;color:rgba(255,255,255,.82)}#pub .plog2 .lside li b{display:block;color:#fff;font-size:16.5px;margin-bottom:2px}
+ #pub .plog2 .lside-f{margin:0;color:rgba(255,255,255,.7);font-size:14px}
+ #pub .plog2 .lmain{display:flex;flex-direction:column;justify-content:center;padding:40px 56px;min-height:100vh;box-sizing:border-box;background:var(--gz-bg,#F2F2F7)}
+ #pub .plog2 .lmain .ph h1{display:none}#pub .plog2 .lback{background:var(--gz-card)!important;color:var(--gz-ink)!important;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ #pub .plog2 .lkick{background:var(--gz-fill)!important;color:var(--gz-ink2)!important}
+ #pub .plog2 .ltit{color:var(--gz-ink)!important;font-size:34px}#pub .plog2 .lsot{color:var(--gz-muted)!important}
+ #pub .plog2 .lcard{padding:24px}
+ body:has(#pub .plog2) #pub .pbar{display:none}
+}
+/* Scelta accesso (nuova) */
+#pub .chi3 .c3top b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--gz-ink)}
+#pub .chi3 .c3top p{margin:4px 0 14px;font-size:15px;line-height:1.4;color:var(--gz-muted)}
+#pub .chi3 .c3top .cta{width:100%;margin:0}
+#pub .chi3 .c3h{margin:26px 6px 8px;font-size:14px;font-weight:600;color:var(--gz-muted)}
+#pub .chi3 .c3l{padding:4px 0!important;overflow:hidden}
+#pub .chi3 .c3r{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;border:0;background:none;text-align:left;font:inherit;color:var(--gz-ink);cursor:pointer;position:relative;border-radius:0}
+#pub .chi3 .c3r+.c3r::before{content:"";position:absolute;left:70px;right:0;top:0;height:1px;background:var(--gz-line)}
+#pub .chi3 .c3r:active{background:var(--gz-fill)}
+#pub .chi3 .c3i{width:40px;height:40px;border-radius:50%;background:var(--gz-fill);color:var(--gz-ink);display:grid;place-items:center;flex:none}
+#pub .chi3 .c3x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#pub .chi3 .c3x b{font-size:16.5px;font-weight:600}#pub .chi3 .c3x small{font-size:14px;color:var(--gz-muted);line-height:1.3}
+#pub .chi3 .c3ch{color:var(--gz-muted);opacity:.6;flex:none}
+#pub .chi3 .c3f{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0 8px;color:var(--gz-muted)}
+#pub .chi3 .c3f .plink{background:none;border:0;font:inherit;font-size:15px;font-weight:600;padding:10px 6px;cursor:pointer}
+@media (hover:hover){#pub .chi3 .c3r:hover{background:var(--gz-fill)}}
+@media (min-width:1000px){#pub .chi3 .lmain{justify-content:flex-start;padding-top:56px}}
+#pub .plog2 .lmain>*{flex-shrink:0}@media (min-width:1000px){#pub .chi3 .lmain{padding-top:40px;padding-bottom:40px}#pub .chi3 .c3r{min-height:58px}}
