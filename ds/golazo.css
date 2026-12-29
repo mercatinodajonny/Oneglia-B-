@@ -204,3 +204,5 @@ nav.bar .solo-pc{display:none!important}nav.bar .nteam{display:none}
 .disp button.dpr{cursor:pointer}
 /* mister: nelle cartelle interne niente barra in basso (si torna con Account) */
 @media (max-width:999px){body.mis-sub nav.bar{display:none!important}body.mis-sub #app{padding-bottom:30px}}
+/* barra in basso: tasto attivo uguale in tutta l'app (pubblico, giocatore, società, mister) */
+@media (max-width:999px){body.gio-on nav.bar a.on,body.soc-on nav.bar a.on,nav.bar a.macc{background:var(--gz-acc-bg,#E8F7EE)!important;color:#15803D!important}}
