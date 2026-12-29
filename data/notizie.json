@@ -1,7 +1,94 @@
 {
-"aggiornato": "2026-12-29T17:11+00:00",
+"aggiornato": "2026-12-29T20:45+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Premier: la scelta di Maresca, Donnarumma fuori dopo gli ultimi errori",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/29/premier-la-scelta-di-maresca-donnarumma-fuori-dopo-gli-ultimi-errori_39d605bb-7e52-4397-9f49-2d1ecf6ec7e9.html",
+"d": "2026-12-29T19:20:18+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/ba04721846fd17e1d8037146ba5afdec.jpg"
+},
+{
+"t": "Serie A: Messias si ferma per un problema al polpaccio, salta Cagliari",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/29/serie-a-messias-si-ferma-per-un-problema-al-polpaccio-salta-cagliari_3381c44b-c416-41dc-890b-fe66e28986d6.html",
+"d": "2026-12-29T18:37:48+00:00",
+"sq": [
+"Cagliari"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2023/9/28/c7aa420b6f1054c2913492f1f4210724.jpg"
+},
+{
+"t": "Prima Categoria. Fissata data e orario del recupero tra Altarese e Camporosso",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-categoria-fissata-data-e-orario-del-recupero-tra-altarese-e-camporosso.html",
+"d": "2026-12-29T18:37:39+00:00",
+"sq": [
+"Camporosso",
+"Altarese 1929"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_altarese_fornaciari_allagato_dicembre_2026.jpg"
+},
+{
+"t": "Mercato Genoa, Lucca in arrivo sotto la Lanterna: è lui l’attaccante per De Rossi",
+"f": "Genova24",
+"z": "Genova",
+"u": "https://www.genova24.it/2026/12/genoa-mercato-lucca-485080/",
+"d": "2026-12-29T18:32:47+00:00",
+"sq": [
+"Genoa"
+],
+"img": ""
+},
+{
+"t": "IL PAGELLONE. Vado, difficile chiedere di più al termine del girone d'andata",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/il-pagellone-vado-difficile-chiedere-di-piu-al-termine-del-girone-dandata.html",
+"d": "2026-12-29T18:11:59+00:00",
+"sq": [
+"Vado"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/10/calcio_vado_-_grosseto_2026-27.jpg"
+},
+{
+"t": "A Porto Maurizio il presepe di San Benedetto Revelli: fede, luce e lavoro di squadra (Video)",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.lavocediimperia.it/2026/12/29/leggi-notizia/argomenti/attualita-5/articolo/a-porto-maurizio-il-presepe-di-san-benedetto-revelli-fede-luce-e-lavoro-di-squadra-video.html",
+"d": "2026-12-29T17:43:04+00:00",
+"sq": [
+"FC Porto"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/montecarlonews/2026/12/presepe_sam_benedetto_revelli_29_dicembre_2026.jpg"
+},
+{
+"t": "Ceriale, Aicardi: \"Contro la Campese tre punti fondamentali per morale e classifica. Possiamo trascorrere le feste in serenità\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-ceriale-aicardi-contro-la-campese-tre-punti-fondamentali-per-morale-e-classifica-possia.html",
+"d": "2026-12-29T17:08:14+00:00",
+"sq": [
+"Campese F.b.c."
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/07/calcio_ceriale_aicardi_ingaggio_luglio_2026.jpg"
+},
+{
+"t": "Imperia, Scajola \"avvisa\" D'Onofrio: \"Fiducia fino all'Epifania, poi verificheremo gli impegni\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-scajola-avvisa-donofrio-fiducia-fino-allepifania-poi-verificheremo-gli-imp.html",
+"d": "2026-12-29T16:30:00+00:00",
+"sq": [
+"Imperia Calcio"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/lavocediimperia/2026/08/scajola_e_d_onofrio_10_agosto_2026.jpg"
+},
 {
 "t": "Pogba denuncia il razzismo in Italia, 'mi hanno detto di tornare in Africa'",
 "f": "ANSA",
@@ -70,7 +157,7 @@
 "d": "2026-12-29T13:59:55+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/foto-sintex-17.jpg"
 },
@@ -108,6 +195,41 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/10/27/12700db37169044f75ba3c2ea67a9dcf.jpg"
 },
 {
+"t": "Oneglia. Mister Vindigni allarga le braccia dopo il 4-1 incassato dalla Veloce: \"Ci complichiamo le partite da soli\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-oneglia-mister-vindigni-allarga-le-braccia-dopo-il-4-1-incassato-dalla-veloce-ci-complic.html",
+"d": "2026-12-29T12:00:33+00:00",
+"sq": [
+"Oneglia Calcio",
+"Veloce 1910 Sq. B"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_5.jpg"
+},
+{
+"t": "Virtus Sanremese. Doppietta pesantissima per Gagliardi: \"Bravi a imporci sul campo del Pontelungo, in passato arbitraggi poco favorevoli\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-virtus-sanremese-doppietta-pesantissima-per-gagliardi-bravi-a-imporci-sul-campo-del-pont.html",
+"d": "2026-12-29T11:11:40+00:00",
+"sq": [
+"Virtus Sanremese Calcio",
+"Pontelungo 1949"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026-64.JPG"
+},
+{
+"t": "Veloce. Un passo alla volta per mister Gerundo: \"Ora salviamoci, con questo mercato poste le basi per l'anno prossimo\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-un-passo-alla-volta-per-mister-gerundo-ora-salviamoci-con-questo-mercato-poste-l.html",
+"d": "2026-12-29T10:39:03+00:00",
+"sq": [
+"Veloce 1910 Sq. B"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_6.jpg"
+},
+{
 "t": "Calcio: a Mbappé il Globe Soccer Award 2026, CR7 il migliore di sempre",
 "f": "ANSA",
 "z": "Italia",
@@ -124,6 +246,27 @@
 "d": "2026-12-28T19:43:51+00:00",
 "sq": [],
 "img": "https://www.ansa.it/webimages/img_1280x720/2024/5/30/30cddd5b6ff30a522bd9f0f64baa70c4.jpg"
+},
+{
+"t": "Carlin’s Boys, il presidente Fabio Calvo: \"Vogliamo salire di categoria quanto prima e costruire una società solida\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-carlins-boys-il-presidente-fabio-calvo-vogliamo-salire-di-categoria-quanto-prima-e-co.html",
+"d": "2026-12-28T18:36:00+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/sanremonews/2026/12/Fabio_Calvo_Presidente_Dic2026.jpg"
+},
+{
+"t": "Coppa Liguria di Seconda Categoria. Il Mallare parte in casa contro la Carlin's, prima in trasferta per il Savona B",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-coppa-liguria-di-seconda-categoria-il-mallare-parte-in-casa-contro-la-carlins-prima-in-t.html",
+"d": "2026-12-28T18:12:31+00:00",
+"sq": [
+"Mallare",
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_mallare_-_pallare_2023-24_playoff_16.jpg"
 },
 {
 "t": "La Juventus recupera Yildiz, si è allenato con i compagni",
@@ -268,7 +411,7 @@
 "Palermo",
 "Modena"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/15/443bd3b75181ce518983988de3d955ff.jpg"
+"img": ""
 },
 {
 "t": "Simone Inzaghi operato d'urgenza",
@@ -277,7 +420,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/simone-inzaghi-operato-durgenza_88805412-601d-463b-a164-f114a0901e4a.html",
 "d": "2026-12-27T20:25:53+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4eee46d4478ab3102984e498360266bf.jpg"
+"img": ""
 },
 {
 "t": "Figc: la verità di Scaroni 'Marotta? Da lui mi aspettavo scelta diversa'",
@@ -286,7 +429,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/scaroni-stimo-marotta-ora-spazio-a-nuova-generazione-dirigenti_eb47e8be-bbfc-4664-a531-84f6ffef4e80.html",
 "d": "2026-12-27T19:38:55+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/23/391b14045e3346385325ad42463d4d34.jpg"
+"img": ""
 },
 {
 "t": "Calcio, Galliani: 'Mancini? scintilla non ancora scattata, scatterà'",
@@ -295,7 +438,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/27/calcio-galliani-mancini-scintilla-non-ancora-scattata-scattera_22aea332-c086-4c40-bc8b-69fdc86ebdc0.html",
 "d": "2026-12-27T19:10:54+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/23/bec057de241634c7e09b35b802c120d2.jpg"
+"img": ""
 },
 {
 "t": "Premier League: torna Joao Pedro, fa tre gol e il Chelsea torna a vincere",
@@ -306,7 +449,7 @@
 "sq": [
 "Chelsea"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/22/1ecda383f07c020ea0f39ab16394b7e4.jpg"
+"img": ""
 },
 {
 "t": "Calcio: Modena-Palermo 1-1, distanze inviariate in vetta alla B",
@@ -318,7 +461,7 @@
 "Palermo",
 "Modena"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/2a0beb69fb1d07ebef04c359998cf1f1.jpg"
+"img": ""
 },
 {
 "t": "Torino: Abate ritrova i suoi, al Filadelfia riprendono i lavori",
@@ -329,7 +472,7 @@
 "sq": [
 "Torino"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/71bf0d4291d73c1e7529566661d4c663.jpg"
+"img": ""
 },
 {
 "t": "Premier League: altra papera di Donnarumma ma il Manchester City vince di nuovo",
@@ -340,7 +483,7 @@
 "sq": [
 "Manchester City"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4d7108bfff5f4cdf9368394a96ef79cf.jpg"
+"img": ""
 },
 {
 "t": "Moglie Inzaghi \"solo un'appendicite per Simone, tra 4 giorni torna in Arabia\"",
@@ -349,7 +492,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/moglie-inzaghi-solo-unappendicite-per-simone-tra-4-giorni-torna-in-arabia_33a81b3f-4234-4684-a273-cd635b1b2afc.html",
 "d": "2026-12-26T22:40:40+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/8/10/23f4d437a5ceb5a0026e068e90a812fa.jpg"
+"img": ""
 },
 {
 "t": "Premier: altra papera di Donnarumma ma il Manchester City vince di nuovo",
@@ -360,7 +503,7 @@
 "sq": [
 "Manchester City"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4d7108bfff5f4cdf9368394a96ef79cf.jpg"
+"img": ""
 },
 {
 "t": "Calcio: al Hilal, Simone Inzaghi operato d'urgenza (2)",
@@ -369,7 +512,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/26/calcio-al-hilal-simone-inzaghi-operato-durgenza-2_ca4a886a-522e-4fb2-a2d6-a8d4bc7e13bd.html",
 "d": "2026-12-26T21:43:10+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/8/10/decc39cda1a3dfb7556af5c2021f2670.jpg"
+"img": ""
 },
 {
 "t": "Al Hilal, Simone Inzaghi operato d'urgenza",
@@ -380,7 +523,7 @@
 "sq": [
 "Al Hilal"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2025/8/10/decc39cda1a3dfb7556af5c2021f2670.jpg"
+"img": ""
 },
 {
 "t": "Calciomercato: da Sancho a Icardi, gli svincolati in cerca di una maglia",
@@ -419,9 +562,9 @@
 "d": "2026-12-24T12:19:31+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949 Sq. B"
+"Pontelungo 1949"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/68186.png"
+"img": ""
 },
 {
 "t": "Carlin’s Boys, il presidente Fabio Calvo traccia il bilancio:”Vogliamo salire di categoria quanto prima”",
@@ -430,7 +573,7 @@
 "u": "https://calcioflashponente.it/carlins-boys-il-presidente-fabio-calvo-traccia-il-bilanciovogliamo-salire-di-categoria-quanto-prima/",
 "d": "2026-12-24T11:10:46+00:00",
 "sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/file_00000000c32091f4b14e4fda8a2e17a7.png"
+"img": ""
 },
 {
 "t": "Ospedaletti, Fabio Luccisano confermato anche per la stagione 2027/28:”Un bel regalo di Natale”",
@@ -441,7 +584,7 @@
 "sq": [
 "Ospedaletti Calcio"
 ],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/DSC_3479-scaled.jpeg"
+"img": ""
 },
 {
 "t": "Winter Season: Termoidraulica Longo travolgente, DP Serramenti vince a tavolino",
@@ -450,7 +593,7 @@
 "u": "https://calcioflashponente.it/winter-season-termoidraulica-longo-travolgente-dp-serramenti-vince-a-tavolino/",
 "d": "2026-12-23T20:41:48+00:00",
 "sq": [],
-"img": "https://calcioflashponente.it/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-21.36.50-scaled.jpeg"
+"img": ""
 },
 {
 "t": "Sanremo Rugby, l’Under 14 biancazzurra sfida il freddo e la pioggia a Savona",
@@ -461,7 +604,7 @@
 "sq": [
 "Savona Fbc 1907 ASD"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/sanremo-rugby-737523.jpg"
+"img": ""
 },
 {
 "t": "Sanremese Calcio, dal vertice sulla gestione dello stadio all’annuncio di Kostenoglou nuovo allenatore",
@@ -472,7 +615,7 @@
 "sq": [
 "Sanremese Calcio"
 ],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/collage-sanremese-stadio-737477.jpg"
+"img": ""
 },
 {
 "t": "Campionato italiano a squadre di Jujitsu, la Liguria conquista il secondo posto assoluto",
@@ -481,7 +624,7 @@
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737455.jpg"
+"img": ""
 }
 ]
 }

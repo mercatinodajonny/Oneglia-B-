@@ -147,21 +147,33 @@ def main():
             visti.add(link)
             out.append({"t": titolo[:160], "f": nome, "z": zona, "u": link,
                         "d": data_iso(it.findtext("pubDate") or ""), "sq": sq, "img": img_feed(it)})
+    # archivio: si tengono anche le notizie già raccolte nei giri precedenti, fino a 7 giorni (max 300),
+    # così la Home ha abbastanza notizie per ogni squadra seguita anche nei giorni con poche uscite
+    try:
+        vecchie = json.loads((ROOT / "data" / "notizie.json").read_text()).get("notizie", [])
+    except Exception:
+        vecchie = []
+    limite = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat()
+    for x in vecchie:
+        if x.get("u") and x["u"] not in visti and (x.get("d") or "") >= limite:
+            visti.add(x["u"])
+            x["sq"] = trova_squadre(x.get("t", ""), brevi) or x.get("sq", [])
+            out.append(x)
     out.sort(key=lambda x: x["d"], reverse=True)
-    out = out[:60]
-    senza = [x for x in out if not x["img"]]
+    out = out[:300]
+    senza = [x for x in out if not x.get("img") and x.get("d", "") >= (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).isoformat()]
     with cf.ThreadPoolExecutor(8) as ex:
         for x, u in zip(senza, ex.map(lambda x: og_image(x["u"]), senza)):
             x["img"] = u
     # immagini generiche del sito (logo della testata) non servono
     for x in out:
-        if re.search(r"(logo|default|placeholder|share-?image|og-?default)", x["img"], re.I):
+        if re.search(r"(logo|default|placeholder|share-?image|og-?default)", x.get("img") or "", re.I):
             x["img"] = ""
     res = {"aggiornato": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
            "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
-           "notizie": out[:60]}
+           "notizie": out}
     (ROOT / "data" / "notizie.json").write_text(json.dumps(res, ensure_ascii=False, indent=0))
-    print(len(out), "notizie;", sum(1 for x in out if x["img"]), "con foto;", sum(1 for x in out if x["sq"]), "con squadre riconosciute")
+    print(len(out), "notizie;", sum(1 for x in out if x.get("img")), "con foto;", sum(1 for x in out if x.get("sq")), "con squadre riconosciute")
 
 
 if __name__ == "__main__":

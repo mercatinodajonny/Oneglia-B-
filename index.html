@@ -752,14 +752,22 @@ nav.bar a.gzgo img{width:24px;height:24px;border-radius:6px}
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="apple-mobile-web-app-title" content="Golazo">
 <meta name="theme-color" content="#f2f2f7">
-<link rel="stylesheet" href="gio/gio.css?v=2026-12-29-05">
-<link rel="stylesheet" href="video/video.css?v=2026-12-29-05">
-<link rel="stylesheet" href="acc/acc.css?v=2026-12-29-05">
-<link rel="stylesheet" href="ds/golazo.css?v=2026-12-29-05">
-<link rel="stylesheet" href="gzsel.css?v=2026-12-29-05">
-<link rel="stylesheet" href="soc/soc.css?v=2026-12-29-05">
-<script src="gzacct.js?v=2026-12-29-05"></script>
-<style id="gz-brand">#pub .hv-chips{margin:0 0 14px}#pub .hv-chips button{display:inline-flex;align-items:center;gap:6px}#pub .hv-car{scroll-padding-inline:16px}@media (min-width:1000px){#pub .hv-car{scroll-padding-inline:0}}#pub .hv-fh .hv-fw{flex:none;width:136px;scroll-snap-align:start}#pub .hv-tn{flex:none;width:250px;scroll-snap-align:start;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:22px;overflow:hidden;color:var(--gz-ink);text-decoration:none;display:flex;flex-direction:column}
+<link rel="stylesheet" href="gio/gio.css?v=2026-12-29-06">
+<link rel="stylesheet" href="video/video.css?v=2026-12-29-06">
+<link rel="stylesheet" href="acc/acc.css?v=2026-12-29-06">
+<link rel="stylesheet" href="ds/golazo.css?v=2026-12-29-06">
+<link rel="stylesheet" href="gzsel.css?v=2026-12-29-06">
+<link rel="stylesheet" href="soc/soc.css?v=2026-12-29-06">
+<script src="gzacct.js?v=2026-12-29-06"></script>
+<style id="gz-brand">#pub .hv-sec{margin-top:30px}#pub .hv-sec:first-of-type{margin-top:18px}
+#pub .hv .hv-sh{display:flex;align-items:flex-end;gap:10px;margin:0 2px 12px}#pub .hv .hv-sh>div{flex:1;min-width:0}#pub .hv .hv-sh h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.025em}#pub .hv .hv-sh small{display:block;font-size:13.5px;color:var(--gz-muted);margin-top:2px}
+#pub .hv-list{display:flex;flex-direction:column}#pub .hv-list .hv-n{padding:12px 2px}#pub .hv-list .hv-n+.hv-n::before{left:110px;right:0}
+#pub .hv-old{margin:14px 2px 2px;font-size:13px;font-weight:700;color:var(--gz-muted)}
+#pub .hv-list .hv-nr{padding:13px 2px}#pub .hv-list .hv-nr+.hv-nr::before{left:2px;right:0}
+#pub .hv-empty{text-align:center;padding:36px 16px}#pub .hv-empty b{display:block;font-size:17px}#pub .hv-empty p{color:var(--gz-muted);font-size:14.5px;margin:6px 0 16px}
+#pub .hv .hv-nb{height:250px;margin:0}#pub .hv .hv-no b{font-size:21px;letter-spacing:-.01em}
+#pub .hv-chips{margin-bottom:4px}#pub .hv-ntf{margin:14px 0 0}
+#pub .hv-chips{margin:0 0 14px}#pub .hv-chips button{display:inline-flex;align-items:center;gap:6px}#pub .hv-car{scroll-padding-inline:16px}@media (min-width:1000px){#pub .hv-car{scroll-padding-inline:0}}#pub .hv-fh .hv-fw{flex:none;width:136px;scroll-snap-align:start}#pub .hv-tn{flex:none;width:250px;scroll-snap-align:start;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:22px;overflow:hidden;color:var(--gz-ink);text-decoration:none;display:flex;flex-direction:column}
 #pub .hv-tni{position:relative;height:130px;background:var(--gz-fill);display:block}#pub .hv-tni .hv-ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gz-muted)}#pub .hv-tni img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #pub .hv-tnb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}#pub .hv-tns{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}#pub .hv-tnb b{font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#pub .hv-tnb small{font-size:12px;color:var(--gz-muted)}
 #pub .hv-fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pub .hv-fw{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--gz-card);border:1px solid var(--gz-line);border-radius:22px;padding:14px 8px 12px;font:inherit;color:var(--gz-ink);cursor:pointer;min-width:0}
@@ -892,7 +900,7 @@ const ROLE = Object.fromEntries(ROLES.map(r=>[r.k,r]));
 const STAFF_ROLES = ["Allenatore","Vice allenatore","Collaboratore tecnico","Preparatore portieri","Preparatore atletico","Team manager","Accompagnatore","Dirigente","Presidente","Vice presidente","Social media manager","Altro"];
 let TEAM = "La tua squadra";
 // ---------- aggiornamento automatico: se esce una versione nuova, l'app si ricarica da sola
-const BUILD="2026-12-29-05";;
+const BUILD="2026-12-29-06";;
 // aggiornamento automatico: se online c'è una versione nuova, la pagina si ricarica da sola (una volta)
 async function gzNuovaVersione(){try{const v=(await (await fetch("version.txt?x="+Date.now(),{cache:"no-store"})).text()).trim();
   if(v&&v!==BUILD&&sessionStorage.getItem("gz_up")!==v){sessionStorage.setItem("gz_up",v);if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}try{if(S.session&&!document.querySelector("#pub.on"))sessionStorage.setItem("gz_rl","1")}catch(e){}location.reload()}}catch(e){}}
@@ -1473,11 +1481,27 @@ function hvNews(x,big){let u="";try{const q=new URL(x.u);if(/^https?:$/.test(q.p
   return `<a class="hv-n" href="${esc(u)}" target="_blank" rel="noopener"><span class="hv-nt">${ph}${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><span class="hv-nx"><b>${esc(x.t)}</b><small>${hvIc(HV.clock,12)} ${esc(x.f)}${x.d?" · "+esc(fa(x.d)):""}</small></span></a>`}
 function homeVetrina(){const C=PUB.camp||[],f=favGet(),oggi=isoAdd(0),dom=isoAdd(1);
   const N=newsUniche([...(((PUB.news||{}).notizie)||[])].sort((a,b)=>(b.d||"").localeCompare(a.d||"")));
-  const dil=x=>/svsport|genova24|riviera24|imperiapost|sanremonews|primocanale|ivg|lnd/i.test(x.f||"")||/liguria|imperia|savona|genova|spezia/i.test(x.z||"");
+  const dil=x=>/svsport|genova24|riviera24|imperiapost|sanremonews|primocanale|ivg|lnd|calcio flash|levante|spezia/i.test(x.f||"")||/liguria|imperia|savona|genova|spezia/i.test(x.z||"");
   const pro=N.filter(x=>!dil(x)),loc=N.filter(dil);
   const dt=new Date();const dd=dt.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
-  // 1. notifica più recente
-  let nt="";try{const L=notifList();if(L.length){const x=L[0],nuove=notifNuove();const on=x.u?`window.open(${esc(JSON.stringify(x.u))},'_blank','noopener')`:x.c?`PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.sq||null))};pubRender()`:"pubGo('notifiche')";nt=`<button class="hv-ntf" onclick="${on}"><span class="hv-si">${hvIc(HV.bell,18)}</span><span class="hv-tx"><b>${esc(x.t)}</b><small>${esc(x.k)}${x.s?" · "+esc(x.s):""}</small></span>${nuove?`<i class="hv-dot" aria-label="${nuove} nuove"></i>`:""}</button>`}}catch(e){}
+  const FV=PUB.hvF==="fav";const haF=(f.sq||[]).length||(f.camp||[]).length;
+  // notizie: niente doppioni in tutta la Home; per le tue squadre si scende a fasce (24 h, 48 h, 4 giorni, 7 giorni) alternando le squadre
+  const now=Date.now(),ore=x=>(now-Date.parse(x.d||0))/36e5,usati=new Set();
+  const mieK=new Set((f.sq||[]).map(x=>keyOf(x.n)));const sqDi=x=>(x.sq||[]).find(n=>mieK.has(tkey(n))||mieK.has(keyOf(nomeBreve(n))));
+  const BIGN=/juventus|inter\b|milan|napoli|roma\b|lazio|atalanta|nazionale|serie a|champions|mondial|europe/i;
+  const prendi=(L,n,ok)=>{const out=[];for(const x of L){if(out.length>=n)break;if(!usati.has(x)&&(!ok||ok(x))){usati.add(x);out.push(x)}}return out};
+  const feedMie=()=>{const per={};N.forEach(x=>{const n=sqDi(x);if(n&&ore(x)<=168){const k=keyOf(nomeBreve(n));(per[k]=per[k]||[]).push(x)}});const out=[];
+    const vis=new Set();for(const lim of [24,48,96,168]){let giro=true;while(giro){giro=false;for(const k in per){const x=per[k].find(x=>ore(x)<=lim&&!usati.has(x)&&!vis.has(x));if(x){vis.add(x);out.push(x);giro=true}}}}return out};
+  // in evidenza: una notizia delle tue squadre di oggi con foto, altrimenti la più rilevante del calcio
+  const conFoto=x=>!!x.img;
+  let top1=N.find(x=>sqDi(x)&&ore(x)<=24&&conFoto(x))||(FV?N.find(x=>sqDi(x)&&conFoto(x)):null)||(!FV?(pro.find(x=>ore(x)<=24&&conFoto(x)&&BIGN.test(x.t))||pro.find(x=>ore(x)<=24&&conFoto(x))||N.find(conFoto)||N[0]):null);
+  if(top1)usati.add(top1);
+  const evid=top1?`<div class="hv-sec">${hvNews(top1,1)}</div>`:"";
+  const fM=feedMie();
+  const riga=x=>hvNews(x);
+  const lista=(L,tag)=>{const rec=L.filter(x=>ore(x)<=24),old=L.filter(x=>ore(x)>24);return (rec.length?`<div class="hv-list">${rec.map(riga).join("")}</div>`:"")+(old.length?`${rec.length?`<p class="hv-old">Nei giorni scorsi</p>`:""}<div class="hv-list">${old.map(riga).join("")}</div>`:"")};
+  const SH=(t,lnk,on,sub)=>`<div class="hv-sh"><div><h2>${t}</h2>${sub?`<small>${sub}</small>`:""}</div>${lnk?`<button class="hv-lk" onclick="${on}">${lnk}${hvIc(HV.chev,14)}</button>`:""}</div>`;
+  let nt="";try{const nuove=notifNuove();const L=notifList();const L2=L.filter(x=>!x.u);if(nuove&&L2.length){const x=L2[0];const on=x.u?`window.open(${esc(JSON.stringify(x.u))},'_blank','noopener')`:x.c?`PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.sq||null))};pubRender()`:"pubGo('notifiche')";nt=`<button class="hv-ntf" onclick="${on}"><span class="hv-si">${hvIc(HV.bell,17)}</span><span class="hv-tx"><b>${esc(x.t)}</b><small>${esc(x.k)}${x.s?" · "+esc(x.s):""}</small></span><i class="hv-dot" aria-label="${nuove} nuove"></i></button>`}}catch(e){}
   // 2. da non perdere: le partite più sentite di oggi e dei prossimi giorni (preferiti, campionati top, grandi squadre, derby, alta classifica)
   const mie=new Set((f.sq||[]).map(x=>x.c+"|"+x.n));
   const PRI={"serie-a":60,"champions-league":70,"europa-league":45,"coppa-italia":45,"premier-league":55,"laliga":50,"bundesliga":40,"ligue-1":30,"conference-league":30,"serie-b":25,"libertadores":25};
@@ -1502,7 +1526,7 @@ function homeVetrina(){const C=PUB.camp||[],f=favGet(),oggi=isoAdd(0),dom=isoAdd
       const ctr=inc?`<b class="hv-sc">${lv.gc??0} – ${lv.go??0}</b>`:`<b class="hv-sc t">${esc(m.ora||"–")}</b>`;
       return `<button class="hv-mc" onclick="PUB.id='${esc(c.id)}';PUB.tab='cal';pubRender()"><span class="hv-mh">${campBadge(c,18)}<span>${esc(cn.n)}</span>${der?'<em class="hv-der">Derby</em>':""}</span>
         <span class="hv-mt"><span><i>${sqBadge(m.casa,36)}</i><b>${esc(nomeBreve(m.casa))}</b></span>${ctr}<span><i>${sqBadge(m.ospite,36)}</i><b>${esc(nomeBreve(m.ospite))}</b></span></span><span class="hv-mq">${q}</span></button>`};
-  const evH=top.length?hvSec("star","Da non perdere","Tutte","pubGo('partite')")+`<div class="hv-car">${top.map(mcard).join("")}</div>`:"";
+  const evH=top.length?SH("Da non perdere","Tutte","pubGo('partite')","Le partite più attese di oggi e dei prossimi giorni")+`<div class="hv-car">${top.map(mcard).join("")}</div>`:"";
   // 3. le tue squadre: stemma, ultimo risultato e prossima partita
   const sq=(f.sq||[]).filter(x=>C.some(k=>k.id===x.c)).slice(0,10);const V=PUB.hvVar||"A";
   const info=x=>{const c=C.find(k=>k.id===x.c),d=(c&&c.dati)||{};const tutte=[...(d.risultati||[]),...(d.programma||[])].filter(m=>m.casa===x.n||m.ospite===x.n);
@@ -1514,39 +1538,36 @@ function homeVetrina(){const C=PUB.camp||[],f=favGet(),oggi=isoAdd(0),dom=isoAdd
   if(V==="B")favBody=`<div class="hv-card">${sq.map(x=>{const I=info(x);return `<button class="hv-fl" onclick="${go(x)}"><span class="hv-flc">${sqBadge(x.n,32)}</span><span class="hv-tx"><b>${esc(nomeBreve(x.n))}</b><small>${I.pT?"Prossima: "+esc(I.pT):I.uT?"Ultima: "+esc(I.uT):esc(campNome(I.c).n)}</small></span>${I.ris?`<em class="hv-r ${I.ris}">${I.ris}</em>`:""}${hvIc(HV.chev,16)}</button>`}).join("")}<button class="hv-fl add" onclick="pubAggiungi()"><span class="hv-flc">+</span><span class="hv-tx"><b>${sq.length?"Aggiungi una squadra":"Scegli le tue squadre"}</b><small>Le trovi sempre qui in cima</small></span></button></div>`;
   else if(V==="C")favBody=`<div class="hv-car">${sq.map(x=>{const I=info(x);return `<button class="hv-fc" onclick="${go(x)}"><span class="hv-fch">${sqBadge(x.n,44)}<span><b>${esc(nomeBreve(x.n))}</b><small>${esc(campNome(I.c).n)}</small></span><i>${hvIc(HV.star,14)}</i></span>${I.ult?`<span class="hv-fcr"><small>Ultima</small><b>${esc(I.uT)}</b>${I.ris?`<em class="hv-r ${I.ris}">${I.ris}</em>`:""}</span>`:""}${I.pro?`<span class="hv-fcr"><small>Prossima</small><b>${esc(I.pT)}</b></span>`:""}</button>`}).join("")}<button class="hv-fc add" onclick="pubAggiungi()"><span>+</span><b>${sq.length?"Aggiungi":"Scegli le tue squadre"}</b></button></div>`;
   else favBody=`<div class="hv-car hv-fh">${sq.map(x=>{const I=info(x);return `<button class="hv-fw" onclick="${go(x)}"><span class="hv-fwc">${sqBadge(x.n,38)}</span><b>${esc(nomeBreve(x.n))}</b><small>${I.pro?esc(giornoLab(I.pro.data))+(I.pro.ora?" "+esc(I.pro.ora):""):I.uT?esc(I.uT):""}</small><i>${hvIc(HV.star,13)}</i></button>`}).join("")}<button class="hv-fw add" onclick="pubAggiungi()"><span class="hv-fwc">+</span><b>${sq.length?"Aggiungi":"Scegli le tue squadre"}</b></button></div>`;
-  const favH=hvSec("star","Le tue squadre",sq.length?"Modifica":"","pubAggiungi()")+favBody;
-  // 4-5. notizie: la notizia bomba in cima, poi le altre a blocchi; in fondo tutte le altre (la Home non finisce)
-  const bomba=pro[0]||N[0];const resto=N.filter(x=>x!==bomba);const usati=new Set([bomba]);
-  const blocco=(L,n)=>{const out=[];for(const x of L){if(out.length>=n)break;if(!usati.has(x)){usati.add(x);out.push(x)}}return out};
-  const nw0=bomba?hvNews(bomba,1):"";
-  const mieK=new Set((f.sq||[]).map(x=>keyOf(x.n)));const diMie=x=>(x.sq||[]).some(n=>mieK.has(tkey(n))||mieK.has(keyOf(nomeBreve(n))));
-  const tueN=N.filter(diMie).slice(0,8);tueN.forEach(x=>usati.add(x));
-  const nwT=tueN.length?hvSec("star","Dalle tue squadre","Vedi tutte","PUB.nf='mie';pubGo('notizie')")+`<div class="hv-car">${tueN.map(x=>{let u="";try{const q=new URL(x.u);if(/^https?:$/.test(q.protocol))u=q.href}catch(e){}if(!u)return"";let im="";try{const q=new URL(x.img||"");if(q.protocol==="https:")im=q.href}catch(e){}const n=(x.sq||[]).find(n=>mieK.has(tkey(n))||mieK.has(keyOf(nomeBreve(n))));
-    return `<a class="hv-tn" href="${esc(u)}" target="_blank" rel="noopener"><span class="hv-tni"><span class="hv-ph">${n?sqBadge(nomeBreve(n),40):hvIc(HV.news,24)}</span>${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><span class="hv-tnb">${n?`<span class="hv-tns">${sqBadge(nomeBreve(n),16)}${esc(nomeBreve(n))}</span>`:""}<b>${esc(x.t)}</b><small>${esc(x.f)}${x.d?" · "+esc(fa(x.d)):""}</small></span></a>`}).join("")}</div>`:"";
-  const p1=blocco(pro.filter(x=>x!==bomba),3),l1=blocco(loc,3);
-  const nw1=p1.length?hvSec("news","Ultime notizie","Vedi tutte","pubGo('notizie')")+`<div class="hv-card">${p1.map(x=>hvNews(x)).join("")}</div>`:"";
-  const nw2=l1.length?hvSec("team","Dal calcio dilettantistico","Vedi tutte","pubGo('notizie')")+`<div class="hv-card">${l1.map(x=>hvNews(x)).join("")}</div>`:"";
-  const altre=resto.filter(x=>!usati.has(x));
-  const nw3=altre.length?hvSec("news","Altre notizie","",""):"";const nw3b=altre.length?`<div class="hv-card">${altre.slice(0,PUB.hvN||12).map(x=>hvNews(x)).join("")}</div>${altre.length>(PUB.hvN||12)?`<button class="hv-more" onclick="PUB.hvN=(PUB.hvN||12)+12;pubRenderSoft()">Mostra altre notizie</button>`:""}`:"";
-  // notifiche recenti (anche le più vecchie, fino a una settimana)
-  let ntL="";try{const L=notifList().slice(0,4);if(L.length>1)ntL=hvSec("bell","Le tue notifiche","Tutte","pubGo('notifiche')")+`<div class="hv-card">${L.slice(1).map(x=>`<button class="hv-nr" onclick="${x.u?`window.open(${esc(JSON.stringify(x.u))},'_blank','noopener')`:x.c?`PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.sq||null))};pubRender()`:"pubGo('notifiche')"}"><span class="hv-tx"><b>${esc(x.t)}</b><small>${esc(x.k)}${x.s?" · "+esc(x.s):""}</small></span>${hvIc(HV.chev,16)}</button>`).join("")}</div>`}catch(e){}
+  const favH=SH("Le tue squadre",sq.length?"Modifica":"","pubAggiungi()")+favBody;
   // 6. campionati da seguire (quelli che non segui ancora)
   const sug=["sd-serie-d-a","reg-eccellenza-a","serie-a","champions-league","premier-league"].map(id=>C.find(c=>c.id===id)).filter(c=>c&&!favIsCamp(c.id));
   const alt=C.filter(c=>!favIsCamp(c.id)&&!sug.includes(c)).sort(campSort);const camp=[...sug,...alt].slice(0,3);
-  const cH=camp.length?hvSec("cup","Campionati da seguire","Tutti","pubGo('cerca')")+`<div class="hv-lr">${camp.map(c=>{const cn=campNome(c);return `<div class="hv-lc"><button class="hv-lo" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()" aria-label="${esc(cn.n)}">${campBadge(c,40)}<b>${esc(cn.n)}</b><small>${esc(cn.s||c.delegazione||"")}</small></button><button class="hv-sg" onclick="favCamp('${esc(c.id)}')">${hvIc(HV.star,14)} Segui</button></div>`}).join("")}</div>`:"";
+  const cH=camp.length?SH("Campionati da seguire","Tutti","pubGo('cerca')")+`<div class="hv-lr">${camp.map(c=>{const cn=campNome(c);return `<div class="hv-lc"><button class="hv-lo" onclick="PUB.id='${esc(c.id)}';PUB.tab='cl';pubRender()" aria-label="${esc(cn.n)}">${campBadge(c,40)}<b>${esc(cn.n)}</b><small>${esc(cn.s||c.delegazione||"")}</small></button><button class="hv-sg" onclick="favCamp('${esc(c.id)}')">${hvIc(HV.star,14)} Segui</button></div>`}).join("")}</div>`:"";
   // 7. invito alle società: solo a chi non ha ancora un ruolo
   let ruolo=false;try{ruolo=!!(S.member||(PUB.acc&&PUB.acc.length))}catch(e){}
   const promo=ruolo?"":`<button class="hv-pr" onclick="PUB.chiSel=false;pubGo('entra')"><span class="hv-pi">${hvIc(HV.shield,24)}</span><span class="hv-tx"><b>Sei una società, un mister o un giocatore?</b><small>Tesserati, quote, convocazioni e statistiche in un'app sola.</small></span><span class="hv-pb">Scopri</span></button>`;
-  const FV=PUB.hvF==="fav";const chips=`<div class="pchips hv-chips" role="tablist"><button class="${FV?"":"on"}" onclick="PUB.hvF=0;pubRender()">Tutto</button><button class="${FV?"on":""}" onclick="PUB.hvF='fav';pubRender()">${hvIc(HV.star,15)} Preferiti</button></div>`;
-  if(FV){const haF=(f.sq||[]).length||(f.camp||[]).length;
-    const tueAll=N.filter(diMie);const ntF=(()=>{try{return notifList().slice(0,6)}catch(e){return []}})();
-    const ntH=ntF.length?hvSec("bell","Notifiche dei preferiti","Tutte","pubGo('notifiche')")+`<div class="hv-card">${ntF.map(x=>`<button class="hv-nr" onclick="${x.u?`window.open(${esc(JSON.stringify(x.u))},'_blank','noopener')`:x.c?`PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.sq||null))};pubRender()`:"pubGo('notifiche')"}"><span class="hv-tx"><b>${esc(x.t)}</b><small>${esc(x.k)}${x.s?" · "+esc(x.s):""}</small></span>${hvIc(HV.chev,16)}</button>`).join("")}</div>`:"";
+  const chips=`<div class="pchips hv-chips" role="tablist"><button class="${FV?"":"on"}" onclick="PUB.hvF=0;PUB.hvN=0;pubRender()">Tutto</button><button class="${FV?"on":""}" onclick="PUB.hvF='fav';PUB.hvN=0;pubRender()">${hvIc(HV.star,15)} Preferiti</button></div>`;
+  const testa=pubBrand()+`<div class="hv"><h1 class="hv-h1">Il calcio, oggi.</h1><p class="hv-sub">${esc(dd)}</p>${chips}${nt}`;
+  const sqH=sq.length||!FV?`<div class="hv-sec">${favH}</div>`:"";
+  if(FV){
+    if(!haF)return testa+`<div class="hv-empty"><b>Non segui ancora nessuna squadra</b><p>Scegli squadre e campionati: qui trovi le loro notizie, le partite e le notifiche.</p><button class="btn pri" onclick="pubAggiungi()">Scegli i preferiti</button></div></div>`;
+    const ntF=(()=>{try{return notifList().slice(0,5)}catch(e){return []}})();
+    const ntH=ntF.length?`<div class="hv-sec">${SH("Notifiche","Tutte","pubGo('notifiche')")}<div class="hv-list">${ntF.map(x=>`<button class="hv-nr" onclick="${x.u?`window.open(${esc(JSON.stringify(x.u))},'_blank','noopener')`:x.c?`PUB.id='${esc(x.c)}';PUB.sq=${esc(JSON.stringify(x.sq||null))};pubRender()`:"pubGo('notifiche')"}"><span class="hv-tx"><b>${esc(x.t)}</b><small>${esc(x.k)}${x.s?" · "+esc(x.s):""}</small></span>${hvIc(HV.chev,16)}</button>`).join("")}</div></div>`:"";
+    const n=PUB.hvN||15,vis=fM.slice(0,n);
+    const feed=fM.length?`<div class="hv-sec">${SH("Notizie delle tue squadre","","",`${fM.length} notizie degli ultimi 7 giorni`)}${lista(vis)}${fM.length>n?`<button class="hv-more" onclick="PUB.hvN=${n}+15;pubRenderSoft()">Mostra altre notizie</button>`:""}</div>`:"";
     const evF=cand.filter(x=>mie.has(x.c.id+"|"+x.m.casa)||mie.has(x.c.id+"|"+x.m.ospite)||favIsCamp(x.c.id));
-    const nwF=tueAll.length?hvNews(tueAll[0],1)+(tueAll.length>1?hvSec("news","Notizie delle tue squadre","Vedi tutte","PUB.nf='mie';pubGo('notizie')")+`<div class="hv-card">${tueAll.slice(1,12).map(x=>hvNews(x)).join("")}</div>`:""):"";
-    const vuoto=!haF?`<div class="hv-card" style="padding:20px;text-align:center"><b style="display:block;font-size:16px">Non segui ancora nessuna squadra</b><p class="muted" style="margin:6px 0 14px;font-size:14px">Scegli le squadre e i campionati: qui trovi le loro notizie, le partite e le notifiche.</p><button class="btn pri" onclick="pubAggiungi()">Scegli i preferiti</button></div>`:(!ntH&&!nwF&&!evF.length?`<div class="hv-card" style="padding:18px;text-align:center"><b style="display:block">Nessuna novità sui tuoi preferiti</b><p class="muted" style="margin:6px 0 0;font-size:14px">Appena ci sono notizie o partite le trovi qui.</p></div>`:"");
-    const evFH=evF.length?hvSec("star","Le loro partite","Tutte","PUB.pf='fav';pubGo('partite')")+`<div class="hv-car">${evF.slice(0,8).map(mcard).join("")}</div>`:"";
-    return pubBrand()+`<div class="hv"><h1 class="hv-h1">Il calcio, oggi.</h1><p class="hv-sub">${esc(dd)} · le novità delle tue squadre.</p>${chips}${haF?favH:""}${ntH}${nwF}${evFH}${vuoto}</div>`}
-  return pubBrand()+`<div class="hv"><h1 class="hv-h1">Il calcio, oggi.</h1><p class="hv-sub">${esc(dd)} · notizie, squadre e il calcio di casa tua.</p>${chips}${(PUB.hvVar||"A")==="B"?nt+favH+nw0+nwT+evH:(PUB.hvVar||"A")==="C"?nt+nw0+nwT+evH+favH:nt+nw0+favH+nwT+evH}${nw1}${ntL}${nw2}${cH}${promo}${nw3}${nw3b}</div>`}
+    const evFH=evF.length?`<div class="hv-sec">${SH("Le loro partite","Tutte","PUB.pf='fav';pubGo('partite')")}<div class="hv-car">${evF.slice(0,8).map(mcard).join("")}</div></div>`:"";
+    const nulla=!evid&&!feed&&!ntH&&!evFH?`<div class="hv-empty"><b>Nessuna novità sui tuoi preferiti</b><p>Appena ci sono notizie o partite le trovi qui.</p></div>`:"";
+    return testa+sqH+evid+ntH+evFH+feed+nulla+`</div>`}
+  const tue=haF?prendi(fM,4):[];
+  const tueH=tue.length?`<div class="hv-sec">${SH("Dalle tue squadre","Tutte","PUB.hvF='fav';PUB.hvN=0;pubRender();pubEl().scrollTo({top:0})")}${lista(tue)}</div>`:"";
+  const mondo=prendi(pro,5),casa=prendi(loc,5);
+  const mondoH=mondo.length?`<div class="hv-sec">${SH("Dal mondo del calcio","Tutte","pubGo('notizie')","Serie A, nazionale e calcio estero")}${lista(mondo)}</div>`:"";
+  const casaH=casa.length?`<div class="hv-sec">${SH("Calcio di casa tua","Tutte","pubGo('notizie')","Dilettanti e notizie della Liguria")}${lista(casa)}</div>`:"";
+  const altre=N.filter(x=>!usati.has(x));const n=PUB.hvN||10;
+  const altreH=altre.length?`<div class="hv-sec">${SH("Altre notizie")}${lista(altre.slice(0,n))}${altre.length>n?`<button class="hv-more" onclick="PUB.hvN=${n}+10;pubRenderSoft()">Mostra altre notizie</button>`:""}</div>`:"";
+  const evS=evH?`<div class="hv-sec">${evH}</div>`:"";
+  return testa+sqH+evid+tueH+evS+mondoH+casaH+(cH&&(f.camp||[]).length<3?`<div class="hv-sec">${cH}</div>`:"")+promo+altreH+`</div>`}
 // ================= HOME DI BENVENUTO (nessun preferito) =================
 function homeSquadre(k){const C=PUB.camp||[];
   if(k==="lig"){const L=C.filter(c=>/^(Eccellenza|Promozione)$/i.test(c.categoria)&&/regionale/i.test(c.delegazione||""));const out=[];L.forEach(c=>((c.dati.classifica||{}).righe||[]).forEach(r=>out.push({n:r.squadra,c:c.id})));
@@ -6124,19 +6145,19 @@ if(/netlify\.app$/.test(location.hostname))document.body.classList.add("nf");
 route();
 initDb();
 </script>
-<script src="gzsel.js?v=2026-12-29-05"></script>
-<script src="gio/gio.js?v=2026-12-29-05"></script>
-<script src="video/video.js?v=2026-12-29-05"></script>
-<script src="mis/mis.js?v=2026-12-29-05"></script>
-<script src="soc/soc-core.js?v=2026-12-29-05"></script>
-<script src="soc/soc-campi.js?v=2026-12-29-05"></script>
-<script src="soc/soc-orari.js?v=2026-12-29-05"></script>
-<script src="soc/soc-tesserati.js?v=2026-12-29-05"></script>
-<script src="soc/soc-quote.js?v=2026-12-29-05"></script>
-<script src="soc/soc-messaggi.js?v=2026-12-29-05"></script>
-<script src="soc/soc-staff.js?v=2026-12-29-05"></script>
-<script src="soc/soc-stampe.js?v=2026-12-29-05"></script><script src="soc/soc-documenti.js?v=2026-12-29-05"></script>
-<script src="soc/soc-societa.js?v=2026-12-29-05"></script>
-<script src="assets/stemmi/indice.js?v=2026-12-29-05"></script><script src="soc/soc-panoramica.js?v=2026-12-29-05"></script><script src="soc/soc-avvisi.js?v=2026-12-29-05"></script><script src="soc/soc-contabilita.js?v=2026-12-29-05"></script>
+<script src="gzsel.js?v=2026-12-29-06"></script>
+<script src="gio/gio.js?v=2026-12-29-06"></script>
+<script src="video/video.js?v=2026-12-29-06"></script>
+<script src="mis/mis.js?v=2026-12-29-06"></script>
+<script src="soc/soc-core.js?v=2026-12-29-06"></script>
+<script src="soc/soc-campi.js?v=2026-12-29-06"></script>
+<script src="soc/soc-orari.js?v=2026-12-29-06"></script>
+<script src="soc/soc-tesserati.js?v=2026-12-29-06"></script>
+<script src="soc/soc-quote.js?v=2026-12-29-06"></script>
+<script src="soc/soc-messaggi.js?v=2026-12-29-06"></script>
+<script src="soc/soc-staff.js?v=2026-12-29-06"></script>
+<script src="soc/soc-stampe.js?v=2026-12-29-06"></script><script src="soc/soc-documenti.js?v=2026-12-29-06"></script>
+<script src="soc/soc-societa.js?v=2026-12-29-06"></script>
+<script src="assets/stemmi/indice.js?v=2026-12-29-06"></script><script src="soc/soc-panoramica.js?v=2026-12-29-06"></script><script src="soc/soc-avvisi.js?v=2026-12-29-06"></script><script src="soc/soc-contabilita.js?v=2026-12-29-06"></script>
 </body>
 </html>
