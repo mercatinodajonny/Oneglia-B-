@@ -1,7 +1,77 @@
 {
-"aggiornato": "2026-12-28T16:35+00:00",
+"aggiornato": "2026-12-29T01:03+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Calcio: a Mbappé il Globe Soccer Award 2026, CR7 il migliore di sempre",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/calcio-mbappe-vince-il-globe-soccer-award-2026-come-miglior-giocatore_16af670d-5f6e-4209-8cd2-3be926492f8c.html",
+"d": "2026-12-28T19:48:32+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2024/5/30/30cddd5b6ff30a522bd9f0f64baa70c4.jpg"
+},
+{
+"t": ">>>ANSA/ A Mbappé il Globe Soccer Award 2026, CR7 il migliore di sempre",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/ansa-a-mbappe-il-globe-soccer-award-2026-cr7-il-migliore-di-sempre_5584ea24-e88d-472b-8d1c-0aaa9c1f7a2f.html",
+"d": "2026-12-28T19:43:51+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2024/5/30/30cddd5b6ff30a522bd9f0f64baa70c4.jpg"
+},
+{
+"t": "Carlin’s Boys, il presidente Fabio Calvo: \"Vogliamo salire di categoria quanto prima e costruire una società solida\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-carlins-boys-il-presidente-fabio-calvo-vogliamo-salire-di-categoria-quanto-prima-e-co.html",
+"d": "2026-12-28T18:36:00+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/sanremonews/2026/12/Fabio_Calvo_Presidente_Dic2026.jpg"
+},
+{
+"t": "Coppa Liguria di Seconda Categoria. Il Mallare parte in casa contro la Carlin's, prima in trasferta per il Savona B",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-coppa-liguria-di-seconda-categoria-il-mallare-parte-in-casa-contro-la-carlins-prima-in-t.html",
+"d": "2026-12-28T18:12:31+00:00",
+"sq": [
+"Mallare",
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/calcio_mallare_-_pallare_2023-24_playoff_16.jpg"
+},
+{
+"t": "La Juventus recupera Yildiz, si è allenato con i compagni",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/la-juventus-recupera-yildiz-si-e-allenato-con-i-compagni_66d18767-ed59-4262-b0c8-8deadec05960.html",
+"d": "2026-12-28T18:08:58+00:00",
+"sq": [
+"Juventus"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/8/23/4c18ae01e13df70b504eae155977c2af.jpg"
+},
+{
+"t": "Serie A: Lecce, ecco Calabro 'ho realizzato un sogno, ora la salvezza'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/lecce-calabro-nuovo-allenatore-del-lecce-ho-realizzato-il-mio-sogno_fb612e1d-cb04-449b-a88e-ad4e710a63ec.html",
+"d": "2026-12-28T18:00:46+00:00",
+"sq": [
+"Lecce"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/28/6df574766312a9211669291bd9615b5c.jpg"
+},
+{
+"t": "Rappresentativa Under 19. Nuovo stage in vista del Torneo delle Regioni, i convocati di mister Bencardino",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-rappresentativa-under-19-nuovo-stage-in-vista-del-torneo-delle-regione-i-convocati-di-mis.html",
+"d": "2026-12-28T17:30:34+00:00",
+"sq": [],
+"img": ""
+},
 {
 "t": "Calcio: il Cagliari in cerca di una punta, in pole Vitinha e Bonazzoli",
 "f": "ANSA",
@@ -14,15 +84,16 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/8/22/b79bd7973c33cd4470d24b6cd169255e.jpg"
 },
 {
-"t": "Calabro nuovo allenatore del Lecce, ho realizzato il mio sogno",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/lecce-calabro-nuovo-allenatore-del-lecce-ho-realizzato-il-mio-sogno_fb612e1d-cb04-449b-a88e-ad4e710a63ec.html",
-"d": "2026-12-28T15:41:47+00:00",
+"t": "Prima vittoria per Michele Marcolini, l'Entella batte 1-0 il Benevento e torna in corsa per la salvezza",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-prima-vittoria-per-michele-marcolini-lentella-batte-1-0-il-benevento-e-torna-in-corsa-per.html",
+"d": "2026-12-28T15:31:11+00:00",
 "sq": [
-"Lecce"
+"Benevento",
+"Entella"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/28/6df574766312a9211669291bd9615b5c.jpg"
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/Calcio_Finale-Ligorna_finale_Coppa_Italia_2014-15/michele_marcolini_primo_piano.jpg"
 },
 {
 "t": "Malfatti nuovo allenatore dell'Empoli",
@@ -34,18 +105,6 @@
 "Empoli"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2009/6/16/7aefaad99f059fb01ed94dc654c4afad.jpg"
-},
-{
-"t": "Per i tecnici di Serie B Ambrosino e Vavassori rivelazioni, Palermo e Modena in A",
-"f": "Sanremonews",
-"z": "Imperia",
-"u": "https://www.sanremonews.it/2026/12/28/leggi-notizia/articolo/per-i-tecnici-di-serie-b-ambrosino-e-vavassori-rivelazioni-palermo-e-modena-in-a.html",
-"d": "2026-12-28T15:09:50+00:00",
-"sq": [
-"Palermo",
-"Modena"
-],
-"img": "https://www.sanremonews.it/"
 },
 {
 "t": "Calcio: giudice sportivo, cinque squalificati in Serie B",
@@ -63,7 +122,7 @@
 "u": "https://www.genova24.it/2026/12/cdm-futsal-laffondo-del-presidente-fortuna-metterci-nel-girone-b-hanno-ucciso-una-societa-sana-484976/",
 "d": "2026-12-28T13:11:17+00:00",
 "sq": [
-"Cdm Futsal Sq. B"
+"CDM Futsal"
 ],
 "img": ""
 },
@@ -77,15 +136,38 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/28/52d18dc2556b191ca7931aa46d3c47a3.jpg"
 },
 {
-"t": "Stadio, mercato e i primi mesi in Serie C, Franco Tarabotto: “Il Vado può salvarsi con questi giocatori”",
-"f": "IVG",
+"t": "Imperia, il ritorno in campo è fissato per il 2 gennaio. Si apre un mese decisivo anche sul fronte societario",
+"f": "SvSport",
 "z": "Savona",
-"u": "https://www.ivg.it/2026/12/stadio-mercato-e-i-primi-mesi-in-serie-c-franco-tarabotto-il-vado-puo-salvarsi-con-questi-giocatori/",
-"d": "2026-12-28T11:58:25+00:00",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-il-ritorno-in-campo-e-fissato-per-il-2-gennaio-si-apre-un-mese-decisivo-anche-su.html",
+"d": "2026-12-28T11:40:00+00:00",
 "sq": [
-"Vado"
+"Imperia Calcio"
 ],
-"img": ""
+"img": "https://www.svsport.it/fileadmin/archivio/lavocediimperia/2026/12/ultras_imperia_28_dicembre_2026.JPG"
+},
+{
+"t": "Savona. Rignanese fa mea culpa: \"Mi assumo le mie responsabilità per il gol sbagliato nel finale\" (VIDEO)",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-savona-rignanese-fa-mea-culpa-mi-assumo-le-mie-responsabilita-per-il-gol-sbagliato-nel.html",
+"d": "2026-12-28T11:23:09+00:00",
+"sq": [
+"Savona Fbc 1907 ASD"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/09/calcio_fabio_rignanese_esultanza_settembre_2026.jpg"
+},
+{
+"t": "Bardineto di rigore nel recupero, battuto 2-1 il Borghetto B",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/28/leggi-notizia/argomenti/calcio-1/articolo/calcio-bardineto-di-rigore-nel-recupero-battuto-2-1-il-borghetto-b.html",
+"d": "2026-12-28T10:59:50+00:00",
+"sq": [
+"Bardineto",
+"Borghetto 1968"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/07/calcio_bardineto_nicolo_condorelli_annuncio_luglio_2026.jpg"
 },
 {
 "t": "Si dimette il ct dell'Australia Popovic, 'cerco opportunità nei club'",
@@ -243,6 +325,15 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/4d7108bfff5f4cdf9368394a96ef79cf.jpg"
 },
 {
+"t": "Finale, il \"Borel\" si prepara a rinnovarsi. Progetto da 1,38 milioni per la riqualificazione: tribune e campo a 5 le prime priorità",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/27/leggi-notizia/argomenti/calcio-1/articolo/calcio-finale-il-borel-si-prepara-a-rinnovarsi-progetto-da-138-milioni-per-la-riqualificazion.html",
+"d": "2026-12-27T10:04:00+00:00",
+"sq": [],
+"img": "https://www.svsport.it/fileadmin/archivio/savonanews/borel_giornata_sole_campo_vuoto.jpg"
+},
+{
 "t": "Moglie Inzaghi \"solo un'appendicite per Simone, tra 4 giorni torna in Arabia\"",
 "f": "ANSA",
 "z": "Italia",
@@ -361,17 +452,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/21/5ff89c7398cca2c81bc3274675427532.jpg"
 },
 {
-"t": "Bonucci rifiuta la panchina del Lecce e resta in Nazionale",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/25/bonucci-rifiuta-la-panchina-del-lecce-e-resta-in-nazionale_683a4c83-36b8-44df-b6cd-b0b20ae5f2b7.html",
-"d": "2026-12-26T09:12:23+00:00",
-"sq": [
-"Lecce"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/9/25/26beb0f2a5e39a342cd563a3941acf5c.jpg"
-},
-{
 "t": "L'augurio di Galliani alle Nazionali azzurre 'tranquilli torniamo nel 2027'",
 "f": "ANSA",
 "z": "Italia",
@@ -381,13 +461,15 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/16/3f884cc2403ae1de860687a21a2de5a9.jpg"
 },
 {
-"t": "La nuova vita di Jurgen Klopp: 'Perso 20 kg e mi sono rifatto denti e capelli'",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/25/calcio-la-nuova-vita-di-jurgen-klopp-perso-20-kg-e-mi-sono-rifatto-denti-e-capelli_fa3a2652-f18d-4dce-816e-e1cc6df1b356.html",
-"d": "2026-12-25T16:49:49+00:00",
-"sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/6/a26ed5327611249c89ee0e4daca1a672.jpg"
+"t": "Ceriale. Mambrin esulta, ma chiede testa e fame dopo il 2-1 alla Campese: \"Partiti contratti, ma ora siamo in una buona posizione\"",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/24/leggi-notizia/argomenti/calcio-1/articolo/calcio-ceriale-mambrin-esulta-ma-chiede-testa-e-fame-dopo-il-2-1-alla-campese-partiti-contrat.html",
+"d": "2026-12-24T18:31:07+00:00",
+"sq": [
+"Campese F.b.c."
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/03/calcio_mambrin_ceriale_marzo_2026.jpg"
 },
 {
 "t": "COMUNICATO STAMPA PONTELUNGO: LA PRESA DI POSIZIONE DEL PRESIDENTE MICHELE NERI DOPO LA GARA CON LA VIRTUS SANREMESE",
@@ -459,7 +541,7 @@
 "u": "https://www.riviera24.it/2026/12/campionato-italiano-a-squadre-di-jujitsu-la-liguria-conquista-il-secondo-posto-assoluto-987909/",
 "d": "2026-12-21T17:15:26+00:00",
 "sq": [],
-"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737453.jpg"
+"img": "https://cdn.riviera24.it/photogallery_new/images/2026/12/campionato-italiano-a-squadre-di-jujitsu-737454.jpg"
 }
 ]
 }
