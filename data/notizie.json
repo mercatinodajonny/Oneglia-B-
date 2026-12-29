@@ -1,7 +1,18 @@
 {
-"aggiornato": "2026-12-29T20:45+00:00",
+"aggiornato": "2026-12-29T22:43+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Premier: Everton-City a reti bianche, super parata sostituto di Donnarumma",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/29/premier-everton-city-a-reti-bianche-super-parata-sostituto-di-donnarumma_424eb5b9-8802-4d53-80ee-66f1e2d2a63d.html",
+"d": "2026-12-29T22:27:54+00:00",
+"sq": [
+"Everton"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/29/bcc62e3817c97773429bde14ab529617.jpg"
+},
 {
 "t": "Premier: la scelta di Maresca, Donnarumma fuori dopo gli ultimi errori",
 "f": "ANSA",
@@ -85,7 +96,7 @@
 "u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-scajola-avvisa-donofrio-fiducia-fino-allepifania-poi-verificheremo-gli-imp.html",
 "d": "2026-12-29T16:30:00+00:00",
 "sq": [
-"Imperia Calcio"
+"Imperia Calcio Srl"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/lavocediimperia/2026/08/scajola_e_d_onofrio_10_agosto_2026.jpg"
 },
@@ -123,7 +134,7 @@
 "u": "https://www.cittadellaspezia.com/2026/12/29/viale-fieschi-quasi-un-milione-per-cambiare-volto-alla-strada-dello-stadio-687910/",
 "d": "2026-12-29T14:39:46+00:00",
 "sq": [],
-"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2018/08/controviale-di-viale-fieschi-58405.jpg"
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2018/09/viale-fieschi-incrocio-viale-amendola-47699.jpg"
 },
 {
 "t": "Serie A: a Pairetto Fiorentina-Lazio, Fabbri arbitra Roma-Frosinone",
@@ -157,7 +168,7 @@
 "d": "2026-12-29T13:59:55+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio"
+"Imperia Calcio Srl"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/foto-sintex-17.jpg"
 },
@@ -214,7 +225,7 @@
 "d": "2026-12-29T11:11:40+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026-64.JPG"
 },
@@ -387,7 +398,7 @@
 "Manchester City",
 "Arsenal"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/299028f268c8c3a5344ed220efc67fbd.jpg"
+"img": ""
 },
 {
 "t": "In Premier League Manchester City e Brighton avvicinano l'Arsenal",
@@ -399,7 +410,7 @@
 "Manchester City",
 "Arsenal"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/27/9fee9cbd8af490e7c2883efdc3d5e051.jpg"
+"img": ""
 },
 {
 "t": "Modena-Palermo 1-1, distanze invariate in vetta alla Serie B",
@@ -562,7 +573,7 @@
 "d": "2026-12-24T12:19:31+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": ""
 },
