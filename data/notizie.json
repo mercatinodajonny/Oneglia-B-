@@ -1,7 +1,60 @@
 {
-"aggiornato": "2026-12-30T03:29+00:00",
+"aggiornato": "2026-12-30T11:48+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "La prima del 2027 è una sfida generazionale in panchina, Turati contro il mago delle promozioni Indiani",
+"f": "Città della Spezia",
+"z": "La Spezia",
+"u": "https://www.cittadellaspezia.com/2026/12/30/la-prima-del-2027-e-una-sfida-generazionale-in-panchina-turati-contro-il-mago-delle-promozioni-indiani-687991/",
+"d": "2026-12-30T10:27:48+00:00",
+"sq": [],
+"img": "https://cdn.cittadellaspezia.com/photogallery_new/images/2026/12/generico-dicembre-2026-498902.jpg"
+},
+{
+"t": "Calcio, tempo di bilanci in casa Cogornese",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2026/12/30/calcio-tempo-di-bilanci-in-casa-cogornese/",
+"d": "2026-12-30T10:02:06+00:00",
+"sq": [
+"Cogornese"
+],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2026/10/calcio-96576.jpg"
+},
+{
+"t": "Il portiere del Santos Diogenes disperso in mare, incidente choc tra motoscafi: morti la madre, il figlio di 11 mesi e la babysitter",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2026/12/30/leggi-notizia/articolo/il-portiere-del-santos-diogenes-disperso-in-mare-incidente-choc-tra-motoscafi-morti-la-madre-il-f.html",
+"d": "2026-12-30T09:21:19+00:00",
+"sq": [
+"Santos"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ac-226dda3972b7-2c2b5803e7d0-1000_format_medium_diogenes_santos_ig.jpeg.jpeg"
+},
+{
+"t": "San Cipriano sconfitto dal Finale, la società cambia: Fabio Oliviero è il nuovo allenatore",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/30/leggi-notizia/argomenti/calcio-1/articolo/calcio-san-cipriano-sconfitto-dal-finale-la-societa-cambia-fabio-oliviero-e-il-nuovo-allenator.html",
+"d": "2026-12-30T08:08:52+00:00",
+"sq": [
+"San Cipriano"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2025/03/calcio_san_cipriano_intervista_tovani_marzo_2025.jpg"
+},
+{
+"t": "Vado. L'under 17 femminile centra una storica qualificazione ai playoff",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2026/12/30/leggi-notizia/argomenti/calcio-1/articolo/calcio-vado-lunder-17-femminile-centra-una-storica-qualificazione-ai-playoff.html",
+"d": "2026-12-30T08:03:33+00:00",
+"sq": [
+"Vado"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_vado_under_17_2026-27.jpg"
+},
 {
 "t": "Premier: Everton-City a reti bianche, super parata sostituto di Donnarumma",
 "f": "ANSA",
@@ -96,7 +149,7 @@
 "u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-scajola-avvisa-donofrio-fiducia-fino-allepifania-poi-verificheremo-gli-imp.html",
 "d": "2026-12-29T16:30:00+00:00",
 "sq": [
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/lavocediimperia/2026/08/scajola_e_d_onofrio_10_agosto_2026.jpg"
 },
@@ -168,7 +221,7 @@
 "d": "2026-12-29T13:59:55+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://calcioflashponente.it/wp-content/uploads/2026/12/foto-sintex-17.jpg"
 },
@@ -213,7 +266,7 @@
 "d": "2026-12-29T12:00:33+00:00",
 "sq": [
 "Oneglia Calcio",
-"Veloce 1910"
+"Veloce 1910 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_5.jpg"
 },
@@ -225,7 +278,7 @@
 "d": "2026-12-29T11:11:40+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026-64.JPG"
 },
@@ -236,7 +289,7 @@
 "u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-un-passo-alla-volta-per-mister-gerundo-ora-salviamoci-con-questo-mercato-poste-l.html",
 "d": "2026-12-29T10:39:03+00:00",
 "sq": [
-"Veloce 1910"
+"Veloce 1910 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_6.jpg"
 },
@@ -348,7 +401,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/si-dimette-il-ct-dellaustralia-popovic-cerco-opportunita-nei-club_a010efea-2536-4dbe-ac65-5096df61a4ba.html",
 "d": "2026-12-28T09:59:52+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/7/3/a5bd3d57e4fbd43a33414500aad9eeda.jpg"
+"img": ""
 },
 {
 "t": "La Juve di Spalletti riprende i lavori dopo la pausa di Natale",
@@ -357,7 +410,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/la-juve-di-spalletti-riprende-i-lavori-dopo-la-pausa-di-natale_11062914-b2c0-4529-97ff-ef3c05634a7b.html",
 "d": "2026-12-28T09:10:41+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/19/aff3dd4feeb29bd206ff43344140fed5.jpg"
+"img": ""
 },
 {
 "t": "Fiorentina: Paratici, Mastantuono deve convincersi lui se restare",
@@ -368,7 +421,7 @@
 "sq": [
 "Fiorentina"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/7/baa18bd8c21c9b93203ed33d4cc1d78e.jpg"
+"img": ""
 },
 {
 "t": "Figc: Bedin, chiudere la fase elettorale e avviare quella di gestione",
@@ -377,7 +430,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/28/figc-bedin-chiudere-la-fase-elettorale-e-avviare-quella-di-gestione_d92ba7b3-c389-4c81-b8e3-40552dada937.html",
 "d": "2026-12-28T09:04:56+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/4/30/ede45e65018b4a6c7e21dbf12feb74d0.jpg"
+"img": ""
 },
 {
 "t": "Calcio: Guinea, il ct Duarte lascia denunciando il mancato pagamento degli stipendi",
@@ -573,7 +626,7 @@
 "d": "2026-12-24T12:19:31+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": ""
 },
