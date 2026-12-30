@@ -1,7 +1,7 @@
 // Golazo – service worker: apertura istantanea e loghi sempre pronti
 // pagina: rete prima (così gli aggiornamenti arrivano subito), copia salvata se la rete è lenta o assente
 // loghi, icone e librerie: copia salvata prima, aggiornata in background
-const STATIC = "gz-static-v104", PAGE = "gz-page-v96";
+const STATIC = "gz-static-v105", PAGE = "gz-page-v97";
 
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
@@ -22,10 +22,10 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   // la pagina dell'app
-  if (req.mode === "navigate" && url.origin === location.origin) {
+  if (req.mode === "navigate" && url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname)) {
     e.respondWith((async () => {
       const c = await caches.open(PAGE);
-      const rete = fetch(req).then(r => { if (r.ok) c.put("./", r.clone()); return r; });
+      const rete = fetch(req).then(r => { if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) c.put("./", r.clone()); return r; });
       const vecchia = await c.match("./");
       if (!vecchia) return rete;
       // se la rete risponde entro 2,5 s usa la versione nuova, altrimenti apri subito quella salvata
