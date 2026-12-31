@@ -1,7 +1,51 @@
 {
-"aggiornato": "2026-12-31T16:20+00:00",
+"aggiornato": "2026-12-31T22:38+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Serie A: Cagliari-Genoa in campo il 2 gennaio alle 12.30 DIRETTA",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/30/calcio-de-rossi-cagliari-avversario-scomodo-e-da-rispettare_80f3e866-43c9-4ce0-aad4-bcdf76803503.html",
+"d": "2026-12-31T16:32:15+00:00",
+"sq": [
+"Cagliari",
+"Genoa"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/e382aea4b166e0698b97561ccd57118d.jpg"
+},
+{
+"t": "Calcio: il Real perde Coutois per tre settimane, infortunio alla caviglia",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-il-real-perde-coutois-per-tre-settimane-infortunio-alla-caviglia_f91409c5-d783-455f-8940-d54945ef5d5d.html",
+"d": "2026-12-31T16:25:26+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/31/8a7a85510d7bde43a381eb13d714a863.jpg"
+},
+{
+"t": "Calcio: Lecce, Berisha e Pierotti migliorano per la partita a Como",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-lecce-berisha-e-pierotti-migliorano-per-la-partita-a-como_367aeed7-b135-4d16-a07d-c5ba6e8ac404.html",
+"d": "2026-12-31T16:20:09+00:00",
+"sq": [
+"Lecce",
+"Como"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/28/f885c9426d58e0e448d06d4ee6db83d8.jpg"
+},
+{
+"t": "Calcio: Frosinone, Oyono si ferma per infortunio",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/31/calcio-frosinone-oyono-si-ferma-per-infortunio_f0678e8f-4115-4964-a268-b9a47e11031c.html",
+"d": "2026-12-31T16:18:04+00:00",
+"sq": [
+"Frosinone"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/5/09af847ecde4d7db9a247453d68a63da.jpg"
+},
 {
 "t": "Genoa: primo allenamento per Lucca, già a disposizione a Cagliari",
 "f": "ANSA",
@@ -197,7 +241,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/30/roma-hermoso-rinnova-fino-al-2028_e136703c-c222-426c-952f-0566ce7b938d.html",
 "d": "2026-12-30T17:19:32+00:00",
 "sq": [
-"Roma"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/8c901b6aeb7a897123d66df3db4337f1.jpg"
 },
@@ -253,18 +297,6 @@
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/29/bcc62e3817c97773429bde14ab529617.jpg"
 },
 {
-"t": "Serie A: Cagliari-Genoa in campo il 2 gennaio alle 12.30 DIRETTA",
-"f": "ANSA",
-"z": "Italia",
-"u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/30/calcio-de-rossi-cagliari-avversario-scomodo-e-da-rispettare_80f3e866-43c9-4ce0-aad4-bcdf76803503.html",
-"d": "2026-12-30T15:37:15+00:00",
-"sq": [
-"Cagliari",
-"Genoa"
-],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/e382aea4b166e0698b97561ccd57118d.jpg"
-},
-{
 "t": "Gigafactory AI, Benifei: “Italia fuori dalla partita, occasione persa. Bucci e governo hanno fallito, Genova e la Liguria potevano essere protagonisti”",
 "f": "Città della Spezia",
 "z": "La Spezia",
@@ -281,7 +313,7 @@
 "d": "2026-12-30T15:34:40+00:00",
 "sq": [
 "Frosinone",
-"Roma"
+"Roma 1927"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/b31e01d323b2e5c779b7c3bec5ec6fb6.jpg"
 },
@@ -387,7 +419,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/29/premier-la-scelta-di-maresca-donnarumma-fuori-dopo-gli-ultimi-errori_39d605bb-7e52-4397-9f49-2d1ecf6ec7e9.html",
 "d": "2026-12-29T19:20:18+00:00",
 "sq": [],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/26/ba04721846fd17e1d8037146ba5afdec.jpg"
+"img": ""
 },
 {
 "t": "Serie A: Messias si ferma per un problema al polpaccio, salta Cagliari",
@@ -398,7 +430,7 @@
 "sq": [
 "Cagliari"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2023/9/28/c7aa420b6f1054c2913492f1f4210724.jpg"
+"img": ""
 },
 {
 "t": "Prima Categoria. Fissata data e orario del recupero tra Altarese e Camporosso",
