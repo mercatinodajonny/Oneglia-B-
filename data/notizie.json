@@ -1,7 +1,27 @@
 {
-"aggiornato": "2027-01-01T03:46+00:00",
+"aggiornato": "2027-01-01T12:42+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Calcio: Gattuso, 'sciopero tifosi? Sono molto arrabbiato, meglio se sto zitto..'",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2027/01/01/calcio-gattuso-sciopero-tifosi-sono-molto-arrabbiato-meglio-se-sto-zitto.._f9e00fff-bc3b-49e1-bec2-28dc9e532729.html",
+"d": "2027-01-01T12:36:30+00:00",
+"sq": [],
+"img": "https://www.ansa.it/webimages/img_1280x720/2026/8/30/5388a97dcc3a55cc72843f43ca83573a.jpg"
+},
+{
+"t": "Serie A, sempre più proprietà straniere: dalle milanesi al Cagliari. Ora quelle italiane sono una minoranza",
+"f": "Sanremonews",
+"z": "Imperia",
+"u": "https://www.sanremonews.it/2027/01/01/leggi-notizia/articolo/serie-a-sempre-piu-proprieta-straniere-dalle-milanesi-al-cagliari-ora-quelle-italiane-sono-una.html",
+"d": "2027-01-01T11:09:17+00:00",
+"sq": [
+"Cagliari"
+],
+"img": "https://www.sanremonews.it/fileadmin/archivio/adnkronos/imported/www.adnkronos.com_resources_02ad-227206cef5e5-29f765e3a560-1000_format_medium_cardinale_friedkin_suwarso_ipa_fg_20261230125326.jpeg.jpeg"
+},
 {
 "t": "Serie A: Cagliari-Genoa in campo il 2 gennaio alle 12.30 DIRETTA",
 "f": "ANSA",
@@ -229,7 +249,7 @@
 "u": "https://www.svsport.it/2026/12/30/leggi-notizia/argomenti/calcio-1/articolo/calcio-pontelungo-il-giovane-matteo-villa-in-prova-con-la-sampdoria.html",
 "d": "2026-12-30T18:08:53+00:00",
 "sq": [
-"Pontelungo 1949 Sq. B",
+"Pontelungo 1949",
 "Sampdoria"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_matteo_villa_prova_pontelungo_dicembre_2026.jpg"
@@ -241,7 +261,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/30/roma-hermoso-rinnova-fino-al-2028_e136703c-c222-426c-952f-0566ce7b938d.html",
 "d": "2026-12-30T17:19:32+00:00",
 "sq": [
-"Roma"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/8c901b6aeb7a897123d66df3db4337f1.jpg"
 },
@@ -313,7 +333,7 @@
 "d": "2026-12-30T15:34:40+00:00",
 "sq": [
 "Frosinone",
-"Roma"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/b31e01d323b2e5c779b7c3bec5ec6fb6.jpg"
 },
@@ -495,7 +515,7 @@
 "u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-imperia-scajola-avvisa-donofrio-fiducia-fino-allepifania-poi-verificheremo-gli-imp.html",
 "d": "2026-12-29T16:30:00+00:00",
 "sq": [
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/lavocediimperia/2026/08/scajola_e_d_onofrio_10_agosto_2026.jpg"
 },
@@ -567,7 +587,7 @@
 "d": "2026-12-29T13:59:55+00:00",
 "sq": [
 "Junior Soccer",
-"Imperia Calcio Srl"
+"Imperia Calcio"
 ],
 "img": ""
 },
@@ -624,7 +644,7 @@
 "d": "2026-12-29T11:11:40+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949 Sq. B"
+"Pontelungo 1949"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026-64.JPG"
 },
@@ -963,6 +983,27 @@
 "Lecce"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2010/5/23/fec39cce32bb31c0d9f929320f8ea13c.jpg"
+},
+{
+"t": "COMUNICATO STAMPA PONTELUNGO: LA PRESA DI POSIZIONE DEL PRESIDENTE MICHELE NERI DOPO LA GARA CON LA VIRTUS SANREMESE",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/comunicato-stampa-pontelungo-la-presa-di-posizione-del-presidente-michele-neri-dopo-la-gara-con-la-virtus-sanremese/",
+"d": "2026-12-24T12:19:31+00:00",
+"sq": [
+"Virtus Sanremese Calcio",
+"Pontelungo 1949"
+],
+"img": ""
+},
+{
+"t": "Carlin’s Boys, il presidente Fabio Calvo traccia il bilancio:”Vogliamo salire di categoria quanto prima”",
+"f": "Calcio Flash Ponente",
+"z": "Imperia",
+"u": "https://calcioflashponente.it/carlins-boys-il-presidente-fabio-calvo-traccia-il-bilanciovogliamo-salire-di-categoria-quanto-prima/",
+"d": "2026-12-24T11:10:46+00:00",
+"sq": [],
+"img": ""
 },
 {
 "t": "Sanremo Rugby, l’Under 14 biancazzurra sfida il freddo e la pioggia a Savona",
