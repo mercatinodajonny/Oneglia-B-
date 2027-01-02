@@ -1,7 +1,18 @@
 {
-"aggiornato": "2027-01-01T20:50+00:00",
+"aggiornato": "2027-01-02T01:57+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Premier: il Leeds batte l'Everton e va al quarto posto",
+"f": "ANSA",
+"z": "Italia",
+"u": "https://www.ansa.it/sito/notizie/sport/calcio/2027/01/01/premier-il-leeds-batte-leverton-e-va-al-quarto-posto_dded6528-2581-4d4e-9d25-ea5c66b2d6cf.html",
+"d": "2027-01-01T22:17:21+00:00",
+"sq": [
+"Everton"
+],
+"img": "https://www.ansa.it/webimages/img_1280x720/2027/1/1/c5e32a4b91d9127606a32fb2250ffb83.jpg"
+},
 {
 "t": "Simone Inzaghi torna dopo l'operazione e vince il big match di Saudi Pro League",
 "f": "ANSA",
@@ -40,7 +51,7 @@
 "d": "2027-01-01T16:55:36+00:00",
 "sq": [
 "Frosinone",
-"Roma 1927"
+"Roma"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/b31e01d323b2e5c779b7c3bec5ec6fb6.jpg"
 },
@@ -344,7 +355,7 @@
 "sq": [
 "Arsenal"
 ],
-"img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/70ba75cf1b108fd8410eee5bd404c6e1.jpg"
+"img": ""
 },
 {
 "t": "Genoa, ufficiale Lucca: “Mi metto a disposizione con spirito di sacrificio, per le esigenze di mister De Rossi”",
@@ -407,7 +418,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/30/roma-hermoso-rinnova-fino-al-2028_e136703c-c222-426c-952f-0566ce7b938d.html",
 "d": "2026-12-30T17:19:32+00:00",
 "sq": [
-"Roma 1927"
+"Roma"
 ],
 "img": ""
 },
@@ -766,7 +777,7 @@
 "d": "2026-12-29T12:00:33+00:00",
 "sq": [
 "Oneglia Calcio",
-"Veloce 1910"
+"Veloce 1910 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_5.jpg"
 },
@@ -789,7 +800,7 @@
 "u": "https://www.svsport.it/2026/12/29/leggi-notizia/argomenti/calcio-1/articolo/calcio-veloce-un-passo-alla-volta-per-mister-gerundo-ora-salviamoci-con-questo-mercato-poste-l.html",
 "d": "2026-12-29T10:39:03+00:00",
 "sq": [
-"Veloce 1910"
+"Veloce 1910 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_veloce_-_oneglia_2026-27_6.jpg"
 },
