@@ -1,7 +1,27 @@
 {
-"aggiornato": "2027-01-02T01:57+00:00",
+"aggiornato": "2027-01-02T09:02+00:00",
 "nota": "Titoli, link e immagini di anteprima pubblicati dalle testate per la condivisione. Gli articoli e le foto restano sui loro siti.",
 "notizie": [
+{
+"t": "Sestri: Osvaldo Garbarino e “Laura Parodi Trio” incontro a Santa Vittoria",
+"f": "Levante News",
+"z": "Genova",
+"u": "https://www.levantenews.it/2027/01/02/sestri-osvaldo-garbarino-e-laura-parodi-trio-incontro-a-santa-vittoria/",
+"d": "2027-01-02T06:13:22+00:00",
+"sq": [],
+"img": "https://cdn.levantenews.it/photogallery_new/images/2027/01/generico-gennaio-2027-99901.jpg"
+},
+{
+"t": "Vado. Lo Sportivo Savonese dell'anno è il presidente Franco Tarabotto",
+"f": "SvSport",
+"z": "Savona",
+"u": "https://www.svsport.it/2027/01/02/leggi-notizia/argomenti/calcio-1/articolo/calcio-vado-lo-sportivo-savonese-dellanno-e-il-presidente-franco-tarabotto.html",
+"d": "2027-01-02T06:00:00+00:00",
+"sq": [
+"Vado"
+],
+"img": "https://www.svsport.it/fileadmin/archivio/svsport/presentazione_savona_2014_foto_Tortarolo/franco_tarabotto.jpg"
+},
 {
 "t": "Premier: il Leeds batte l'Everton e va al quarto posto",
 "f": "ANSA",
@@ -51,7 +71,7 @@
 "d": "2027-01-01T16:55:36+00:00",
 "sq": [
 "Frosinone",
-"Roma"
+"Roma 1927 Sq. B"
 ],
 "img": "https://www.ansa.it/webimages/img_1280x720/2026/12/30/b31e01d323b2e5c779b7c3bec5ec6fb6.jpg"
 },
@@ -406,7 +426,7 @@
 "u": "https://www.svsport.it/2026/12/30/leggi-notizia/argomenti/calcio-1/articolo/calcio-pontelungo-il-giovane-matteo-villa-in-prova-con-la-sampdoria.html",
 "d": "2026-12-30T18:08:53+00:00",
 "sq": [
-"Pontelungo 1949",
+"Pontelungo 1949 Sq. B",
 "Sampdoria"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/2026/12/calcio_matteo_villa_prova_pontelungo_dicembre_2026.jpg"
@@ -418,7 +438,7 @@
 "u": "https://www.ansa.it/sito/notizie/sport/calcio/2026/12/30/roma-hermoso-rinnova-fino-al-2028_e136703c-c222-426c-952f-0566ce7b938d.html",
 "d": "2026-12-30T17:19:32+00:00",
 "sq": [
-"Roma"
+"Roma 1927 Sq. B"
 ],
 "img": ""
 },
@@ -789,7 +809,7 @@
 "d": "2026-12-29T11:11:40+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": "https://www.svsport.it/fileadmin/archivio/svsport/pontelungo_-_virtus_sanremese_2026-64.JPG"
 },
@@ -1137,7 +1157,7 @@
 "d": "2026-12-24T12:19:31+00:00",
 "sq": [
 "Virtus Sanremese Calcio",
-"Pontelungo 1949"
+"Pontelungo 1949 Sq. B"
 ],
 "img": ""
 },
